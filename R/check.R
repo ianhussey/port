@@ -15,12 +15,16 @@
   detail = NULL,
   note = NULL,
   certified = NA,
-  rounding = "nearest"
+  rounding = "nearest",
+  boundary = FALSE,
+  bracket = c(NA_real_, NA_real_),
+  t_hat = NA_real_,
+  witness_matrix = NULL
 ) {
   structure(
     list(
       verdict = verdict, # "inconsistent" / "consistent" / "undecided"
-      tier = tier, # "precheck" / "witness" / "pocs"
+      tier = tier, # "precheck" / "witness" / "pocs" / "sdp"
       certified = certified, # TRUE: verdict carries a certificate
       witness = witness, # certificate vector v (or NULL)
       margin = margin, # B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)
@@ -30,7 +34,11 @@
       rounding = rounding, # rounding rule the box was built for
       certified_matrix = certified_matrix, # in-box PSD witness matrix (or NULL)
       detail = detail, # tier-specific detail (e.g. precheck entry)
-      note = note
+      note = note,
+      boundary = boundary, # TRUE: consistent only via a (near-)singular matrix
+      bracket = bracket, # rigorous [lower, upper] bounds on t* (when computed)
+      t_hat = t_hat, # SDP estimate of t* (NA unless the SDP tier ran)
+      witness_matrix = witness_matrix # matrix certificate W (Z = W W'), or NULL
     ),
     class = "corr_psd_check"
   )
@@ -122,11 +130,30 @@
 #'   width `10^(-decimals)`). Using the rule that actually generated the values
 #'   is a soundness requirement: a mismatched symmetric box can exclude the true
 #'   value and mislabel a valid matrix.
+#' @param sdp When to call the semidefinite-programming fallback (needs the
+#'   suggested package Rcsdp). `"fallback"` (default) runs it only when port's
+#'   own tiers leave the result `undecided` or consistent but uncertified;
+#'   `"never"` reproduces the solver-free behaviour; `"always"` also attaches
+#'   the solver's estimate `t_hat` to results the cheap tiers already decided.
+#'   The solver only proposes: a vector or matrix witness it suggests is
+#'   accepted as `inconsistent` only if port's own floating-point-safe bound
+#'   certifies it, and a PSD matrix it suggests is accepted as `consistent`
+#'   only after clipping to the box and Rump verification. Without Rcsdp the
+#'   fallback is skipped and a note says so.
+#' @param boundary_tol Non-negative tolerance for the `boundary` flag. When the
+#'   SDP tier can rigorously show that the attainable minimum eigenvalue `t*`
+#'   lies in `[-boundary_tol, boundary_tol]` but neither side can be
+#'   certified, the matrix is reported `consistent` with `boundary = TRUE`
+#'   (generous to the authors) and a note explaining that consistency relies
+#'   on a singular or near-singular fit. Default `1e-8`.
 #'
 #' @return An object of class `corr_psd_check` (a list) with elements
 #'   `verdict`, `tier`, `certified`, `witness`, `margin`, `b_upper`, `delta`
 #'   (maximum half-width), `p`, `rounding`, `certified_matrix`, `detail`,
-#'   `note`, and a summary of the reported off-diagonal correlations `r_min`,
+#'   `note`, `boundary` (`TRUE` for the boundary case above), `bracket`
+#'   (rigorous lower and upper bounds on `t*` from the SDP tier, else `NA`),
+#'   `t_hat` (solver estimate of `t*`, else `NA`), `witness_matrix` (factor `W`
+#'   of a certified matrix witness `Z = WW'`, else `NULL`), and a summary of the reported off-diagonal correlations `r_min`,
 #'   `r_max`, `r_mean`, `r_sd` (over the unique off-diagonal entries, excluding
 #'   the unit diagonal and any `NA` cells; `r_sd` is the sample SD, `NA` when
 #'   fewer than two correlations are present). See [certificate()] and the print
@@ -150,9 +177,27 @@ check_corr_psd <- function(
   decimals = 2,
   delta = NULL,
   tau = NULL,
-  rounding = c("nearest", "truncate", "floor", "ceiling")
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
+  sdp = c("fallback", "never", "always"),
+  boundary_tol = 1e-8
 ) {
   rounding <- match.arg(rounding)
+  sdp <- match.arg(sdp)
+  if (identical(sdp, "always") && !.sdp_available()) {
+    stop(
+      "`sdp = \"always\"` needs the suggested package Rcsdp: ",
+      "install.packages(\"Rcsdp\").",
+      call. = FALSE
+    )
+  }
+  if (
+    !is.numeric(boundary_tol) ||
+      length(boundary_tol) != 1L ||
+      !is.finite(boundary_tol) ||
+      boundary_tol < 0
+  ) {
+    stop("`boundary_tol` must be a single non-negative finite number.", call. = FALSE)
+  }
   if (is.data.frame(R)) {
     R <- as.matrix(R)
   }
@@ -238,6 +283,7 @@ check_corr_psd <- function(
       tau <- 10 * bx$half_max
     }
     res <- .check_box(R, bx, chk_tau(tau), rounding)
+    res <- .apply_sdp(res, bx$lo, bx$hi, bx$off, sdp, boundary_tol)
     res[c("r_min", "r_max", "r_mean", "r_sd")] <- .offdiag_stats(R)
     attr(res, "R") <- R
     attr(res, "uniform_box") <- FALSE
@@ -362,6 +408,8 @@ check_corr_psd <- function(
   }
 
   res <- build()
+  bb <- .box_bounds(R, delta)
+  res <- .apply_sdp(res, bb$lo, bb$hi, bb$off, sdp, boundary_tol)
   res[c("r_min", "r_max", "r_mean", "r_sd")] <- .offdiag_stats(R)
   attr(res, "R") <- R
   attr(res, "uniform_box") <- TRUE
@@ -488,4 +536,82 @@ check_corr_psd <- function(
       na_note
     )
   )
+}
+
+# SDP fallback tier (see sdp.R). Runs only when port's own tiers left the result
+# undecided or uncertified (sdp = "fallback"), or on every result to attach the
+# solver's estimate t_hat (sdp = "always"). The solver never decides a verdict:
+# it proposes a witness or an in-box matrix, which port certifies itself.
+.apply_sdp <- function(res, lo, hi, off, sdp, boundary_tol) {
+  unresolved <- identical(res$verdict, "undecided") ||
+    (identical(res$verdict, "consistent") && !isTRUE(res$certified))
+  if (identical(sdp, "never") || !(unresolved || identical(sdp, "always"))) {
+    return(res)
+  }
+  if (!.sdp_available()) {
+    if (identical(res$verdict, "undecided")) {
+      res$note <- c(
+        res$note,
+        paste(
+          "install the suggested package Rcsdp to enable the SDP fallback,",
+          "which usually settles such cases"
+        )
+      )
+    }
+    return(res)
+  }
+  # port's own best witness as a bound on t* (normalised by ||v||^2)
+  own_upper <- if (!is.null(res$witness) && !is.na(res$b_upper)) {
+    res$b_upper / sum(res$witness^2)
+  } else {
+    NA_real_
+  }
+  st <- .sdp_tier(lo, hi, off, boundary_tol, best_b_upper = own_upper)
+  if (is.null(st)) {
+    if (unresolved) {
+      res$note <- c(res$note, "the SDP fallback was tried but the solver failed")
+    }
+    return(res)
+  }
+  res$t_hat <- st$t_hat
+  if (!unresolved) {
+    return(res) # sdp = "always" on an already-decided result: estimate only
+  }
+  if (identical(st$status, "inconsistent")) {
+    res$verdict <- "inconsistent"
+    res$tier <- "sdp"
+    res$certified <- TRUE
+    res$witness <- st$witness
+    res$witness_matrix <- st$witness_matrix
+    res$b_upper <- st$b_upper
+    res$margin <- st$margin
+    res$bracket <- st$bracket
+    res$certified_matrix <- NULL
+    res$note <- st$how
+  } else if (identical(st$status, "consistent")) {
+    res$verdict <- "consistent"
+    res$tier <- "sdp"
+    res$certified <- TRUE
+    res$certified_matrix <- st$X
+    res$bracket <- st$bracket
+    res$note <- st$how
+  } else if (identical(st$status, "boundary")) {
+    res$verdict <- "consistent"
+    res$tier <- "sdp"
+    res$certified <- FALSE
+    res$boundary <- TRUE
+    res$bracket <- st$bracket
+    res$note <- c(
+      st$how,
+      paste(
+        "Common causes: a composite or total reported with its components,",
+        "sum scores, a full set of dummy variables, or ipsative scores;",
+        "see localize_psd_fault() for the structural diagnosis."
+      )
+    )
+  } else {
+    res$bracket <- st$bracket
+    res$note <- c(res$note, st$how)
+  }
+  res
 }

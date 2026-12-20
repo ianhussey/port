@@ -1,3 +1,11 @@
+# port (development version)
+
+## SDP fallback tier and boundary verdict
+
+* `check_corr_psd()` and `check_corr_psd_batch()` gain `sdp = c("fallback", "never", "always")`. When port's own tiers leave a matrix `undecided` (or consistent but uncertified) and the suggested package Rcsdp is installed, a semidefinite program for the attainable minimum eigenvalue `t*` (Jaulin & Henrion 2005; Hladík 2018) is solved. The solver only proposes: its dual eigenvector or matrix `Z = WW'` must pass port's floating-point-safe witness bound to give `inconsistent`, and its primal matrix must pass box clipping and Rump verification to give `consistent`. Results keep the guarantees of 0.1.0; the new tier only makes the method more complete. On the 9 MetaBUS matrices that 0.1.0 left undecided it returns 8 certified inconsistent and 1 certified consistent.
+* New matrix witnesses (`Z = WW'`, rank > 1) with a rigorous floating-point bound, used when the solver's dual is not rank one.
+* New `boundary` flag: when the SDP tier shows rigorously that `t*` lies within `boundary_tol` (default `1e-8`) of zero but neither side can be certified, the verdict is `consistent` with `boundary = TRUE` and a note that consistency relies on a singular or near-singular fit. Results also carry `bracket`, `t_hat`, and `witness_matrix`; `certificate()` returns them, the print method shows them, and the batch tibble gains `boundary` and `t_hat` columns.
+
 # port 0.1.0
 
 First release.
