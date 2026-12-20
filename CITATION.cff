@@ -21,9 +21,9 @@ keywords:
   - correlation matrices
   - positive semidefinite
   - R
-version: 0.1.0
-date-released: "2026-07-18"
+version: 0.2.0
+date-released: "2026-12-21"
 doi: 10.5281/zenodo.21434236
 license: MIT
-url: "https://github.com/ianhussey/port"
+url: "https://ianhussey.github.io/port/"
 repository-code: "https://github.com/ianhussey/port"
