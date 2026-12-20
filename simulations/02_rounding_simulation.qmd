@@ -30,8 +30,9 @@ library(purrr)
 library(ggplot2)
 library(knitr)
 
-source("functions/generators.R")          # offdiag(), gen_onion(), gen_clustered()
-source("functions/stress_generators.R")   # gen_clustered_high_loadings(), gen_clustered_composite()
+library(port)                            # gen_clustered(), gen_clustered_high_loadings(), gen_clustered_composite()
+
+source("functions/helpers.R")            # offdiag()
 
 options(scipen = 999)
 set.seed(20261219)
@@ -57,7 +58,7 @@ This simulation asks a complementary question: how far does rounding *typically*
 
 # Data-generating mechanisms
 
-Every condition starts from a valid ("true") correlation matrix, which is then rounded. The generator is derived and calibrated in `00_dgp_justification.qmd`; it and the two stress tests are compared with MetaBUS in `01_correlation_generators.qmd` (sections "A mechanism-based generator" and "Stress-test variants"); their code is in `functions/generators.R` and `functions/stress_generators.R`. Three generators:
+Every condition starts from a valid ("true") correlation matrix, which is then rounded. The generator is derived and calibrated in `00_dgp_justification.qmd`; it and the two stress tests are compared with MetaBUS in `01_correlation_generators.qmd` (sections "A mechanism-based generator" and "Stress-test variants"); their code is in the port package (`?gen_clustered`). Three generators:
 
 | Generator | What it represents |
 |---|---|

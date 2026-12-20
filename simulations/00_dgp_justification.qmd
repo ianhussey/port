@@ -35,7 +35,9 @@ library(parallel)
 library(actuar)      # log-logistic distribution
 library(knitr)
 
-source("functions/generators.R")       # offdiag(), gen_onion(), gen_clustered()
+library(port)        # gen_onion(), gen_clustered()
+
+source("functions/helpers.R")          # offdiag()
 source("functions/dgp_calibration.R")  # gen_dgp(), summaries and loss
 
 rerun_simulation <- FALSE   # TRUE re-runs the calibration (about 25 minutes on 3 cores)

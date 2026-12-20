@@ -16,7 +16,7 @@ execute:
 
 Simulation 2 showed that rounding alone rarely makes a valid correlation matrix invalid, unless the matrix was already very close to the boundary. This simulation adds a second innocuous source of invalid matrices: **pairwise deletion**. When data are missing and each correlation is computed from the cases that have both variables, different correlations rest on different subsets of cases. The resulting matrix is no longer the correlation matrix of any single dataset, so nothing guarantees that it is positive semidefinite (PSD).
 
-This follows the same ADEMP structure (Siepe et al., 2024) as Simulation 2, uses the same generators (`functions/generators.R`, `functions/stress_generators.R`), and the same rounding rule (half away from zero). Half up and truncation are not repeated: Simulation 2 showed half up is identical and truncation only makes violations rarer.
+This follows the same ADEMP structure (Siepe et al., 2024) as Simulation 2, uses the same generators (from the port package: `gen_clustered()` and its stress variants), and the same rounding rule (half away from zero). Half up and truncation are not repeated: Simulation 2 showed half up is identical and truncation only makes violations rarer.
 
 ```{r}
 #| label: setup
@@ -26,8 +26,9 @@ library(purrr)
 library(ggplot2)
 library(knitr)
 
-source("functions/generators.R")          # offdiag(), gen_onion(), gen_clustered()
-source("functions/stress_generators.R")   # gen_clustered_high_loadings(), gen_clustered_composite()
+library(port)                            # gen_clustered(), gen_clustered_high_loadings(), gen_clustered_composite()
+
+source("functions/helpers.R")            # offdiag()
 
 options(scipen = 999)
 ```

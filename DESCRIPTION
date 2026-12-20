@@ -34,6 +34,7 @@ Imports:
     utils,
     tibble
 Suggests:
+    clusterGeneration,
     knitr,
     Rcsdp,
     rmarkdown,
