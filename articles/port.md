@@ -496,6 +496,8 @@ so it carries the same floating-point guarantee.
 Everything above uses one self-contained numerical engine: a verified
 witness-vector bound and a one-sided Cholesky test (Rump 2006) for the
 rigorous sides, projections onto convex sets (POCS) as the search, and
-interval arithmetic for the triple scan. There is no dependency on an
-external SDP solver. See the package README for the full method
-provenance and references.
+interval arithmetic for the triple scan. No external solver is required.
+If the suggested package Rcsdp is installed, matrices the engine leaves
+undecided go to a semidefinite program, but its solutions are only
+accepted after the same rigorous checks. See the package README for the
+full method provenance and references.

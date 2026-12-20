@@ -38,4 +38,4 @@ Useful links:
 ## Author
 
 **Maintainer**: Ian Hussey <ian.hussey@unibe.ch>
-([ORCID](https://orcid.org/0000-0001-8906-7559))
+([ORCID](https://orcid.org/0000-0001-8906-7559)) \[copyright holder\]

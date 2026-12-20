@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,18 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.2" id="port-022">port 0.2.2<a class="anchor" aria-label="anchor" href="#port-022"></a></h2>
+<p>Further CRAN preparation, checked against the common reasons CRAN gives for rejecting new submissions. No changes to results.</p>
+<ul><li>DESCRIPTION: the author also has the copyright-holder role (<code>cph</code>), and the Description cites the methods behind the optional solver (Hladik 2018) and the onion generator (Lewandowski, Kurowicka &amp; Joe 2009) and names the suggested package ‘Rcsdp’ in single quotes.</li>
+<li>The vignette restores the user’s <code><a href="https://rdrr.io/r/base/options.html" class="external-link">options()</a></code> when it finishes, and its closing note now mentions the optional ‘Rcsdp’ fallback.</li>
+<li>
+<code>man/figures/logo.html</code> is excluded from the build.</li>
+<li>The Description no longer puts single quotes around ordinary words (CRAN reserves them for software names), and ‘parallel’, used in one test, is listed in Suggests.</li>
+<li>Checked without the suggested packages installed (CRAN’s “noSuggests” check): examples, tests and the vignette pass.</li>
+<li>
+<code>cran-comments.md</code> notes that five DOI links in the README return 403 to automated checkers but work in a browser.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.1" id="port-021">port 0.2.1<a class="anchor" aria-label="anchor" href="#port-021"></a></h2>
 <p>Preparation for CRAN submission. No changes to results.</p>
