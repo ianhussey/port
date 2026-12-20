@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -351,7 +351,7 @@ of negative correlations, and smallest eigenvalue. Grey area: MetaBUS.
 <li>
 <strong>Uniform is not realistic.</strong> The onion/LKJ method with
 η = 1 and clusterGeneration’s eigenvalue method draw matrices that are
-centred on zero, with half of the correlations negative. Published
+centered on zero, with half of the correlations negative. Published
 tables have a positive mean and about a third negative. LKJ also puts
 many tables near singularity (median smallest eigenvalue close to 0),
 which matters for any study of positive definiteness.</li>
@@ -389,7 +389,7 @@ say that you left the calibrated region.</li>
 <li>For near-boundary stress tests, use
 <code><a href="../reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and
 <code><a href="../reference/gen_clustered.html">gen_clustered_composite()</a></code>.</li>
-<li>For structural equation modelling with model error, take
+<li>For structural equation modeling with model error, take
 <code>d$L</code> and <code>d$Phi</code> from <code>details = TRUE</code>
 and pass them to <code>fungible::simFA()</code> as a user-specified
 pattern and Φ, then add model error with

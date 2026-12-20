@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,17 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.1" id="port-021">port 0.2.1<a class="anchor" aria-label="anchor" href="#port-021"></a></h2>
+<p>Preparation for CRAN submission. No changes to results.</p>
+<ul><li>
+<code>R CMD check --as-cran</code> passes with no errors, warnings or notes apart from those caused by the check machine. <code>CITATION.cff</code> is now excluded from the build (it caused a note), and <code>citation("port")</code> comes from a new <code>inst/CITATION</code>.</li>
+<li>DESCRIPTION: the author’s ORCID is added, and the description mentions the generators.</li>
+<li>The package help page (<code><a href="../reference/port-package.html">?port</a></code>) points to the main functions for each task and to the website.</li>
+<li>Articles use US spelling, matching <code>Language: en-US</code>, and new technical words and names are in <code>inst/WORDLIST</code>.</li>
+<li>
+<code>cran-comments.md</code> updated for this version.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="port-020">port 0.2.0<a class="anchor" aria-label="anchor" href="#port-020"></a></h2>
 <p>This release adds an optional SDP fallback that resolves matrices the solver-free tiers left undecided, a <code>boundary</code> verdict for tables that fit only a singular matrix, support for missing cells in <code><a href="../reference/excusable_delta.html">excusable_delta()</a></code>, generators of realistic correlation matrices, and a documentation website.</p>

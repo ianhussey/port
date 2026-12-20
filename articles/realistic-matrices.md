@@ -155,7 +155,7 @@ of negative correlations, and smallest eigenvalue. Grey area: MetaBUS.
 ## What the comparison shows
 
 - **Uniform is not realistic.** The onion/LKJ method with η = 1 and
-  clusterGeneration’s eigenvalue method draw matrices that are centred
+  clusterGeneration’s eigenvalue method draw matrices that are centered
   on zero, with half of the correlations negative. Published tables have
   a positive mean and about a third negative. LKJ also puts many tables
   near singularity (median smallest eigenvalue close to 0), which
@@ -187,7 +187,7 @@ of negative correlations, and smallest eigenvalue. Grey area: MetaBUS.
   [`gen_clustered_high_loadings()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
   and
   [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md).
-- For structural equation modelling with model error, take `d$L` and
+- For structural equation modeling with model error, take `d$L` and
   `d$Phi` from `details = TRUE` and pass them to `fungible::simFA()` as
   a user-specified pattern and Φ, then add model error with
   `fungible::noisemaker()`.

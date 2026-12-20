@@ -1,5 +1,22 @@
 # Changelog
 
+## port 0.2.1
+
+Preparation for CRAN submission. No changes to results.
+
+- `R CMD check --as-cran` passes with no errors, warnings or notes apart
+  from those caused by the check machine. `CITATION.cff` is now excluded
+  from the build (it caused a note), and `citation("port")` comes from a
+  new `inst/CITATION`.
+- DESCRIPTION: the author’s ORCID is added, and the description mentions
+  the generators.
+- The package help page
+  ([`?port`](https://ianhussey.github.io/port/reference/port-package.md))
+  points to the main functions for each task and to the website.
+- Articles use US spelling, matching `Language: en-US`, and new
+  technical words and names are in `inst/WORDLIST`.
+- `cran-comments.md` updated for this version.
+
 ## port 0.2.0
 
 This release adds an optional SDP fallback that resolves matrices the

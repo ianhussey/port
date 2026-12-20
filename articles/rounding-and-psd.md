@@ -12,7 +12,7 @@ A valid correlation matrix is positive semidefinite (PSD): none of its
 eigenvalues is negative. A common check of a reported table is therefore
 “does it have a negative eigenvalue?” This article shows why that check
 is wrong for published tables, which are rounded, and what port does
-instead. It summarises two simulation studies in the package repository,
+instead. It summarizes two simulation studies in the package repository,
 [`simulations/02_rounding_simulation.qmd`](https://github.com/ianhussey/port/tree/main/simulations)
 and `04_weak_psd.qmd`. The tables there were drawn from port’s realistic
 generator,
