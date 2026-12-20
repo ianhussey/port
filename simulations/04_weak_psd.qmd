@@ -1,0 +1,591 @@
+---
+title: "Simulation 4: Strict versus weak positive semidefiniteness of reported correlation tables"
+subtitle: "An exact test of whether a reported table is consistent with rounding, using port. Run after 01 and 02."
+format:
+  html:
+    embed-resources: true
+    toc: true
+    number-sections: true
+    code-fold: show
+execute:
+  warning: false
+  message: false
+---
+
+# Summary
+
+A published correlation matrix is rounded. The question is whether the matrix as printed could have come from rounding a valid correlation matrix. 02 answered this with a simulated cutoff for the smallest eigenvalue: a matrix whose smallest eigenvalue is below about −3.5δ is unlikely to come from rounding alone. That cutoff depends on a data-generating model and is probabilistic.
+
+This document describes the exact alternative that `port` implements. Each reported correlation stands for an interval of true values (±δ for 2 or 3 decimals). The table is consistent with rounding **if and only if at least one valid correlation matrix lies inside that box of intervals**. In interval linear algebra this property is called *weak positive semidefiniteness* of an interval matrix. It is a convex problem, solvable by a small semidefinite program (SDP), and `port` decides it with rigorous certificates in both directions, with no simulation and no assumptions about how the data were generated. It is the correlation-matrix counterpart of the GRIM test: a deductive check of whether the reported numbers are possible at all.
+
+The two ways of judging a reported table are:
+
+- **strict PSD**: is the table, as printed, a valid correlation matrix (no negative eigenvalue)?
+- **weak PSD**: does *some* valid correlation matrix lie inside the table's rounding box?
+
+What this document adds:
+
+1. An explanation of the weak-PSD test and where it sits in the literature (@sec-theory, @sec-literature).
+2. How `port` implements it (@sec-implementation).
+3. A comparison of strict and weak PSD, the closed-form bounds and the 02 cutoff on simulated tables: false alarms on rounded valid matrices and detection of typical reporting and extraction errors (@sec-simulation).
+4. Locating the error with `localize_psd_fault()` (@sec-localisation).
+5. Applications to the 24 tables checked against the source articles and to all non-PD MetaBUS matrices (@sec-articles, @sec-metabus).
+6. Implications for forensic use, including how it relates to the cutoff from 02 (@sec-implications).
+
+```{r}
+#| label: setup
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggplot2)
+library(knitr)
+library(port)                             # check_corr_psd(), excusable_delta(), localize_psd_fault()
+stopifnot(requireNamespace("Rcsdp", quietly = TRUE))  # port's optional SDP tier
+
+source("functions/generators.R")          # gen_clustered()
+source("functions/stress_generators.R")   # gen_clustered_high_loadings(), gen_clustered_composite()
+
+checks_dir <- "../application/metabus/source_checks"  # tables transcribed from the source articles
+options(scipen = 999)
+set.seed(20261220)
+
+min_eig <- function(R) min(eigen(R, symmetric = TRUE, only.values = TRUE)$values)
+n_decimals <- function(R) {
+  x <- R[upper.tri(R)]; x <- x[!is.na(x)]
+  for (d in 0:4) if (all(abs(round(x, d) - x) < 1e-9)) return(d)
+  NA_integer_
+}
+
+# Closed-form upper bounds on t* (see below). h = rounding half-width.
+eig_bounds <- function(R, h) {
+  e <- eigen(R, symmetric = TRUE)
+  lam <- e$values[ncol(R)]; v <- e$vectors[, ncol(R)]
+  p <- ncol(R); V <- abs(outer(v, v)); diag(V) <- 0
+  c(eigenvector = lam + h * sum(V), weyl = lam + (p - 1) * h,
+    frobenius = lam + h * sqrt(p * (p - 1)))
+}
+
+# port's verdict plus the SDP estimate of t* (sdp = "always" attaches t_hat).
+wpsd <- function(R, decimals, rounding = "nearest") {
+  r <- check_corr_psd(R, decimals = decimals, rounding = rounding, sdp = "always")
+  list(verdict = r$verdict, certified = r$certified, tier = r$tier,
+       boundary = isTRUE(r$boundary), t_hat = r$t_hat)
+}
+```
+
+# The idea {#sec-theory}
+
+## From a cutoff to a box
+
+A correlation matrix is valid when it is positive semidefinite (PSD): all its eigenvalues are at least zero. A reported matrix R has been rounded, so each off-diagonal entry r_ij stands for a true value somewhere in an interval:
+
+- rounding half away from zero or half up to d decimals: [r_ij − δ, r_ij + δ], with δ = 0.5 × 10^−d;
+- truncation: from r_ij to one step (10^−d) further from zero.
+
+Together the intervals define a box of symmetric matrices with unit diagonal. The reported table is **consistent with rounding** if the box contains at least one PSD matrix. It is **inconsistent** if every matrix in the box has a negative eigenvalue. In that case no valid matrix, rounded to the reported precision, could produce the table. Something other than rounding must have happened: a typo, an extraction error, pairwise deletion, or correlations from different samples.
+
+The figure shows this for three variables. With r_12 fixed, the valid values of (r_13, r_23) form an ellipse. A reported point outside the ellipse can still be consistent if its rounding box reaches the ellipse. One decimal is used so that the boxes are visible; with 2 decimals they are ten times smaller.
+
+```{r}
+#| label: fig-elliptope
+#| fig-width: 6
+#| fig-height: 5.5
+#| fig-cap: "Valid 3 × 3 correlation matrices with r12 = .80 (shaded ellipse) and the rounding boxes of three reported pairs (r13, r23), rounded to 1 decimal. A: the reported matrix is valid. B: the reported matrix is not valid, but its box overlaps the valid set, so it is consistent with rounding. C: no matrix in the box is valid, so it is inconsistent with rounding."
+r12 <- 0.8
+grid <- expand_grid(r13 = seq(-1, 1, by = 0.004), r23 = seq(-1, 1, by = 0.004)) |>
+  mutate(det = 1 + 2 * r12 * r13 * r23 - r12^2 - r13^2 - r23^2)
+pts <- tibble(label = c("A", "B", "C"), r13 = c(0.5, 0.9, 0.9), r23 = c(0.6, 0.4, 0.2))
+pts <- pts |> mutate(
+  min_eigen = map2_dbl(r13, r23, \(a, b) min_eig(matrix(c(1, r12, a, r12, 1, b, a, b, 1), 3))),
+  res = map2(r13, r23, \(a, b) wpsd(matrix(c(1, r12, a, r12, 1, b, a, b, 1), 3), 1)),
+  t_star = map_dbl(res, "t_hat"),
+  verdict = map_chr(res, "verdict"))
+ggplot() +
+  geom_raster(data = filter(grid, det >= 0), aes(r13, r23), fill = "grey80") +
+  geom_rect(data = pts, aes(xmin = r13 - .05, xmax = r13 + .05, ymin = r23 - .05, ymax = r23 + .05,
+                            colour = verdict), fill = NA, linewidth = 0.8) +
+  geom_point(data = pts, aes(r13, r23, colour = verdict)) +
+  geom_text(data = pts, aes(r13, r23, label = label), nudge_x = -0.09, nudge_y = 0.07) +
+  scale_colour_manual(values = c(consistent = "#2c7fb8", inconsistent = "#d7301f")) +
+  coord_equal(xlim = c(-0.2, 1), ylim = c(-0.3, 1)) +
+  labs(x = expression(r[13]), y = expression(r[23]), colour = NULL) +
+  theme_minimal() + theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-elliptope
+pts |> transmute(Point = label, r13, r23, `smallest eigenvalue (reported)` = round(min_eigen, 3),
+                 `t* (best in box)` = round(t_star, 3), Verdict = verdict) |>
+  kable(caption = "The three reported matrices in the figure. t* is the largest smallest-eigenvalue of any matrix in the rounding box.")
+```
+
+## Three summaries
+
+`port` reports the verdict with a certificate, and three quantities describe how far a table is from consistency:
+
+- **t\*** is the largest smallest-eigenvalue of any matrix in the box. The table is consistent if t\* ≥ 0. It is on the same scale as the eigenvalue cutoffs in 02, and t\* − λ_min(R) is how far the box can raise the smallest eigenvalue for this particular matrix. `check_corr_psd(..., sdp = "always")` attaches the solver's estimate as `t_hat`. It is an estimate, not a certificate: the verdict comes from port's own bounds.
+- **s\*** is how much the rounding box must be scaled, around its centre, before it contains a valid matrix. It is 0 if the reported matrix is itself valid, and the table is consistent if s\* ≤ 1. An s\* of 15 means that the reported values would have to be off by up to 15 times the rounding error. `excusable_delta(R)` returns the smallest excusing half-width w, so s\* = w/δ.
+- **τ\*** is the smallest error beyond rounding, in correlation units, that every cell would need to be allowed for the table to become consistent: τ\* = max(0, w − δ). A τ\* of .10 means that at least one correlation is off by .10 or more beyond rounding.
+
+For a consistent table port also returns a **witness**: a valid correlation matrix inside the box, verified positive semidefinite in floating point (Rump, 2006). For an inconsistent table it returns a vector (or matrix) whose quadratic form is negative for every matrix in the box, with a rigorous bound on rounding error.
+
+## Closed-form bounds
+
+Three simpler bounds on t\* need only one eigen-decomposition. Each is an upper limit on how far rounding can raise the smallest eigenvalue, so if R falls below zero by more than the bound, the table is certainly inconsistent. From weakest to strongest, with H the matrix of half-widths (δ off the diagonal):
+
+- **Frobenius**: λ_min(R) + ‖H‖_F = λ_min(R) + δ√(p(p − 1)). This is the bound in the BKVerify package.
+- **Weyl / row sums**: λ_min(R) + (p − 1)δ. This is the "worst case" in 01 and 02.
+- **Eigenvector**: λ_min(R) + Σ_{i≠j} |v_i v_j| h_ij, where v is the eigenvector of λ_min(R). This is the most the box can raise v′Xv, the first-order argument from 02 taken to its worst case. It is matrix-specific: it is small when the problem is concentrated in a few variables and close to (p − 1)δ when it is spread over all of them.
+
+The exact t\* is never larger than the eigenvector bound. In practice the two are close (@sec-metabus), so the eigenvector bound is a good quick screen. Only the full test gives a certificate in both directions, though: a witness when the table is consistent and a proof of impossibility when it is not. The eigenvector bound is in fact port's first tier: its witness search starts from that eigenvector.
+
+## Possible versus plausible
+
+The exact test and the cutoff from 02 answer different questions:
+
+- **The exact test asks whether rounding alone is *possible*.** It considers every combination of rounding errors, however unlikely, including all of them conspiring in the worst direction. It makes no assumptions about the data-generating process, so a matrix it flags is impossible under rounding, full stop.
+- **The 02 cutoff asks whether rounding alone is *plausible*.** Rounding errors are roughly independent and uniform, so they almost never all line up against the smallest eigenvalue. 02 found that the shift is about ±1δ and rarely beyond −3.5δ, while the exact test allows up to (p − 1)δ when the problem is spread over many variables.
+
+So the two give a three-way classification:
+
+| | above −3.5δ (02 rule) | below −3.5δ |
+|---|---|---|
+| **consistent (exact)** | consistent with rounding | possible, but implausible under realistic rounding |
+| **inconsistent (exact)** | (cannot happen: t\* ≥ λ_min(R)) | impossible under rounding |
+
+The middle category matters most for singular tables. Composite scores, or a total reported next to its subscales, make the true matrix singular, so rounding can push it below zero in a direction that the typical-shift argument does not cover (@sec-articles).
+
+# Literature {#sec-literature}
+
+The mathematics is established. The forensic use of it appears to be new.
+
+- **Rohn (1994)** proved that checking whether *every* symmetric matrix in an interval matrix is positive definite is NP-hard. In interval terms this is *strong* positive definiteness. For rounding it is the forward question: could any rounding of this true matrix make it invalid? That is not the forensic question.
+- **Rump (2006)** gave a fast, rigorous floating-point test of positive definiteness based on one Cholesky factorisation. It includes a sufficient condition for every matrix in an entrywise radius to be positive definite (strong, again). His "rounding" is computer arithmetic error, not rounding of reported values.
+- **Jaulin and Henrion (2005)** showed that contracting an interval matrix to the smallest box containing all its PSD members is a tractable (polynomial-time) problem, solvable by semidefinite programming.
+- **Hladík (2018)** set out the distinction between *strong* (every member) and *weak* (some member) positive (semi)definiteness for interval and parametric interval matrices. He noted that weak positive semidefiniteness is checkable in polynomial time by a semidefinite program. This is exactly the property used here.
+- **Higham (2002)** made the nearest correlation matrix problem standard. The witness returned here is a nearest valid correlation matrix in the maximum-entry norm, constrained to (or measured from) the rounding box.
+- **Forensic metascience** has deductive consistency checks for single statistics: GRIM for means of integer data (Brown & Heathers, 2017), GRIMMER for standard deviations (Anaya, 2016), and SPRITE for reconstructing samples (Heathers et al., 2018). The weak-PSD test is the same logic applied to a whole correlation matrix: is there anything consistent with the reported rounded numbers?
+- **Software.** `port`, the package in this repository, implements the weak-PSD check for reported correlation tables with rigorous certificates in both directions. Apart from port, a search of CRAN and GitHub (20 Dec 2026) found no R implementation of weak positive semidefiniteness for interval matrices. The closest is **BKVerify** (Kumar, 2026, CRAN), written for plant-breeding reports. Its `bk_check_corr()` calls a table inconsistent only if λ_min(R) + δ√(p² − p) < 0, the Frobenius bound above. Packages such as `wbCorr` and `matrixCorr` check whether a computed matrix is PSD but do not consider rounding.
+
+# Implementation {#sec-implementation}
+
+`check_corr_psd(R, decimals, rounding)` decides weak PSD in tiers, cheapest first, and stops at the first tier that gives a certificate:
+
+1. **Witness search.** A vector v with v′Xv < 0 for every X in the box proves inconsistency. The maximum of v′Xv over the box has a closed form (the eigenvector bound above, for a given v), and port adds an a-priori bound on floating-point error (Higham, 2002), so the certificate does not depend on any solver tolerance.
+2. **Construction.** A few explicit in-box matrices (the reported matrix, a shrunk one, a clipped projection) are tested with Rump's (2006) verified Cholesky test. Success proves consistency.
+3. **POCS.** Alternating projections onto the box and the PSD cone search for an in-box valid matrix, again certified by Rump's test.
+4. **SDP fallback** (optional, needs `Rcsdp`). If the result is still undecided, the SDP for t\* is solved with CSDP (Borchers, 1999): maximise t subject to X − tI ⪰ 0, X_ii = 1 and L_ij ≤ X_ij ≤ U_ij. The solver only proposes. Its dual gives a witness vector, or a matrix witness when the dual has rank above one, which must pass port's own bound; its primal gives a matrix that must pass Rump's test. If t\* can only be bracketed within 10^−8 of zero, the table is reported as consistent with a `boundary` flag: it fits only a singular matrix.
+
+So every verdict of `inconsistent` is a proof, every certified `consistent` exhibits a valid matrix that rounds to the table, and the tolerance question is confined to tables that are singular to working precision. `rounding = "truncate"` uses the one-sided box; a `decimals` matrix handles mixed precision; NA cells are free in [−1, 1].
+
+`excusable_delta(R)` bisects over the same feasibility oracle to find w (so s\* = w/δ). `localize_psd_fault(R, decimals)` asks where the fault is (@sec-localisation).
+
+# Simulation: false alarms and detection {#sec-simulation}
+
+## Design
+
+**Aims.** (1) Confirm that the implementation never flags a rounded valid matrix, including singular ones. (2) Compare how often the exact test, the closed-form bounds and the 02 cutoff detect typical errors.
+
+**Data-generating mechanisms.**
+
+- Valid matrices: the three generators from 02 (clustered constructs, high loadings, and clustered with one composite, which is singular), with MetaBUS-like n, p ∈ {5, 10, 20, 30}. Each is rounded half away from zero to 2 and 3 decimals and truncated to 2 decimals, and tested with the matching box.
+- Errors, added after rounding a clustered-constructs matrix to 2 decimals. They are modelled on what the source-article checks found (FINDINGS.md in `metabus_checks`):
+  - one sign flip in a random cell;
+  - one sign flip in the cell with the largest |r|;
+  - two sign flips in random cells;
+  - a digit misread: one cell with |r| ≥ .45 loses .4 (a .7x read as .3x), keeping its sign.
+
+**Methods.** Flagged as inconsistent by: weak PSD (port's `check_corr_psd()` verdict); the eigenvector, Weyl and Frobenius bounds; the −3.5δ rule from 02; and strict PSD (any negative eigenvalue of the table as printed).
+
+**Performance.** False-alarm rate on valid matrices; detection rate on matrices with errors. With K = 150 valid matrices per generator and p, and K = 200 per error type and p.
+
+```{r}
+#| label: simulation
+results_path <- "data/simulation_4_results.rds"
+rerun_simulation <- FALSE
+
+flags <- function(R, d, rounding = "nearest") {
+  w <- wpsd(R, d, rounding)
+  delta <- 0.5 * 10^-d
+  # bounds use the largest possible move of any cell: delta (nearest) or 2*delta (truncate)
+  b <- eig_bounds(R, if (rounding == "nearest") delta else 2 * delta)
+  lam <- min_eig(R)
+  c(min_eigen = lam, t_star = w$t_hat,
+    exact = w$verdict == "inconsistent",
+    undecided = w$verdict == "undecided",
+    boundary = w$boundary,
+    eigenvector = unname(b["eigenvector"]) < 0,
+    weyl = unname(b["weyl"]) < 0,
+    frobenius = unname(b["frobenius"]) < 0,
+    rule_3.5 = lam < -3.5 * delta,
+    naive = lam < -1e-10)
+}
+
+truncate_to <- function(R, d) { X <- trunc(R * 10^d) / 10^d; diag(X) <- 1; X }
+
+add_error <- function(R, type) {
+  ut <- which(upper.tri(R))
+  flip <- function(R, idx) { ij <- arrayInd(idx, dim(R)); R[idx] <- -R[idx]; R[ij[, 2:1, drop = FALSE]] <- R[idx]; R }
+  if (type == "sign flip (random cell)") return(list(R = flip(R, sample(ut, 1)), ok = TRUE))
+  if (type == "sign flip (largest |r|)") return(list(R = flip(R, ut[which.max(abs(R[ut]))]), ok = TRUE))
+  if (type == "two sign flips") return(list(R = flip(R, sample(ut, 2)), ok = TRUE))
+  if (type == "digit misread (.7x as .3x)") {
+    cand <- ut[abs(R[ut]) >= 0.45]
+    if (length(cand) == 0) return(list(R = R, ok = FALSE))
+    idx <- if (length(cand) == 1) cand else sample(cand, 1)
+    ij <- arrayInd(idx, dim(R))
+    R[idx] <- R[idx] - sign(R[idx]) * 0.4; R[ij[, 2], ij[, 1]] <- R[idx]
+    return(list(R = R, ok = TRUE))
+  }
+}
+
+ps <- c(5, 10, 20, 30)
+error_types <- c("sign flip (random cell)", "sign flip (largest |r|)", "two sign flips",
+                 "digit misread (.7x as .3x)")
+cores <- if (.Platform$OS.type == "windows") 1 else max(1, parallel::detectCores() - 1)
+
+if (file.exists(results_path) && !rerun_simulation) {
+  sim4 <- readRDS(results_path)
+} else {
+  # (1) valid matrices
+  design_a <- expand_grid(generator = c("clustered", "clustered_high_loadings", "clustered_composite"),
+                          p = ps, iteration = 1:150) |>
+    mutate(seed = 20261220L + row_number())
+  out_a <- parallel::mclapply(seq_len(nrow(design_a)), \(i) {
+    set.seed(design_a$seed[i]); p <- design_a$p[i]
+    R <- switch(design_a$generator[i],
+                clustered = gen_clustered(p, n = "metabus"),
+                clustered_high_loadings = gen_clustered_high_loadings(p),
+                clustered_composite = gen_clustered_composite(p))
+    rbind(c(rounding = 1, flags(round(R, 2), 2)),
+          c(rounding = 2, flags(round(R, 3), 3)),
+          c(rounding = 3, flags(truncate_to(R, 2), 2, "truncate")))
+  }, mc.cores = cores)
+  valid <- design_a[rep(seq_len(nrow(design_a)), each = 3), ] |>
+    bind_cols(as_tibble(do.call(rbind, out_a))) |>
+    mutate(rounding = c("2 decimals, half", "3 decimals, half", "2 decimals, truncated")[rounding])
+
+  # (2) matrices with errors
+  design_b <- expand_grid(error = error_types, p = ps, iteration = 1:200) |>
+    mutate(seed = 30261220L + row_number())
+  out_b <- parallel::mclapply(seq_len(nrow(design_b)), \(i) {
+    set.seed(design_b$seed[i])
+    R <- round(gen_clustered(design_b$p[i], n = "metabus"), 2)
+    e <- add_error(R, design_b$error[i])
+    if (!e$ok) return(c(applicable = 0, flags(R, 2) * NA))
+    c(applicable = 1, flags(e$R, 2))
+  }, mc.cores = cores)
+  errors <- bind_cols(design_b, as_tibble(do.call(rbind, out_b)))
+
+  sim4 <- list(valid = valid, errors = errors, created = Sys.time())
+  saveRDS(sim4, results_path, compress = "xz")
+}
+valid <- sim4$valid
+errors <- sim4$errors |> filter(applicable == 1)
+methods_lab <- c(exact = "Weak PSD (port)", eigenvector = "Eigenvector bound", weyl = "Weyl bound (p − 1)δ",
+                 frobenius = "Frobenius bound (BKVerify)", rule_3.5 = "−3.5δ rule (02)",
+                 naive = "Strict PSD (any negative eigenvalue)")
+```
+
+## No false alarms
+
+```{r}
+#| label: tbl-false-alarms
+valid |>
+  group_by(generator, rounding) |>
+  summarise(n = n(), across(all_of(names(methods_lab)), \(x) mean(x == 1)), .groups = "drop") |>
+  mutate(across(all_of(names(methods_lab)), \(x) sprintf("%.1f%%", 100 * x))) |>
+  rename_with(\(x) methods_lab[x], all_of(names(methods_lab))) |>
+  kable(caption = "Proportion of rounded valid matrices flagged as inconsistent, pooled over p = 5, 10, 20, 30 (MetaBUS-like n).")
+```
+
+```{r}
+#| label: false-alarm-numbers
+fa <- valid |> summarise(exact = sum(exact == 1), n = n(),
+                         undecided = sum(undecided == 1), boundary = sum(boundary == 1),
+                         min_t_composite = min(t_star[generator == "clustered_composite"]),
+                         naive_composite = mean(naive[generator == "clustered_composite" & grepl("half", rounding)] == 1),
+                         rule_any = mean(rule_3.5 == 1))
+fa
+```
+
+Weak PSD flagged `r fa$exact` of `r fa$n` rounded valid matrices, as it must: the true matrix is always in the box, and port only says `inconsistent` with a proof. `r fa$undecided` were left undecided and `r fa$boundary` were flagged as boundary cases. This includes the singular composite matrices, whose smallest estimated t\* was `r signif(fa$min_t_composite, 2)`. By contrast, strict PSD flags `r round(100 * fa$naive_composite)`% of the composite matrices rounded half away from zero.
+
+## Detection of errors
+
+```{r}
+#| label: fig-power
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Proportion of matrices with one injected error that each method flags as inconsistent. Clustered-constructs generator, MetaBUS-like n, rounded to 2 decimals. Strict PSD and the −3.5δ rule are not guaranteed to avoid false alarms (see table above)."
+power <- errors |>
+  pivot_longer(all_of(names(methods_lab)), names_to = "method", values_to = "flag") |>
+  group_by(error, p, method) |>
+  summarise(rate = mean(flag == 1), n = n(), .groups = "drop") |>
+  mutate(method = factor(methods_lab[method], levels = methods_lab),
+         error = factor(error, levels = error_types))
+ggplot(power, aes(p, rate, colour = method)) +
+  geom_line() + geom_point() +
+  facet_wrap(~error) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  scale_colour_manual(values = c("#d7301f", "#fc8d59", "#91bfdb", "#4575b4", "grey40", "grey70")) +
+  labs(x = "Number of variables p", y = "Detected", colour = NULL) +
+  theme_minimal() + theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-power
+power |>
+  arrange(method) |>
+  select(error, p, method, rate) |>
+  mutate(rate = sprintf("%.0f%%", 100 * rate)) |>
+  pivot_wider(names_from = method, values_from = rate) |>
+  kable(caption = "Detection rates by error type and p.")
+```
+
+## Localising the error {#sec-localisation}
+
+When a table is inconsistent, `localize_psd_fault()` collects several kinds of box-aware evidence. The one used here is the per-cell interval: for each cell, the range of values it could take with every other cell held within rounding. A cell whose interval is not empty can, on its own, explain the inconsistency (a "sole culprit" candidate), and the interval gives the values it would need. The function combines this with inconsistent triples, leave-one-variable-out and a sparse correction into a localization verdict (`cell`, `triad`, `variable`, `joint`, `diffuse`). This is useful for dropped minus signs, by far the most common MetaBUS error.
+
+```{r}
+#| label: localisation
+loc_path <- "data/simulation_4_localisation.rds"
+if (file.exists(loc_path) && !rerun_simulation) {
+  loc <- readRDS(loc_path)
+} else {
+  design_c <- expand_grid(p = c(10, 20), iteration = 1:150) |> mutate(seed = 40261220L + row_number())
+  loc <- parallel::mclapply(seq_len(nrow(design_c)), \(i) {
+    set.seed(design_c$seed[i]); p <- design_c$p[i]
+    R <- round(gen_clustered(p, n = "metabus"), 2)
+    ut <- which(upper.tri(R)); idx <- sample(ut, 1); ij <- arrayInd(idx, dim(R))
+    R[ij[1], ij[2]] <- R[ij[2], ij[1]] <- -R[ij[1], ij[2]]
+    if (check_corr_psd(R, decimals = 2)$verdict != "inconsistent") return(tibble(p = p, detected = FALSE))
+    f <- localize_psd_fault(R, decimals = 2)
+    cand <- fault_evidence(f)$sole_culprit_cells
+    cells <- t(vapply(cand, \(x) sort(c(x$i, x$j)), integer(2)))
+    hit <- which(cells[, 1] == min(ij) & cells[, 2] == max(ij))
+    imp <- f$implicated$cells
+    tibble(p = p, detected = TRUE,
+           n_candidates = length(cand),
+           verdict = f$localization_verdict,
+           true_is_candidate = length(hit) == 1,
+           true_is_verdict = f$localization_verdict %in% c("cell", "cell_tentative") &&
+             !is.null(imp) && nrow(imp) == 1 && all(sort(imp[1, ]) == sort(ij[1, ])),
+           # the interval of consistent values covers the original (pre-flip) value, up to rounding
+           covers_original = if (length(hit) == 1)
+             cand[[hit]]$lo - 0.005 <= -R[ij[1], ij[2]] && -R[ij[1], ij[2]] <= cand[[hit]]$hi + 0.005 else NA)
+  }, mc.cores = cores) |> bind_rows()
+  saveRDS(loc, loc_path)
+}
+loc |>
+  group_by(p) |>
+  summarise(`matrices` = n(), detected = mean(detected),
+            `true cell among candidates` = mean(true_is_candidate, na.rm = TRUE),
+            `only one candidate` = mean(n_candidates == 1, na.rm = TRUE),
+            `median candidates` = median(n_candidates, na.rm = TRUE),
+            `verdict names the true cell` = mean(true_is_verdict, na.rm = TRUE),
+            `consistent range covers the original value` = mean(covers_original, na.rm = TRUE)) |>
+  mutate(across(c(detected, `true cell among candidates`, `only one candidate`,
+                  `verdict names the true cell`, `consistent range covers the original value`), \(x) sprintf("%.0f%%", 100 * x))) |>
+  kable(caption = "localize_psd_fault() after one random sign flip (clustered constructs, 2 decimals, MetaBUS-like n). Percentages after 'detected' are among detected matrices.")
+loc |> filter(detected) |> count(p, verdict) |>
+  pivot_wider(names_from = verdict, values_from = n, values_fill = 0) |>
+  kable(caption = "Localization verdicts among detected matrices.")
+```
+
+# The tables checked against the source articles {#sec-articles}
+
+`application/metabus/source_checks` holds 24 tables transcribed from the source articles of some of the worst MetaBUS matrices, with the verdicts from checking them by hand. Each is tested here as printed, with its own number of decimals.
+
+```{r}
+#| label: articles
+article_files <- Sys.glob(file.path(checks_dir, "*", "article_table*.csv"))
+read_table <- function(f) as.matrix(read.csv(f, row.names = 1, check.names = FALSE))
+articles <- tibble(file = article_files) |>
+  mutate(table = sub(paste0(checks_dir, "/"), "", file),
+         R = map(file, read_table),
+         p = map_int(R, ncol),
+         decimals = map_int(R, n_decimals),
+         res = map2(R, decimals, \(R, d) wpsd(R, d)),
+         min_eigen = map_dbl(R, \(R) if (anyNA(R)) NA_real_ else min_eig(R)),
+         t_star = map_dbl(res, "t_hat"),
+         w = map_dbl(R, \(R) if (anyNA(R)) NA_real_ else excusable_delta(R)),
+         s_star = w / (0.5 * 10^-decimals),
+         tau_star = pmax(0, w - 0.5 * 10^-decimals),
+         verdict = map_chr(res, "verdict"),
+         rule = if_else(!is.na(min_eigen) & min_eigen < -3.5 * 0.5 * 10^-decimals,
+                        "below −3.5δ", "above −3.5δ"))
+articles |>
+  transmute(Table = table, p, Decimals = decimals,
+            `λmin (printed)` = round(min_eigen, 3), `t*` = round(t_star, 3),
+            `s*` = round(s_star, 2), `τ*` = round(tau_star, 3),
+            `Exact test` = verdict, `02 rule` = rule) |>
+  arrange(desc(`s*`)) |>
+  kable(caption = "Weak-PSD test on the 24 printed tables. λmin, s* and τ* are missing for Bourdage et al., whose table has unreported cells; check_corr_psd() treats those cells as free, but excusable_delta() needs a complete matrix.")
+```
+
+What this shows:
+
+- **The weak-PSD test agrees with the checks by hand.** Every table judged "printed table non-PD beyond rounding" in FINDINGS.md is inconsistent here, with s\* from about 3 (Kim et al., Chinese sample) to 200 (Wickramasinghe). Every table judged "printed table PD or within rounding" is consistent.
+- **The three near-rounding tables are consistent, but one only just.** Rego et al. (s\* = .26) and Gunia et al. (s\* = .48) are comfortably within rounding. Wirtz et al. has λmin = −.040 at p = 24, below the −3.5δ rule (−.0175), but s\* = .99: a valid matrix exists that rounds to the printed table, though only if nearly every rounding error goes the right way. The table contains a composite (mean arterial pressure from systolic and diastolic), so the true matrix is singular. This is the "possible but implausible" category, and here the composite explains why.
+- **`localize_psd_fault()` finds the known sign typos.** See below.
+
+```{r}
+#| label: tbl-scans
+scan_tables <- c("IJHRM-20-8-1827/article_table1.csv", "JVB-88-1-220/article_table1_study2.csv",
+                 "PID-35-7-1685/article_table1.csv", "IJHRM-24-5-966/article_table2_chinese.csv",
+                 "IJHRM-26-6-806/article_table1.csv")
+scans <- articles |>
+  filter(table %in% scan_tables) |>
+  mutate(f = map2(R, decimals, \(R, d) localize_psd_fault(R, decimals = d)),
+         cand = map(f, \(f) fault_evidence(f)$sole_culprit_cells),
+         best = map(cand, \(c) if (length(c)) c[[which.min(abs(map_dbl(c, "required_edit")))]] else NULL))
+cell_name <- function(R, x) paste0(rownames(R)[x$i], " × ", colnames(R)[x$j])
+scans |>
+  transmute(Table = table,
+            `Localization` = map_chr(f, "localization_verdict"),
+            `Cells that alone restore consistency` = map_int(cand, length),
+            `Smallest-edit candidate` = map2_chr(R, best, \(R, b) if (is.null(b)) "none" else cell_name(R, b)),
+            Reported = map_dbl(best, \(b) if (is.null(b)) NA else b$reported),
+            `Consistent range` = map_chr(best, \(b) if (is.null(b)) "" else sprintf("[%.2f, %.2f]", b$lo, b$hi))) |>
+  kable(caption = "localize_psd_fault() on five printed tables that are inconsistent with rounding.")
+```
+
+- **Haar & Spell** and **Hirschi & Valero (study 2)**: localization verdict `cell`. Exactly one cell can restore consistency, and it is the cell identified by hand as a sign typo (job satisfaction × turnover intentions, +.79; core self-evaluations × confidence, −.48). Its consistent range lies on the other side of zero.
+- **Martin-Krumm et al.**: verdict `triad`, three cells of one inconsistent triangle, any one of which could be wrong. The suspected typo (anxiety × rebound, +.56) is one of them, and the only one whose consistent range, [−.89, .23], contains its sign-flipped value. The other two would need values near zero.
+- **Kim et al. (Chinese sample)**: verdict `diffuse`. 15 cells could each restore consistency, consistent with the whole-table sign error found by hand rather than a single typo.
+- **Hyun et al.**: no single cell is enough (`diffuse`). The problem is spread over the country-level block, consistent with pairwise deletion and country scores assigned to subsidiaries.
+
+# MetaBUS {#sec-metabus}
+
+Every MetaBUS matrix with a negative smallest eigenvalue and known decimals is tested with its own number of decimals.
+
+```{r}
+#| label: metabus
+mb_path <- "data/simulation_4_metabus.rds"
+load("../application/metabus/data/raw/matrixList.RData")   # object: matrixList
+metabus_eig <- read.csv("data/metabus_min_eigen.csv")
+nonpd <- metabus_eig |> filter(min_eigen < 0, !is.na(decimals))
+if (file.exists(mb_path) && !rerun_simulation) {
+  mb <- readRDS(mb_path)
+} else {
+  mb <- parallel::mclapply(seq_len(nrow(nonpd)), \(i) {
+    R <- matrixList[[nonpd$matrix_id[i]]]; d <- nonpd$decimals[i]
+    r <- check_corr_psd(R, decimals = d)
+    b <- eig_bounds(R, 0.5 * 10^-d)
+    tibble(matrix_id = nonpd$matrix_id[i], verdict = r$verdict, tier = r$tier,
+           certified = r$certified, boundary = isTRUE(r$boundary),
+           eigenvector = b[["eigenvector"]], weyl = b[["weyl"]], frobenius = b[["frobenius"]])
+  }, mc.cores = cores) |> bind_rows()
+  saveRDS(mb, mb_path)
+}
+mb <- nonpd |> left_join(mb, by = "matrix_id") |>
+  mutate(delta = 0.5 * 10^-decimals,
+         exact = verdict,
+         rule = if_else(min_eigen >= -3.5 * delta, "above −3.5δ", "below −3.5δ"),
+         class = case_when(exact == "consistent" & rule == "above −3.5δ" ~ "consistent with rounding",
+                           exact == "consistent" ~ "possible but implausible",
+                           exact == "inconsistent" ~ "impossible under rounding",
+                           TRUE ~ "undecided"))
+```
+
+```{r}
+#| label: tbl-metabus
+n_all <- nrow(metabus_eig)
+mb |>
+  count(class) |>
+  mutate(`% of non-PD` = sprintf("%.1f%%", 100 * n / sum(n)),
+         `% of all matrices` = sprintf("%.1f%%", 100 * n / n_all)) |>
+  kable(caption = paste0("Non-PD MetaBUS matrices with known decimals (", nrow(mb),
+                         " of ", n_all, " matrices) by the exact test and the 02 rule."))
+```
+
+```{r}
+#| label: tbl-metabus-bounds
+mb |>
+  summarise(`Weak PSD (port)` = sum(exact == "inconsistent"),
+            `Eigenvector bound` = sum(eigenvector < 0),
+            `Weyl bound` = sum(weyl < 0),
+            `Frobenius bound (BKVerify)` = sum(frobenius < 0),
+            `−3.5δ rule` = sum(min_eigen < -3.5 * delta)) |>
+  pivot_longer(everything(), names_to = "Method", values_to = "Flagged") |>
+  mutate(`% of non-PD` = sprintf("%.1f%%", 100 * Flagged / nrow(mb))) |>
+  kable(caption = "Non-PD MetaBUS matrices flagged by each method. Strict PSD flags all of them by definition.")
+```
+
+```{r}
+#| label: tbl-metabus-tiers
+mb |> count(verdict, tier, certified, boundary) |>
+  kable(caption = "Which of port's tiers decided each non-PD MetaBUS matrix.")
+```
+
+```{r}
+#| label: fig-metabus
+#| fig-width: 7
+#| fig-height: 5.5
+#| fig-cap: "Smallest eigenvalue as reported against the eigenvector bound on the best smallest eigenvalue in the rounding box, for non-PD MetaBUS matrices, in units of δ. Colour is port's verdict combined with the 02 rule. The diagonal is bound = λmin; the gap above it is how far the box can at most lift this particular matrix. Points below the horizontal line are certainly inconsistent; above it, port decides. The vertical dashed line is the −3.5δ rule from 02."
+mb |>
+  mutate(x = min_eigen / delta, y = eigenvector / delta) |>
+  filter(x > -60) |>
+  ggplot(aes(x, y, colour = class)) +
+  geom_abline(slope = 1, intercept = 0, colour = "grey60") +
+  geom_hline(yintercept = 0) +
+  geom_vline(xintercept = -3.5, linetype = "dashed") +
+  geom_point(alpha = 0.5, size = 1) +
+  scale_colour_manual(values = c("consistent with rounding" = "#2c7fb8",
+                                 "possible but implausible" = "#fdae61",
+                                 "impossible under rounding" = "#d7301f",
+                                 "undecided" = "black")) +
+  labs(x = "λmin of the reported matrix / δ", y = "eigenvector bound / δ", colour = NULL) +
+  theme_minimal() + theme(legend.position = "bottom")
+```
+
+# Implications {#sec-implications}
+
+```{r}
+#| label: numbers
+cnt <- mb |> count(class) |> tibble::deframe()
+fp_rule <- valid |> group_by(generator) |> summarise(r = mean(rule_3.5 == 1)) |> tibble::deframe()
+pw <- power |> filter(method %in% methods_lab[c("exact", "rule_3.5", "frobenius")]) |>
+  group_by(method) |> summarise(r = mean(rate)) |> tibble::deframe()
+cnt; fp_rule; pw
+```
+
+1. **A deductive test is available.** Whether a reported correlation table could come from rounding a valid matrix is a convex problem, and `port` decides it with certificates in both directions. It needs no simulation, no generator and no assumptions about the data. It handles any p, mixed precision, truncation and unreported cells. A table that fails it is impossible under rounding, in the same sense as a mean that fails GRIM.
+2. **Weak PSD never raises a false alarm, by construction.** The true matrix always lies in its own rounding box. The −3.5δ rule from 02 also raised no false alarms here (`r sprintf("%.1f%%", 100 * max(fp_rule))` at most), but only because it was calibrated on these same generators; its guarantee holds only as far as the generators resemble real tables. Strict PSD, "any negative eigenvalue", flags `r round(100 * fa$naive_composite)`% of the rounded valid tables that contain a composite.
+3. **It is almost as sensitive as the 02 rule, although it only flags the impossible.** Averaged over error types and p, it detects `r sprintf("%.0f%%", 100 * pw[[methods_lab[["exact"]]]])` of injected errors, against `r sprintf("%.0f%%", 100 * pw[[methods_lab[["rule_3.5"]]]])` for the −3.5δ rule and `r sprintf("%.0f%%", 100 * pw[[methods_lab[["frobenius"]]]])` for the Frobenius bound used by BKVerify. Most single errors leave the matrix valid and are invisible to any PSD-based check.
+4. **The two tests together give a three-way classification:** consistent, possible but implausible, and impossible. In MetaBUS, `r cnt[["impossible under rounding"]]` non-PD matrices are impossible under rounding, `r cnt[["possible but implausible"]]` are possible but implausible, and `r cnt[["consistent with rounding"]]` are consistent. The "impossible" group is the one to report as errors without qualification. The middle group needs a reason, such as a composite, and the article checks show that such reasons exist.
+5. **It answers whether the cutoff should depend on the matrix.** The weak-PSD test is the matrix-specific cutoff. The amount by which rounding can lift the smallest eigenvalue depends on the eigenvector of λmin: little when one or two variables are involved, up to (p − 1)δ when the problem is spread over all of them. The eigenvector bound captures this in closed form and is close to the exact value.
+6. **It points to the error.** `localize_psd_fault()` picked out the sign typos found by hand in the articles. In simulation, after one random sign flip that made the table inconsistent, the flipped cell was among the sole-culprit candidates in `r sprintf("%.0f%%", 100 * mean(loc$true_is_candidate, na.rm = TRUE))` of cases (@sec-localisation). Combined with the observation that dropped minus signs are the most common MetaBUS error, this could screen a database automatically: flag, locate, and check the candidate cells against the PDF.
+7. **Pairwise deletion and other sampling differences can be added as a wider box.** `check_corr_psd(R, delta = ...)` accepts any half-width, for example δ plus a multiple of the extra sampling noise from 03, σ = √((1/(1 − m)² − 1)/n). τ\* gives the smallest such widening that would make the table consistent, in correlation units. Because sampling error is not bounded, this makes the test approximate rather than exact.
+
+# Limitations
+
+- Only errors that break positive semidefiniteness are detectable. Most single typos in a well-conditioned table leave it valid.
+- The test assumes that every correlation was computed on the same cases and then rounded. Pairwise deletion, correlations pooled from different samples, or country-level variables assigned to individuals can legitimately produce inconsistent tables. Those are reporting problems of a different kind, not necessarily errors.
+- Latent or disattenuated correlations, polychoric correlations and meta-analytic pooled matrices do not have to come from one sample. Latent correlations from a single model should still be PSD.
+- The number of decimals is inferred from the values. A table printed with "decimals omitted" or with a stray extra decimal (as found in two articles) needs the precision set by hand.
+- Tables whose box only touches singular matrices are reported as `consistent` with a `boundary` flag rather than certified: their consistency depends on the true matrix being exactly singular, as with a composite reported next to its components.
+- `excusable_delta()` needs a complete matrix, so s\* and τ\* are not available for tables with unreported cells.
+
+# References
+
+Anaya, J. (2016). The GRIMMER test: A method for testing the validity of reported measures of variability. *PeerJ Preprints*, 4, e2400v1.
+
+Borchers, B. (1999). CSDP, a C library for semidefinite programming. *Optimization Methods and Software*, 11(1–4), 613–623.
+
+Brown, N. J. L., & Heathers, J. A. J. (2017). The GRIM test: A simple technique detects numerous anomalies in the reporting of results in psychology. *Social Psychological and Personality Science*, 8(4), 363–369.
+
+Heathers, J. A., Anaya, J., van der Zee, T., & Brown, N. J. L. (2018). Recovering data from summary statistics: Sample Parameter Reconstruction via Iterative TEchniques (SPRITE). *PeerJ Preprints*, 6, e26968v1.
+
+Higham, N. J. (2002). Computing the nearest correlation matrix: A problem from finance. *IMA Journal of Numerical Analysis*, 22(3), 329–343.
+
+Hladík, M. (2018). Positive semidefiniteness and positive definiteness of a linear parametric interval matrix. In M. Ceberio & V. Kreinovich (Eds.), *Constraint programming and decision making: Theory and applications*. Springer. https://doi.org/10.1007/978-3-319-61753-4_11 (preprint: arXiv:1704.05782)
+
+Jaulin, L., & Henrion, D. (2005). Contracting optimally an interval matrix without loosing any positive semi-definite matrix is a tractable problem. *Reliable Computing*, 11(1), 1–17. https://doi.org/10.1007/s11155-005-5939-3
+
+Kumar, P. (2026). *BKVerify* (version 0.1.1) [R package]. CRAN.
+
+Rohn, J. (1994). Checking positive definiteness or stability of symmetric interval matrices is NP-hard. *Commentationes Mathematicae Universitatis Carolinae*, 35(4), 795–797.
+
+Rump, S. M. (2006). Verification of positive definiteness. *BIT Numerical Mathematics*, 46, 433–452.

@@ -12,12 +12,13 @@ They are not part of the R package (the folder is in `.Rbuildignore`).
 | `01_correlation_generators.qmd` | Compares the generator (and stress-test variants: high loadings, a composite next to its components) with MetaBUS and with common generators (onion, eigen), including the smallest eigenvalue. Writes `data/metabus_min_eigen.csv` for 02. |
 | `02_rounding_simulation.qmd` | ADEMP simulation of rounding: rounding half away from zero, half up and truncation to 1 to 3 decimals, crossed with n. Violation rates, the shift in the smallest eigenvalue, and a simulation-based cutoff (rule of thumb −3.5δ, δ = 0.5·10^−d). Includes background on prior work on non-PSD correlation matrices and on interval (weak) PSD checks. |
 | `03_pairwise_deletion_simulation.qmd` | ADEMP simulation of MCAR pairwise deletion, alone and with rounding, and a cutoff −(2σ√p + 3.5δ), σ = √((1/(1−m)² − 1)/n). |
+| `04_weak_psd.qmd` | Strict versus weak PSD: compares port's rounding-box test (`check_corr_psd()`, `excusable_delta()`, `localize_psd_fault()`) with the eigenvalue bounds and the 02 cutoff on simulated tables (false alarms, detection of injected errors, localisation), the 24 tables checked against the source articles (`../application/metabus/source_checks/`) and all non-PD MetaBUS matrices. Needs the suggested package Rcsdp. |
 
 `functions/` holds the generators (`generators.R`, `stress_generators.R`) and the calibration helpers (`dgp_calibration.R`). The MetaBUS matrices are read from `application/metabus/data/raw/matrixList.RData`.
 
 ## Caching and run time
 
-Each simulation saves its results to `data/` the first time it runs and loads them afterwards; set `rerun_simulation <- TRUE` to re-run. All caches are included, so the documents render in a few minutes. Re-running the simulations takes roughly 25 minutes (00), 5 minutes (02) and 10 minutes (03) on 3 cores. Render with `LANG=C.UTF-8` on Linux so that Greek letters print correctly.
+Each simulation saves its results to `data/` the first time it runs and loads them afterwards; set `rerun_simulation <- TRUE` to re-run. All caches are included, so the documents render in a few minutes. Re-running the simulations takes roughly 25 minutes (00), 5 minutes (02), 10 minutes (03) and 35 minutes (04) on 3 cores. Render with `LANG=C.UTF-8` on Linux so that Greek letters print correctly.
 
 ## Key results
 
