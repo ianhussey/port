@@ -10,7 +10,8 @@ gen_onion <- function(p, eta) {
 }
 
 # Clustered-constructs generator, hierarchical version (derived and calibrated in
-# 00_dgp_justification.qmd; the defaults are the final calibrated values, rounded).
+# 00_dgp_justification.qmd on the port-consistent MetaBUS tables; the defaults are the
+# final calibrated values, rounded).
 #   m       : constructs K = 1 + Binomial(p - 1, 1/m); variables per construct grow with p towards m
 #   mu, phi : loadings ~ Beta(mu_j * phi, (1 - mu_j) * phi), mu_j = table's own mean loading
 #   pi_rev  : probability a variable is reverse-keyed
@@ -18,8 +19,8 @@ gen_onion <- function(p, eta) {
 #   s_rho, s_mu : between-table SD (logit scale) of rho_j and mu_j; 0 gives the fixed version
 #   n       : NULL = population matrix; "metabus" = n ~ log-normal(median 200, SD log .88);
 #             a number = that n. n is floored at p + 10. Sampling error by a Wishart draw.
-gen_clustered <- function(p, m = 4, mu = 0.57, phi = 2.4, pi_rev = 0.08,
-                          rho = 0.60, w = 0.72, s_rho = 0.55, s_mu = 0.32, n = NULL) {
+gen_clustered <- function(p, m = 5, mu = 0.55, phi = 2.6, pi_rev = 0.09,
+                          rho = 0.56, w = 0.69, s_rho = 1.01, s_mu = 0.12, n = NULL) {
   rho_j  <- plogis(qlogis(rho) + rnorm(1, 0, s_rho))           # this table's construct-correlation level
   mu_j   <- min(max(plogis(qlogis(mu) + rnorm(1, 0, s_mu)), 0.02), 0.98)  # this table's mean loading
   K      <- 1 + rbinom(1, p - 1, 1 / m)                         # number of constructs
