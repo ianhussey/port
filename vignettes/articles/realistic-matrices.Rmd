@@ -145,7 +145,7 @@ ggplot() +
 
 ## What the comparison shows
 
-- **Uniform is not realistic.** The onion/LKJ method with η = 1 and clusterGeneration's eigenvalue method draw matrices that are centred on zero, with half of the correlations negative. Published tables have a positive mean and about a third negative. LKJ also puts many tables near singularity (median smallest eigenvalue close to 0), which matters for any study of positive definiteness.
+- **Uniform is not realistic.** The onion/LKJ method with η = 1 and clusterGeneration's eigenvalue method draw matrices that are centered on zero, with half of the correlations negative. Published tables have a positive mean and about a third negative. LKJ also puts many tables near singularity (median smallest eigenvalue close to 0), which matters for any study of positive definiteness.
 - **Factor-model defaults are too tidy.** simFA's defaults give positive, moderate, homogeneous loadings with uncorrelated factors. The result is too little spread within tables, too little difference between tables, and smallest eigenvalues far from the boundary.
 - **A realistic mean is not enough.** Even when `Ravgr()` is given each table's own mean correlation, so that the table means match MetaBUS by construction, the spread within tables is about two thirds of the real one and there are too few negative correlations. Realism is about the shape of a table, not only its level.
 - **The calibrated generator matches all four features**, including the smallest eigenvalue, which was not a calibration target. Its remaining misfit is in large tables with a high mean correlation, where real tables are a little more variable.
@@ -155,7 +155,7 @@ ggplot() +
 - For a simulation meant to represent typical published tables in applied psychology and management, use the defaults, with `n = "metabus"` or a sample size of your choice.
 - To study a different field or a specific condition, change one parameter at a time (for example `mu` for more reliable measures, or `rho` for more closely related constructs), and say that you left the calibrated region.
 - For near-boundary stress tests, use `gen_clustered_high_loadings()` and `gen_clustered_composite()`.
-- For structural equation modelling with model error, take `d$L` and `d$Phi` from `details = TRUE` and pass them to `fungible::simFA()` as a user-specified pattern and Φ, then add model error with `fungible::noisemaker()`.
+- For structural equation modeling with model error, take `d$L` and `d$Phi` from `details = TRUE` and pass them to `fungible::simFA()` as a user-specified pattern and Φ, then add model error with `fungible::noisemaker()`.
 
 ## Reproducing this article
 
