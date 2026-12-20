@@ -1,0 +1,106 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Thrill and adventure seeking,Years of employment,Thrill and adventure seeking,Years of employment,-0.13,0.13,0.26
+Secure attachment,Years of employment,Secure attachment,Years of employment,-0.08,0.08,0.16
+Secure attachment,Thrill and adventure seeking,Secure attachment,Thrill and adventure seeking,0.26,0.26,0.0
+Openness to experience,Years of employment,Openness to experience,Years of employment,0.02,0.02,0.0
+Openness to experience,Thrill and adventure seeking,Openness to experience,Thrill and adventure seeking,0.39,0.39,0.0
+Openness to experience,Secure attachment,Openness to experience,Secure attachment,0.28,0.28,0.0
+Job improvement changes,Years of employment,Job improvement changes,Years of employment,0.09,0.09,0.0
+Job improvement changes,Thrill and adventure seeking,Job improvement changes,Thrill and adventure seeking,0.11,0.11,0.0
+Job improvement changes,Secure attachment,Job improvement changes,Secure attachment,0.09,0.09,0.0
+Job improvement changes,Openness to experience,Job improvement changes,Openness to experience,0.03,0.03,0.0
+Gender,Years of employment,Gender,Years of employment,-0.2,-0.2,0.0
+Gender,Thrill and adventure seeking,Gender,Thrill and adventure seeking,-0.23,0.23,0.46
+Gender,Secure attachment,Gender,Secure attachment,-0.09,0.09,0.18
+Gender,Openness to experience,Gender,Openness to experience,-0.1,-0.1,0.0
+Gender,Job improvement changes,Gender,Job improvement changes,-0.13,0.13,0.26
+Experience seeking,Years of employment,Experience seeking,Years of employment,-0.04,0.04,0.08
+Experience seeking,Thrill and adventure seeking,Experience seeking,Thrill and adventure seeking,0.31,0.31,0.0
+Experience seeking,Secure attachment,Experience seeking,Secure attachment,0.08,0.08,0.0
+Experience seeking,Openness to experience,Experience seeking,Openness to experience,0.54,0.54,0.0
+Experience seeking,Job improvement changes,Experience seeking,Job improvement changes,-0.1,-0.1,0.0
+Experience seeking,Gender,Experience seeking,Gender,-0.05,0.05,0.1
+Emotional stability,Years of employment,Emotional stability,Years of employment,-0.03,0.03,0.06
+Emotional stability,Thrill and adventure seeking,Emotional stability,Thrill and adventure seeking,0.22,0.22,0.0
+Emotional stability,Secure attachment,Emotional stability,Secure attachment,0.13,0.13,0.0
+Emotional stability,Openness to experience,Emotional stability,Openness to experience,0.44,0.44,0.0
+Emotional stability,Job improvement changes,Emotional stability,Job improvement changes,0.07,0.07,0.0
+Emotional stability,Gender,Emotional stability,Gender,-0.24,0.24,0.48
+Emotional stability,Experience seeking,Emotional stability,Experience seeking,0.29,0.29,0.0
+Education,Years of employment,Education,Years of employment,0.16,0.16,0.0
+Education,Thrill and adventure seeking,Education,Thrill and adventure seeking,0.08,0.08,0.0
+Education,Secure attachment,Education,Secure attachment,-0.11,-0.11,0.0
+Education,Openness to experience,Education,Openness to experience,-0.08,-0.08,0.0
+Education,Job improvement changes,Education,Job improvement changes,0.15,0.15,0.0
+Education,Gender,Education,Gender,0.04,0.04,0.0
+Education,Experience seeking,Education,Experience seeking,-0.29,-0.29,0.0
+Education,Emotional stability,Education,Emotional stability,-0.1,-0.1,0.0
+Dissatisfaction changes,Years of employment,Dissatisfaction changes,Years of employment,-0.21,-0.21,0.0
+Dissatisfaction changes,Thrill and adventure seeking,Dissatisfaction changes,Thrill and adventure seeking,-0.11,-0.11,0.0
+Dissatisfaction changes,Secure attachment,Dissatisfaction changes,Secure attachment,0.03,0.03,0.0
+Dissatisfaction changes,Openness to experience,Dissatisfaction changes,Openness to experience,-0.02,-0.02,0.0
+Dissatisfaction changes,Job improvement changes,Dissatisfaction changes,Job improvement changes,-0.1,-0.1,0.0
+Dissatisfaction changes,Gender,Dissatisfaction changes,Gender,0.26,0.26,0.0
+Dissatisfaction changes,Experience seeking,Dissatisfaction changes,Experience seeking,0.0,0.0,0.0
+Dissatisfaction changes,Emotional stability,Dissatisfaction changes,Emotional stability,-0.14,-0.14,0.0
+Dissatisfaction changes,Education,Dissatisfaction changes,Education,0.0,0.0,0.0
+Disinhibition,Years of employment,Disinhibition,Years of employment,-0.4,0.4,0.8
+Disinhibition,Thrill and adventure seeking,Disinhibition,Thrill and adventure seeking,0.22,0.22,0.0
+Disinhibition,Secure attachment,Disinhibition,Secure attachment,,-0.67,
+Disinhibition,Openness to experience,Disinhibition,Openness to experience,-0.01,-0.01,0.0
+Disinhibition,Job improvement changes,Disinhibition,Job improvement changes,0.11,0.11,0.0
+Disinhibition,Gender,Disinhibition,Gender,0.04,0.04,0.0
+Disinhibition,Experience seeking,Disinhibition,Experience seeking,0.21,0.21,0.0
+Disinhibition,Emotional stability,Disinhibition,Emotional stability,-0.16,0.16,0.32
+Disinhibition,Education,Disinhibition,Education,-0.09,-0.09,0.0
+Disinhibition,Dissatisfaction changes,Disinhibition,Dissatisfaction changes,0.2,0.2,0.0
+Conscientiousness,Years of employment,Conscientiousness,Years of employment,-0.04,0.04,0.08
+Conscientiousness,Thrill and adventure seeking,Conscientiousness,Thrill and adventure seeking,0.02,0.02,0.0
+Conscientiousness,Secure attachment,Conscientiousness,Secure attachment,0.17,0.17,0.0
+Conscientiousness,Openness to experience,Conscientiousness,Openness to experience,-0.02,-0.02,0.0
+Conscientiousness,Job improvement changes,Conscientiousness,Job improvement changes,-0.04,-0.04,0.0
+Conscientiousness,Gender,Conscientiousness,Gender,0.03,0.03,0.0
+Conscientiousness,Experience seeking,Conscientiousness,Experience seeking,-0.24,-0.24,0.0
+Conscientiousness,Emotional stability,Conscientiousness,Emotional stability,0.27,0.27,0.0
+Conscientiousness,Education,Conscientiousness,Education,-0.05,-0.05,0.0
+Conscientiousness,Dissatisfaction changes,Conscientiousness,Dissatisfaction changes,0.08,0.08,0.0
+Conscientiousness,Disinhibition,Conscientiousness,Disinhibition,-0.27,0.27,0.54
+Boredom susceptibility,Years of employment,Boredom susceptibility,Years of employment,0.11,0.11,0.0
+Boredom susceptibility,Thrill and adventure seeking,Boredom susceptibility,Thrill and adventure seeking,0.29,0.29,0.0
+Boredom susceptibility,Secure attachment,Boredom susceptibility,Secure attachment,-0.03,-0.03,0.0
+Boredom susceptibility,Openness to experience,Boredom susceptibility,Openness to experience,0.22,0.22,0.0
+Boredom susceptibility,Job improvement changes,Boredom susceptibility,Job improvement changes,-0.1,-0.1,0.0
+Boredom susceptibility,Gender,Boredom susceptibility,Gender,-0.01,-0.01,0.0
+Boredom susceptibility,Experience seeking,Boredom susceptibility,Experience seeking,0.36,0.36,0.0
+Boredom susceptibility,Emotional stability,Boredom susceptibility,Emotional stability,0.01,0.01,0.0
+Boredom susceptibility,Education,Boredom susceptibility,Education,-0.21,-0.21,0.0
+Boredom susceptibility,Dissatisfaction changes,Boredom susceptibility,Dissatisfaction changes,0.17,0.17,0.0
+Boredom susceptibility,Disinhibition,Boredom susceptibility,Disinhibition,0.22,0.22,0.0
+Boredom susceptibility,Conscientiousness,Boredom susceptibility,Conscientiousness,-0.12,-0.12,0.0
+Anxious ambivalent,Years of employment,Anxious ambivalent,Years of employment,0.08,0.08,0.0
+Anxious ambivalent,Thrill and adventure seeking,Anxious ambivalent,Thrill and adventure seeking,-0.18,-0.18,0.0
+Anxious ambivalent,Secure attachment,Anxious ambivalent,Secure attachment,-0.42,-0.42,0.0
+Anxious ambivalent,Openness to experience,Anxious ambivalent,Openness to experience,-0.2,-0.2,0.0
+Anxious ambivalent,Job improvement changes,Anxious ambivalent,Job improvement changes,0.01,0.01,0.0
+Anxious ambivalent,Gender,Anxious ambivalent,Gender,-0.09,-0.09,0.0
+Anxious ambivalent,Experience seeking,Anxious ambivalent,Experience seeking,-0.11,-0.11,0.0
+Anxious ambivalent,Emotional stability,Anxious ambivalent,Emotional stability,-0.25,-0.25,0.0
+Anxious ambivalent,Education,Anxious ambivalent,Education,0.05,0.05,0.0
+Anxious ambivalent,Dissatisfaction changes,Anxious ambivalent,Dissatisfaction changes,0.07,0.07,0.0
+Anxious ambivalent,Disinhibition,Anxious ambivalent,Disinhibition,-0.07,-0.07,0.0
+Anxious ambivalent,Conscientiousness,Anxious ambivalent,Conscientiousness,-0.12,-0.12,0.0
+Anxious ambivalent,Boredom susceptibility,Anxious ambivalent,Boredom susceptibility,0.13,0.13,0.0
+Internal voluntary rotations,Years of employment,Internal voluntary rotations,Years of employment,0.24,0.24,0.0
+Internal voluntary rotations,Thrill and adventure seeking,Internal voluntary rotations,Thrill and adventure seeking,0.12,0.12,0.0
+Internal voluntary rotations,Secure attachment,Internal voluntary rotations,Secure attachment,0.1,0.1,0.0
+Internal voluntary rotations,Openness to experience,Internal voluntary rotations,Openness to experience,0.07,0.07,0.0
+Internal voluntary rotations,Job improvement changes,Internal voluntary rotations,Job improvement changes,-0.05,-0.05,0.0
+Internal voluntary rotations,Gender,Internal voluntary rotations,Gender,-0.11,0.11,0.22
+Internal voluntary rotations,Experience seeking,Internal voluntary rotations,Experience seeking,0.1,0.1,0.0
+Internal voluntary rotations,Emotional stability,Internal voluntary rotations,Emotional stability,-0.04,-0.04,0.0
+Internal voluntary rotations,Education,Internal voluntary rotations,Education,-0.02,-0.02,0.0
+Internal voluntary rotations,Dissatisfaction changes,Internal voluntary rotations,Dissatisfaction changes,-0.08,-0.08,0.0
+Internal voluntary rotations,Disinhibition,Internal voluntary rotations,Disinhibition,-0.04,-0.04,0.0
+Internal voluntary rotations,Conscientiousness,Internal voluntary rotations,Conscientiousness,0.03,0.03,0.0
+Internal voluntary rotations,Boredom susceptibility,Internal voluntary rotations,Boredom susceptibility,-0.01,-0.01,0.0
+Internal voluntary rotations,Anxious ambivalent,Internal voluntary rotations,Anxious ambivalent,-0.02,-0.02,0.0

@@ -1,0 +1,79 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Overall evaluation,Structural consistency,Overall evaluation,Structural consistency,0.26,0.26,0.0
+OJS,Structural consistency,OJS,Structural consistency,0.0,0.0,0.0
+OJS,Overall evaluation,OJS,Overall evaluation,0.61,0.61,0.0
+OCB,Structural consistency,OCB,Structural consistency,0.16,0.16,0.0
+OCB,Overall evaluation,OCB,Overall evaluation,0.24,0.24,0.0
+OCB,OJS,OCB,OJS,0.25,0.25,0.0
+MSQ,Structural consistency,MSQ,Structural consistency,0.04,0.04,0.0
+MSQ,Overall evaluation,MSQ,Overall evaluation,0.59,0.59,0.0
+MSQ,OJS,MSQ,OJS,0.66,0.66,0.0
+MSQ,OCB,MSQ,OCB,0.24,0.24,0.0
+Latitude of rejection,Structural consistency,Latitude of rejection,Structural consistency,-0.01,-0.01,0.0
+Latitude of rejection,Overall evaluation,Latitude of rejection,Overall evaluation,0.21,0.21,0.0
+Latitude of rejection,OJS,Latitude of rejection,OJS,0.36,0.36,0.0
+Latitude of rejection,OCB,Latitude of rejection,OCB,-0.01,-0.01,0.0
+Latitude of rejection,MSQ,Latitude of rejection,MSQ,0.28,0.28,0.0
+Job performance,Structural consistency,Job performance,Structural consistency,0.06,0.06,0.0
+Job performance,Overall evaluation,Job performance,Overall evaluation,0.23,0.23,0.0
+Job performance,OJS,Job performance,OJS,0.31,0.31,0.0
+Job performance,OCB,Job performance,OCB,0.53,0.53,0.0
+Job performance,MSQ,Job performance,MSQ,0.26,0.26,0.0
+Job performance,Latitude of rejection,Job performance,Latitude of rejection,0.05,0.05,0.0
+Evaluative extremity,Structural consistency,Evaluative extremity,Structural consistency,-0.09,-0.09,0.0
+Evaluative extremity,Overall evaluation,Evaluative extremity,Overall evaluation,0.52,0.52,0.0
+Evaluative extremity,OJS,Evaluative extremity,OJS,0.44,0.44,0.0
+Evaluative extremity,OCB,Evaluative extremity,OCB,0.12,0.12,0.0
+Evaluative extremity,MSQ,Evaluative extremity,MSQ,0.37,0.37,0.0
+Evaluative extremity,Latitude of rejection,Evaluative extremity,Latitude of rejection,0.18,0.18,0.0
+Evaluative extremity,Job performance,Evaluative extremity,Job performance,0.21,0.21,0.0
+Cognitive extremity,Structural consistency,Cognitive extremity,Structural consistency,-0.28,-0.28,0.0
+Cognitive extremity,Overall evaluation,Cognitive extremity,Overall evaluation,0.28,0.28,0.0
+Cognitive extremity,OJS,Cognitive extremity,OJS,0.39,0.39,0.0
+Cognitive extremity,OCB,Cognitive extremity,OCB,0.11,0.11,0.0
+Cognitive extremity,MSQ,Cognitive extremity,MSQ,0.55,0.55,0.0
+Cognitive extremity,Latitude of rejection,Cognitive extremity,Latitude of rejection,0.14,0.14,0.0
+Cognitive extremity,Job performance,Cognitive extremity,Job performance,0.12,0.12,0.0
+Cognitive extremity,Evaluative extremity,Cognitive extremity,Evaluative extremity,0.48,0.48,0.0
+Cognitive certainty,Structural consistency,Cognitive certainty,Structural consistency,-0.08,-0.08,0.0
+Cognitive certainty,Overall evaluation,Cognitive certainty,Overall evaluation,0.31,0.31,0.0
+Cognitive certainty,OJS,Cognitive certainty,OJS,0.43,0.43,0.0
+Cognitive certainty,OCB,Cognitive certainty,OCB,0.13,0.13,0.0
+Cognitive certainty,MSQ,Cognitive certainty,MSQ,0.43,0.43,0.0
+Cognitive certainty,Latitude of rejection,Cognitive certainty,Latitude of rejection,0.16,0.16,0.0
+Cognitive certainty,Job performance,Cognitive certainty,Job performance,0.09,0.09,0.0
+Cognitive certainty,Evaluative extremity,Cognitive certainty,Evaluative extremity,0.38,0.38,0.0
+Cognitive certainty,Cognitive extremity,Cognitive certainty,Cognitive extremity,0.5,0.5,0.0
+Affective extremity,Structural consistency,Affective extremity,Structural consistency,-0.12,-0.12,0.0
+Affective extremity,Overall evaluation,Affective extremity,Overall evaluation,0.42,0.42,0.0
+Affective extremity,OJS,Affective extremity,OJS,0.69,0.69,0.0
+Affective extremity,OCB,Affective extremity,OCB,0.15,0.15,0.0
+Affective extremity,MSQ,Affective extremity,MSQ,0.48,0.48,0.0
+Affective extremity,Latitude of rejection,Affective extremity,Latitude of rejection,0.29,0.29,0.0
+Affective extremity,Job performance,Affective extremity,Job performance,0.27,0.27,0.0
+Affective extremity,Evaluative extremity,Affective extremity,Evaluative extremity,0.56,0.56,0.0
+Affective extremity,Cognitive extremity,Affective extremity,Cognitive extremity,0.58,0.58,0.0
+Affective extremity,Cognitive certainty,Affective extremity,Cognitive certainty,0.46,0.46,0.0
+Affective certainty,Structural consistency,Affective certainty,Structural consistency,0.03,0.03,0.0
+Affective certainty,Overall evaluation,Affective certainty,Overall evaluation,0.42,0.42,0.0
+Affective certainty,OJS,Affective certainty,OJS,0.54,0.54,0.0
+Affective certainty,OCB,Affective certainty,OCB,0.18,0.18,0.0
+Affective certainty,MSQ,Affective certainty,MSQ,0.43,0.43,0.0
+Affective certainty,Latitude of rejection,Affective certainty,Latitude of rejection,0.2,0.2,0.0
+Affective certainty,Job performance,Affective certainty,Job performance,0.19,0.19,0.0
+Affective certainty,Evaluative extremity,Affective certainty,Evaluative extremity,0.4,0.4,0.0
+Affective certainty,Cognitive extremity,Affective certainty,Cognitive extremity,0.35,0.35,0.0
+Affective certainty,Cognitive certainty,Affective certainty,Cognitive certainty,0.66,0.66,0.0
+Affective certainty,Affective extremity,Affective certainty,Affective extremity,0.56,0.56,0.0
+Turnover intentions,Structural consistency,Turnover intentions,Structural consistency,-0.08,-0.08,0.0
+Turnover intentions,Overall evaluation,Turnover intentions,Overall evaluation,-0.46,-0.46,0.0
+Turnover intentions,OJS,Turnover intentions,OJS,-0.53,-0.53,0.0
+Turnover intentions,OCB,Turnover intentions,OCB,-0.23,-0.23,0.0
+Turnover intentions,MSQ,Turnover intentions,MSQ,-0.53,-0.53,0.0
+Turnover intentions,Latitude of rejection,Turnover intentions,Latitude of rejection,-0.21,-0.21,0.0
+Turnover intentions,Job performance,Turnover intentions,Job performance,-0.18,-0.18,0.0
+Turnover intentions,Evaluative extremity,Turnover intentions,Evaluative extremity,-0.25,-0.25,0.0
+Turnover intentions,Cognitive extremity,Turnover intentions,Cognitive extremity,-0.16,-0.16,0.0
+Turnover intentions,Cognitive certainty,Turnover intentions,Cognitive certainty,-0.25,-0.25,0.0
+Turnover intentions,Affective extremity,Turnover intentions,Affective extremity,-0.36,-0.36,0.0
+Turnover intentions,Affective certainty,Turnover intentions,Affective certainty,-0.31,0.31,0.62

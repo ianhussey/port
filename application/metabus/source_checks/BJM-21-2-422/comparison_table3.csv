@@ -1,0 +1,29 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+T3 Self-reported civic virtue behaviour,Tenure,T3 Self-reported civic virtue behaviour,Tenure,-0.2,-0.2,0.0
+T3 Self-reported altruism,Tenure,T3 Self-reported altruism,Tenure,-0.36,-0.36,0.0
+T3 Self-reported altruism,T3 Self-reported civic virtue behaviour,T3 Self-reported altruism,T3 Self-reported civic virtue behaviour,0.49,0.49,0.0
+T2 Psychological contract breach,Tenure,T2 Psychological contract breach,Tenure,0.18,0.18,0.0
+T2 Psychological contract breach,T3 Self-reported civic virtue behaviour,T2 Psychological contract breach,T3 Self-reported civic virtue behaviour,-0.49,-0.49,0.0
+T2 Psychological contract breach,T3 Self-reported altruism,T2 Psychological contract breach,T3 Self-reported altruism,-0.37,-0.37,0.0
+T1 Supervisor-reported Leader-Member Exchange,Tenure,T1 Supervisor-reported LMX,Tenure,0.35,0.35,0.0
+T1 Supervisor-reported Leader-Member Exchange,T3 Self-reported civic virtue behaviour,T1 Supervisor-reported LMX,T3 Self-reported civic virtue behaviour,0.35,0.35,0.0
+T1 Supervisor-reported Leader-Member Exchange,T3 Self-reported altruism,T1 Supervisor-reported LMX,T3 Self-reported altruism,0.54,0.54,0.0
+T1 Supervisor-reported Leader-Member Exchange,T2 Psychological contract breach,T1 Supervisor-reported LMX,T2 Psychological contract breach,-0.32,-0.32,0.0
+Gender,Tenure,Gender,Tenure,0.14,0.14,0.0
+Gender,T3 Self-reported civic virtue behaviour,Gender,T3 Self-reported civic virtue behaviour,-0.08,-0.08,0.0
+Gender,T3 Self-reported altruism,Gender,T3 Self-reported altruism,-0.17,-0.17,0.0
+Gender,T2 Psychological contract breach,Gender,T2 Psychological contract breach,0.01,0.01,0.0
+Gender,T1 Supervisor-reported Leader-Member Exchange,Gender,T1 Supervisor-reported LMX,-0.12,-0.12,0.0
+Age,Tenure,Age,Tenure,0.64,0.64,0.0
+Age,T3 Self-reported civic virtue behaviour,Age,T3 Self-reported civic virtue behaviour,-0.17,-0.17,0.0
+Age,T3 Self-reported altruism,Age,T3 Self-reported altruism,-0.29,-0.29,0.0
+Age,T2 Psychological contract breach,Age,T2 Psychological contract breach,0.22,0.22,0.0
+Age,T1 Supervisor-reported Leader-Member Exchange,Age,T1 Supervisor-reported LMX,-0.43,-0.43,0.0
+Age,Gender,Age,Gender,0.18,0.18,0.0
+T3 Self-reported in-role performance,Tenure,T3 Self-reported in-role performance,Tenure,-0.04,-0.04,0.0
+T3 Self-reported in-role performance,T3 Self-reported civic virtue behaviour,T3 Self-reported in-role performance,T3 Self-reported civic virtue behaviour,0.36,0.36,0.0
+T3 Self-reported in-role performance,T3 Self-reported altruism,T3 Self-reported in-role performance,T3 Self-reported altruism,0.35,0.35,0.0
+T3 Self-reported in-role performance,T2 Psychological contract breach,T3 Self-reported in-role performance,T2 Psychological contract breach,-0.2,-0.2,0.0
+T3 Self-reported in-role performance,T1 Supervisor-reported Leader-Member Exchange,T3 Self-reported in-role performance,T1 Supervisor-reported LMX,0.29,0.29,0.0
+T3 Self-reported in-role performance,Gender,T3 Self-reported in-role performance,Gender,-0.04,-0.04,0.0
+T3 Self-reported in-role performance,Age,T3 Self-reported in-role performance,Age,-0.07,-0.07,0.0

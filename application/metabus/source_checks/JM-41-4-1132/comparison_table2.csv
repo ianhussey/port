@@ -1,0 +1,56 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Tenure,Violation,Tenure,Violation,0.01,0.01,0.0
+Self-control,Violation,Self-control,Violation,-0.56,-0.56,0.0
+Self-control,Tenure,Self-control,Tenure,0.06,0.06,0.0
+Revenge,Violation,Revenge,Violation,0.59,0.59,0.0
+Revenge,Tenure,Revenge,Tenure,0.03,0.03,0.0
+Revenge,Self-control,Revenge,Self-control,-0.61,-0.61,0.0
+Global breach,Violation,Global breach,Violation,0.58,0.58,0.0
+Global breach,Tenure,Global breach,Tenure,-0.09,-0.09,0.0
+Global breach,Self-control,Global breach,Self-control,-0.46,-0.46,0.0
+Global breach,Revenge,Global breach,Revenge,0.53,0.53,0.0
+Gender,Violation,Gender,Violation,-0.22,-0.22,0.0
+Gender,Tenure,Gender,Tenure,-0.01,-0.01,0.0
+Gender,Self-control,Gender,Self-control,0.23,0.23,0.0
+Gender,Revenge,Gender,Revenge,-0.36,-0.36,0.0
+Gender,Global breach,Gender,Global breach,-0.32,-0.32,0.0
+Employment status,Violation,Employment status,Violation,-0.26,-0.26,0.0
+Employment status,Tenure,Employment status,Tenure,-0.37,-0.37,0.0
+Employment status,Self-control,Employment status,Self-control,0.16,0.16,0.0
+Employment status,Revenge,Employment status,Revenge,-0.31,-0.31,0.0
+Employment status,Global breach,Employment status,Global breach,-0.21,-0.21,0.0
+Employment status,Gender,Employment status,Gender,0.27,0.27,0.0
+Education,Violation,Education,Violation,-0.08,-0.08,0.0
+Education,Tenure,Education,Tenure,0.1,0.1,0.0
+Education,Self-control,Education,Self-control,0.11,0.11,0.0
+Education,Revenge,Education,Revenge,-0.09,-0.09,0.0
+Education,Global breach,Education,Global breach,0.12,0.12,0.0
+Education,Gender,Education,Gender,0.04,0.04,0.0
+Education,Employment status,Education,Employment status,-0.09,-0.09,0.0
+Aggressive culture,Violation,Aggressive culture,Violation,0.6,0.6,0.0
+Aggressive culture,Tenure,Aggressive culture,Tenure,0.01,0.01,0.0
+Aggressive culture,Self-control,Aggressive culture,Self-control,-0.66,-0.66,0.0
+Aggressive culture,Revenge,Aggressive culture,Revenge,0.7,0.7,0.0
+Aggressive culture,Global breach,Aggressive culture,Global breach,0.51,0.51,0.0
+Aggressive culture,Gender,Aggressive culture,Gender,-0.37,-0.37,0.0
+Aggressive culture,Employment status,Aggressive culture,Employment status,-0.17,-0.17,0.0
+Aggressive culture,Education,Aggressive culture,Education,-0.18,-0.18,0.0
+Age,Violation,Age,Violation,-0.03,-0.03,0.0
+Age,Tenure,Age,Tenure,0.84,0.84,0.0
+Age,Self-control,Age,Self-control,0.14,0.14,0.0
+Age,Revenge,Age,Revenge,-0.02,-0.02,0.0
+Age,Global breach,Age,Global breach,-0.15,-0.15,0.0
+Age,Gender,Age,Gender,-0.04,-0.04,0.0
+Age,Employment status,Age,Employment status,-0.33,0.33,0.66
+Age,Education,Age,Education,0.08,0.08,0.0
+Age,Aggressive culture,Age,Aggressive culture,-0.04,-0.04,0.0
+Time 2 deviance,Violation,Time 2 deviance,Violation,0.54,0.54,0.0
+Time 2 deviance,Tenure,Time 2 deviance,Tenure,-0.01,-0.01,0.0
+Time 2 deviance,Self-control,Time 2 deviance,Self-control,-0.59,-0.59,0.0
+Time 2 deviance,Revenge,Time 2 deviance,Revenge,0.65,0.65,0.0
+Time 2 deviance,Global breach,Time 2 deviance,Global breach,0.46,0.46,0.0
+Time 2 deviance,Gender,Time 2 deviance,Gender,-0.44,-0.44,0.0
+Time 2 deviance,Employment status,Time 2 deviance,Employment status,-0.07,-0.07,0.0
+Time 2 deviance,Education,Time 2 deviance,Education,-0.14,-0.14,0.0
+Time 2 deviance,Aggressive culture,Time 2 deviance,Aggressive culture,0.68,0.68,0.0
+Time 2 deviance,Age,Time 2 deviance,Age,0.0,0.0,0.0

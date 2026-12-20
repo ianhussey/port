@@ -1,0 +1,10 @@
+,Age,Gender,Promotion focus,Prevention focus,Organizational identification,Ambivalent identification -direct measure,Ambivalent identification -indirect measure,OCB toward the organization,OCB toward individuals
+Age,1.0,-0.06,-0.07,-0.13,0.02,-0.04,-0.03,0.01,0.09
+Gender,-0.06,1.0,0.01,0.1,-0.01,0.04,-0.02,0.0,-0.03
+Promotion focus,-0.07,0.01,1.0,0.13,0.39,0.01,-0.11,0.49,0.29
+Prevention focus,-0.13,0.1,0.13,1.0,0.1,0.32,0.25,0.01,0.01
+Organizational identification,0.02,-0.01,0.39,0.1,1.0,-0.12,-0.29,0.44,0.28
+Ambivalent identification -direct measure,-0.04,0.04,0.01,0.32,-0.12,1.0,0.75,-0.03,-0.11
+Ambivalent identification -indirect measure,-0.03,-0.02,-0.11,0.25,-0.29,0.75,1.0,-0.12,-0.23
+OCB toward the organization,0.01,0.0,0.49,0.01,0.44,-0.03,-0.12,1.0,0.53
+OCB toward individuals,0.09,-0.03,0.29,0.01,0.28,-0.11,-0.23,0.53,1.0

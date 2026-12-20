@@ -1,0 +1,121 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Social support- Healthy Weight Climate,Workplace health support,Social support (New climate scale),Workplace health support (Existing climate scales),0.41,0.41,0.0
+Sex,Workplace health support,Sex (Demographic variables),Workplace health support (Existing climate scales),0.08,0.08,0.0
+Sex,Social support- Healthy Weight Climate,Sex (Demographic variables),Social support (New climate scale),0.12,0.12,0.0
+Race,Workplace health support,Race (Demographic variables),Workplace health support (Existing climate scales),-0.18,-0.18,0.0
+Race,Social support- Healthy Weight Climate,Race (Demographic variables),Social support (New climate scale),-0.12,-0.12,0.0
+Race,Sex,Race (Demographic variables),Sex (Demographic variables),-0.14,-0.14,0.0
+Physical activity,Workplace health support,Physical activity (Health-related scales),Workplace health support (Existing climate scales),0.28,0.28,0.0
+Physical activity,Social support- Healthy Weight Climate,Physical activity (Health-related scales),Social support (New climate scale),0.29,0.29,0.0
+Physical activity,Sex,Physical activity (Health-related scales),Sex (Demographic variables),0.0,0.0,0.0
+Physical activity,Race,Physical activity (Health-related scales),Race (Demographic variables),-0.03,-0.03,0.0
+Organizational support - Healthy Weight Climate,Workplace health support,Organizational support (New climate scale),Workplace health support (Existing climate scales),0.71,0.71,0.0
+Organizational support - Healthy Weight Climate,Social support- Healthy Weight Climate,Organizational support (New climate scale),Social support (New climate scale),0.56,0.56,0.0
+Organizational support - Healthy Weight Climate,Sex,Organizational support (New climate scale),Sex (Demographic variables),0.03,0.03,0.0
+Organizational support - Healthy Weight Climate,Race,Organizational support (New climate scale),Race (Demographic variables),-0.1,-0.1,0.0
+Organizational support - Healthy Weight Climate,Physical activity,Organizational support (New climate scale),Physical activity (Health-related scales),0.29,0.29,0.0
+Leadership health support,Workplace health support,Leadership health support (Existing climate scales),Workplace health support (Existing climate scales),0.71,0.71,0.0
+Leadership health support,Social support- Healthy Weight Climate,Leadership health support (Existing climate scales),Social support (New climate scale),0.34,0.34,0.0
+Leadership health support,Sex,Leadership health support (Existing climate scales),Sex (Demographic variables),-0.04,-0.04,0.0
+Leadership health support,Race,Leadership health support (Existing climate scales),Race (Demographic variables),-0.05,-0.05,0.0
+Leadership health support,Physical activity,Leadership health support (Existing climate scales),Physical activity (Health-related scales),0.27,0.27,0.0
+Leadership health support,Organizational support - Healthy Weight Climate,Leadership health support (Existing climate scales),Organizational support (New climate scale),0.72,0.72,0.0
+Healthy diet norms - Healthy Weight Climate,Workplace health support,Healthy diet norms (New climate scale),Workplace health support (Existing climate scales),0.16,0.16,0.0
+Healthy diet norms - Healthy Weight Climate,Social support- Healthy Weight Climate,Healthy diet norms (New climate scale),Social support (New climate scale),0.32,0.32,0.0
+Healthy diet norms - Healthy Weight Climate,Sex,Healthy diet norms (New climate scale),Sex (Demographic variables),-0.05,-0.05,0.0
+Healthy diet norms - Healthy Weight Climate,Race,Healthy diet norms (New climate scale),Race (Demographic variables),0.03,0.03,0.0
+Healthy diet norms - Healthy Weight Climate,Physical activity,Healthy diet norms (New climate scale),Physical activity (Health-related scales),0.36,0.36,0.0
+Healthy diet norms - Healthy Weight Climate,Organizational support - Healthy Weight Climate,Healthy diet norms (New climate scale),Organizational support (New climate scale),0.29,0.29,0.0
+Healthy diet norms - Healthy Weight Climate,Leadership health support,Healthy diet norms (New climate scale),Leadership health support (Existing climate scales),0.23,0.23,0.0
+Health motivation,Workplace health support,Health motivation (Health-related scales),Workplace health support (Existing climate scales),0.3,0.3,0.0
+Health motivation,Social support- Healthy Weight Climate,Health motivation (Health-related scales),Social support (New climate scale),0.31,0.31,0.0
+Health motivation,Sex,Health motivation (Health-related scales),Sex (Demographic variables),0.33,0.33,0.0
+Health motivation,Race,Health motivation (Health-related scales),Race (Demographic variables),-0.11,-0.11,0.0
+Health motivation,Physical activity,Health motivation (Health-related scales),Physical activity (Health-related scales),0.25,0.25,0.0
+Health motivation,Organizational support - Healthy Weight Climate,Health motivation (Health-related scales),Organizational support (New climate scale),0.33,0.33,0.0
+Health motivation,Leadership health support,Health motivation (Health-related scales),Leadership health support (Existing climate scales),0.25,0.25,0.0
+Health motivation,Healthy diet norms - Healthy Weight Climate,Health motivation (Health-related scales),Healthy diet norms (New climate scale),0.18,0.18,0.0
+Health knowledge,Workplace health support,Health knowledge (Health-related scales),Workplace health support (Existing climate scales),0.12,0.12,0.0
+Health knowledge,Social support- Healthy Weight Climate,Health knowledge (Health-related scales),Social support (New climate scale),0.25,0.25,0.0
+Health knowledge,Sex,Health knowledge (Health-related scales),Sex (Demographic variables),0.24,0.24,0.0
+Health knowledge,Race,Health knowledge (Health-related scales),Race (Demographic variables),-0.09,-0.09,0.0
+Health knowledge,Physical activity,Health knowledge (Health-related scales),Physical activity (Health-related scales),0.01,0.01,0.0
+Health knowledge,Organizational support - Healthy Weight Climate,Health knowledge (Health-related scales),Organizational support (New climate scale),0.06,0.06,0.0
+Health knowledge,Leadership health support,Health knowledge (Health-related scales),Leadership health support (Existing climate scales),-0.06,-0.06,0.0
+Health knowledge,Healthy diet norms - Healthy Weight Climate,Health knowledge (Health-related scales),Healthy diet norms (New climate scale),0.03,0.03,0.0
+Health knowledge,Health motivation,Health knowledge (Health-related scales),Health motivation (Health-related scales),0.46,0.46,0.0
+General health symptoms,Workplace health support,General health symptoms (Health-related scales),Workplace health support (Existing climate scales),-0.11,-0.11,0.0
+General health symptoms,Social support- Healthy Weight Climate,General health symptoms (Health-related scales),Social support (New climate scale),-0.13,-0.13,0.0
+General health symptoms,Sex,General health symptoms (Health-related scales),Sex (Demographic variables),-0.06,-0.06,0.0
+General health symptoms,Race,General health symptoms (Health-related scales),Race (Demographic variables),-0.02,-0.02,0.0
+General health symptoms,Physical activity,General health symptoms (Health-related scales),Physical activity (Health-related scales),-0.33,-0.33,0.0
+General health symptoms,Organizational support - Healthy Weight Climate,General health symptoms (Health-related scales),Organizational support (New climate scale),-0.22,-0.22,0.0
+General health symptoms,Leadership health support,General health symptoms (Health-related scales),Leadership health support (Existing climate scales),-0.1,-0.1,0.0
+General health symptoms,Healthy diet norms - Healthy Weight Climate,General health symptoms (Health-related scales),Healthy diet norms (New climate scale),-0.26,-0.26,0.0
+General health symptoms,Health motivation,General health symptoms (Health-related scales),Health motivation (Health-related scales),-0.25,-0.25,0.0
+General health symptoms,Health knowledge,General health symptoms (Health-related scales),Health knowledge (Health-related scales),-0.13,-0.13,0.0
+Diet quality,Workplace health support,Diet quality (Health-related scales),Workplace health support (Existing climate scales),0.36,0.36,0.0
+Diet quality,Social support- Healthy Weight Climate,Diet quality (Health-related scales),Social support (New climate scale),0.24,0.24,0.0
+Diet quality,Sex,Diet quality (Health-related scales),Sex (Demographic variables),0.2,0.2,0.0
+Diet quality,Race,Diet quality (Health-related scales),Race (Demographic variables),-0.12,-0.12,0.0
+Diet quality,Physical activity,Diet quality (Health-related scales),Physical activity (Health-related scales),0.38,0.38,0.0
+Diet quality,Organizational support - Healthy Weight Climate,Diet quality (Health-related scales),Organizational support (New climate scale),0.39,0.39,0.0
+Diet quality,Leadership health support,Diet quality (Health-related scales),Leadership health support (Existing climate scales),0.26,0.26,0.0
+Diet quality,Healthy diet norms - Healthy Weight Climate,Diet quality (Health-related scales),Healthy diet norms (New climate scale),0.45,0.45,0.0
+Diet quality,Health motivation,Diet quality (Health-related scales),Health motivation (Health-related scales),0.56,0.56,0.0
+Diet quality,Health knowledge,Diet quality (Health-related scales),Health knowledge (Health-related scales),0.36,0.36,0.0
+Diet quality,General health symptoms,Diet quality (Health-related scales),General health symptoms (Health-related scales),-0.38,-0.38,0.0
+Composite - Healthy Weight Climate,Workplace health support,Composite (New climate scale),Workplace health support (Existing climate scales),0.54,0.54,0.0
+Composite - Healthy Weight Climate,Social support- Healthy Weight Climate,Composite (New climate scale),Social support (New climate scale),0.81,0.81,0.0
+Composite - Healthy Weight Climate,Sex,Composite (New climate scale),Sex (Demographic variables),0.05,0.05,0.0
+Composite - Healthy Weight Climate,Race,Composite (New climate scale),Race (Demographic variables),-0.09,-0.09,0.0
+Composite - Healthy Weight Climate,Physical activity,Composite (New climate scale),Physical activity (Health-related scales),0.39,0.39,0.0
+Composite - Healthy Weight Climate,Organizational support - Healthy Weight Climate,Composite (New climate scale),Organizational support (New climate scale),0.87,0.87,0.0
+Composite - Healthy Weight Climate,Leadership health support,Composite (New climate scale),Leadership health support (Existing climate scales),0.59,0.59,0.0
+Composite - Healthy Weight Climate,Healthy diet norms - Healthy Weight Climate,Composite (New climate scale),Healthy diet norms (New climate scale),0.67,0.67,0.0
+Composite - Healthy Weight Climate,Health motivation,Composite (New climate scale),Health motivation (Health-related scales),0.34,0.34,0.0
+Composite - Healthy Weight Climate,Health knowledge,Composite (New climate scale),Health knowledge (Health-related scales),0.13,0.13,0.0
+Composite - Healthy Weight Climate,General health symptoms,Composite (New climate scale),General health symptoms (Health-related scales),-0.26,-0.26,0.0
+Composite - Healthy Weight Climate,Diet quality,Composite (New climate scale),Diet quality (Health-related scales),0.39,0.39,0.0
+BMI,Workplace health support,BMI (Health-related scales),Workplace health support (Existing climate scales),-0.09,-0.09,0.0
+BMI,Social support- Healthy Weight Climate,BMI (Health-related scales),Social support (New climate scale),-0.13,-0.13,0.0
+BMI,Sex,BMI (Health-related scales),Sex (Demographic variables),-0.03,-0.03,0.0
+BMI,Race,BMI (Health-related scales),Race (Demographic variables),0.01,0.01,0.0
+BMI,Physical activity,BMI (Health-related scales),Physical activity (Health-related scales),-0.28,-0.28,0.0
+BMI,Organizational support - Healthy Weight Climate,BMI (Health-related scales),Organizational support (New climate scale),-0.16,-0.16,0.0
+BMI,Leadership health support,BMI (Health-related scales),Leadership health support (Existing climate scales),-0.09,-0.09,0.0
+BMI,Healthy diet norms - Healthy Weight Climate,BMI (Health-related scales),Healthy diet norms (New climate scale),-0.21,-0.21,0.0
+BMI,Health motivation,BMI (Health-related scales),Health motivation (Health-related scales),-0.17,-0.17,0.0
+BMI,Health knowledge,BMI (Health-related scales),Health knowledge (Health-related scales),-0.04,-0.04,0.0
+BMI,General health symptoms,BMI (Health-related scales),General health symptoms (Health-related scales),0.22,0.22,0.0
+BMI,Diet quality,BMI (Health-related scales),Diet quality (Health-related scales),-0.07,-0.07,0.0
+BMI,Composite - Healthy Weight Climate,BMI (Health-related scales),Composite (New climate scale),-0.18,-0.18,0.0
+Age,Workplace health support,Age (Demographic variables),Workplace health support (Existing climate scales),0.03,0.03,0.0
+Age,Social support- Healthy Weight Climate,Age (Demographic variables),Social support (New climate scale),-0.02,-0.02,0.0
+Age,Sex,Age (Demographic variables),Sex (Demographic variables),-0.12,-0.12,0.0
+Age,Race,Age (Demographic variables),Race (Demographic variables),-0.08,-0.08,0.0
+Age,Physical activity,Age (Demographic variables),Physical activity (Health-related scales),-0.21,-0.21,0.0
+Age,Organizational support - Healthy Weight Climate,Age (Demographic variables),Organizational support (New climate scale),-0.08,-0.08,0.0
+Age,Leadership health support,Age (Demographic variables),Leadership health support (Existing climate scales),0.0,0.0,0.0
+Age,Healthy diet norms - Healthy Weight Climate,Age (Demographic variables),Healthy diet norms (New climate scale),-0.01,-0.01,0.0
+Age,Health motivation,Age (Demographic variables),Health motivation (Health-related scales),-0.07,-0.07,0.0
+Age,Health knowledge,Age (Demographic variables),Health knowledge (Health-related scales),-0.07,-0.07,0.0
+Age,General health symptoms,Age (Demographic variables),General health symptoms (Health-related scales),0.13,0.13,0.0
+Age,Diet quality,Age (Demographic variables),Diet quality (Health-related scales),0.01,0.01,0.0
+Age,Composite - Healthy Weight Climate,Age (Demographic variables),Composite (New climate scale),-0.06,-0.06,0.0
+Age,BMI,Age (Demographic variables),BMI (Health-related scales),0.12,0.12,0.0
+Tenure,Workplace health support,Tenure (Demographic variables),Workplace health support (Existing climate scales),0.08,0.08,0.0
+Tenure,Social support- Healthy Weight Climate,Tenure (Demographic variables),Social support (New climate scale),-0.07,-0.07,0.0
+Tenure,Sex,Tenure (Demographic variables),Sex (Demographic variables),-0.03,-0.03,0.0
+Tenure,Race,Tenure (Demographic variables),Race (Demographic variables),-0.06,-0.06,0.0
+Tenure,Physical activity,Tenure (Demographic variables),Physical activity (Health-related scales),-0.15,-0.15,0.0
+Tenure,Organizational support - Healthy Weight Climate,Tenure (Demographic variables),Organizational support (New climate scale),0.03,0.03,0.0
+Tenure,Leadership health support,Tenure (Demographic variables),Leadership health support (Existing climate scales),-0.09,-0.09,0.0
+Tenure,Healthy diet norms - Healthy Weight Climate,Tenure (Demographic variables),Healthy diet norms (New climate scale),0.04,0.04,0.0
+Tenure,Health motivation,Tenure (Demographic variables),Health motivation (Health-related scales),-0.12,-0.12,0.0
+Tenure,Health knowledge,Tenure (Demographic variables),Health knowledge (Health-related scales),-0.04,-0.04,0.0
+Tenure,General health symptoms,Tenure (Demographic variables),General health symptoms (Health-related scales),0.18,0.18,0.0
+Tenure,Diet quality,Tenure (Demographic variables),Diet quality (Health-related scales),-0.01,-0.01,0.0
+Tenure,Composite - Healthy Weight Climate,Tenure (Demographic variables),Composite (New climate scale),0.0,0.0,0.0
+Tenure,BMI,Tenure (Demographic variables),BMI (Health-related scales),0.1,0.1,0.0
+Tenure,Age,Tenure (Demographic variables),Age (Demographic variables),0.52,0.52,0.0

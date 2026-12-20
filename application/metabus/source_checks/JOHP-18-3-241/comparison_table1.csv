@@ -1,0 +1,154 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+TI work-family conflict,TI work-school conflict,T1 work-family conflict,T1 work-school conflict,0.72,0.72,0.0
+TI school-work conflict,TI work-school conflict,T1 school-work conflict,T1 work-school conflict,0.48,0.48,0.0
+TI school-work conflict,TI work-family conflict,T1 school-work conflict,T1 work-family conflict,0.51,0.51,0.0
+TI school-family conflict,TI work-school conflict,T1 school-family conflict,T1 work-school conflict,0.49,0.49,0.0
+TI school-family conflict,TI work-family conflict,T1 school-family conflict,T1 work-family conflict,0.55,0.55,0.0
+TI school-family conflict,TI school-work conflict,T1 school-family conflict,T1 school-work conflict,0.37,0.37,0.0
+TI family-work conilict,TI work-school conflict,T1 family-work conflict,T1 work-school conflict,0.27,0.27,0.0
+TI family-work conilict,TI work-family conflict,T1 family-work conflict,T1 work-family conflict,0.35,0.35,0.0
+TI family-work conilict,TI school-work conflict,T1 family-work conflict,T1 school-work conflict,0.47,-0.47,-0.94
+TI family-work conilict,TI school-family conflict,T1 family-work conflict,T1 school-family conflict,0.37,0.37,0.0
+TI family-school conflict,TI work-school conflict,T1 family-school conflict,T1 work-school conflict,0.35,0.35,0.0
+TI family-school conflict,TI work-family conflict,T1 family-school conflict,T1 work-family conflict,0.36,0.36,0.0
+TI family-school conflict,TI school-work conflict,T1 family-school conflict,T1 school-work conflict,0.41,0.41,0.0
+TI family-school conflict,TI school-family conflict,T1 family-school conflict,T1 school-family conflict,0.46,0.46,0.0
+TI family-school conflict,TI family-work conilict,T1 family-school conflict,T1 family-work conflict,0.68,0.68,0.0
+TI family conflict (composite),TI work-school conflict,T1 family conflictb,T1 work-school conflict,0.34,0.34,0.0
+TI family conflict (composite),TI work-family conflict,T1 family conflictb,T1 work-family conflict,0.39,0.39,0.0
+TI family conflict (composite),TI school-work conflict,T1 family conflictb,T1 school-work conflict,0.48,0.48,0.0
+TI family conflict (composite),TI school-family conflict,T1 family conflictb,T1 school-family conflict,0.45,0.45,0.0
+TI family conflict (composite),TI family-work conilict,T1 family conflictb,T1 family-work conflict,0.9,0.9,0.0
+TI family conflict (composite),TI family-school conflict,T1 family conflictb,T1 family-school conflict,0.93,0.93,0.0
+TI detachment,TI work-school conflict,T1 detachment,T1 work-school conflict,0.07,0.07,0.0
+TI detachment,TI work-family conflict,T1 detachment,T1 work-family conflict,0.23,0.23,0.0
+TI detachment,TI school-work conflict,T1 detachment,T1 school-work conflict,0.02,0.02,0.0
+TI detachment,TI school-family conflict,T1 detachment,T1 school-family conflict,0.03,0.03,0.0
+TI detachment,TI family-work conilict,T1 detachment,T1 family-work conflict,0.11,0.11,0.0
+TI detachment,TI family-school conflict,T1 detachment,T1 family-school conflict,0.03,0.03,0.0
+TI detachment,TI family conflict (composite),T1 detachment,T1 family conflictb,0.07,0.07,0.0
+TI cognitive avoidance,TI work-school conflict,T1 cognitive avoidance,T1 work-school conflict,0.04,0.04,0.0
+TI cognitive avoidance,TI work-family conflict,T1 cognitive avoidance,T1 work-family conflict,0.07,0.07,0.0
+TI cognitive avoidance,TI school-work conflict,T1 cognitive avoidance,T1 school-work conflict,0.13,0.13,0.0
+TI cognitive avoidance,TI school-family conflict,T1 cognitive avoidance,T1 school-family conflict,-0.09,-0.09,0.0
+TI cognitive avoidance,TI family-work conilict,T1 cognitive avoidance,T1 family-work conflict,0.2,0.2,0.0
+TI cognitive avoidance,TI family-school conflict,T1 cognitive avoidance,T1 family-school conflict,0.04,0.04,0.0
+TI cognitive avoidance,TI family conflict (composite),T1 cognitive avoidance,T1 family conflictb,0.13,0.13,0.0
+TI cognitive avoidance,TI detachment,T1 cognitive avoidance,T1 detachment,0.12,0.12,0.0
+T2 work satisfaction,TI work-school conflict,T2 work satisfaction,T1 work-school conflict,-0.14,-0.14,0.0
+T2 work satisfaction,TI work-family conflict,T2 work satisfaction,T1 work-family conflict,-0.24,-0.24,0.0
+T2 work satisfaction,TI school-work conflict,T2 work satisfaction,T1 school-work conflict,-0.1,-0.1,0.0
+T2 work satisfaction,TI school-family conflict,T2 work satisfaction,T1 school-family conflict,-0.24,-0.24,0.0
+T2 work satisfaction,TI family-work conilict,T2 work satisfaction,T1 family-work conflict,-0.06,-0.06,0.0
+T2 work satisfaction,TI family-school conflict,T2 work satisfaction,T1 family-school conflict,-0.21,-0.21,0.0
+T2 work satisfaction,TI family conflict (composite),T2 work satisfaction,T1 family conflictb,-0.16,-0.16,0.0
+T2 work satisfaction,TI detachment,T2 work satisfaction,T1 detachment,-0.02,-0.02,0.0
+T2 work satisfaction,TI cognitive avoidance,T2 work satisfaction,T1 cognitive avoidance,0.14,0.14,0.0
+T2 school satisfaction,TI work-school conflict,T2 school satisfaction,T1 work-school conflict,-0.16,-0.16,0.0
+T2 school satisfaction,TI work-family conflict,T2 school satisfaction,T1 work-family conflict,-0.19,-0.19,0.0
+T2 school satisfaction,TI school-work conflict,T2 school satisfaction,T1 school-work conflict,-0.16,-0.16,0.0
+T2 school satisfaction,TI school-family conflict,T2 school satisfaction,T1 school-family conflict,-0.35,-0.35,0.0
+T2 school satisfaction,TI family-work conilict,T2 school satisfaction,T1 family-work conflict,-0.08,-0.08,0.0
+T2 school satisfaction,TI family-school conflict,T2 school satisfaction,T1 family-school conflict,-0.17,-0.17,0.0
+T2 school satisfaction,TI family conflict (composite),T2 school satisfaction,T1 family conflictb,-0.14,-0.14,0.0
+T2 school satisfaction,TI detachment,T2 school satisfaction,T1 detachment,0.08,0.08,0.0
+T2 school satisfaction,TI cognitive avoidance,T2 school satisfaction,T1 cognitive avoidance,0.06,0.06,0.0
+T2 school satisfaction,T2 work satisfaction,T2 school satisfaction,T2 work satisfaction,0.46,-0.46,-0.92
+T1 work conflict (composite),TI work-school conflict,T1 work conflictb,T1 work-school conflict,0.92,-0.92,-1.84
+T1 work conflict (composite),TI work-family conflict,T1 work conflictb,T1 work-family conflict,0.93,0.93,0.0
+T1 work conflict (composite),TI school-work conflict,T1 work conflictb,T1 school-work conflict,0.53,0.53,0.0
+T1 work conflict (composite),TI school-family conflict,T1 work conflictb,T1 school-family conflict,0.56,0.56,0.0
+T1 work conflict (composite),TI family-work conilict,T1 work conflictb,T1 family-work conflict,0.33,0.33,0.0
+T1 work conflict (composite),TI family-school conflict,T1 work conflictb,T1 family-school conflict,0.38,0.38,0.0
+T1 work conflict (composite),TI family conflict (composite),T1 work conflictb,T1 family conflictb,0.39,0.39,0.0
+T1 work conflict (composite),TI detachment,T1 work conflictb,T1 detachment,0.15,0.15,0.0
+T1 work conflict (composite),TI cognitive avoidance,T1 work conflictb,T1 cognitive avoidance,0.05,0.05,0.0
+T1 work conflict (composite),T2 work satisfaction,T1 work conflictb,T2 work satisfaction,-0.2,-0.2,0.0
+T1 work conflict (composite),T2 school satisfaction,T1 work conflictb,T2 school satisfaction,-0.2,-0.2,0.0
+T1 school conflict (composite),TI work-school conflict,T1 school conflictb,T1 work-school conflict,0.58,0.58,0.0
+T1 school conflict (composite),TI work-family conflict,T1 school conflictb,T1 work-family conflict,0.64,0.64,0.0
+T1 school conflict (composite),TI school-work conflict,T1 school conflictb,T1 school-work conflict,0.8,0.8,0.0
+T1 school conflict (composite),TI school-family conflict,T1 school conflictb,T1 school-family conflict,0.86,0.86,0.0
+T1 school conflict (composite),TI family-work conilict,T1 school conflictb,T1 family-work conflict,0.5,-0.5,-1.0
+T1 school conflict (composite),TI family-school conflict,T1 school conflictb,T1 family-school conflict,0.52,0.52,0.0
+T1 school conflict (composite),TI family conflict (composite),T1 school conflictb,T1 family conflictb,0.56,0.56,0.0
+T1 school conflict (composite),TI detachment,T1 school conflictb,T1 detachment,0.02,0.02,0.0
+T1 school conflict (composite),TI cognitive avoidance,T1 school conflictb,T1 cognitive avoidance,0.02,0.02,0.0
+T1 school conflict (composite),T2 work satisfaction,T1 school conflictb,T2 work satisfaction,-0.21,-0.21,0.0
+T1 school conflict (composite),T2 school satisfaction,T1 school conflictb,T2 school satisfaction,-0.32,-0.32,0.0
+T1 school conflict (composite),T1 work conflict (composite),T1 school conflictb,T1 work conflictb,0.66,0.66,0.0
+T1 escape avoidance,TI work-school conflict,T1 escape avoidance,T1 work-school conflict,0.03,0.03,0.0
+T1 escape avoidance,TI work-family conflict,T1 escape avoidance,T1 work-family conflict,0.03,0.03,0.0
+T1 escape avoidance,TI school-work conflict,T1 escape avoidance,T1 school-work conflict,0.15,0.15,0.0
+T1 escape avoidance,TI school-family conflict,T1 escape avoidance,T1 school-family conflict,0.08,0.08,0.0
+T1 escape avoidance,TI family-work conilict,T1 escape avoidance,T1 family-work conflict,0.2,0.2,0.0
+T1 escape avoidance,TI family-school conflict,T1 escape avoidance,T1 family-school conflict,0.19,0.19,0.0
+T1 escape avoidance,TI family conflict (composite),T1 escape avoidance,T1 family conflictb,0.21,0.21,0.0
+T1 escape avoidance,TI detachment,T1 escape avoidance,T1 detachment,-0.08,-0.08,0.0
+T1 escape avoidance,TI cognitive avoidance,T1 escape avoidance,T1 cognitive avoidance,0.33,0.33,0.0
+T1 escape avoidance,T2 work satisfaction,T1 escape avoidance,T2 work satisfaction,-0.1,-0.1,0.0
+T1 escape avoidance,T2 school satisfaction,T1 escape avoidance,T2 school satisfaction,-0.16,-0.16,0.0
+T1 escape avoidance,T1 work conflict (composite),T1 escape avoidance,T1 work conflictb,0.03,0.03,0.0
+T1 escape avoidance,T1 school conflict (composite),T1 escape avoidance,T1 school conflictb,0.15,0.15,0.0
+Sex,TI work-school conflict,Sexa,T1 work-school conflict,-0.12,-0.12,0.0
+Sex,TI work-family conflict,Sexa,T1 work-family conflict,-0.07,-0.07,0.0
+Sex,TI school-work conflict,Sexa,T1 school-work conflict,-0.04,-0.04,0.0
+Sex,TI school-family conflict,Sexa,T1 school-family conflict,-0.06,-0.06,0.0
+Sex,TI family-work conilict,Sexa,T1 family-work conflict,0.01,0.01,0.0
+Sex,TI family-school conflict,Sexa,T1 family-school conflict,-0.01,-0.01,0.0
+Sex,TI family conflict (composite),Sexa,T1 family conflictb,-0.0,0.0,0.0
+Sex,TI detachment,Sexa,T1 detachment,0.09,0.09,0.0
+Sex,TI cognitive avoidance,Sexa,T1 cognitive avoidance,-0.09,-0.09,0.0
+Sex,T2 work satisfaction,Sexa,T2 work satisfaction,0.07,0.07,0.0
+Sex,T2 school satisfaction,Sexa,T2 school satisfaction,-0.09,-0.09,0.0
+Sex,T1 work conflict (composite),Sexa,T1 work conflictb,-0.1,-0.1,0.0
+Sex,T1 school conflict (composite),Sexa,T1 school conflictb,-0.06,-0.06,0.0
+Sex,T1 escape avoidance,Sexa,T1 escape avoidance,-0.18,-0.18,0.0
+Hours worked/week,TI work-school conflict,Hours worked/week,T1 work-school conflict,0.06,0.06,0.0
+Hours worked/week,TI work-family conflict,Hours worked/week,T1 work-family conflict,0.1,0.1,0.0
+Hours worked/week,TI school-work conflict,Hours worked/week,T1 school-work conflict,0.04,0.04,0.0
+Hours worked/week,TI school-family conflict,Hours worked/week,T1 school-family conflict,0.03,0.03,0.0
+Hours worked/week,TI family-work conilict,Hours worked/week,T1 family-work conflict,0.08,0.08,0.0
+Hours worked/week,TI family-school conflict,Hours worked/week,T1 family-school conflict,0.08,0.08,0.0
+Hours worked/week,TI family conflict (composite),Hours worked/week,T1 family conflictb,0.09,0.09,0.0
+Hours worked/week,TI detachment,Hours worked/week,T1 detachment,-0.03,-0.03,0.0
+Hours worked/week,TI cognitive avoidance,Hours worked/week,T1 cognitive avoidance,-0.06,-0.06,0.0
+Hours worked/week,T2 work satisfaction,Hours worked/week,T2 work satisfaction,0.11,0.11,0.0
+Hours worked/week,T2 school satisfaction,Hours worked/week,T2 school satisfaction,0.03,0.03,0.0
+Hours worked/week,T1 work conflict (composite),Hours worked/week,T1 work conflictb,0.08,0.08,0.0
+Hours worked/week,T1 school conflict (composite),Hours worked/week,T1 school conflictb,0.04,0.04,0.0
+Hours worked/week,T1 escape avoidance,Hours worked/week,T1 escape avoidance,-0.03,-0.03,0.0
+Hours worked/week,Sex,Hours worked/week,Sexa,0.03,0.03,0.0
+Age,TI work-school conflict,Age,T1 work-school conflict,-0.08,-0.08,0.0
+Age,TI work-family conflict,Age,T1 work-family conflict,-0.01,-0.01,0.0
+Age,TI school-work conflict,Age,T1 school-work conflict,-0.02,-0.02,0.0
+Age,TI school-family conflict,Age,T1 school-family conflict,-0.11,-0.11,0.0
+Age,TI family-work conilict,Age,T1 family-work conflict,-0.02,-0.02,0.0
+Age,TI family-school conflict,Age,T1 family-school conflict,-0.04,-0.04,0.0
+Age,TI family conflict (composite),Age,T1 family conflictb,-0.04,-0.04,0.0
+Age,TI detachment,Age,T1 detachment,-0.12,-0.12,0.0
+Age,TI cognitive avoidance,Age,T1 cognitive avoidance,-0.01,-0.01,0.0
+Age,T2 work satisfaction,Age,T2 work satisfaction,0.04,0.04,0.0
+Age,T2 school satisfaction,Age,T2 school satisfaction,-0.11,-0.11,0.0
+Age,T1 work conflict (composite),Age,T1 work conflictb,-0.04,-0.04,0.0
+Age,T1 school conflict (composite),Age,T1 school conflictb,-0.08,-0.08,0.0
+Age,T1 escape avoidance,Age,T1 escape avoidance,-0.01,-0.011,-0.0009999999999999992
+Age,Sex,Age,Sexa,0.11,0.11,0.0
+Age,Hours worked/week,Age,Hours worked/week,0.12,0.12,0.0
+T2 family satisfaction,TI work-school conflict,T2 family satisfaction,T1 work-school conflict,-0.01,-0.01,0.0
+T2 family satisfaction,TI work-family conflict,T2 family satisfaction,T1 work-family conflict,-0.13,-0.13,0.0
+T2 family satisfaction,TI school-work conflict,T2 family satisfaction,T1 school-work conflict,-0.09,-0.09,0.0
+T2 family satisfaction,TI school-family conflict,T2 family satisfaction,T1 school-family conflict,-0.19,-0.19,0.0
+T2 family satisfaction,TI family-work conilict,T2 family satisfaction,T1 family-work conflict,-0.12,-0.12,0.0
+T2 family satisfaction,TI family-school conflict,T2 family satisfaction,T1 family-school conflict,-0.14,-0.14,0.0
+T2 family satisfaction,TI family conflict (composite),T2 family satisfaction,T1 family conflictb,-0.14,-0.14,0.0
+T2 family satisfaction,TI detachment,T2 family satisfaction,T1 detachment,-0.02,-0.02,0.0
+T2 family satisfaction,TI cognitive avoidance,T2 family satisfaction,T1 cognitive avoidance,-0.07,-0.07,0.0
+T2 family satisfaction,T2 work satisfaction,T2 family satisfaction,T2 work satisfaction,0.34,0.34,0.0
+T2 family satisfaction,T2 school satisfaction,T2 family satisfaction,T2 school satisfaction,0.36,0.36,0.0
+T2 family satisfaction,T1 work conflict (composite),T2 family satisfaction,T1 work conflictb,-0.07,-0.07,0.0
+T2 family satisfaction,T1 school conflict (composite),T2 family satisfaction,T1 school conflictb,-0.17,-0.17,0.0
+T2 family satisfaction,T1 escape avoidance,T2 family satisfaction,T1 escape avoidance,-0.16,0.16,0.32
+T2 family satisfaction,Sex,T2 family satisfaction,Sexa,0.05,0.05,0.0
+T2 family satisfaction,Hours worked/week,T2 family satisfaction,Hours worked/week,-0.06,-0.06,0.0
+T2 family satisfaction,Age,T2 family satisfaction,Age,-0.17,-0.17,0.0

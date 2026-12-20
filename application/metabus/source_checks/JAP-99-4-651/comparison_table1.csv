@@ -1,0 +1,121 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+OD Parcel 3 - time 1,OD Parcel 3 - time 2,OD Parcel 3 (T1),OD Parcel 3 (T2),0.47,0.47,0.0
+OD Parcel 2 - time 2,OD Parcel 3 - time 2,OD Parcel 2 (T2),OD Parcel 3 (T2),0.86,0.86,0.0
+OD Parcel 2 - time 2,OD Parcel 3 - time 1,OD Parcel 2 (T2),OD Parcel 3 (T1),0.44,0.44,0.0
+OD Parcel 2 - time 1,OD Parcel 3 - time 2,OD Parcel 2 (T1),OD Parcel 3 (T2),0.49,0.49,0.0
+OD Parcel 2 - time 1,OD Parcel 3 - time 1,OD Parcel 2 (T1),OD Parcel 3 (T1),0.86,0.86,0.0
+OD Parcel 2 - time 1,OD Parcel 2 - time 2,OD Parcel 2 (T1),OD Parcel 2 (T2),0.48,0.48,0.0
+OD Parcel 1 - time 2,OD Parcel 3 - time 2,OD Parcel 1 (T2),OD Parcel 3 (T2),0.84,0.84,0.0
+OD Parcel 1 - time 2,OD Parcel 3 - time 1,OD Parcel 1 (T2),OD Parcel 3 (T1),0.51,0.51,0.0
+OD Parcel 1 - time 2,OD Parcel 2 - time 2,OD Parcel 1 (T2),OD Parcel 2 (T2),0.84,0.84,0.0
+OD Parcel 1 - time 2,OD Parcel 2 - time 1,OD Parcel 1 (T2),OD Parcel 2 (T1),0.5,0.5,0.0
+OD Parcel 1 - time 1,OD Parcel 3 - time 2,OD Parcel 1 (T1),OD Parcel 3 (T2),0.42,0.42,0.0
+OD Parcel 1 - time 1,OD Parcel 3 - time 1,OD Parcel 1 (T1),OD Parcel 3 (T1),0.87,0.87,0.0
+OD Parcel 1 - time 1,OD Parcel 2 - time 2,OD Parcel 1 (T1),OD Parcel 2 (T2),0.4,0.4,0.0
+OD Parcel 1 - time 1,OD Parcel 2 - time 1,OD Parcel 1 (T1),OD Parcel 2 (T1),0.83,0.83,0.0
+OD Parcel 1 - time 1,OD Parcel 1 - time 2,OD Parcel 1 (T1),OD Parcel 1 (T2),0.53,0.53,0.0
+OD - time 1,OD Parcel 3 - time 2,OD (T1),OD Parcel 3 (T2),0.48,0.48,0.0
+OD - time 1,OD Parcel 3 - time 1,OD (T1),OD Parcel 3 (T1),0.96,0.96,0.0
+OD - time 1,OD Parcel 2 - time 2,OD (T1),OD Parcel 2 (T2),0.46,0.46,0.0
+OD - time 1,OD Parcel 2 - time 1,OD (T1),OD Parcel 2 (T1),0.95,0.95,0.0
+OD - time 1,OD Parcel 1 - time 2,OD (T1),OD Parcel 1 (T2),0.54,0.54,0.0
+OD - time 1,OD Parcel 1 - time 1,OD (T1),OD Parcel 1 (T1),0.95,0.95,0.0
+AS Parcel 3 - time 2,OD Parcel 3 - time 2,AS Parcel 3 (T2),OD Parcel 3 (T2),0.4,0.4,0.0
+AS Parcel 3 - time 2,OD Parcel 3 - time 1,AS Parcel 3 (T2),OD Parcel 3 (T1),0.38,0.38,0.0
+AS Parcel 3 - time 2,OD Parcel 2 - time 2,AS Parcel 3 (T2),OD Parcel 2 (T2),0.37,0.37,0.0
+AS Parcel 3 - time 2,OD Parcel 2 - time 1,AS Parcel 3 (T2),OD Parcel 2 (T1),0.4,0.4,0.0
+AS Parcel 3 - time 2,OD Parcel 1 - time 2,AS Parcel 3 (T2),OD Parcel 1 (T2),0.41,0.41,0.0
+AS Parcel 3 - time 2,OD Parcel 1 - time 1,AS Parcel 3 (T2),OD Parcel 1 (T1),0.36,0.36,0.0
+AS Parcel 3 - time 2,OD - time 1,AS Parcel 3 (T2),OD (T1),0.4,0.4,0.0
+AS Parcel 3 - time 1,OD Parcel 3 - time 2,AS Parcel 3 (T1),OD Parcel 3 (T2),0.29,0.29,0.0
+AS Parcel 3 - time 1,OD Parcel 3 - time 1,AS Parcel 3 (T1),OD Parcel 3 (T1),0.47,0.47,0.0
+AS Parcel 3 - time 1,OD Parcel 2 - time 2,AS Parcel 3 (T1),OD Parcel 2 (T2),0.26,0.26,0.0
+AS Parcel 3 - time 1,OD Parcel 2 - time 1,AS Parcel 3 (T1),OD Parcel 2 (T1),0.47,0.47,0.0
+AS Parcel 3 - time 1,OD Parcel 1 - time 2,AS Parcel 3 (T1),OD Parcel 1 (T2),0.36,0.36,0.0
+AS Parcel 3 - time 1,OD Parcel 1 - time 1,AS Parcel 3 (T1),OD Parcel 1 (T1),0.47,0.47,0.0
+AS Parcel 3 - time 1,OD - time 1,AS Parcel 3 (T1),OD (T1),0.49,0.49,0.0
+AS Parcel 3 - time 1,AS Parcel 3 - time 2,AS Parcel 3 (T1),AS Parcel 3 (T2),0.47,0.47,0.0
+AS Parcel 2 - time 2,OD Parcel 3 - time 2,AS Parcel 2 (T2),OD Parcel 3 (T2),0.35,0.35,0.0
+AS Parcel 2 - time 2,OD Parcel 3 - time 1,AS Parcel 2 (T2),OD Parcel 3 (T1),0.31,0.31,0.0
+AS Parcel 2 - time 2,OD Parcel 2 - time 2,AS Parcel 2 (T2),OD Parcel 2 (T2),0.36,0.36,0.0
+AS Parcel 2 - time 2,OD Parcel 2 - time 1,AS Parcel 2 (T2),OD Parcel 2 (T1),0.33,0.33,0.0
+AS Parcel 2 - time 2,OD Parcel 1 - time 2,AS Parcel 2 (T2),OD Parcel 1 (T2),0.37,0.37,0.0
+AS Parcel 2 - time 2,OD Parcel 1 - time 1,AS Parcel 2 (T2),OD Parcel 1 (T1),0.27,0.27,0.0
+AS Parcel 2 - time 2,OD - time 1,AS Parcel 2 (T2),OD (T1),0.32,0.32,0.0
+AS Parcel 2 - time 2,AS Parcel 3 - time 2,AS Parcel 2 (T2),AS Parcel 3 (T2),0.83,0.83,0.0
+AS Parcel 2 - time 2,AS Parcel 3 - time 1,AS Parcel 2 (T2),AS Parcel 3 (T1),0.38,0.38,0.0
+AS Parcel 2 - time 1,OD Parcel 3 - time 2,AS Parcel 2 (T1),OD Parcel 3 (T2),0.26,0.26,0.0
+AS Parcel 2 - time 1,OD Parcel 3 - time 1,AS Parcel 2 (T1),OD Parcel 3 (T1),0.44,0.44,0.0
+AS Parcel 2 - time 1,OD Parcel 2 - time 2,AS Parcel 2 (T1),OD Parcel 2 (T2),0.23,0.23,0.0
+AS Parcel 2 - time 1,OD Parcel 2 - time 1,AS Parcel 2 (T1),OD Parcel 2 (T1),0.42,0.42,0.0
+AS Parcel 2 - time 1,OD Parcel 1 - time 2,AS Parcel 2 (T1),OD Parcel 1 (T2),0.31,0.31,0.0
+AS Parcel 2 - time 1,OD Parcel 1 - time 1,AS Parcel 2 (T1),OD Parcel 1 (T1),0.39,0.39,0.0
+AS Parcel 2 - time 1,OD - time 1,AS Parcel 2 (T1),OD (T1),0.44,0.44,0.0
+AS Parcel 2 - time 1,AS Parcel 3 - time 2,AS Parcel 2 (T1),AS Parcel 3 (T2),0.45,0.45,0.0
+AS Parcel 2 - time 1,AS Parcel 3 - time 1,AS Parcel 2 (T1),AS Parcel 3 (T1),0.92,0.92,0.0
+AS Parcel 2 - time 1,AS Parcel 2 - time 2,AS Parcel 2 (T1),AS Parcel 2 (T2),0.43,0.43,0.0
+AS Parcel 1 - time 2,OD Parcel 3 - time 2,AS Parcel 1 (T2),OD Parcel 3 (T2),0.42,0.42,0.0
+AS Parcel 1 - time 2,OD Parcel 3 - time 1,AS Parcel 1 (T2),OD Parcel 3 (T1),0.37,0.37,0.0
+AS Parcel 1 - time 2,OD Parcel 2 - time 2,AS Parcel 1 (T2),OD Parcel 2 (T2),0.38,0.38,0.0
+AS Parcel 1 - time 2,OD Parcel 2 - time 1,AS Parcel 1 (T2),OD Parcel 2 (T1),0.36,0.36,0.0
+AS Parcel 1 - time 2,OD Parcel 1 - time 2,AS Parcel 1 (T2),OD Parcel 1 (T2),0.45,0.45,0.0
+AS Parcel 1 - time 2,OD Parcel 1 - time 1,AS Parcel 1 (T2),OD Parcel 1 (T1),0.38,0.38,0.0
+AS Parcel 1 - time 2,OD - time 1,AS Parcel 1 (T2),OD (T1),0.39,0.39,0.0
+AS Parcel 1 - time 2,AS Parcel 3 - time 2,AS Parcel 1 (T2),AS Parcel 3 (T2),0.89,0.89,0.0
+AS Parcel 1 - time 2,AS Parcel 3 - time 1,AS Parcel 1 (T2),AS Parcel 3 (T1),0.45,0.45,0.0
+AS Parcel 1 - time 2,AS Parcel 2 - time 2,AS Parcel 1 (T2),AS Parcel 2 (T2),0.84,0.84,0.0
+AS Parcel 1 - time 2,AS Parcel 2 - time 1,AS Parcel 1 (T2),AS Parcel 2 (T1),0.44,0.44,0.0
+AS Parcel 1 - time 1,OD Parcel 3 - time 2,AS Parcel 1 (T1),OD Parcel 3 (T2),0.34,0.34,0.0
+AS Parcel 1 - time 1,OD Parcel 3 - time 1,AS Parcel 1 (T1),OD Parcel 3 (T1),0.5,0.5,0.0
+AS Parcel 1 - time 1,OD Parcel 2 - time 2,AS Parcel 1 (T1),OD Parcel 2 (T2),0.33,0.33,0.0
+AS Parcel 1 - time 1,OD Parcel 2 - time 1,AS Parcel 1 (T1),OD Parcel 2 (T1),0.49,0.49,0.0
+AS Parcel 1 - time 1,OD Parcel 1 - time 2,AS Parcel 1 (T1),OD Parcel 1 (T2),0.41,0.41,0.0
+AS Parcel 1 - time 1,OD Parcel 1 - time 1,AS Parcel 1 (T1),OD Parcel 1 (T1),0.51,0.51,0.0
+AS Parcel 1 - time 1,OD - time 1,AS Parcel 1 (T1),OD (T1),0.52,0.52,0.0
+AS Parcel 1 - time 1,AS Parcel 3 - time 2,AS Parcel 1 (T1),AS Parcel 3 (T2),0.47,0.47,0.0
+AS Parcel 1 - time 1,AS Parcel 3 - time 1,AS Parcel 1 (T1),AS Parcel 3 (T1),0.91,0.91,0.0
+AS Parcel 1 - time 1,AS Parcel 2 - time 2,AS Parcel 1 (T1),AS Parcel 2 (T2),0.34,0.34,0.0
+AS Parcel 1 - time 1,AS Parcel 2 - time 1,AS Parcel 1 (T1),AS Parcel 2 (T1),0.87,0.87,0.0
+AS Parcel 1 - time 1,AS Parcel 1 - time 2,AS Parcel 1 (T1),AS Parcel 1 (T2),0.48,0.48,0.0
+AS - time 2,OD Parcel 3 - time 2,AS (T2),OD Parcel 3 (T2),0.41,0.41,0.0
+AS - time 2,OD Parcel 3 - time 1,AS (T2),OD Parcel 3 (T1),0.37,0.37,0.0
+AS - time 2,OD Parcel 2 - time 2,AS (T2),OD Parcel 2 (T2),0.39,0.39,0.0
+AS - time 2,OD Parcel 2 - time 1,AS (T2),OD Parcel 2 (T1),0.38,0.38,0.0
+AS - time 2,OD Parcel 1 - time 2,AS (T2),OD Parcel 1 (T2),0.43,0.43,0.0
+AS - time 2,OD Parcel 1 - time 1,AS (T2),OD Parcel 1 (T1),0.35,0.35,0.0
+AS - time 2,OD - time 1,AS (T2),OD (T1),0.49,0.49,0.0
+AS - time 2,AS Parcel 3 - time 2,AS (T2),AS Parcel 3 (T2),0.95,0.95,0.0
+AS - time 2,AS Parcel 3 - time 1,AS (T2),AS Parcel 3 (T1),0.46,0.46,0.0
+AS - time 2,AS Parcel 2 - time 2,AS (T2),AS Parcel 2 (T2),0.94,0.94,0.0
+AS - time 2,AS Parcel 2 - time 1,AS (T2),AS Parcel 2 (T1),0.47,0.47,0.0
+AS - time 2,AS Parcel 1 - time 2,AS (T2),AS Parcel 1 (T2),0.96,0.96,0.0
+AS - time 2,AS Parcel 1 - time 1,AS (T2),AS Parcel 1 (T1),0.45,0.45,0.0
+AS - time 1,OD Parcel 3 - time 2,AS (T1),OD Parcel 3 (T2),0.31,0.31,0.0
+AS - time 1,OD Parcel 3 - time 1,AS (T1),OD Parcel 3 (T1),0.49,0.49,0.0
+AS - time 1,OD Parcel 2 - time 2,AS (T1),OD Parcel 2 (T2),0.28,0.28,0.0
+AS - time 1,OD Parcel 2 - time 1,AS (T1),OD Parcel 2 (T1),0.48,0.48,0.0
+AS - time 1,OD Parcel 1 - time 2,AS (T1),OD Parcel 1 (T2),0.37,0.37,0.0
+AS - time 1,OD Parcel 1 - time 1,AS (T1),OD Parcel 1 (T1),0.47,0.47,0.0
+AS - time 1,OD - time 1,AS (T1),OD (T1),0.5,0.5,0.0
+AS - time 1,AS Parcel 3 - time 2,AS (T1),AS Parcel 3 (T2),0.48,0.48,0.0
+AS - time 1,AS Parcel 3 - time 1,AS (T1),AS Parcel 3 (T1),0.98,0.98,0.0
+AS - time 1,AS Parcel 2 - time 2,AS (T1),AS Parcel 2 (T2),0.4,0.4,0.0
+AS - time 1,AS Parcel 2 - time 1,AS (T1),AS Parcel 2 (T1),0.96,0.96,0.0
+AS - time 1,AS Parcel 1 - time 2,AS (T1),AS Parcel 1 (T2),0.47,0.47,0.0
+AS - time 1,AS Parcel 1 - time 1,AS (T1),AS Parcel 1 (T1),0.96,0.96,0.0
+AS - time 1,AS - time 2,AS (T1),AS (T2),0.47,0.47,0.0
+OD - time 2,OD Parcel 3 - time 2,OD (T2),OD Parcel 3 (T2),0.95,0.95,0.0
+OD - time 2,OD Parcel 3 - time 1,OD (T2),OD Parcel 3 (T1),0.5,0.5,0.0
+OD - time 2,OD Parcel 2 - time 2,OD (T2),OD Parcel 2 (T2),0.95,0.95,0.0
+OD - time 2,OD Parcel 2 - time 1,OD (T2),OD Parcel 2 (T1),0.52,0.52,0.0
+OD - time 2,OD Parcel 1 - time 2,OD (T2),OD Parcel 1 (T2),0.94,0.94,0.0
+OD - time 2,OD Parcel 1 - time 1,OD (T2),OD Parcel 1 (T1),0.47,0.47,0.0
+OD - time 2,OD - time 1,OD (T2),OD (T1),0.52,0.52,0.0
+OD - time 2,AS Parcel 3 - time 2,OD (T2),AS Parcel 3 (T2),0.42,0.42,0.0
+OD - time 2,AS Parcel 3 - time 1,OD (T2),AS Parcel 3 (T1),0.32,0.32,0.0
+OD - time 2,AS Parcel 2 - time 2,OD (T2),AS Parcel 2 (T2),0.38,0.38,0.0
+OD - time 2,AS Parcel 2 - time 1,OD (T2),AS Parcel 2 (T1),0.28,0.28,0.0
+OD - time 2,AS Parcel 1 - time 2,OD (T2),AS Parcel 1 (T2),0.44,0.44,0.0
+OD - time 2,AS Parcel 1 - time 1,OD (T2),AS Parcel 1 (T1),0.38,0.38,0.0
+OD - time 2,AS - time 2,OD (T2),AS (T2),0.44,0.44,0.0
+OD - time 2,AS - time 1,OD (T2),AS (T1),0.34,0.34,0.0

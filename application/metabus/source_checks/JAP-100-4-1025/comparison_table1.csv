@@ -1,0 +1,92 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Workflow centralization,Workflow density,Workflow centralization,Workflow density,-0.04,-0.04,0.0
+Workflow centrality helping,Workflow density,Workflow centrality helping,Workflow density,0.66,0.66,0.0
+Workflow centrality helping,Workflow centralization,Workflow centrality helping,Workflow centralization,0.11,0.11,0.0
+Voice team partial mean,Workflow density,Voice team partial mean,Workflow density,0.67,0.67,0.0
+Voice team partial mean,Workflow centralization,Voice team partial mean,Workflow centralization,-0.06,-0.06,0.0
+Voice team partial mean,Workflow centrality helping,Voice team partial mean,Workflow centrality helping,0.35,0.35,0.0
+Voice dispersion,Workflow density,Voice dispersion,Workflow density,-0.32,-0.32,0.0
+Voice dispersion,Workflow centralization,Voice dispersion,Workflow centralization,0.43,0.43,0.0
+Voice dispersion,Workflow centrality helping,Voice dispersion,Workflow centrality helping,0.05,0.05,0.0
+Voice dispersion,Voice team partial mean,Voice dispersion,Voice team partial mean,-0.5,-0.5,0.0
+Voice (Max.),Workflow density,Voice (Max.),Workflow density,0.56,0.56,0.0
+Voice (Max.),Workflow centralization,Voice (Max.),Workflow centralization,0.16,0.16,0.0
+Voice (Max.),Workflow centrality helping,Voice (Max.),Workflow centrality helping,0.43,0.43,0.0
+Voice (Max.),Voice team partial mean,Voice (Max.),Voice team partial mean,0.88,0.88,0.0
+Voice (Max.),Voice dispersion,Voice (Max.),Voice dispersion,-0.09,-0.09,0.0
+Team size,Workflow density,Team size,Workflow density,-0.42,-0.42,0.0
+Team size,Workflow centralization,Team size,Workflow centralization,-0.29,-0.29,0.0
+Team size,Workflow centrality helping,Team size,Workflow centrality helping,-0.33,-0.33,0.0
+Team size,Voice team partial mean,Team size,Voice team partial mean,-0.11,-0.11,0.0
+Team size,Voice dispersion,Team size,Voice dispersion,-0.07,-0.07,0.0
+Team size,Voice (Max.),Team size,Voice (Max.),-0.09,-0.09,0.0
+Team performance,Workflow density,Team performance,Workflow density,0.14,0.14,0.0
+Team performance,Workflow centralization,Team performance,Workflow centralization,-0.12,-0.12,0.0
+Team performance,Workflow centrality helping,Team performance,Workflow centrality helping,0.03,0.03,0.0
+Team performance,Voice team partial mean,Team performance,Voice team partial mean,0.24,0.24,0.0
+Team performance,Voice dispersion,Team performance,Voice dispersion,-0.18,-0.18,0.0
+Team performance,Voice (Max.),Team performance,Voice (Max.),0.17,0.17,0.0
+Team performance,Team size,Team performance,Team size,0.11,0.11,0.0
+Team creativity,Workflow density,Team creativity,Workflow density,0.08,0.08,0.0
+Team creativity,Workflow centralization,Team creativity,Workflow centralization,-0.08,-0.08,0.0
+Team creativity,Workflow centrality helping,Team creativity,Workflow centrality helping,-0.15,-0.15,0.0
+Team creativity,Voice team partial mean,Team creativity,Voice team partial mean,0.18,0.18,0.0
+Team creativity,Voice dispersion,Team creativity,Voice dispersion,-0.33,-0.33,0.0
+Team creativity,Voice (Max.),Team creativity,Voice (Max.),0.06,0.06,0.0
+Team creativity,Team size,Team creativity,Team size,0.12,0.12,0.0
+Team creativity,Team performance,Team creativity,Team performance,0.52,0.52,0.0
+Monitoring/backup process,Workflow density,Monitoring/backup process,Workflow density,0.25,0.25,0.0
+Monitoring/backup process,Workflow centralization,Monitoring/backup process,Workflow centralization,0.17,0.17,0.0
+Monitoring/backup process,Workflow centrality helping,Monitoring/backup process,Workflow centrality helping,0.1,0.1,0.0
+Monitoring/backup process,Voice team partial mean,Monitoring/backup process,Voice team partial mean,0.49,0.49,0.0
+Monitoring/backup process,Voice dispersion,Monitoring/backup process,Voice dispersion,-0.23,-0.23,0.0
+Monitoring/backup process,Voice (Max.),Monitoring/backup process,Voice (Max.),0.44,0.44,0.0
+Monitoring/backup process,Team size,Monitoring/backup process,Team size,-0.11,-0.11,0.0
+Monitoring/backup process,Team performance,Monitoring/backup process,Team performance,0.28,0.28,0.0
+Monitoring/backup process,Team creativity,Monitoring/backup process,Team creativity,0.18,0.18,0.0
+Helping team partial mean,Workflow density,Helping team partial mean,Workflow density,0.73,0.33,-0.39999999999999997
+Helping team partial mean,Workflow centralization,Helping team partial mean,Workflow centralization,-0.11,-0.11,0.0
+Helping team partial mean,Workflow centrality helping,Helping team partial mean,Workflow centrality helping,0.42,0.42,0.0
+Helping team partial mean,Voice team partial mean,Helping team partial mean,Voice team partial mean,0.88,0.88,0.0
+Helping team partial mean,Voice dispersion,Helping team partial mean,Voice dispersion,-0.46,-0.46,0.0
+Helping team partial mean,Voice (Max.),Helping team partial mean,Voice (Max.),0.76,0.76,0.0
+Helping team partial mean,Team size,Helping team partial mean,Team size,-0.14,-0.14,0.0
+Helping team partial mean,Team performance,Helping team partial mean,Team performance,0.21,0.21,0.0
+Helping team partial mean,Team creativity,Helping team partial mean,Team creativity,0.12,0.12,0.0
+Helping team partial mean,Monitoring/backup process,Helping team partial mean,Monitoring/backup process,0.37,0.37,0.0
+Helping dispersion,Workflow density,Helping dispersion,Workflow density,-0.42,-0.42,0.0
+Helping dispersion,Workflow centralization,Helping dispersion,Workflow centralization,0.34,0.34,0.0
+Helping dispersion,Workflow centrality helping,Helping dispersion,Workflow centrality helping,-0.18,-0.18,0.0
+Helping dispersion,Voice team partial mean,Helping dispersion,Voice team partial mean,-0.46,-0.46,0.0
+Helping dispersion,Voice dispersion,Helping dispersion,Voice dispersion,0.6,0.6,0.0
+Helping dispersion,Voice (Max.),Helping dispersion,Voice (Max.),-0.25,-0.25,0.0
+Helping dispersion,Team size,Helping dispersion,Team size,-0.05,-0.05,0.0
+Helping dispersion,Team performance,Helping dispersion,Team performance,-0.24,-0.24,0.0
+Helping dispersion,Team creativity,Helping dispersion,Team creativity,-0.34,-0.34,0.0
+Helping dispersion,Monitoring/backup process,Helping dispersion,Monitoring/backup process,-0.11,-0.11,0.0
+Helping dispersion,Helping team partial mean,Helping dispersion,Helping team partial mean,-0.58,-0.58,0.0
+Helping (Max.),Workflow density,Helping (Max.),Workflow density,0.58,0.58,0.0
+Helping (Max.),Workflow centralization,Helping (Max.),Workflow centralization,0.12,0.12,0.0
+Helping (Max.),Workflow centrality helping,Helping (Max.),Workflow centrality helping,0.41,0.41,0.0
+Helping (Max.),Voice team partial mean,Helping (Max.),Voice team partial mean,0.74,0.74,0.0
+Helping (Max.),Voice dispersion,Helping (Max.),Voice dispersion,-0.14,-0.14,0.0
+Helping (Max.),Voice (Max.),Helping (Max.),Voice (Max.),0.8,0.8,0.0
+Helping (Max.),Team size,Helping (Max.),Team size,-0.1,-0.1,0.0
+Helping (Max.),Team performance,Helping (Max.),Team performance,0.12,0.12,0.0
+Helping (Max.),Team creativity,Helping (Max.),Team creativity,-0.05,-0.05,0.0
+Helping (Max.),Monitoring/backup process,Helping (Max.),Monitoring/backup process,0.38,0.38,0.0
+Helping (Max.),Helping team partial mean,Helping (Max.),Helping team partial mean,0.82,0.82,0.0
+Helping (Max.),Helping dispersion,Helping (Max.),Helping dispersion,-0.12,-0.12,0.0
+Workflow centrality voice,Workflow density,Workflow centrality voice,Workflow density,0.67,0.67,0.0
+Workflow centrality voice,Workflow centralization,Workflow centrality voice,Workflow centralization,0.12,0.12,0.0
+Workflow centrality voice,Workflow centrality helping,Workflow centrality voice,Workflow centrality helping,0.87,0.87,0.0
+Workflow centrality voice,Voice team partial mean,Workflow centrality voice,Voice team partial mean,0.3,0.3,0.0
+Workflow centrality voice,Voice dispersion,Workflow centrality voice,Voice dispersion,0.04,0.04,0.0
+Workflow centrality voice,Voice (Max.),Workflow centrality voice,Voice (Max.),0.37,0.37,0.0
+Workflow centrality voice,Team size,Workflow centrality voice,Team size,-0.44,-0.44,0.0
+Workflow centrality voice,Team performance,Workflow centrality voice,Team performance,0.01,0.01,0.0
+Workflow centrality voice,Team creativity,Workflow centrality voice,Team creativity,-0.14,-0.14,0.0
+Workflow centrality voice,Monitoring/backup process,Workflow centrality voice,Monitoring/backup process,0.05,0.05,0.0
+Workflow centrality voice,Helping team partial mean,Workflow centrality voice,Helping team partial mean,0.42,0.42,0.0
+Workflow centrality voice,Helping dispersion,Workflow centrality voice,Helping dispersion,-0.24,-0.24,0.0
+Workflow centrality voice,Helping (Max.),Workflow centrality voice,Helping (Max.),0.36,0.36,0.0

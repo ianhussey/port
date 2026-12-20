@@ -1,0 +1,211 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Size,State-owned enterprises,Size,State-owned enterprises,0.05,0.05,0.0
+Regulative institutions distance,State-owned enterprises,Regulative institutions distance,State-owned enterprises,0.02,0.02,0.0
+Regulative institutions distance,Size,Regulative institutions distance,Size,0.26,0.26,0.0
+R&D,State-owned enterprises,R&D,State-owned enterprises,-0.03,-0.03,0.0
+R&D,Size,R&D,Size,-0.09,-0.09,0.0
+R&D,Regulative institutions distance,R&D,Regulative institutions distance,0.02,0.02,0.0
+Private firms,State-owned enterprises,Private firms,State-owned enterprises,-0.13,-0.13,0.0
+Private firms,Size,Private firms,Size,-0.3,-0.3,0.0
+Private firms,Regulative institutions distance,Private firms,Regulative institutions distance,-0.06,-0.06,0.0
+Private firms,R&D,Private firms,R&D,0.17,0.17,0.0
+Nonnative institutions distance,State-owned enterprises,Nonnative institutions distance,State-owned enterprises,-0.1,-0.1,0.0
+Nonnative institutions distance,Size,Nonnative institutions distance,Size,-0.15,-0.15,0.0
+Nonnative institutions distance,Regulative institutions distance,Nonnative institutions distance,Regulative institutions distance,0.73,0.73,0.0
+Nonnative institutions distance,R&D,Nonnative institutions distance,R&D,-0.08,-0.08,0.0
+Nonnative institutions distance,Private firms,Nonnative institutions distance,Private firms,0.11,0.11,0.0
+Market orientation,State-owned enterprises,Market orientation,State-owned enterprises,-0.08,-0.08,0.0
+Market orientation,Size,Market orientation,Size,0.13,0.13,0.0
+Market orientation,Regulative institutions distance,Market orientation,Regulative institutions distance,0.05,0.05,0.0
+Market orientation,R&D,Market orientation,R&D,-0.13,-0.13,0.0
+Market orientation,Private firms,Market orientation,Private firms,-0.03,-0.03,0.0
+Market orientation,Nonnative institutions distance,Market orientation,Nonnative institutions distance,-0.0,0.0,0.0
+International experience,State-owned enterprises,International experience,State-owned enterprises,0.05,0.05,0.0
+International experience,Size,International experience,Size,0.42,0.42,0.0
+International experience,Regulative institutions distance,International experience,Regulative institutions distance,0.13,0.13,0.0
+International experience,R&D,International experience,R&D,-0.07,-0.07,0.0
+International experience,Private firms,International experience,Private firms,-0.05,-0.05,0.0
+International experience,Nonnative institutions distance,International experience,Nonnative institutions distance,-0.09,-0.09,0.0
+International experience,Market orientation,International experience,Market orientation,0.16,0.16,0.0
+Internal uncertainty,State-owned enterprises,Internal uncertainty,State-owned enterprises,-0.06,-0.06,0.0
+Internal uncertainty,Size,Internal uncertainty,Size,-0.17,-0.17,0.0
+Internal uncertainty,Regulative institutions distance,Internal uncertainty,Regulative institutions distance,0.01,0.01,0.0
+Internal uncertainty,R&D,Internal uncertainty,R&D,-0.01,-0.01,0.0
+Internal uncertainty,Private firms,Internal uncertainty,Private firms,-0.05,-0.05,0.0
+Internal uncertainty,Nonnative institutions distance,Internal uncertainty,Nonnative institutions distance,0.03,0.03,0.0
+Internal uncertainty,Market orientation,Internal uncertainty,Market orientation,-0.1,-0.1,0.0
+Internal uncertainty,International experience,Internal uncertainty,International experience,-0.03,-0.03,0.0
+Frequency,State-owned enterprises,Frequency,State-owned enterprises,-0.03,-0.03,0.0
+Frequency,Size,Frequency,Size,-0.13,-0.13,0.0
+Frequency,Regulative institutions distance,Frequency,Regulative institutions distance,0.04,0.04,0.0
+Frequency,R&D,Frequency,R&D,0.0,0.0,0.0
+Frequency,Private firms,Frequency,Private firms,-0.21,-0.21,0.0
+Frequency,Nonnative institutions distance,Frequency,Nonnative institutions distance,0.02,0.02,0.0
+Frequency,Market orientation,Frequency,Market orientation,-0.03,-0.03,0.0
+Frequency,International experience,Frequency,International experience,-0.21,-0.21,0.0
+Frequency,Internal uncertainty,Frequency,Internal uncertainty,-0.02,-0.02,0.0
+Foreign firms,State-owned enterprises,Foreign firms,State-owned enterprises,-0.13,-0.13,0.0
+Foreign firms,Size,Foreign firms,Size,0.18,0.18,0.0
+Foreign firms,Regulative institutions distance,Foreign firms,Regulative institutions distance,0.06,0.06,0.0
+Foreign firms,R&D,Foreign firms,R&D,-0.13,-0.13,0.0
+Foreign firms,Private firms,Foreign firms,Private firms,-0.78,-0.78,0.0
+Foreign firms,Nonnative institutions distance,Foreign firms,Nonnative institutions distance,-0.01,-0.01,0.0
+Foreign firms,Market orientation,Foreign firms,Market orientation,0.11,0.11,0.0
+Foreign firms,International experience,Foreign firms,International experience,-0.05,-0.05,0.0
+Foreign firms,Internal uncertainty,Foreign firms,Internal uncertainty,0.01,0.01,0.0
+Foreign firms,Frequency,Foreign firms,Frequency,0.27,0.27,0.0
+Food industry,State-owned enterprises,Food industry,State-owned enterprises,-0.09,-0.09,0.0
+Food industry,Size,Food industry,Size,-0.23,-0.23,0.0
+Food industry,Regulative institutions distance,Food industry,Regulative institutions distance,-0.3,-0.3,0.0
+Food industry,R&D,Food industry,R&D,-0.05,-0.05,0.0
+Food industry,Private firms,Food industry,Private firms,0.22,0.22,0.0
+Food industry,Nonnative institutions distance,Food industry,Nonnative institutions distance,0.26,0.26,0.0
+Food industry,Market orientation,Food industry,Market orientation,-0.17,-0.17,0.0
+Food industry,International experience,Food industry,International experience,-0.2,-0.2,0.0
+Food industry,Internal uncertainty,Food industry,Internal uncertainty,0.02,0.02,0.0
+Food industry,Frequency,Food industry,Frequency,0.07,0.07,0.0
+Food industry,Foreign firms,Food industry,Foreign firms,-0.19,-0.19,0.0
+External uncertainty,State-owned enterprises,External uncertainty,State-owned enterprises,-0.14,-0.14,0.0
+External uncertainty,Size,External uncertainty,Size,-0.07,-0.07,0.0
+External uncertainty,Regulative institutions distance,External uncertainty,Regulative institutions distance,-0.01,-0.01,0.0
+External uncertainty,R&D,External uncertainty,R&D,-0.0,0.0,0.0
+External uncertainty,Private firms,External uncertainty,Private firms,0.1,0.1,0.0
+External uncertainty,Nonnative institutions distance,External uncertainty,Nonnative institutions distance,0.05,0.05,0.0
+External uncertainty,Market orientation,External uncertainty,Market orientation,-0.2,-0.2,0.0
+External uncertainty,International experience,External uncertainty,International experience,-0.07,-0.07,0.0
+External uncertainty,Internal uncertainty,External uncertainty,Internal uncertainty,0.08,0.08,0.0
+External uncertainty,Frequency,External uncertainty,Frequency,0.21,0.21,0.0
+External uncertainty,Foreign firms,External uncertainty,Foreign firms,-0.01,-0.01,0.0
+External uncertainty,Food industry,External uncertainty,Food industry,0.07,0.07,0.0
+Export channel dummy,State-owned enterprises,Export channel dummy,State-owned enterprises,-0.03,-0.03,0.0
+Export channel dummy,Size,Export channel dummy,Size,0.14,0.14,0.0
+Export channel dummy,Regulative institutions distance,Export channel dummy,Regulative institutions distance,0.05,0.05,0.0
+Export channel dummy,R&D,Export channel dummy,R&D,-0.12,-0.12,0.0
+Export channel dummy,Private firms,Export channel dummy,Private firms,-0.16,-0.16,0.0
+Export channel dummy,Nonnative institutions distance,Export channel dummy,Nonnative institutions distance,0.14,0.14,0.0
+Export channel dummy,Market orientation,Export channel dummy,Market orientation,0.33,0.33,0.0
+Export channel dummy,International experience,Export channel dummy,International experience,0.14,0.14,0.0
+Export channel dummy,Internal uncertainty,Export channel dummy,Internal uncertainty,0.1,0.1,0.0
+Export channel dummy,Frequency,Export channel dummy,Frequency,0.13,0.13,0.0
+Export channel dummy,Foreign firms,Export channel dummy,Foreign firms,0.23,0.23,0.0
+Export channel dummy,Food industry,Export channel dummy,Food industry,-0.19,-0.19,0.0
+Export channel dummy,External uncertainty,Export channel dummy,External uncertainty,0.08,0.08,0.0
+Experience,State-owned enterprises,Experience,State-owned enterprises,0.16,0.16,0.0
+Experience,Size,Experience,Size,0.37,0.37,0.0
+Experience,Regulative institutions distance,Experience,Regulative institutions distance,0.04,0.04,0.0
+Experience,R&D,Experience,R&D,-0.1,-0.1,0.0
+Experience,Private firms,Experience,Private firms,-0.3,-0.3,0.0
+Experience,Nonnative institutions distance,Experience,Nonnative institutions distance,0.04,0.04,0.0
+Experience,Market orientation,Experience,Market orientation,0.1,0.1,0.0
+Experience,International experience,Experience,International experience,0.35,0.35,0.0
+Experience,Internal uncertainty,Experience,Internal uncertainty,0.03,0.03,0.0
+Experience,Frequency,Experience,Frequency,0.19,0.19,0.0
+Experience,Foreign firms,Experience,Foreign firms,0.24,0.24,0.0
+Experience,Food industry,Experience,Food industry,-0.21,-0.21,0.0
+Experience,External uncertainty,Experience,External uncertainty,0.03,0.03,0.0
+Experience,Export channel dummy,Experience,Export channel dummy,0.28,0.28,0.0
+Electrical & electronic industry,State-owned enterprises,Electrical & electronic industry,State-owned enterprises,0.08,0.08,0.0
+Electrical & electronic industry,Size,Electrical & electronic industry,Size,0.33,0.33,0.0
+Electrical & electronic industry,Regulative institutions distance,Electrical & electronic industry,Regulative institutions distance,0.24,0.24,0.0
+Electrical & electronic industry,R&D,Electrical & electronic industry,R&D,0.03,0.03,0.0
+Electrical & electronic industry,Private firms,Electrical & electronic industry,Private firms,-0.15,-0.15,0.0
+Electrical & electronic industry,Nonnative institutions distance,Electrical & electronic industry,Nonnative institutions distance,-0.15,-0.15,0.0
+Electrical & electronic industry,Market orientation,Electrical & electronic industry,Market orientation,-0.02,-0.02,0.0
+Electrical & electronic industry,International experience,Electrical & electronic industry,International experience,0.21,0.21,0.0
+Electrical & electronic industry,Internal uncertainty,Electrical & electronic industry,Internal uncertainty,-0.05,-0.05,0.0
+Electrical & electronic industry,Frequency,Electrical & electronic industry,Frequency,0.05,0.05,0.0
+Electrical & electronic industry,Foreign firms,Electrical & electronic industry,Foreign firms,0.16,0.16,0.0
+Electrical & electronic industry,Food industry,Electrical & electronic industry,Food industry,-0.19,-0.19,0.0
+Electrical & electronic industry,External uncertainty,Electrical & electronic industry,External uncertainty,0.02,0.02,0.0
+Electrical & electronic industry,Export channel dummy,Electrical & electronic industry,Export channel dummy,0.16,0.16,0.0
+Electrical & electronic industry,Experience,Electrical & electronic industry,Experience,0.1,0.1,0.0
+Domestic article industry,State-owned enterprises,Domestic article industry,State-owned enterprises,0.07,0.07,0.0
+Domestic article industry,Size,Domestic article industry,Size,-0.12,-0.12,0.0
+Domestic article industry,Regulative institutions distance,Domestic article industry,Regulative institutions distance,0.15,0.15,0.0
+Domestic article industry,R&D,Domestic article industry,R&D,-0.02,-0.02,0.0
+Domestic article industry,Private firms,Domestic article industry,Private firms,-0.02,-0.02,0.0
+Domestic article industry,Nonnative institutions distance,Domestic article industry,Nonnative institutions distance,-0.17,-0.17,0.0
+Domestic article industry,Market orientation,Domestic article industry,Market orientation,0.12,0.12,0.0
+Domestic article industry,International experience,Domestic article industry,International experience,-0.02,-0.02,0.0
+Domestic article industry,Internal uncertainty,Domestic article industry,Internal uncertainty,0.03,0.03,0.0
+Domestic article industry,Frequency,Domestic article industry,Frequency,0.12,0.12,0.0
+Domestic article industry,Foreign firms,Domestic article industry,Foreign firms,0.04,0.04,0.0
+Domestic article industry,Food industry,Domestic article industry,Food industry,-0.37,-0.37,0.0
+Domestic article industry,External uncertainty,Domestic article industry,External uncertainty,0.05,0.05,0.0
+Domestic article industry,Export channel dummy,Domestic article industry,Export channel dummy,0.05,0.05,0.0
+Domestic article industry,Experience,Domestic article industry,Experience,0.04,0.04,0.0
+Domestic article industry,Electrical & electronic industry,Domestic article industry,Electrical & electronic industry,-0.2,-0.2,0.0
+Cultural distance,State-owned enterprises,Cultural distance,State-owned enterprises,0.05,0.05,0.0
+Cultural distance,Size,Cultural distance,Size,-0.19,-0.19,0.0
+Cultural distance,Regulative institutions distance,Cultural distance,Regulative institutions distance,0.67,0.67,0.0
+Cultural distance,R&D,Cultural distance,R&D,0.08,0.08,0.0
+Cultural distance,Private firms,Cultural distance,Private firms,-0.03,-0.03,0.0
+Cultural distance,Nonnative institutions distance,Cultural distance,Nonnative institutions distance,0.28,0.28,0.0
+Cultural distance,Market orientation,Cultural distance,Market orientation,-0.01,-0.01,0.0
+Cultural distance,International experience,Cultural distance,International experience,-0.04,-0.04,0.0
+Cultural distance,Internal uncertainty,Cultural distance,Internal uncertainty,-0.03,-0.03,0.0
+Cultural distance,Frequency,Cultural distance,Frequency,0.26,0.26,0.0
+Cultural distance,Foreign firms,Cultural distance,Foreign firms,-0.02,-0.02,0.0
+Cultural distance,Food industry,Cultural distance,Food industry,0.13,0.13,0.0
+Cultural distance,External uncertainty,Cultural distance,External uncertainty,0.03,0.03,0.0
+Cultural distance,Export channel dummy,Cultural distance,Export channel dummy,-0.01,-0.01,0.0
+Cultural distance,Experience,Cultural distance,Experience,-0.09,-0.09,0.0
+Cultural distance,Electrical & electronic industry,Cultural distance,Electrical & electronic industry,-0.19,-0.19,0.0
+Cultural distance,Domestic article industry,Cultural distance,Domestic article industry,-0.05,-0.05,0.0
+Clothing industry,State-owned enterprises,Clothing industry,State-owned enterprises,-0.08,-0.08,0.0
+Clothing industry,Size,Clothing industry,Size,-0.05,-0.05,0.0
+Clothing industry,Regulative institutions distance,Clothing industry,Regulative institutions distance,-0.03,-0.03,0.0
+Clothing industry,R&D,Clothing industry,R&D,0.11,0.11,0.0
+Clothing industry,Private firms,Clothing industry,Private firms,0.02,0.02,0.0
+Clothing industry,Nonnative institutions distance,Clothing industry,Nonnative institutions distance,0.04,0.04,0.0
+Clothing industry,Market orientation,Clothing industry,Market orientation,-0.03,-0.03,0.0
+Clothing industry,International experience,Clothing industry,International experience,0.02,0.02,0.0
+Clothing industry,Internal uncertainty,Clothing industry,Internal uncertainty,0.05,0.05,0.0
+Clothing industry,Frequency,Clothing industry,Frequency,-0.08,-0.08,0.0
+Clothing industry,Foreign firms,Clothing industry,Foreign firms,0.01,0.01,0.0
+Clothing industry,Food industry,Clothing industry,Food industry,-0.34,-0.34,0.0
+Clothing industry,External uncertainty,Clothing industry,External uncertainty,-0.09,-0.09,0.0
+Clothing industry,Export channel dummy,Clothing industry,Export channel dummy,-0.08,-0.08,0.0
+Clothing industry,Experience,Clothing industry,Experience,0.01,0.01,0.0
+Clothing industry,Electrical & electronic industry,Clothing industry,Electrical & electronic industry,-0.19,-0.19,0.0
+Clothing industry,Domestic article industry,Clothing industry,Domestic article industry,-0.36,-0.36,0.0
+Clothing industry,Cultural distance,Clothing industry,Cultural distance,0.01,0.01,0.0
+Asset specificity,State-owned enterprises,Asset specificity,State-owned enterprises,0.06,0.06,0.0
+Asset specificity,Size,Asset specificity,Size,0.05,0.05,0.0
+Asset specificity,Regulative institutions distance,Asset specificity,Regulative institutions distance,0.06,0.06,0.0
+Asset specificity,R&D,Asset specificity,R&D,0.07,0.07,0.0
+Asset specificity,Private firms,Asset specificity,Private firms,0.04,0.04,0.0
+Asset specificity,Nonnative institutions distance,Asset specificity,Nonnative institutions distance,0.0,0.0,0.0
+Asset specificity,Market orientation,Asset specificity,Market orientation,0.2,0.2,0.0
+Asset specificity,International experience,Asset specificity,International experience,0.13,0.13,0.0
+Asset specificity,Internal uncertainty,Asset specificity,Internal uncertainty,0.17,0.17,0.0
+Asset specificity,Frequency,Asset specificity,Frequency,0.03,0.03,0.0
+Asset specificity,Foreign firms,Asset specificity,Foreign firms,-0.02,-0.02,0.0
+Asset specificity,Food industry,Asset specificity,Food industry,-0.17,-0.17,0.0
+Asset specificity,External uncertainty,Asset specificity,External uncertainty,0.11,0.11,0.0
+Asset specificity,Export channel dummy,Asset specificity,Export channel dummy,0.28,0.28,0.0
+Asset specificity,Experience,Asset specificity,Experience,0.25,0.25,0.0
+Asset specificity,Electrical & electronic industry,Asset specificity,Electrical & electronic industry,-0.01,-0.01,0.0
+Asset specificity,Domestic article industry,Asset specificity,Domestic article industry,0.1,0.1,0.0
+Asset specificity,Cultural distance,Asset specificity,Cultural distance,-0.09,-0.09,0.0
+Asset specificity,Clothing industry,Asset specificity,Clothing industry,0.06,0.06,0.0
+Export performance,State-owned enterprises,Export performance,State-owned enterprises,-0.04,-0.04,0.0
+Export performance,Size,Export performance,Size,0.1,0.1,0.0
+Export performance,Regulative institutions distance,Export performance,Regulative institutions distance,-0.39,-0.39,0.0
+Export performance,R&D,Export performance,R&D,0.1,0.1,0.0
+Export performance,Private firms,Export performance,Private firms,0.08,0.08,0.0
+Export performance,Nonnative institutions distance,Export performance,Nonnative institutions distance,-0.28,-0.28,0.0
+Export performance,Market orientation,Export performance,Market orientation,0.23,0.23,0.0
+Export performance,International experience,Export performance,International experience,0.03,0.03,0.0
+Export performance,Internal uncertainty,Export performance,Internal uncertainty,-0.06,-0.06,0.0
+Export performance,Frequency,Export performance,Frequency,-0.0,0.0,0.0
+Export performance,Foreign firms,Export performance,Foreign firms,-0.02,-0.02,0.0
+Export performance,Food industry,Export performance,Food industry,0.07,0.07,0.0
+Export performance,External uncertainty,Export performance,External uncertainty,-0.14,-0.14,0.0
+Export performance,Export channel dummy,Export performance,Export channel dummy,0.2,0.2,0.0
+Export performance,Experience,Export performance,Experience,-0.04,-0.04,0.0
+Export performance,Electrical & electronic industry,Export performance,Electrical & electronic industry,-0.07,-0.07,0.0
+Export performance,Domestic article industry,Export performance,Domestic article industry,-0.08,-0.08,0.0
+Export performance,Cultural distance,Export performance,Cultural distance,-0.0,0.0,0.0
+Export performance,Clothing industry,Export performance,Clothing industry,-0.13,-0.13,0.0
+Export performance,Asset specificity,Export performance,Asset specificity,0.09,0.09,0.0

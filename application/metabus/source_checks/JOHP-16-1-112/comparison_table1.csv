@@ -1,0 +1,46 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Work engagement (Men),Work engagement (Women),Work engagement (Men),Work engagement (Women),0.21,0.21,0.0
+Vigor (Women),Work engagement (Women),Vigor (Women),Work engagement (Women),0.92,0.92,0.0
+Vigor (Women),Work engagement (Men),Vigor (Women),Work engagement (Men),0.2,0.2,0.0
+Vigor (Men),Work engagement (Women),Vigor (Men),Work engagement (Women),0.21,0.21,0.0
+Vigor (Men),Work engagement (Men),Vigor (Men),Work engagement (Men),0.9,0.9,0.0
+Vigor (Men),Vigor (Women),Vigor (Men),Vigor (Women),0.2,0.2,0.0
+Perspective taking (Men),Work engagement (Women),Perspective taking (Men),Work engagement (Women),0.06,0.06,0.0
+Perspective taking (Men),Work engagement (Men),Perspective taking (Men),Work engagement (Men),0.19,0.19,0.0
+Perspective taking (Men),Vigor (Women),Perspective taking (Men),Vigor (Women),0.07,0.07,0.0
+Perspective taking (Men),Vigor (Men),Perspective taking (Men),Vigor (Men),0.16,0.16,0.0
+Dedication (Women),Work engagement (Women),Dedication (Women),Work engagement (Women),0.93,0.93,0.0
+Dedication (Women),Work engagement (Men),Dedication (Women),Work engagement (Men),0.21,0.21,0.0
+Dedication (Women),Vigor (Women),Dedication (Women),Vigor (Women),0.82,0.82,0.0
+Dedication (Women),Vigor (Men),Dedication (Women),Vigor (Men),0.21,0.21,0.0
+Dedication (Women),Perspective taking (Men),Dedication (Women),Perspective taking (Men),0.06,0.06,0.0
+Dedication (Men),Work engagement (Women),Dedication (Men),Work engagement (Women),0.16,0.16,0.0
+Dedication (Men),Work engagement (Men),Dedication (Men),Work engagement (Men),0.93,0.93,0.0
+Dedication (Men),Vigor (Women),Dedication (Men),Vigor (Women),0.17,0.17,0.0
+Dedication (Men),Vigor (Men),Dedication (Men),Vigor (Men),0.79,0.39,-0.4
+Dedication (Men),Perspective taking (Men),Dedication (Men),Perspective taking (Men),0.2,0.2,0.0
+Dedication (Men),Dedication (Women),Dedication (Men),Dedication (Women),0.16,0.16,0.0
+Absorption (Women),Work engagement (Women),Absorption (Women),Work engagement (Women),0.9,0.9,0.0
+Absorption (Women),Work engagement (Men),Absorption (Women),Work engagement (Men),0.16,0.16,0.0
+Absorption (Women),Vigor (Women),Absorption (Women),Vigor (Women),0.71,0.71,0.0
+Absorption (Women),Vigor (Men),Absorption (Women),Vigor (Men),0.16,0.16,0.0
+Absorption (Women),Perspective taking (Men),Absorption (Women),Perspective taking (Men),0.04,0.04,0.0
+Absorption (Women),Dedication (Women),Absorption (Women),Dedication (Women),0.75,0.75,0.0
+Absorption (Women),Dedication (Men),Absorption (Women),Dedication (Men),0.12,0.12,0.0
+Absorption (Men),Work engagement (Women),Absorption (Men),Work engagement (Women),0.18,0.18,0.0
+Absorption (Men),Work engagement (Men),Absorption (Men),Work engagement (Men),0.89,0.89,0.0
+Absorption (Men),Vigor (Women),Absorption (Men),Vigor (Women),0.16,0.16,0.0
+Absorption (Men),Vigor (Men),Absorption (Men),Vigor (Men),0.66,0.66,0.0
+Absorption (Men),Perspective taking (Men),Absorption (Men),Perspective taking (Men),0.14,0.14,0.0
+Absorption (Men),Dedication (Women),Absorption (Men),Dedication (Women),0.2,0.2,0.0
+Absorption (Men),Dedication (Men),Absorption (Men),Dedication (Men),0.74,0.34,-0.39999999999999997
+Absorption (Men),Absorption (Women),Absorption (Men),Absorption (Women),0.15,0.15,0.0
+Perspective taking (Women),Work engagement (Women),Perspective taking (Women),Work engagement (Women),0.23,0.23,0.0
+Perspective taking (Women),Work engagement (Men),Perspective taking (Women),Work engagement (Men),0.05,0.05,0.0
+Perspective taking (Women),Vigor (Women),Perspective taking (Women),Vigor (Women),0.19,0.19,0.0
+Perspective taking (Women),Vigor (Men),Perspective taking (Women),Vigor (Men),0.07,0.07,0.0
+Perspective taking (Women),Perspective taking (Men),Perspective taking (Women),Perspective taking (Men),0.0,0.0,0.0
+Perspective taking (Women),Dedication (Women),Perspective taking (Women),Dedication (Women),0.24,0.24,0.0
+Perspective taking (Women),Dedication (Men),Perspective taking (Women),Dedication (Men),0.02,0.02,0.0
+Perspective taking (Women),Absorption (Women),Perspective taking (Women),Absorption (Women),0.21,0.21,0.0
+Perspective taking (Women),Absorption (Men),Perspective taking (Women),Absorption (Men),0.04,0.04,0.0

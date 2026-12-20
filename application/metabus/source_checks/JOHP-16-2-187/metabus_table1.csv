@@ -1,0 +1,10 @@
+,Uncertainly,Time pressure,Supervisor support,Social stressors,Job distress,Job control,Customer stressors,Coworker support,Psychosomatic complaints
+Uncertainly,1.0,0.12,-0.12,-0.3,-0.34,-0.13,0.06,0.08,0.29
+Time pressure,0.12,1.0,-0.18,-0.3,0.25,-0.13,0.04,-0.15,-0.33
+Supervisor support,-0.12,-0.18,1.0,-0.33,-0.15,0.28,-0.22,-0.62,0.09
+Social stressors,-0.3,-0.3,-0.33,1.0,-0.25,-0.19,0.16,-0.18,0.11
+Job distress,-0.34,0.25,-0.15,-0.25,1.0,0.02,0.3,0.04,0.44
+Job control,-0.13,-0.13,0.28,-0.19,0.02,1.0,-0.02,0.12,-0.11
+Customer stressors,0.06,0.04,-0.22,0.16,0.3,-0.02,1.0,-0.08,0.02
+Coworker support,0.08,-0.15,-0.62,-0.18,0.04,0.12,-0.08,1.0,0.04
+Psychosomatic complaints,0.29,-0.33,0.09,0.11,0.44,-0.11,0.02,0.04,1.0

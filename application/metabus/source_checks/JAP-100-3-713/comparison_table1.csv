@@ -1,0 +1,46 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Team Cohesion 6-7,Team Cohesion 9-10,Cohesion 6-7,Cohesion 9-10,0.68,0.68,0.0
+Team Cohesion 3-4,Team Cohesion 9-10,Cohesion 3-4,Cohesion 9-10,0.67,0.67,0.0
+Team Cohesion 3-4,Team Cohesion 6-7,Cohesion 3-4,Cohesion 6-7,0.66,0.66,0.0
+Stock6,Team Cohesion 9-10,Stock6,Cohesion 9-10,0.32,0.32,0.0
+Stock6,Team Cohesion 6-7,Stock6,Cohesion 6-7,0.23,0.23,0.0
+Stock6,Team Cohesion 3-4,Stock6,Cohesion 3-4,0.26,0.26,0.0
+Stock4,Team Cohesion 9-10,Stock4,Cohesion 9-10,0.15,0.15,0.0
+Stock4,Team Cohesion 6-7,Stock4,Cohesion 6-7,0.18,0.18,0.0
+Stock4,Team Cohesion 3-4,Stock4,Cohesion 3-4,0.21,0.21,0.0
+Stock4,Stock6,Stock4,Stock6,0.78,0.78,0.0
+Stock 9,Team Cohesion 9-10,Stock9,Cohesion 9-10,0.35,0.35,0.0
+Stock 9,Team Cohesion 6-7,Stock9,Cohesion 6-7,0.22,0.22,0.0
+Stock 9,Team Cohesion 3-4,Stock9,Cohesion 3-4,0.23,0.23,0.0
+Stock 9,Stock6,Stock9,Stock6,0.85,0.85,0.0
+Stock 9,Stock4,Stock9,Stock4,0.54,0.54,0.0
+Stock 7,Team Cohesion 9-10,Stock7,Cohesion 9-10,0.35,0.35,0.0
+Stock 7,Team Cohesion 6-7,Stock7,Cohesion 6-7,0.27,0.27,0.0
+Stock 7,Team Cohesion 3-4,Stock7,Cohesion 3-4,0.26,0.26,0.0
+Stock 7,Stock6,Stock7,Stock6,0.94,0.94,0.0
+Stock 7,Stock4,Stock7,Stock4,0.64,0.64,0.0
+Stock 7,Stock 9,Stock7,Stock9,0.92,0.92,0.0
+Stock 3,Team Cohesion 9-10,Stock3,Cohesion 9-10,0.11,0.11,0.0
+Stock 3,Team Cohesion 6-7,Stock3,Cohesion 6-7,0.11,0.11,0.0
+Stock 3,Team Cohesion 3-4,Stock3,Cohesion 3-4,0.2,0.2,0.0
+Stock 3,Stock6,Stock3,Stock6,0.62,0.62,0.0
+Stock 3,Stock4,Stock3,Stock4,0.84,0.84,0.0
+Stock 3,Stock 9,Stock3,Stock9,0.45,0.45,0.0
+Stock 3,Stock 7,Stock3,Stock7,0.54,0.54,0.0
+Stock 10,Team Cohesion 9-10,Stock10,Cohesion 9-10,0.36,0.36,0.0
+Stock 10,Team Cohesion 6-7,Stock10,Cohesion 6-7,0.21,0.21,0.0
+Stock 10,Team Cohesion 3-4,Stock10,Cohesion 3-4,0.2,0.2,0.0
+Stock 10,Stock6,Stock10,Stock6,0.8,0.8,0.0
+Stock 10,Stock4,Stock10,Stock4,0.5,0.5,0.0
+Stock 10,Stock 9,Stock10,Stock9,0.98,0.98,0.0
+Stock 10,Stock 7,Stock10,Stock7,0.87,0.87,0.0
+Stock 10,Stock 3,Stock10,Stock3,0.42,0.42,0.0
+Mean GPA,Team Cohesion 9-10,Mean GPA,Cohesion 9-10,0.05,0.05,0.0
+Mean GPA,Team Cohesion 6-7,Mean GPA,Cohesion 6-7,0.25,0.25,0.0
+Mean GPA,Team Cohesion 3-4,Mean GPA,Cohesion 3-4,0.04,0.04,0.0
+Mean GPA,Stock6,Mean GPA,Stock6,0.17,0.17,0.0
+Mean GPA,Stock4,Mean GPA,Stock4,0.24,0.24,0.0
+Mean GPA,Stock 9,Mean GPA,Stock9,0.19,0.19,0.0
+Mean GPA,Stock 7,Mean GPA,Stock7,0.27,0.27,0.0
+Mean GPA,Stock 3,Mean GPA,Stock3,0.24,0.24,0.0
+Mean GPA,Stock 10,Mean GPA,Stock10,0.15,0.15,0.0

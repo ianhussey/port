@@ -1,0 +1,46 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Trust in the organization,Trustworthy intent,Trust in the organization,Trustworthy intent,0.72,0.72,0.0
+Propensity to trust,Trustworthy intent,Propensity to trust,Trustworthy intent,0.26,0.26,0.0
+Propensity to trust,Trust in the organization,Propensity to trust,Trust in the organization,0.34,0.34,0.0
+Procedural justice,Trustworthy intent,Procedural justice,Trustworthy intent,0.69,0.69,0.0
+Procedural justice,Trust in the organization,Procedural justice,Trust in the organization,0.62,0.62,0.0
+Procedural justice,Propensity to trust,Procedural justice,Propensity to trust,0.28,0.28,0.0
+Organization sector,Trustworthy intent,Organization sector,Trustworthy intent,-0.05,-0.05,0.0
+Organization sector,Trust in the organization,Organization sector,Trust in the organization,-0.0,0.0,0.0
+Organization sector,Propensity to trust,Organization sector,Propensity to trust,0.14,0.14,0.0
+Organization sector,Procedural justice,Organization sector,Procedural justice,0.02,0.02,0.0
+Management level,Trustworthy intent,Management level,Trustworthy intent,0.25,0.25,0.0
+Management level,Trust in the organization,Management level,Trust in the organization,0.27,0.27,0.0
+Management level,Propensity to trust,Management level,Propensity to trust,0.08,0.08,0.0
+Management level,Procedural justice,Management level,Procedural justice,0.19,0.19,0.0
+Management level,Organization sector,Management level,Organization sector,0.01,0.01,0.0
+H1WP,Trustworthy intent,H1WP,Trustworthy intent,0.76,0.76,0.0
+H1WP,Trust in the organization,H1WP,Trust in the organization,0.68,0.68,0.0
+H1WP,Propensity to trust,H1WP,Propensity to trust,0.29,0.29,0.0
+H1WP,Procedural justice,H1WP,Procedural justice,0.72,0.72,0.0
+H1WP,Organization sector,H1WP,Organization sector,-0.0,0.0,0.0
+H1WP,Management level,H1WP,Management level,0.26,0.26,0.0
+Gender,Trustworthy intent,Gender,Trustworthy intent,-0.08,-0.08,0.0
+Gender,Trust in the organization,Gender,Trust in the organization,-0.08,-0.08,0.0
+Gender,Propensity to trust,Gender,Propensity to trust,0.05,0.05,0.0
+Gender,Procedural justice,Gender,Procedural justice,-0.05,-0.05,0.0
+Gender,Organization sector,Gender,Organization sector,-0.03,-0.03,0.0
+Gender,Management level,Gender,Management level,-0.17,-0.17,0.0
+Gender,H1WP,Gender,H1WP,-0.07,-0.07,0.0
+Ability,Trustworthy intent,Ability,Trustworthy intent,0.64,0.64,0.0
+Ability,Trust in the organization,Ability,Trust in the organization,0.65,0.65,0.0
+Ability,Propensity to trust,Ability,Propensity to trust,0.25,0.25,0.0
+Ability,Procedural justice,Ability,Procedural justice,0.52,0.52,0.0
+Ability,Organization sector,Ability,Organization sector,-0.09,-0.09,0.0
+Ability,Management level,Ability,Management level,0.17,0.17,0.0
+Ability,H1WP,Ability,H1WP,0.56,0.56,0.0
+Ability,Gender,Ability,Gender,-0.0,0.0,0.0
+Organization size,Trustworthy intent,Organization size,Trustworthy intent,-0.14,-0.14,0.0
+Organization size,Trust in the organization,Organization size,Trust in the organization,-0.95,-0.95,0.0
+Organization size,Propensity to trust,Organization size,Propensity to trust,0.02,0.02,0.0
+Organization size,Procedural justice,Organization size,Procedural justice,-0.12,-0.12,0.0
+Organization size,Organization sector,Organization size,Organization sector,0.12,0.12,0.0
+Organization size,Management level,Organization size,Management level,-0.05,-0.05,0.0
+Organization size,H1WP,Organization size,H1WP,-0.08,-0.08,0.0
+Organization size,Gender,Organization size,Gender,-0.06,-0.06,0.0
+Organization size,Ability,Organization size,Ability,-0.13,-0.13,0.0

@@ -1,0 +1,12 @@
+,Turnover intentions,Team-level solidarity,Team-level satisfaction,Team-level centrality,Team leader social validation,Organizational-level solidarity,Organizational-level satisfaction,Organizational-level centrality,Identity imbalance,Fairness of treatment,Team social validation
+Turnover intentions,1.0,-0.18,-0.23,-0.07,-0.28,-0.38,-0.51,-0.26,-0.25,-0.25,-0.19
+Team-level solidarity,-0.18,1.0,0.78,0.52,0.49,0.37,0.3,0.24,-0.46,0.28,0.67
+Team-level satisfaction,-0.23,0.78,1.0,0.55,0.53,0.38,0.41,0.24,-0.57,0.31,0.67
+Team-level centrality,-0.07,0.52,0.55,1.0,0.37,0.4,0.34,0.57,-0.22,0.29,0.48
+Team leader social validation,-0.28,0.49,0.53,0.37,1.0,0.51,0.51,0.34,0.06,0.48,0.74
+Organizational-level solidarity,-0.38,0.37,0.38,0.4,0.51,1.0,0.62,0.62,0.33,0.49,0.42
+Organizational-level satisfaction,-0.51,0.3,0.41,0.34,0.51,0.62,1.0,0.65,0.51,0.48,0.38
+Organizational-level centrality,-0.26,0.24,0.24,0.57,0.34,0.62,0.65,1.0,0.22,0.43,0.28
+Identity imbalance,-0.25,-0.46,-0.57,-0.22,0.06,0.33,0.51,0.22,1.0,0.14,-0.29
+Fairness of treatment,-0.25,0.28,0.31,0.29,0.48,0.49,0.48,0.43,0.14,1.0,0.37
+Team social validation,-0.19,0.67,0.67,0.48,0.74,0.42,0.38,0.28,-0.29,0.37,1.0
