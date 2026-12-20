@@ -1,15 +1,31 @@
 # Changelog
 
-## port (development version)
+## port 0.2.0
+
+This release adds an optional SDP fallback that resolves matrices the
+solver-free tiers left undecided, a `boundary` verdict for tables that
+fit only a singular matrix, support for missing cells in
+[`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md),
+generators of realistic correlation matrices, and a documentation
+website.
 
 ### Documentation website
 
-- New pkgdown site at <https://ianhussey.github.io/port/>, with articles
-  on why rounded tables need a weak-PSD test and on generating realistic
-  correlation matrices (comparing
-  [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
-  and popular generators’ defaults with the port-consistent MetaBUS
-  tables).
+- New pkgdown site at <https://ianhussey.github.io/port/>, with
+  articles:
+  - “Getting started: testing correlation matrices” (the package
+    vignette, retitled).
+  - “Why rounded tables need a weak-PSD test”: rounding moves the
+    smallest eigenvalue by about ±1δ, and a strict PSD check raises
+    false alarms on near-singular tables that port never flags.
+  - “Generating realistic correlation matrices”:
+    [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+    and the defaults of popular generators (onion/LKJ,
+    clusterGeneration, fungible’s `simFA()` and `Ravgr()`) compared with
+    the port-consistent MetaBUS tables.
+  - “Diagnosing an inconsistent table”:
+    [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+    and its helpers on four real published tables.
 
 ### Generators for realistic correlation matrices
 

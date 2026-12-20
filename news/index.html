@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,20 +43,26 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="port-development-version">port (development version)<a class="anchor" aria-label="anchor" href="#port-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="port-020">port 0.2.0<a class="anchor" aria-label="anchor" href="#port-020"></a></h2>
+<p>This release adds an optional SDP fallback that resolves matrices the solver-free tiers left undecided, a <code>boundary</code> verdict for tables that fit only a singular matrix, support for missing cells in <code><a href="../reference/excusable_delta.html">excusable_delta()</a></code>, generators of realistic correlation matrices, and a documentation website.</p>
 <div class="section level3">
-<h3 id="documentation-website-development-version">Documentation website<a class="anchor" aria-label="anchor" href="#documentation-website-development-version"></a></h3>
-<ul><li>New pkgdown site at <a href="https://ianhussey.github.io/port/" class="uri">https://ianhussey.github.io/port/</a>, with articles on why rounded tables need a weak-PSD test and on generating realistic correlation matrices (comparing <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> and popular generators’ defaults with the port-consistent MetaBUS tables).</li>
+<h3 id="documentation-website-0-2-0">Documentation website<a class="anchor" aria-label="anchor" href="#documentation-website-0-2-0"></a></h3>
+<ul><li>New pkgdown site at <a href="https://ianhussey.github.io/port/" class="uri">https://ianhussey.github.io/port/</a>, with articles:
+<ul><li>“Getting started: testing correlation matrices” (the package vignette, retitled).</li>
+<li>“Why rounded tables need a weak-PSD test”: rounding moves the smallest eigenvalue by about ±1δ, and a strict PSD check raises false alarms on near-singular tables that port never flags.</li>
+<li>“Generating realistic correlation matrices”: <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> and the defaults of popular generators (onion/LKJ, clusterGeneration, fungible’s <code>simFA()</code> and <code>Ravgr()</code>) compared with the port-consistent MetaBUS tables.</li>
+<li>“Diagnosing an inconsistent table”: <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> and its helpers on four real published tables.</li>
+</ul></li>
 </ul></div>
 <div class="section level3">
-<h3 id="generators-for-realistic-correlation-matrices-development-version">Generators for realistic correlation matrices<a class="anchor" aria-label="anchor" href="#generators-for-realistic-correlation-matrices-development-version"></a></h3>
+<h3 id="generators-for-realistic-correlation-matrices-0-2-0">Generators for realistic correlation matrices<a class="anchor" aria-label="anchor" href="#generators-for-realistic-correlation-matrices-0-2-0"></a></h3>
 <ul><li>New <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code>: simulates published-style correlation matrices from a hierarchical clustered-constructs model (correlated constructs, Beta loadings, reverse-keyed variables, table-level construct-correlation and loading levels, optional Wishart sampling error), with defaults calibrated on the port-consistent MetaBUS tables. Previously in the simulation scripts.</li>
 <li>New stress-test variants <code><a href="../reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and <code><a href="../reference/gen_clustered.html">gen_clustered_composite()</a></code> (a total score next to its subscales, so the matrix is singular).</li>
 <li>New <code><a href="../reference/gen_onion.html">gen_onion()</a></code>: LKJ correlation matrices by the onion method, with draws identical to <code>clusterGeneration::genPositiveDefMat(covMethod = "onion")</code> without depending on that package.</li>
 <li>The generators take <code>seed</code> and <code>details</code>. <code>details = TRUE</code> returns, along with the matrix, the population matrix, n, the seed and random number state, K, construct membership, loadings, Φ and the table-level ρⱼ and μⱼ, as Waller’s generators in fungible do. With the defaults, the draws and the random number stream are unchanged, so existing seeded simulations reproduce exactly.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="robustness-fixes-from-an-input-and-edge-case-audit-development-version">Robustness fixes from an input and edge-case audit<a class="anchor" aria-label="anchor" href="#robustness-fixes-from-an-input-and-edge-case-audit-development-version"></a></h3>
+<h3 id="robustness-fixes-from-an-input-and-edge-case-audit-0-2-0">Robustness fixes from an input and edge-case audit<a class="anchor" aria-label="anchor" href="#robustness-fixes-from-an-input-and-edge-case-audit-0-2-0"></a></h3>
 <ul><li>
 <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> no longer errors on 2 x 2 matrices (leave-one-out of a 2 x 2 left a 1 x 1 matrix).</li>
 <li>Matrices with missing cells: <code>NaN</code> and <code>Inf</code> are now rejected instead of being treated as missing, and small asymmetries are symmetrized with a warning (as for complete matrices) instead of being passed on unsymmetrized.</li>
@@ -66,7 +72,7 @@
 <li>New tests for print methods, the path without Rcsdp, and the heterogeneous precheck; line coverage is about 90%.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="fixes-for-missing-cells-and-near-boundary-severity-development-version">Fixes for missing cells and near-boundary severity<a class="anchor" aria-label="anchor" href="#fixes-for-missing-cells-and-near-boundary-severity-development-version"></a></h3>
+<h3 id="fixes-for-missing-cells-and-near-boundary-severity-0-2-0">Fixes for missing cells and near-boundary severity<a class="anchor" aria-label="anchor" href="#fixes-for-missing-cells-and-near-boundary-severity-0-2-0"></a></h3>
 <ul><li>
 <code><a href="../reference/excusable_delta.html">excusable_delta()</a></code> now accepts missing (<code>NA</code>) cells, treated as free in <code>[-1, 1]</code> as in <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code>.</li>
 <li>
@@ -80,7 +86,7 @@
 <code><a href="../reference/implied_interval.html">implied_interval()</a></code> gives a clear error for a malformed <code>cells</code> argument.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="sdp-fallback-tier-and-boundary-verdict-development-version">SDP fallback tier and boundary verdict<a class="anchor" aria-label="anchor" href="#sdp-fallback-tier-and-boundary-verdict-development-version"></a></h3>
+<h3 id="sdp-fallback-tier-and-boundary-verdict-0-2-0">SDP fallback tier and boundary verdict<a class="anchor" aria-label="anchor" href="#sdp-fallback-tier-and-boundary-verdict-0-2-0"></a></h3>
 <ul><li>
 <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> and <code><a href="../reference/check_corr_psd_batch.html">check_corr_psd_batch()</a></code> gain <code>sdp = c("fallback", "never", "always")</code>. When port’s own tiers leave a matrix <code>undecided</code> (or consistent but uncertified) and the suggested package Rcsdp is installed, a semidefinite program for the attainable minimum eigenvalue <code>t*</code> (Jaulin &amp; Henrion 2005; Hladík 2018) is solved. The solver only proposes: its dual eigenvector or matrix <code>Z = WW'</code> must pass port’s floating-point-safe witness bound to give <code>inconsistent</code>, and its primal matrix must pass box clipping and Rump verification to give <code>consistent</code>. Results keep the guarantees of 0.1.0; the new tier only makes the method more complete. On the 9 MetaBUS matrices that 0.1.0 left undecided it returns 8 certified inconsistent and 1 certified consistent.</li>
 <li>New matrix witnesses (<code>Z = WW'</code>, rank &gt; 1) with a rigorous floating-point bound, used when the solver’s dual is not rank one.</li>

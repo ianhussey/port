@@ -209,6 +209,13 @@ screen it resolves all 9 matrices that the solver-free tiers left
 undecided (8 certified inconsistent, 1 certified consistent), in about a
 second each.
 
+## Documentation
+
+The website, <https://ianhussey.github.io/port/>, has the function
+reference and articles on testing correlation matrices, on why rounded
+tables need a weak-PSD test, on diagnosing an inconsistent table, and on
+generating realistic correlation matrices.
+
 ## Installation
 
 ``` r
@@ -222,8 +229,10 @@ batch helper’s output).
 
 ## Usage
 
-See also vignette in the R package
-([`vignette("port")`](https://ianhussey.github.io/port/articles/port.md)).
+See also the vignette in the R package
+([`vignette("port")`](https://ianhussey.github.io/port/articles/port.md))
+and the [articles on the
+website](https://ianhussey.github.io/port/articles/).
 
 ``` r
 
@@ -402,6 +411,29 @@ worked examples.
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |
 | `check_disattenuated_psd(R, reliability, ..., max_plausible_r)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware; or the critical reliability when unreported |
+| `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model); `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
+| `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
+| `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |
+
+## Simulating realistic correlation matrices
+
+[`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+draws correlation matrices like the ones published in applied psychology
+and management: variables load on a few correlated constructs, with
+moderate and varying loadings and some reverse-keyed variables, and
+tables differ in how related their constructs are. The defaults were
+calibrated on the MetaBUS tables that port finds consistent.
+[`gen_clustered_high_loadings()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+and
+[`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+are near-boundary stress tests, and
+[`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
+draws LKJ (onion-method) matrices. With `details = TRUE` the generators
+also return the loadings, construct correlations, construct membership,
+table-level parameters, population matrix, n and seed. See the article
+[“Generating realistic correlation
+matrices”](https://ianhussey.github.io/port/articles/realistic-matrices.html)
+for how they compare with other generators.
 
 ## Provenance of the methods
 

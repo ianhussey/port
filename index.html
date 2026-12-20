@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -186,6 +186,11 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <p><strong>Optional SDP fallback.</strong> If the suggested package <a href="https://cran.r-project.org/package=Rcsdp" class="external-link">Rcsdp</a> is installed, a matrix still <code>undecided</code> (or consistent but uncertified) after these tiers goes to a semidefinite program for the smallest eigenvalue <code>t*</code> attainable in the box (Jaulin &amp; Henrion 2005; Hladík 2018). The solver only proposes; it never decides. Its dual eigenvector, or a matrix witness <code>Z = WWᵀ</code> when the dual has rank &gt; 1, is accepted as <code>inconsistent</code> only if port’s own floating-point-safe bound certifies it. Its primal matrix is accepted as <code>consistent</code> only after clipping to the box and Rump verification. If both sides can only be bracketed within <code>boundary_tol</code> (default <code>1e-8</code>) of zero, the verdict is <code>consistent</code> with <code>boundary = TRUE</code>: the reported values fit only a singular or numerically singular matrix (a composite reported with its components, dummies, ipsative scores), and a note says so. Control this with <code>sdp = "fallback"</code> (default), <code>"never"</code> (solver-free 0.1.0 behaviour) or <code>"always"</code> (also attach the solver estimate <code>t_hat</code>). On the MetaBUS screen it resolves all 9 matrices that the solver-free tiers left undecided (8 certified inconsistent, 1 certified consistent), in about a second each.</p>
 </div>
 <div class="section level2">
+<h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
+</h2>
+<p>The website, <a href="https://ianhussey.github.io/port/" class="uri">https://ianhussey.github.io/port/</a>, has the function reference and articles on testing correlation matrices, on why rounded tables need a weak-PSD test, on diagnosing an inconsistent table, and on generating realistic correlation matrices.</p>
+</div>
+<div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
@@ -196,7 +201,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
-<p>See also vignette in the R package (<code><a href="articles/port.html">vignette("port")</a></code>).</p>
+<p>See also the vignette in the R package (<code><a href="articles/port.html">vignette("port")</a></code>) and the <a href="https://ianhussey.github.io/port/articles/">articles on the website</a>.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ianhussey.github.io/port/">port</a></span><span class="op">)</span></span>
 <span></span>
@@ -343,8 +348,27 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <td><code>check_disattenuated_psd(R, reliability, ..., max_plausible_r)</code></td>
 <td>is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware; or the critical reliability when unreported</td>
 </tr>
+<tr>
+<td><code>gen_clustered(p, n = NULL, seed = NULL, details = FALSE, ...)</code></td>
+<td>simulate a realistic correlation matrix (calibrated clustered-constructs model); <code>details = TRUE</code> returns loadings, Φ, membership, table-level draws, population matrix, n and seed</td>
+</tr>
+<tr>
+<td>
+<code>gen_clustered_high_loadings(p, ...)</code>, <code>gen_clustered_composite(p, ...)</code>
+</td>
+<td>near-boundary stress-test variants</td>
+</tr>
+<tr>
+<td><code>gen_onion(p, eta = 1)</code></td>
+<td>LKJ correlation matrix by the onion method</td>
+</tr>
 </tbody>
 </table>
+</div>
+<div class="section level2">
+<h2 id="simulating-realistic-correlation-matrices">Simulating realistic correlation matrices<a class="anchor" aria-label="anchor" href="#simulating-realistic-correlation-matrices"></a>
+</h2>
+<p><code><a href="reference/gen_clustered.html">gen_clustered()</a></code> draws correlation matrices like the ones published in applied psychology and management: variables load on a few correlated constructs, with moderate and varying loadings and some reverse-keyed variables, and tables differ in how related their constructs are. The defaults were calibrated on the MetaBUS tables that port finds consistent. <code><a href="reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and <code><a href="reference/gen_clustered.html">gen_clustered_composite()</a></code> are near-boundary stress tests, and <code><a href="reference/gen_onion.html">gen_onion()</a></code> draws LKJ (onion-method) matrices. With <code>details = TRUE</code> the generators also return the loadings, construct correlations, construct membership, table-level parameters, population matrix, n and seed. See the article <a href="https://ianhussey.github.io/port/articles/realistic-matrices.html">“Generating realistic correlation matrices”</a> for how they compare with other generators.</p>
 </div>
 <div class="section level2">
 <h2 id="provenance-of-the-methods">Provenance of the methods<a class="anchor" aria-label="anchor" href="#provenance-of-the-methods"></a>
