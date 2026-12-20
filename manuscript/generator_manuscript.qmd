@@ -245,7 +245,7 @@ Probably the section reviewers will read most closely. Separate the kinds of ove
 
 Ian's decision (20 Dec 2026): align this paper closely and intentionally with Sauer, Lange, Thurow, Dormuth & Boulesteix (2026), "Statistical parametric simulation studies based on real data" (WIREs Computational Statistics; arXiv:2504.04864). Keep this tracker up to date as the paper develops. Status: **aligned** (already done), **partly** (done but not yet reported in their terms, or incomplete), **to do**.
 
-Notes are from the arXiv HTML (v3), Sections 1 to 4. Section 5 onwards (their discussion and any summary workflow) could not be read from here; add any further recommendations once read.
+Notes from the full arXiv v3 PDF (read 20 Dec 2026). Their section numbers (v3): 2 DGM components, 3 inference (3.1 parameters, 3.2 model structure), 4 dataset selection (4.1 database, 4.2 eligibility criteria), 5 example illustrations, 6 suggested workflow (Table 7), 7 conclusion. Some section numbers in the notes below came from an earlier HTML read and may be off by one for dataset selection (now Sec. 4) and the illustrations (now Sec. 5).
 
 ## Their framework and recommendations (notes)
 
@@ -260,6 +260,29 @@ Notes are from the arXiv HTML (v3), Sections 1 to 4. Section 5 onwards (their di
 - **Model structure inference** (Sec. 3.2): choose among candidate structures with goodness-of-fit tests or similar; infer structure *before* parameters; if several structures fit, infer parameters separately for each.
 - **Dataset selection** (Sec. 3.3): requirements **D1** accessible, with a transparent and reproducible selection process; **D2** a representative subset of the domain of interest; **D3** enough information for inference and eligibility assessment. Databases include aggregated published data; limitations include publication bias, p-hacking and data quality. Set a minimum and maximum number of datasets (one or two is insufficient); expand the database if too few, sample at random if too many. Define eligibility criteria in advance where feasible; report the final criteria in full; label each as serving D2 or D3; for criteria about unknown components, say how they are assessed (e.g. by a test). Subset-level criteria (use part of a dataset) rather than dropping it.
 - **Illustrations** (Sec. 4): conclusions about which method is best differed between researcher-specified and real-data-based parameters. Report Monte Carlo SE; exclude unstable DGMs by a stated rule.
+
+- **Suggested workflow (Sec. 6, Table 7)**: (1) classify components as researcher-specified of interest, of convenience, or real-data-based; say whether each is known or unknown in the true DGM; decide whether to vary components of interest (repeat steps 2 to 7 per option). (2) Specify researcher-specified components and constraints on real-data-based ones. (3) Specify the inference method for each real-data-based component, accounting for structure misalignment and sampling variability; for each parameter, direct or aggregated, and how values map to parameter vectors (one-to-one versus more control). (4) Eligibility criteria for D2 (from components of interest and constraints) and D3 (from the inference procedure); minimum and maximum number of datasets; a database meeting D1. (5) Apply criteria, refining as needed. (6) Check the number of datasets; expand or randomly subsample. (7) Infer components (structure first, then parameters per structure); **check the resulting DGMs for plausibility**.
+- **Reporting (Sec. 6)**: document dataset selection and inference in detail: the database, eligibility criteria, inference methods, the mapping of inferred values to DGMs, anything else needed to reproduce; and give an overview of the resulting DGMs.
+- **Conclusion (Sec. 7)**: practical relevance may never be fully attained but should still be pursued; their approach is likely more relevant than fully researcher-specified DGMs or one or two convenience datasets. Warns that using many datasets must not be read as a guarantee of practical relevance, so limitations need rigorous discussion (database coverage of the domain; unknowable true components; candidate structures that may all be wrong). Recommends simulation protocols and possibly preregistration (Siepe et al., 2024) and notes other pitfalls such as post hoc selection of performance measures or methods (Pawel et al., 2024). Their own closing line calls the approach "a step toward" more well-founded simulations: use the same framing for MetaBUS (section 1.4).
+
+## Their Table 7 workflow, step by step, for this paper
+
+| Step | What it asks | This paper | Status |
+|---|---|---|---|
+| 1.1 | Classify components | See tracker row 1 | partly |
+| 1.2 | Known or unknown in the true DGM | All structure and parameters are unknown; N and p are observed per table (known up to reporting). The structure is unknown and may have no closed form: say so. | to do |
+| 1.3 | Vary components of interest? | For the generator paper itself, no; we offer knobs for users. Stress variants (high loadings, composite) are alternative structures. | to do: state |
+| 2.1 | Constraints on real-data-based components | Loadings in (0, .99); ρⱼ, μⱼ on logit scale; N ≥ p + 10; Φ PSD by construction. | partly: list |
+| 3.1 | Inference method accounting for misalignment and sampling variability | Simulation-based summary matching with sampling error and (optionally) rounding built into the simulated twins; robust percentile targets; fresh-sample and article-bootstrap checks. | aligned: describe in their terms |
+| 3.2 | Direct vs aggregated; mapping to parameter vectors | Aggregated (fitted distribution of table-level parameters); the generator draws parameter vectors jointly, not factorially. | aligned |
+| 4.1 / 4.2 | Eligibility criteria for D2 and D3; how fulfilment is assessed | D2: scale-level correlation tables in MetaBUS journals; D3: p ≥ 3, N reported, decimals; port screen = assessed by certified test. | to do: eligibility table |
+| 4.3 | Min and max number of datasets | All eligible tables; no maximum needed. Say why. | to do: state |
+| 4.4 | Database meeting D1 | MetaBUS: version, access, terms. | to do |
+| 5.1 | Apply criteria, refining as needed; report refinements | Port screen added late (20 Dec). | to do: report honestly |
+| 6.1 | Check the number of datasets | ~11,700 tables. | aligned |
+| 7.1 | Structure first, then parameters | Step-by-step structure choice, then joint calibration. | aligned |
+| 7.2 | **Check resulting DGMs for plausibility** | Held-out smallest eigenvalue; implied reliabilities; implied spectrum (Waller borrow 5); visual checks of random draws. | partly: make it a named section |
+| Report | Database, criteria, inference methods, mapping, overview of DGMs | | to do: a reporting checklist in the supplement mirroring Table 7 |
 
 ## Tracker
 
@@ -349,4 +372,6 @@ Read 20 Dec 2026: fungible 2.4.8 source (GitHub CRAN mirror), `Ravgr()` (Waller,
 - Browne, M. W. (1968). A comparison of factor analytic techniques. *Psychometrika*, 33, 267–334. (check: cited by fungible for corSample)
 - Kshirsagar, A. M. (1959). Bartlett decomposition and Wishart distribution. *Annals of Mathematical Statistics*, 30, 239–241. (check)
 - Waller, N. G. fungible: Psychometric functions from the Waller Lab (R package, version 2.4.8).
+- Siepe, B. S., et al. (2024). Simulation studies for methodological research in psychology: A standardized template for planning, preregistration, and reporting. *Psychological Methods*. (check details)
+- Pawel, S., Kook, L., & Reeve, K. (2024). Pitfalls and potentials in simulation studies: Questionable research practices in comparative simulation studies allow for spurious claims of superiority of any method. *Biometrical Journal*, 66(1). (check)
 - (check and add) Hong (1999); Holmes (1991); Pourahmadi & Wang (2015); Waller (2018); Numpacharoen & Atsawarungruangkit (2012); Paterson et al. (2016); DeBruine, faux package; Qiu & Joe, clusterGeneration package.
