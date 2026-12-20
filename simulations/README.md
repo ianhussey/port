@@ -17,7 +17,7 @@ They are not part of the R package (the folder is in `.Rbuildignore`).
 
 ## Caching and run time
 
-Each simulation saves its results to `data/` the first time it runs and loads them afterwards; set `rerun_simulation <- TRUE` to re-run. The calibration caches for 00 are included. The 02 and 03 caches (about 15 MB each) are not committed; re-running takes roughly 25 minutes (00), 5 minutes (02) and 10 minutes (03) on 3 cores. Render with `LANG=C.UTF-8` on Linux so that Greek letters print correctly.
+Each simulation saves its results to `data/` the first time it runs and loads them afterwards; set `rerun_simulation <- TRUE` to re-run. All caches are included, so the documents render in a few minutes. Re-running the simulations takes roughly 25 minutes (00), 5 minutes (02) and 10 minutes (03) on 3 cores. Render with `LANG=C.UTF-8` on Linux so that Greek letters print correctly.
 
 ## Key results
 

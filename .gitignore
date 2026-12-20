@@ -5,6 +5,3 @@ Meta/
 
 *.DS_store
 *.Rhistory
-# large simulation caches
-simulations/data/simulation_2_results.rds
-simulations/data/simulation_3_results.rds
