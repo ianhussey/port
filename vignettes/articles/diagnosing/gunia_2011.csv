@@ -1,0 +1,9 @@
+,"Culture (United States = 1, India = 2)",Coded questions,Coded answers,Coded Q&A (2 plus 3),Coded substantiation,Coded offers,Coded substantiation and offers (5 plus 6),Joint gains
+"Culture (United States = 1, India = 2)",1.0,-0.65,-0.53,-0.66,0.44,0.7,0.74,-0.51
+Coded questions,-0.65,1.0,0.38,0.66,-0.47,-0.62,-0.7,0.48
+Coded answers,-0.53,0.38,1.0,0.95,-0.63,-0.75,-0.87,0.45
+Coded Q&A (2 plus 3),-0.66,0.66,0.95,1.0,-0.68,-0.82,-0.95,0.53
+Coded substantiation,0.44,-0.47,-0.63,-0.68,1.0,0.26,0.68,-0.44
+Coded offers,0.7,-0.62,-0.75,-0.82,0.26,1.0,0.88,-0.48
+Coded substantiation and offers (5 plus 6),0.74,-0.7,-0.87,-0.95,0.68,0.88,1.0,-0.58
+Joint gains,-0.51,0.48,0.45,0.53,-0.44,-0.48,-0.58,1.0

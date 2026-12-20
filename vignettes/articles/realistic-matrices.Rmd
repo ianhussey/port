@@ -1,0 +1,170 @@
+---
+title: "Generating realistic correlation matrices"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 8.5, fig.height = 5,
+                      dpi = 110, out.width = "100%")
+options(digits = 3)
+```
+
+```{r setup, message = FALSE}
+library(port)
+library(ggplot2)
+res <- readRDS("generator-comparison/results.rds")
+```
+
+Simulation studies, power analyses and teaching examples often need correlation matrices. The usual tools make it easy to draw a *valid* matrix, but say nothing about whether it looks like the tables researchers actually report. port's `gen_clustered()` draws matrices from a data-generating process calibrated on published correlation tables. This article shows what it does and compares it, and the defaults of other popular generators, with real tables.
+
+## The generator
+
+Each table is built the way a real one arises. Variables measure a few correlated constructs. They load on their construct with moderate, varying loadings, and some are reverse-keyed. Tables differ in how related their constructs are and in how reliable their measures are. Sampling error is optional.
+
+```{r example}
+set.seed(1)
+R <- gen_clustered(8, n = "metabus")   # n drawn like the published tables'
+round(R, 2)
+```
+
+With `details = TRUE`, you also get everything behind the draw: the number of constructs, which variable measures which construct, the loadings, the construct correlations Φ, the table-level levels ρⱼ and μⱼ, the population matrix, n, and the seed and random-number state needed to reproduce it.
+
+```{r example-details}
+d <- gen_clustered(8, n = "metabus", seed = 42, details = TRUE)
+d$K
+d$cluster
+round(d$loadings, 2)
+round(d$Phi, 2)
+d$n
+```
+
+`gen_clustered_high_loadings()` and `gen_clustered_composite()` are stress-test variants: highly reliable measures, and a total score next to its subscales, which makes the matrix singular. `?gen_clustered` documents the model and every parameter.
+
+## Calibration data
+
+The defaults were calibrated on MetaBUS, a database of correlation tables extracted from published articles in applied psychology and management. Tables that port certifies as impossible were removed first (`r format(res$n_excluded, big.mark = ",")` of `r format(res$n_excluded + res$n_tables, big.mark = ",")`). Many of those are extraction errors or errors in the printed tables, and they would distort the targets. The comparisons below use the remaining `r format(res$n_tables, big.mark = ",")` tables. The calibration is documented step by step in [`simulations/00_dgp_justification.qmd`](https://github.com/ianhussey/port/tree/main/simulations), with checks against overfitting.
+
+MetaBUS is a reference, not ground truth. It mixes fields, designs and reporting practices, and it still contains extraction errors. "Realistic" here means "matches the robust features of reported scale-level tables in one large field".
+
+## Popular defaults against the calibrated values
+
+Many simulation studies use a package's default settings or its worked examples. Those defaults were chosen for convenience, not calibrated on data:
+
+```{r defaults-table, echo = FALSE}
+cs <- res$clustered_structure
+f2 <- function(x) formatC(x, format = "f", digits = 2)
+tab <- data.frame(
+  Feature = c("Absolute loadings", "Reverse-keyed variables", "Variables per construct",
+              "Construct (factor) correlations", "Off-diagonal correlations"),
+  `fungible::simFA()` = c("U(.3, .7): mean .50, SD .12", "none", "3",
+                          "0 (orthogonal); oblique option bounded |φ| ≤ .5", "implied"),
+  `psych::sim.congeneric() / sim.hierarchical()` = c(".8, .7, .6, .5 / .4 to .8", "none", "4 / 3",
+                                                    "1 factor / .56 to .72", "implied"),
+  `Onion / LKJ, clusterGeneration` = c("none (no factor structure)", "n/a", "n/a", "n/a",
+                                       "symmetric around 0: half negative"),
+  `port calibrated (MetaBUS)` = c(paste0("Beta: mean ", f2(cs$abs_loading_mean), ", SD ", f2(cs$abs_loading_sd)),
+                                  paste0(round(100 * cs$prop_reversed), "%"),
+                                  paste0(formatC(cs$vars_per_construct, format = "f", digits = 1),
+                                         " on average, varying with p"),
+                                  paste0("median ", f2(cs$phi_quantiles[["50%"]]), "; 90% between ",
+                                         f2(cs$phi_quantiles[["5%"]]), " and ", f2(cs$phi_quantiles[["95%"]])),
+                                  paste0(round(100 * mean(res$sets$MetaBUS$stats$prop_neg)), "% negative (MetaBUS)")),
+  check.names = FALSE)
+knitr::kable(tab)
+```
+
+The calibrated loadings are about twice as variable as simFA's default, a tenth of variables are reverse-keyed, and construct correlations range from negative to strong rather than being zero or tightly bounded. These are the features that give real tables their shape: a right tail of strong within-construct correlations, a substantial minority of negative correlations, and large differences between tables.
+
+## Comparison with real tables
+
+Each generator below drew one matrix for every MetaBUS table, with the same number of variables, and every matrix then got sampling error at the same sample size (drawn like the MetaBUS sample sizes). So differences come from the generators alone. The generators were run with their defaults, as a simulation study typically would. For simFA, a p-variable table had ⌈p / 3⌉ factors (its default is three items per factor). `fungible::Ravgr()` (Waller, 2025) needs a target mean correlation: it was given either the overall MetaBUS mean (`r formatC(res$mean_r_metabus, format = "f", digits = 2)`) or, as an upper bound on what it can achieve, each table's own mean.
+
+```{r summary-table, echo = FALSE}
+sets <- res$sets
+ks <- function(x, y) unname(suppressWarnings(stats::ks.test(x, y)$statistic))
+mb <- sets$MetaBUS$stats
+summ <- do.call(rbind, lapply(names(sets), function(g) {
+  st <- sets[[g]]$stats
+  data.frame(Generator = g,
+             `Mean r` = mean(st$mean_r),
+             `SD of table means` = stats::sd(st$mean_r),
+             `Within-table SD` = mean(st$sd_r, na.rm = TRUE),
+             `% negative` = 100 * mean(st$prop_neg),
+             `Median λmin` = stats::median(st$min_eig),
+             `Eigenvalues > 1 (share)` = mean(st$kaiser_prop),
+             `Distance from MetaBUS (KS, mean of 4)` = if (g == "MetaBUS") NA else
+               mean(c(ks(st$mean_r, mb$mean_r), ks(st$sd_r, mb$sd_r),
+                      ks(st$prop_neg, mb$prop_neg), ks(st$min_eig, mb$min_eig))),
+             check.names = FALSE)
+}))
+knitr::kable(summ, digits = 2, caption = paste(
+  "Per-table summaries, averaged over tables. The distance is the mean Kolmogorov-Smirnov statistic",
+  "between the generator's and MetaBUS's distributions of the per-table mean r, SD of r,",
+  "proportion negative and smallest eigenvalue (0 = identical, 1 = no overlap)."))
+```
+
+```{r pooled-plot, echo = FALSE, fig.height = 7, fig.cap = "Distribution of all off-diagonal correlations, by number of variables. Grey area: MetaBUS (port-consistent tables). Lines: generators."}
+mids <- head(res$breaks, -1) + diff(res$breaks) / 2
+dens <- do.call(rbind, lapply(names(sets), function(g) {
+  do.call(rbind, lapply(names(sets[[g]]$hist), function(b) {
+    h <- sets[[g]]$hist[[b]]
+    data.frame(set = g, p_bin = paste("p", b), r = mids, density = h / sum(h) / diff(res$breaks)[1])
+  }))
+}))
+dens$p_bin <- factor(dens$p_bin, levels = paste("p", c("3-5", "6-10", "11-15", "16+")))
+gens <- setdiff(names(sets), "MetaBUS")
+pal <- setNames(c("#c0392b", "#7f8c8d", "#bdc3c7", "#2980b9", "#1abc9c", "#8e44ad", "#d35400"), gens)
+ggplot() +
+  geom_area(data = subset(dens, set == "MetaBUS"), aes(r, density), fill = "grey75") +
+  geom_line(data = subset(dens, set != "MetaBUS"), aes(r, density, colour = set), linewidth = .5) +
+  scale_colour_manual(values = pal) +
+  facet_wrap(~p_bin, scales = "free_y") +
+  labs(x = "r", y = "Density", colour = NULL) +
+  theme_minimal(base_size = 11) + theme(legend.position = "bottom") +
+  guides(colour = guide_legend(ncol = 2))
+```
+
+```{r per-table-plot, echo = FALSE, fig.height = 7, fig.cap = "Distributions across tables of each table's mean r, SD of r, proportion of negative correlations, and smallest eigenvalue. Grey area: MetaBUS."}
+long <- do.call(rbind, lapply(names(sets), function(g) {
+  st <- sets[[g]]$stats
+  rbind(data.frame(set = g, stat = "Mean r", value = st$mean_r),
+        data.frame(set = g, stat = "SD of r", value = st$sd_r),
+        data.frame(set = g, stat = "Proportion negative", value = st$prop_neg),
+        data.frame(set = g, stat = "Smallest eigenvalue", value = st$min_eig))
+}))
+long <- long[is.finite(long$value), ]
+long$stat <- factor(long$stat, levels = c("Mean r", "SD of r", "Proportion negative", "Smallest eigenvalue"))
+ggplot() +
+  geom_density(data = subset(long, set == "MetaBUS"), aes(value), fill = "grey75", colour = NA, adjust = 1.5) +
+  geom_density(data = subset(long, set != "MetaBUS"), aes(value, colour = set), adjust = 1.5) +
+  scale_colour_manual(values = pal) +
+  facet_wrap(~stat, scales = "free") +
+  labs(x = NULL, y = "Density", colour = NULL) +
+  theme_minimal(base_size = 11) + theme(legend.position = "bottom") +
+  guides(colour = guide_legend(ncol = 2))
+```
+
+## What the comparison shows
+
+- **Uniform is not realistic.** The onion/LKJ method with η = 1 and clusterGeneration's eigenvalue method draw matrices that are centred on zero, with half of the correlations negative. Published tables have a positive mean and about a third negative. LKJ also puts many tables near singularity (median smallest eigenvalue close to 0), which matters for any study of positive definiteness.
+- **Factor-model defaults are too tidy.** simFA's defaults give positive, moderate, homogeneous loadings with uncorrelated factors. The result is too little spread within tables, too little difference between tables, and smallest eigenvalues far from the boundary.
+- **A realistic mean is not enough.** Even when `Ravgr()` is given each table's own mean correlation, so that the table means match MetaBUS by construction, the spread within tables is about two thirds of the real one and there are too few negative correlations. Realism is about the shape of a table, not only its level.
+- **The calibrated generator matches all four features**, including the smallest eigenvalue, which was not a calibration target. Its remaining misfit is in large tables with a high mean correlation, where real tables are a little more variable.
+
+## Using the generator
+
+- For a simulation meant to represent typical published tables in applied psychology and management, use the defaults, with `n = "metabus"` or a sample size of your choice.
+- To study a different field or a specific condition, change one parameter at a time (for example `mu` for more reliable measures, or `rho` for more closely related constructs), and say that you left the calibrated region.
+- For near-boundary stress tests, use `gen_clustered_high_loadings()` and `gen_clustered_composite()`.
+- For structural equation modelling with model error, take `d$L` and `d$Phi` from `details = TRUE` and pass them to `fungible::simFA()` as a user-specified pattern and Φ, then add model error with `fungible::noisemaker()`.
+
+## Reproducing this article
+
+The numbers above were computed by [`vignettes/articles/generator-comparison/compute.R`](https://github.com/ianhussey/port/blob/main/vignettes/articles/generator-comparison/compute.R) (run on `r res$session$date`, port `r res$session$port`, fungible `r res$session$fungible`, clusterGeneration `r res$session$clusterGeneration`), which needs the MetaBUS data in the repository's `application/metabus/` folder.
+
+## References
+
+Waller, N. G. (2025). A simple and fast algorithm for generating correlation matrices with a known average correlation coefficient. *The American Statistician, 79*(1), 23–29.
+
+Lewandowski, D., Kurowicka, D., & Joe, H. (2009). Generating random correlation matrices based on vines and extended onion method. *Journal of Multivariate Analysis, 100*(9), 1989–2001.
+
+Bosco, F. A., Aguinis, H., Singh, K., Field, J. G., & Pierce, C. A. (2015). Correlational effect size benchmarks. *Journal of Applied Psychology, 100*(2), 431–449.

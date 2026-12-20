@@ -1,0 +1,11 @@
+,Tenure,Age,Total Hours Worked,Organizational Size,Male Workforce,Ethnic Workforce,Distributive Justice,Job Autonomy,Job Satisfaction,Turnover Intentions
+Tenure,1.0,0.55,0.36,0.1,0.12,0.04,0.27,0.32,0.3,-0.42
+Age,0.55,1.0,0.19,0.02,-0.07,-0.14,0.26,0.4,0.26,-0.41
+Total Hours Worked,0.36,0.19,1.0,-0.0,0.37,-0.1,0.26,0.36,0.26,-0.37
+Organizational Size,0.1,0.02,-0.0,1.0,-0.09,0.12,-0.2,-0.01,-0.02,-0.08
+Male Workforce,0.12,-0.07,0.37,-0.09,1.0,0.02,0.23,0.19,0.21,-0.18
+Ethnic Workforce,0.04,-0.14,-0.1,0.12,0.02,1.0,0.03,-0.14,0.05,0.03
+Distributive Justice,0.27,0.26,0.26,-0.2,0.23,0.03,1.0,0.53,0.69,-0.5
+Job Autonomy,0.32,0.4,0.36,-0.01,0.19,-0.14,0.53,1.0,0.65,-0.58
+Job Satisfaction,0.3,0.26,0.26,-0.02,0.21,0.05,0.69,0.65,1.0,0.79
+Turnover Intentions,-0.42,-0.41,-0.37,-0.08,-0.18,0.03,-0.5,-0.58,0.79,1.0

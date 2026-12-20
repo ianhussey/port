@@ -1,0 +1,56 @@
+url: https://ianhussey.github.io/port/
+
+template:
+  bootstrap: 5
+  bslib:
+    preset: flatly
+
+home:
+  title: "port: Positive-semi-definiteness Of Rounded correlation Tables"
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+articles:
+- title: Testing correlation matrices
+  navbar: Testing correlation matrices
+  contents:
+  - articles/rounding-and-psd
+  - articles/diagnosing-inconsistent-tables
+- title: Simulating correlation matrices
+  navbar: Simulating correlation matrices
+  contents:
+  - articles/realistic-matrices
+
+reference:
+- title: Testing a reported matrix
+  desc: Is any positive semidefinite matrix consistent with the rounded values?
+  contents:
+  - check_corr_psd
+  - check_corr_psd_batch
+  - certificate
+  - excusable_delta
+- title: Locating and explaining a violation
+  contents:
+  - localize_psd_fault
+  - localize_psd_fault_batch
+  - inconsistent_triples
+  - implied_interval
+  - fault_evidence
+- title: Disattenuated correlations
+  contents:
+  - disattenuate
+  - check_disattenuated_psd
+- title: Simulating realistic correlation matrices
+  desc: Generators calibrated on published correlation tables, and stress-test variants.
+  contents:
+  - gen_clustered
+  - gen_onion
+- title: Package
+  contents:
+  - port-package
+
+news:
+  cran_dates: false

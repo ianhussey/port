@@ -1,8 +1,8 @@
 ---
-title: "Getting started with port"
+title: "Getting started: testing correlation matrices"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting started with port}
+  %\VignetteIndexEntry{Getting started: testing correlation matrices}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

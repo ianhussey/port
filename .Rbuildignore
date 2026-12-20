@@ -19,3 +19,7 @@
 ^simulations$
 ^TODO\.md$
 ^manuscript$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/articles$
