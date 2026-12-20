@@ -20,6 +20,13 @@ not occur on the CRAN check farm.)
 
 ## Notes for the reviewer
 
+* `urlchecker::url_check()` reports five DOI links in README.md as
+  "403: Forbidden" (doi.org links to JSTOR, Oxford University Press, SIAM,
+  Taylor & Francis and SAGE). Those publishers block automated requests; all
+  five links resolve in a browser.
+* The package was also checked with its suggested packages ('Rcsdp',
+  'clusterGeneration') unavailable; examples, tests and the vignette pass.
+
 * The package uses domain terms and author names that a spell-checker does
   not recognise but are spelled correctly and intentional: PSD (positive
   semidefinite), semidefinite, disattenuation, metascience, and the cited
