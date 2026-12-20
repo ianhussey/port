@@ -1,0 +1,277 @@
+var1,var2,article_r,metabus_r,diff
+Role Uncertainty,Age,-0.64,-0.64,0.0
+Role Uncertainty,BMI,-0.33,-0.33,0.0
+Role Uncertainty,Mean Arterial Blood Pressue,-0.19,-0.19,0.0
+Role Uncertainty,Overcommitment,-0.13,-0.13,0.0
+Role Uncertainty,Time Pressure at Work,0.43,0.43,0.0
+Role Uncertainty,Perfectionism,0.23,0.23,0.0
+Role Uncertainty,Stress Appraisal,-0.22,-0.22,0.0
+Role Uncertainty,Cortisol1,-0.22,-0.22,0.0
+Role Uncertainty,Cortisol2,0.11,0.11,0.0
+Role Uncertainty,Cortisol3,0.06,0.06,0.0
+Role Uncertainty,Cortisol4,0.04,0.04,0.0
+Role Uncertainty,Cortisol5,-0.03,-0.03,0.0
+Role Uncertainty,Cortisol6,-0.01,-0.01,0.0
+Role Uncertainty,Cortisol7,-0.01,-0.01,0.0
+Role Uncertainty,Cortisol8,-0.09,-0.09,0.0
+Role Uncertainty,Systolic Blood Pressue1,-0.16,-0.16,0.0
+Role Uncertainty,Systolic Blood Pressue2,-0.12,-0.12,0.0
+Role Uncertainty,Systolic Blood Pressue3,-0.04,-0.04,0.0
+Role Uncertainty,Systolic Blood Pressue4,-0.19,-0.19,0.0
+Role Uncertainty,Diastolic Blood Pressue1,-0.07,-0.07,0.0
+Role Uncertainty,Diastolic Blood Pressue2,-0.02,-0.02,0.0
+Role Uncertainty,Diastolic Blood Pressue3,-0.22,-0.22,0.0
+Role Uncertainty,Diastolic Blood Pressue4,-0.21,-0.21,0.0
+Age,BMI,0.41,0.41,0.0
+Age,Mean Arterial Blood Pressue,0.36,0.36,0.0
+Age,Overcommitment,0.39,0.39,0.0
+Age,Time Pressure at Work,-0.21,-0.21,0.0
+Age,Perfectionism,0.07,0.07,0.0
+Age,Stress Appraisal,0.32,0.32,0.0
+Age,Cortisol1,-0.05,-0.05,0.0
+Age,Cortisol2,-0.04,-0.04,0.0
+Age,Cortisol3,0.2,0.2,0.0
+Age,Cortisol4,0.28,0.28,0.0
+Age,Cortisol5,0.29,0.29,0.0
+Age,Cortisol6,0.17,0.17,0.0
+Age,Cortisol7,0.16,0.16,0.0
+Age,Cortisol8,0.23,0.23,0.0
+Age,Systolic Blood Pressue1,0.32,0.32,0.0
+Age,Systolic Blood Pressue2,0.26,0.26,0.0
+Age,Systolic Blood Pressue3,0.35,0.35,0.0
+Age,Systolic Blood Pressue4,0.3,0.3,0.0
+Age,Diastolic Blood Pressue1,0.18,0.18,0.0
+Age,Diastolic Blood Pressue2,0.31,0.31,0.0
+Age,Diastolic Blood Pressue3,0.36,0.36,0.0
+Age,Diastolic Blood Pressue4,0.39,0.39,0.0
+BMI,Mean Arterial Blood Pressue,0.43,0.43,0.0
+BMI,Overcommitment,-0.01,-0.01,0.0
+BMI,Time Pressure at Work,0.06,0.06,0.0
+BMI,Perfectionism,-0.19,-0.19,0.0
+BMI,Stress Appraisal,-0.08,-0.08,0.0
+BMI,Cortisol1,-0.05,-0.05,0.0
+BMI,Cortisol2,0.04,0.04,0.0
+BMI,Cortisol3,0.26,0.26,0.0
+BMI,Cortisol4,0.22,0.22,0.0
+BMI,Cortisol5,0.29,0.29,0.0
+BMI,Cortisol6,0.26,0.26,0.0
+BMI,Cortisol7,0.26,0.26,0.0
+BMI,Cortisol8,0.32,0.32,0.0
+BMI,Systolic Blood Pressue1,0.51,0.51,0.0
+BMI,Systolic Blood Pressue2,0.36,0.36,0.0
+BMI,Systolic Blood Pressue3,0.33,0.33,0.0
+BMI,Systolic Blood Pressue4,0.18,0.18,0.0
+BMI,Diastolic Blood Pressue1,0.25,0.25,0.0
+BMI,Diastolic Blood Pressue2,0.18,0.18,0.0
+BMI,Diastolic Blood Pressue3,0.25,0.25,0.0
+BMI,Diastolic Blood Pressue4,0.27,0.27,0.0
+Mean Arterial Blood Pressue,Overcommitment,-0.1,-0.1,0.0
+Mean Arterial Blood Pressue,Time Pressure at Work,0.03,0.03,0.0
+Mean Arterial Blood Pressue,Perfectionism,-0.07,-0.07,0.0
+Mean Arterial Blood Pressue,Stress Appraisal,-0.04,-0.04,0.0
+Mean Arterial Blood Pressue,Cortisol1,0.07,0.07,0.0
+Mean Arterial Blood Pressue,Cortisol2,0.11,0.11,0.0
+Mean Arterial Blood Pressue,Cortisol3,0.26,0.26,0.0
+Mean Arterial Blood Pressue,Cortisol4,0.27,0.27,0.0
+Mean Arterial Blood Pressue,Cortisol5,0.3,0.3,0.0
+Mean Arterial Blood Pressue,Cortisol6,0.25,0.25,0.0
+Mean Arterial Blood Pressue,Cortisol7,0.3,0.3,0.0
+Mean Arterial Blood Pressue,Cortisol8,0.3,0.3,0.0
+Mean Arterial Blood Pressue,Systolic Blood Pressue1,0.9,0.9,0.0
+Mean Arterial Blood Pressue,Systolic Blood Pressue2,0.75,0.75,0.0
+Mean Arterial Blood Pressue,Systolic Blood Pressue3,0.85,0.85,0.0
+Mean Arterial Blood Pressue,Systolic Blood Pressue4,0.83,0.83,0.0
+Mean Arterial Blood Pressue,Diastolic Blood Pressue1,0.84,0.84,0.0
+Mean Arterial Blood Pressue,Diastolic Blood Pressue2,0.78,0.78,0.0
+Mean Arterial Blood Pressue,Diastolic Blood Pressue3,0.83,0.83,0.0
+Mean Arterial Blood Pressue,Diastolic Blood Pressue4,0.77,0.77,0.0
+Overcommitment,Time Pressure at Work,0.34,0.34,0.0
+Overcommitment,Perfectionism,0.37,0.37,0.0
+Overcommitment,Stress Appraisal,0.3,0.3,0.0
+Overcommitment,Cortisol1,-0.15,-0.15,0.0
+Overcommitment,Cortisol2,-0.25,-0.25,0.0
+Overcommitment,Cortisol3,-0.25,-0.25,0.0
+Overcommitment,Cortisol4,-0.1,-0.1,0.0
+Overcommitment,Cortisol5,-0.06,-0.06,0.0
+Overcommitment,Cortisol6,-0.16,-0.16,0.0
+Overcommitment,Cortisol7,-0.18,-0.18,0.0
+Overcommitment,Cortisol8,-0.13,-0.13,0.0
+Overcommitment,Systolic Blood Pressue1,-0.11,-0.11,0.0
+Overcommitment,Systolic Blood Pressue2,-0.13,-0.13,0.0
+Overcommitment,Systolic Blood Pressue3,0.02,0.02,0.0
+Overcommitment,Systolic Blood Pressue4,-0.16,-0.16,0.0
+Overcommitment,Diastolic Blood Pressue1,-0.13,-0.13,0.0
+Overcommitment,Diastolic Blood Pressue2,-0.04,-0.04,0.0
+Overcommitment,Diastolic Blood Pressue3,-0.12,-0.12,0.0
+Overcommitment,Diastolic Blood Pressue4,0.02,0.02,0.0
+Time Pressure at Work,Perfectionism,-0.04,-0.04,0.0
+Time Pressure at Work,Stress Appraisal,0.02,0.02,0.0
+Time Pressure at Work,Cortisol1,-0.15,-0.15,0.0
+Time Pressure at Work,Cortisol2,-0.27,-0.27,0.0
+Time Pressure at Work,Cortisol3,-0.33,-0.33,0.0
+Time Pressure at Work,Cortisol4,-0.27,-0.27,0.0
+Time Pressure at Work,Cortisol5,-0.26,-0.26,0.0
+Time Pressure at Work,Cortisol6,-0.24,-0.24,0.0
+Time Pressure at Work,Cortisol7,-0.24,-0.24,0.0
+Time Pressure at Work,Cortisol8,-0.26,-0.26,0.0
+Time Pressure at Work,Systolic Blood Pressue1,0.11,0.11,0.0
+Time Pressure at Work,Systolic Blood Pressue2,0.1,0.1,0.0
+Time Pressure at Work,Systolic Blood Pressue3,0.11,0.11,0.0
+Time Pressure at Work,Systolic Blood Pressue4,-0.04,-0.04,0.0
+Time Pressure at Work,Diastolic Blood Pressue1,0.07,0.07,0.0
+Time Pressure at Work,Diastolic Blood Pressue2,0.04,0.04,0.0
+Time Pressure at Work,Diastolic Blood Pressue3,-0.1,-0.1,0.0
+Time Pressure at Work,Diastolic Blood Pressue4,0.04,0.04,0.0
+Perfectionism,Stress Appraisal,0.22,0.22,0.0
+Perfectionism,Cortisol1,-0.3,-0.3,0.0
+Perfectionism,Cortisol2,-0.1,-0.1,0.0
+Perfectionism,Cortisol3,0.03,0.03,0.0
+Perfectionism,Cortisol4,0.19,0.19,0.0
+Perfectionism,Cortisol5,0.16,0.16,0.0
+Perfectionism,Cortisol6,0.13,0.13,0.0
+Perfectionism,Cortisol7,0.11,0.11,0.0
+Perfectionism,Cortisol8,0.09,0.09,0.0
+Perfectionism,Systolic Blood Pressue1,-0.17,-0.17,0.0
+Perfectionism,Systolic Blood Pressue2,-0.22,-0.22,0.0
+Perfectionism,Systolic Blood Pressue3,-0.08,-0.08,0.0
+Perfectionism,Systolic Blood Pressue4,-0.02,-0.02,0.0
+Perfectionism,Diastolic Blood Pressue1,-0.06,-0.06,0.0
+Perfectionism,Diastolic Blood Pressue2,0.1,0.1,0.0
+Perfectionism,Diastolic Blood Pressue3,0.06,0.06,0.0
+Perfectionism,Diastolic Blood Pressue4,-0.03,-0.03,0.0
+Stress Appraisal,Cortisol1,0.25,0.25,0.0
+Stress Appraisal,Cortisol2,-0.2,-0.2,0.0
+Stress Appraisal,Cortisol3,-0.39,-0.39,0.0
+Stress Appraisal,Cortisol4,-0.32,-0.32,0.0
+Stress Appraisal,Cortisol5,-0.26,-0.26,0.0
+Stress Appraisal,Cortisol6,-0.31,-0.31,0.0
+Stress Appraisal,Cortisol7,-0.22,-0.22,0.0
+Stress Appraisal,Cortisol8,-0.22,-0.22,0.0
+Stress Appraisal,Systolic Blood Pressue1,-0.1,-0.1,0.0
+Stress Appraisal,Systolic Blood Pressue2,-0.07,-0.07,0.0
+Stress Appraisal,Systolic Blood Pressue3,0.01,0.01,0.0
+Stress Appraisal,Systolic Blood Pressue4,-0.18,-0.18,0.0
+Stress Appraisal,Diastolic Blood Pressue1,-0.01,-0.01,0.0
+Stress Appraisal,Diastolic Blood Pressue2,0.06,0.06,0.0
+Stress Appraisal,Diastolic Blood Pressue3,0.06,0.06,0.0
+Stress Appraisal,Diastolic Blood Pressue4,0.13,0.13,0.0
+Cortisol1,Cortisol2,0.37,0.37,0.0
+Cortisol1,Cortisol3,-0.05,-0.05,0.0
+Cortisol1,Cortisol4,-0.1,-0.1,0.0
+Cortisol1,Cortisol5,0.0,0.0,0.0
+Cortisol1,Cortisol6,0.02,0.02,0.0
+Cortisol1,Cortisol7,0.06,0.06,0.0
+Cortisol1,Cortisol8,0.13,0.13,0.0
+Cortisol1,Systolic Blood Pressue1,0.1,0.1,0.0
+Cortisol1,Systolic Blood Pressue2,-0.01,-0.01,0.0
+Cortisol1,Systolic Blood Pressue3,0.02,0.02,0.0
+Cortisol1,Systolic Blood Pressue4,-0.03,-0.03,0.0
+Cortisol1,Diastolic Blood Pressue1,0.21,0.21,0.0
+Cortisol1,Diastolic Blood Pressue2,0.08,0.08,0.0
+Cortisol1,Diastolic Blood Pressue3,0.14,0.14,0.0
+Cortisol1,Diastolic Blood Pressue4,0.05,0.05,0.0
+Cortisol2,Cortisol3,0.72,0.72,0.0
+Cortisol2,Cortisol4,0.58,0.58,0.0
+Cortisol2,Cortisol5,0.58,0.58,0.0
+Cortisol2,Cortisol6,0.59,0.59,0.0
+Cortisol2,Cortisol7,0.68,0.68,0.0
+Cortisol2,Cortisol8,0.65,0.65,0.0
+Cortisol2,Systolic Blood Pressue1,0.06,0.06,0.0
+Cortisol2,Systolic Blood Pressue2,0.04,0.04,0.0
+Cortisol2,Systolic Blood Pressue3,0.14,0.14,0.0
+Cortisol2,Systolic Blood Pressue4,0.13,0.13,0.0
+Cortisol2,Diastolic Blood Pressue1,0.14,0.14,0.0
+Cortisol2,Diastolic Blood Pressue2,0.11,0.11,0.0
+Cortisol2,Diastolic Blood Pressue3,0.04,0.04,0.0
+Cortisol2,Diastolic Blood Pressue4,-0.03,-0.03,0.0
+Cortisol3,Cortisol4,0.93,0.93,0.0
+Cortisol3,Cortisol5,0.86,0.86,0.0
+Cortisol3,Cortisol6,0.79,0.39,-0.4
+Cortisol3,Cortisol7,0.75,0.35,-0.4
+Cortisol3,Cortisol8,0.8,0.8,0.0
+Cortisol3,Systolic Blood Pressue1,0.28,0.28,0.0
+Cortisol3,Systolic Blood Pressue2,0.24,0.24,0.0
+Cortisol3,Systolic Blood Pressue3,0.29,0.29,0.0
+Cortisol3,Systolic Blood Pressue4,0.32,0.32,0.0
+Cortisol3,Diastolic Blood Pressue1,0.25,0.25,0.0
+Cortisol3,Diastolic Blood Pressue2,0.3,0.3,0.0
+Cortisol3,Diastolic Blood Pressue3,0.27,0.27,0.0
+Cortisol3,Diastolic Blood Pressue4,0.09,0.09,0.0
+Cortisol4,Cortisol5,0.94,0.94,0.0
+Cortisol4,Cortisol6,0.86,0.86,0.0
+Cortisol4,Cortisol7,0.83,0.83,0.0
+Cortisol4,Cortisol8,0.86,0.86,0.0
+Cortisol4,Systolic Blood Pressue1,0.27,0.27,0.0
+Cortisol4,Systolic Blood Pressue2,0.24,0.24,0.0
+Cortisol4,Systolic Blood Pressue3,0.3,0.3,0.0
+Cortisol4,Systolic Blood Pressue4,0.37,0.37,0.0
+Cortisol4,Diastolic Blood Pressue1,0.25,0.25,0.0
+Cortisol4,Diastolic Blood Pressue2,0.33,0.33,0.0
+Cortisol4,Diastolic Blood Pressue3,0.28,0.28,0.0
+Cortisol4,Diastolic Blood Pressue4,0.16,0.16,0.0
+Cortisol5,Cortisol6,0.91,0.91,0.0
+Cortisol5,Cortisol7,0.89,0.89,0.0
+Cortisol5,Cortisol8,0.95,0.95,0.0
+Cortisol5,Systolic Blood Pressue1,0.29,0.29,0.0
+Cortisol5,Systolic Blood Pressue2,0.19,0.19,0.0
+Cortisol5,Systolic Blood Pressue3,0.3,0.3,0.0
+Cortisol5,Systolic Blood Pressue4,0.37,0.37,0.0
+Cortisol5,Diastolic Blood Pressue1,0.3,0.3,0.0
+Cortisol5,Diastolic Blood Pressue2,0.36,0.36,0.0
+Cortisol5,Diastolic Blood Pressue3,0.28,0.28,0.0
+Cortisol5,Diastolic Blood Pressue4,0.19,0.19,0.0
+Cortisol6,Cortisol7,0.95,0.95,0.0
+Cortisol6,Cortisol8,0.92,0.92,0.0
+Cortisol6,Systolic Blood Pressue1,0.22,0.22,0.0
+Cortisol6,Systolic Blood Pressue2,0.16,0.16,0.0
+Cortisol6,Systolic Blood Pressue3,0.23,0.23,0.0
+Cortisol6,Systolic Blood Pressue4,0.35,0.35,0.0
+Cortisol6,Diastolic Blood Pressue1,0.19,0.19,0.0
+Cortisol6,Diastolic Blood Pressue2,0.27,0.27,0.0
+Cortisol6,Diastolic Blood Pressue3,0.18,0.18,0.0
+Cortisol6,Diastolic Blood Pressue4,0.08,0.08,0.0
+Cortisol7,Cortisol8,0.92,0.92,0.0
+Cortisol7,Systolic Blood Pressue1,0.33,0.3,-0.03
+Cortisol7,Systolic Blood Pressue2,0.19,0.19,0.0
+Cortisol7,Systolic Blood Pressue3,0.2,0.2,0.0
+Cortisol7,Systolic Blood Pressue4,0.33,0.33,0.0
+Cortisol7,Diastolic Blood Pressue1,0.28,0.28,0.0
+Cortisol7,Diastolic Blood Pressue2,0.3,0.3,0.0
+Cortisol7,Diastolic Blood Pressue3,0.18,0.18,0.0
+Cortisol7,Diastolic Blood Pressue4,0.11,0.11,0.0
+Cortisol8,Systolic Blood Pressue1,0.28,0.28,0.0
+Cortisol8,Systolic Blood Pressue2,0.16,0.16,0.0
+Cortisol8,Systolic Blood Pressue3,0.27,0.27,0.0
+Cortisol8,Systolic Blood Pressue4,0.36,0.36,0.0
+Cortisol8,Diastolic Blood Pressue1,0.3,0.3,0.0
+Cortisol8,Diastolic Blood Pressue2,0.31,0.31,0.0
+Cortisol8,Diastolic Blood Pressue3,0.24,0.24,0.0
+Cortisol8,Diastolic Blood Pressue4,0.17,0.17,0.0
+Systolic Blood Pressue1,Systolic Blood Pressue2,0.7,0.7,0.0
+Systolic Blood Pressue1,Systolic Blood Pressue3,0.81,0.81,0.0
+Systolic Blood Pressue1,Systolic Blood Pressue4,0.72,0.72,0.0
+Systolic Blood Pressue1,Diastolic Blood Pressue1,0.78,0.78,0.0
+Systolic Blood Pressue1,Diastolic Blood Pressue2,0.71,0.71,0.0
+Systolic Blood Pressue1,Diastolic Blood Pressue3,0.7,0.7,0.0
+Systolic Blood Pressue1,Diastolic Blood Pressue4,0.65,0.65,0.0
+Systolic Blood Pressue2,Systolic Blood Pressue3,0.66,0.66,0.0
+Systolic Blood Pressue2,Systolic Blood Pressue4,0.66,0.66,0.0
+Systolic Blood Pressue2,Diastolic Blood Pressue1,0.51,0.51,0.0
+Systolic Blood Pressue2,Diastolic Blood Pressue2,0.65,0.65,0.0
+Systolic Blood Pressue2,Diastolic Blood Pressue3,0.65,0.65,0.0
+Systolic Blood Pressue2,Diastolic Blood Pressue4,0.54,0.54,0.0
+Systolic Blood Pressue3,Systolic Blood Pressue4,0.75,0.75,0.0
+Systolic Blood Pressue3,Diastolic Blood Pressue1,0.68,0.68,0.0
+Systolic Blood Pressue3,Diastolic Blood Pressue2,0.68,0.68,0.0
+Systolic Blood Pressue3,Diastolic Blood Pressue3,0.73,0.73,0.0
+Systolic Blood Pressue3,Diastolic Blood Pressue4,0.65,0.65,0.0
+Systolic Blood Pressue4,Diastolic Blood Pressue1,0.61,0.61,0.0
+Systolic Blood Pressue4,Diastolic Blood Pressue2,0.62,0.62,0.0
+Systolic Blood Pressue4,Diastolic Blood Pressue3,0.71,0.71,0.0
+Systolic Blood Pressue4,Diastolic Blood Pressue4,0.51,0.51,0.0
+Diastolic Blood Pressue1,Diastolic Blood Pressue2,0.67,0.67,0.0
+Diastolic Blood Pressue1,Diastolic Blood Pressue3,0.8,0.8,0.0
+Diastolic Blood Pressue1,Diastolic Blood Pressue4,0.74,0.34,-0.4
+Diastolic Blood Pressue2,Diastolic Blood Pressue3,0.82,0.82,0.0
+Diastolic Blood Pressue2,Diastolic Blood Pressue4,0.62,0.62,0.0
+Diastolic Blood Pressue3,Diastolic Blood Pressue4,0.75,0.35,-0.4

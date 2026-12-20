@@ -1,0 +1,12 @@
+,Tenure,Schooling,Positivity ratio,Positivity ratio square,Positive affect,Optimism,Negative affect,Length of supervisor-employee working relationship,Gender,Age,Creativity
+Tenure,1.0,0.02,-0.03,-0.02,-0.05,0.1,0.03,0.74,0.01,0.59,0.1
+Schooling,0.02,1.0,-0.06,-0.08,-0.07,0.03,0.0,0.1,0.32,0.47,0.0
+Positivity ratio,-0.03,-0.06,1.0,0.98,0.78,0.61,0.88,0.01,0.0,-0.04,0.54
+Positivity ratio square,-0.02,-0.08,0.98,1.0,0.71,0.52,0.79,0.01,0.0,-0.03,0.46
+Positive affect,-0.05,-0.07,0.78,0.71,1.0,0.66,-0.57,0.01,0.02,-0.08,0.6
+Optimism,0.1,0.03,0.61,0.52,0.66,1.0,-0.6,0.1,0.1,0.04,0.77
+Negative affect,0.03,0.0,0.88,0.79,-0.57,-0.6,1.0,0.0,0.0,0.03,-0.53
+Length of supervisor-employee working relationship,0.74,0.1,0.01,0.01,0.01,0.1,0.0,1.0,-0.04,0.49,0.13
+Gender,0.01,0.32,0.0,0.0,0.02,0.1,0.0,-0.04,1.0,0.22,0.02
+Age,0.59,0.47,-0.04,-0.03,-0.08,0.04,0.03,0.49,0.22,1.0,-0.03
+Creativity,0.1,0.0,0.54,0.46,0.6,0.77,-0.53,0.13,0.02,-0.03,1.0

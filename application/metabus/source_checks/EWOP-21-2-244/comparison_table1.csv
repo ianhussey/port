@@ -1,0 +1,56 @@
+var1,var2,article_r,metabus_r,diff
+Gender,Age,0.22,0.22,0.0
+Gender,Schooling,0.32,0.32,0.0
+Gender,Tenure,0.01,0.01,0.0
+Gender,Length of supervisor-employee working relationship,-0.04,-0.04,0.0
+Gender,Positive affect,0.02,0.02,0.0
+Gender,Negative affect,0.0,0.0,0.0
+Gender,Positivity ratio,0.0,0.0,0.0
+Gender,Positivity ratio square,0.0,0.0,0.0
+Gender,Optimism,0.1,0.1,0.0
+Gender,Creativity,0.02,0.02,0.0
+Age,Schooling,0.47,0.47,0.0
+Age,Tenure,0.59,0.59,0.0
+Age,Length of supervisor-employee working relationship,0.49,0.49,0.0
+Age,Positive affect,-0.08,-0.08,0.0
+Age,Negative affect,0.03,0.03,0.0
+Age,Positivity ratio,-0.04,-0.04,0.0
+Age,Positivity ratio square,-0.03,-0.03,0.0
+Age,Optimism,0.04,0.04,0.0
+Age,Creativity,-0.03,-0.03,0.0
+Schooling,Tenure,0.02,0.02,0.0
+Schooling,Length of supervisor-employee working relationship,0.1,0.1,0.0
+Schooling,Positive affect,-0.07,-0.07,0.0
+Schooling,Negative affect,0.0,0.0,0.0
+Schooling,Positivity ratio,-0.06,-0.06,0.0
+Schooling,Positivity ratio square,-0.08,-0.08,0.0
+Schooling,Optimism,0.03,0.03,0.0
+Schooling,Creativity,0.0,0.0,0.0
+Tenure,Length of supervisor-employee working relationship,0.74,0.74,0.0
+Tenure,Positive affect,-0.05,-0.05,0.0
+Tenure,Negative affect,0.03,0.03,0.0
+Tenure,Positivity ratio,-0.03,-0.03,0.0
+Tenure,Positivity ratio square,-0.02,-0.02,0.0
+Tenure,Optimism,0.1,0.1,0.0
+Tenure,Creativity,0.1,0.1,0.0
+Length of supervisor-employee working relationship,Positive affect,0.01,0.01,0.0
+Length of supervisor-employee working relationship,Negative affect,0.0,0.0,0.0
+Length of supervisor-employee working relationship,Positivity ratio,0.01,0.01,0.0
+Length of supervisor-employee working relationship,Positivity ratio square,0.01,0.01,0.0
+Length of supervisor-employee working relationship,Optimism,0.1,0.1,0.0
+Length of supervisor-employee working relationship,Creativity,0.13,0.13,0.0
+Positive affect,Negative affect,-0.57,-0.57,0.0
+Positive affect,Positivity ratio,0.78,0.78,0.0
+Positive affect,Positivity ratio square,0.71,0.71,0.0
+Positive affect,Optimism,0.66,0.66,0.0
+Positive affect,Creativity,0.6,0.6,0.0
+Negative affect,Positivity ratio,-0.88,0.88,1.76
+Negative affect,Positivity ratio square,-0.79,0.79,1.58
+Negative affect,Optimism,-0.6,-0.6,0.0
+Negative affect,Creativity,-0.53,-0.53,0.0
+Positivity ratio,Positivity ratio square,0.98,0.98,0.0
+Positivity ratio,Optimism,0.61,0.61,0.0
+Positivity ratio,Creativity,0.54,0.54,0.0
+Positivity ratio square,Optimism,0.52,0.52,0.0
+Positivity ratio square,Creativity,0.46,0.46,0.0
+Optimism,Creativity,0.77,0.77,0.0

@@ -1,0 +1,274 @@
+var1,var2,article_r,metabus_r,diff
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)","First integration order""",0.02,0.02,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)","Second integration order""",-0.22,-0.22,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Individual performance (2011),-0.57,-0.57,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Premerger personal status (2013),-0.08,-0.08,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Organizational identification (2014),0.08,0.08,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)","Premerger organizational
+identification (2013)",0.05,0.05,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Job satisfaction (2014),0.08,0.08,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Job satisfaction (2013),0.01,0.01,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Intention to stay (2014),-0.02,-0.02,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Intention to stay (2013),-0.01,-0.01,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Employee turnover,0.02,0.02,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Organizational valence (2014),-0.06,-0.06,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Organizational valence (2013),0.11,0.11,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Job security (2014),0.22,0.22,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Job security (2013),0.3,0.3,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Job continuity (2014),0.13,0.13,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Job continuity (2013),-0.04,-0.04,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Distributive justice (2014),-0.02,-0.02,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Distributive justice (2013),-0.06,-0.06,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Postmerger personal status (2014),0.05,0.05,0.0
+"Legacy organization (0 = Standard
+legacy, 1 = Luxury legacy)",Personal status expectation (2013),0.07,0.07,0.0
+"First integration order""","Second integration order""",-0.27,-0.27,0.0
+"First integration order""",Individual performance (2011),-0.05,-0.05,0.0
+"First integration order""",Premerger personal status (2013),0.08,0.08,0.0
+"First integration order""",Organizational identification (2014),-0.01,-0.01,0.0
+"First integration order""","Premerger organizational
+identification (2013)",0.08,0.08,0.0
+"First integration order""",Job satisfaction (2014),-0.04,-0.04,0.0
+"First integration order""",Job satisfaction (2013),-0.04,-0.04,0.0
+"First integration order""",Intention to stay (2014),-0.09,-0.09,0.0
+"First integration order""",Intention to stay (2013),-0.03,-0.03,0.0
+"First integration order""",Employee turnover,0.03,0.03,0.0
+"First integration order""",Organizational valence (2014),-0.12,-0.12,0.0
+"First integration order""",Organizational valence (2013),-0.08,-0.08,0.0
+"First integration order""",Job security (2014),0.01,0.01,0.0
+"First integration order""",Job security (2013),-0.04,-0.04,0.0
+"First integration order""",Job continuity (2014),0.17,0.17,0.0
+"First integration order""",Job continuity (2013),0.27,0.27,0.0
+"First integration order""",Distributive justice (2014),-0.06,-0.06,0.0
+"First integration order""",Distributive justice (2013),-0.06,-0.06,0.0
+"First integration order""",Postmerger personal status (2014),-0.04,-0.04,0.0
+"First integration order""",Personal status expectation (2013),-0.11,-0.11,0.0
+"Second integration order""",Individual performance (2011),0.17,0.17,0.0
+"Second integration order""",Premerger personal status (2013),0.01,0.01,0.0
+"Second integration order""",Organizational identification (2014),0.06,0.06,0.0
+"Second integration order""","Premerger organizational
+identification (2013)",0.02,0.02,0.0
+"Second integration order""",Job satisfaction (2014),0.01,0.01,0.0
+"Second integration order""",Job satisfaction (2013),0.06,0.06,0.0
+"Second integration order""",Intention to stay (2014),0.08,0.08,0.0
+"Second integration order""",Intention to stay (2013),0.12,0.12,0.0
+"Second integration order""",Employee turnover,-0.06,-0.06,0.0
+"Second integration order""",Organizational valence (2014),0.08,0.08,0.0
+"Second integration order""",Organizational valence (2013),0.05,0.05,0.0
+"Second integration order""",Job security (2014),-0.03,-0.03,0.0
+"Second integration order""",Job security (2013),-0.02,-0.02,0.0
+"Second integration order""",Job continuity (2014),-0.05,-0.05,0.0
+"Second integration order""",Job continuity (2013),-0.22,-0.22,0.0
+"Second integration order""",Distributive justice (2014),0.03,0.03,0.0
+"Second integration order""",Distributive justice (2013),0.11,0.11,0.0
+"Second integration order""",Postmerger personal status (2014),0.05,0.05,0.0
+"Second integration order""",Personal status expectation (2013),0.05,0.05,0.0
+Individual performance (2011),Premerger personal status (2013),0.17,0.17,0.0
+Individual performance (2011),Organizational identification (2014),-0.02,-0.02,0.0
+Individual performance (2011),"Premerger organizational
+identification (2013)",-0.01,-0.01,0.0
+Individual performance (2011),Job satisfaction (2014),0.05,0.05,0.0
+Individual performance (2011),Job satisfaction (2013),-0.01,-0.01,0.0
+Individual performance (2011),Intention to stay (2014),0.11,0.11,0.0
+Individual performance (2011),Intention to stay (2013),-0.01,-0.01,0.0
+Individual performance (2011),Employee turnover,0.01,0.01,0.0
+Individual performance (2011),Organizational valence (2014),0.06,0.06,0.0
+Individual performance (2011),Organizational valence (2013),-0.03,-0.03,0.0
+Individual performance (2011),Job security (2014),0.04,0.04,0.0
+Individual performance (2011),Job security (2013),-0.16,-0.16,0.0
+Individual performance (2011),Job continuity (2014),0.01,0.01,0.0
+Individual performance (2011),Job continuity (2013),0.07,0.07,0.0
+Individual performance (2011),Distributive justice (2014),0.05,0.05,0.0
+Individual performance (2011),Distributive justice (2013),0.01,0.01,0.0
+Individual performance (2011),Postmerger personal status (2014),0.05,0.05,0.0
+Individual performance (2011),Personal status expectation (2013),-0.01,-0.01,0.0
+Premerger personal status (2013),Organizational identification (2014),0.17,0.17,0.0
+Premerger personal status (2013),"Premerger organizational
+identification (2013)",0.53,0.53,0.0
+Premerger personal status (2013),Job satisfaction (2014),0.59,0.59,0.0
+Premerger personal status (2013),Job satisfaction (2013),0.44,0.44,0.0
+Premerger personal status (2013),Intention to stay (2014),0.5,0.5,0.0
+Premerger personal status (2013),Intention to stay (2013),0.4,0.4,0.0
+Premerger personal status (2013),Employee turnover,-0.08,-0.08,0.0
+Premerger personal status (2013),Organizational valence (2014),0.55,0.55,0.0
+Premerger personal status (2013),Organizational valence (2013),0.47,0.47,0.0
+Premerger personal status (2013),Job security (2014),0.31,0.31,0.0
+Premerger personal status (2013),Job security (2013),0.26,0.26,0.0
+Premerger personal status (2013),Job continuity (2014),-0.01,-0.01,0.0
+Premerger personal status (2013),Job continuity (2013),-0.07,-0.07,0.0
+Premerger personal status (2013),Distributive justice (2014),0.36,0.36,0.0
+Premerger personal status (2013),Distributive justice (2013),0.3,0.3,0.0
+Premerger personal status (2013),Postmerger personal status (2014),0.36,0.36,0.0
+Premerger personal status (2013),Personal status expectation (2013),0.24,0.24,0.0
+Organizational identification (2014),"Premerger organizational
+identification (2013)",0.29,0.29,0.0
+Organizational identification (2014),Job satisfaction (2014),0.33,0.33,0.0
+Organizational identification (2014),Job satisfaction (2013),0.43,0.43,0.0
+Organizational identification (2014),Intention to stay (2014),0.28,0.28,0.0
+Organizational identification (2014),Intention to stay (2013),0.35,0.35,0.0
+Organizational identification (2014),Employee turnover,-0.09,-0.09,0.0
+Organizational identification (2014),Organizational valence (2014),0.29,0.29,0.0
+Organizational identification (2014),Organizational valence (2013),0.37,0.37,0.0
+Organizational identification (2014),Job security (2014),0.15,0.15,0.0
+Organizational identification (2014),Job security (2013),0.17,0.17,0.0
+Organizational identification (2014),Job continuity (2014),0.04,0.04,0.0
+Organizational identification (2014),Job continuity (2013),0.04,0.04,0.0
+Organizational identification (2014),Distributive justice (2014),0.26,0.26,0.0
+Organizational identification (2014),Distributive justice (2013),0.32,0.32,0.0
+Organizational identification (2014),Postmerger personal status (2014),0.08,0.08,0.0
+Organizational identification (2014),Personal status expectation (2013),0.08,0.08,0.0
+"Premerger organizational
+identification (2013)",Job satisfaction (2014),0.07,0.07,0.0
+"Premerger organizational
+identification (2013)",Job satisfaction (2013),0.54,0.54,0.0
+"Premerger organizational
+identification (2013)",Intention to stay (2014),0.75,0.75,0.0
+"Premerger organizational
+identification (2013)",Intention to stay (2013),0.47,0.47,0.0
+"Premerger organizational
+identification (2013)",Employee turnover,-0.12,-0.12,0.0
+"Premerger organizational
+identification (2013)",Organizational valence (2014),0.46,0.46,0.0
+"Premerger organizational
+identification (2013)",Organizational valence (2013),0.33,0.33,0.0
+"Premerger organizational
+identification (2013)",Job security (2014),0.47,0.47,0.0
+"Premerger organizational
+identification (2013)",Job security (2013),0.34,0.34,0.0
+"Premerger organizational
+identification (2013)",Job continuity (2014),-0.13,-0.13,0.0
+"Premerger organizational
+identification (2013)",Job continuity (2013),-0.16,-0.16,0.0
+"Premerger organizational
+identification (2013)",Distributive justice (2014),0.55,0.55,0.0
+"Premerger organizational
+identification (2013)",Distributive justice (2013),0.32,0.32,0.0
+"Premerger organizational
+identification (2013)",Postmerger personal status (2014),0.42,0.42,0.0
+"Premerger organizational
+identification (2013)",Personal status expectation (2013),0.2,0.2,0.0
+Job satisfaction (2014),Job satisfaction (2013),0.15,0.15,0.0
+Job satisfaction (2014),Intention to stay (2014),0.49,0.49,0.0
+Job satisfaction (2014),Intention to stay (2013),0.76,0.76,0.0
+Job satisfaction (2014),Employee turnover,-0.17,-0.17,0.0
+Job satisfaction (2014),Organizational valence (2014),0.39,0.39,0.0
+Job satisfaction (2014),Organizational valence (2013),0.41,0.41,0.0
+Job satisfaction (2014),Job security (2014),0.28,0.28,0.0
+Job satisfaction (2014),Job security (2013),0.33,0.33,0.0
+Job satisfaction (2014),Job continuity (2014),-0.14,-0.14,0.0
+Job satisfaction (2014),Job continuity (2013),-0.17,-0.17,0.0
+Job satisfaction (2014),Distributive justice (2014),0.34,0.34,0.0
+Job satisfaction (2014),Distributive justice (2013),0.49,0.49,0.0
+Job satisfaction (2014),Postmerger personal status (2014),0.27,0.27,0.0
+Job satisfaction (2014),Personal status expectation (2013),0.32,0.32,0.0
+Job satisfaction (2013),Intention to stay (2014),0.02,0.02,0.0
+Job satisfaction (2013),Intention to stay (2013),0.58,0.59,0.01
+Job satisfaction (2013),Employee turnover,-0.16,-0.16,0.0
+Job satisfaction (2013),Organizational valence (2014),0.41,0.41,0.0
+Job satisfaction (2013),Organizational valence (2013),0.3,0.3,0.0
+Job satisfaction (2013),Job security (2014),0.47,0.47,0.0
+Job satisfaction (2013),Job security (2013),0.31,0.31,0.0
+Job satisfaction (2013),Job continuity (2014),-0.18,-0.18,0.0
+Job satisfaction (2013),Job continuity (2013),-0.24,-0.24,0.0
+Job satisfaction (2013),Distributive justice (2014),0.53,0.53,0.0
+Job satisfaction (2013),Distributive justice (2013),0.37,0.37,0.0
+Job satisfaction (2013),Postmerger personal status (2014),0.37,0.37,0.0
+Job satisfaction (2013),Personal status expectation (2013),0.17,0.17,0.0
+Intention to stay (2014),Intention to stay (2013),0.1,0.1,0.0
+Intention to stay (2014),Employee turnover,-0.2,-0.2,0.0
+Intention to stay (2014),Organizational valence (2014),0.34,0.34,0.0
+Intention to stay (2014),Organizational valence (2013),0.37,0.37,0.0
+Intention to stay (2014),Job security (2014),0.38,0.38,0.0
+Intention to stay (2014),Job security (2013),0.4,0.4,0.0
+Intention to stay (2014),Job continuity (2014),-0.16,-0.16,0.0
+Intention to stay (2014),Job continuity (2013),-0.2,-0.2,0.0
+Intention to stay (2014),Distributive justice (2014),0.31,0.31,0.0
+Intention to stay (2014),Distributive justice (2013),0.5,0.5,0.0
+Intention to stay (2014),Postmerger personal status (2014),0.28,0.28,0.0
+Intention to stay (2014),Personal status expectation (2013),0.33,0.33,0.0
+Intention to stay (2013),Employee turnover,0.05,0.05,0.0
+Intention to stay (2013),Organizational valence (2014),-0.08,-0.08,0.0
+Intention to stay (2013),Organizational valence (2013),0.01,0.01,0.0
+Intention to stay (2013),Job security (2014),-0.03,-0.03,0.0
+Intention to stay (2013),Job security (2013),0.04,0.04,0.0
+Intention to stay (2013),Job continuity (2014),0.01,0.01,0.0
+Intention to stay (2013),Job continuity (2013),0.13,0.13,0.0
+Intention to stay (2013),Distributive justice (2014),-0.01,-0.01,0.0
+Intention to stay (2013),Distributive justice (2013),-0.07,-0.07,0.0
+Intention to stay (2013),Postmerger personal status (2014),-0.1,-0.1,0.0
+Intention to stay (2013),Personal status expectation (2013),-0.01,-0.01,0.0
+Employee turnover,Organizational valence (2014),0.18,0.18,0.0
+Employee turnover,Organizational valence (2013),0.59,0.59,0.0
+Employee turnover,Job security (2014),0.37,0.37,0.0
+Employee turnover,Job security (2013),0.28,0.28,0.0
+Employee turnover,Job continuity (2014),-0.04,-0.04,0.0
+Employee turnover,Job continuity (2013),-0.06,-0.06,0.0
+Employee turnover,Distributive justice (2014),0.37,0.37,0.0
+Employee turnover,Distributive justice (2013),0.31,0.31,0.0
+Employee turnover,Postmerger personal status (2014),0.41,0.41,0.0
+Employee turnover,Personal status expectation (2013),0.26,0.26,0.0
+Organizational valence (2014),Organizational valence (2013),0.17,0.17,0.0
+Organizational valence (2014),Job security (2014),0.27,0.27,0.0
+Organizational valence (2014),Job security (2013),0.36,0.36,0.0
+Organizational valence (2014),Job continuity (2014),0.05,0.05,0.0
+Organizational valence (2014),Job continuity (2013),-0.07,-0.07,0.0
+Organizational valence (2014),Distributive justice (2014),0.2,0.2,0.0
+Organizational valence (2014),Distributive justice (2013),0.3,0.3,0.0
+Organizational valence (2014),Postmerger personal status (2014),0.26,0.26,0.0
+Organizational valence (2014),Personal status expectation (2013),0.34,0.34,0.0
+Organizational valence (2013),Job security (2014),0.2,0.2,0.0
+Organizational valence (2013),Job security (2013),0.57,0.57,0.0
+Organizational valence (2013),Job continuity (2014),-0.04,-0.04,0.0
+Organizational valence (2013),Job continuity (2013),-0.05,-0.05,0.0
+Organizational valence (2013),Distributive justice (2014),0.37,0.37,0.0
+Organizational valence (2013),Distributive justice (2013),0.21,0.21,0.0
+Organizational valence (2013),Postmerger personal status (2014),0.37,0.37,0.0
+Organizational valence (2013),Personal status expectation (2013),0.22,0.22,0.0
+Job security (2014),Job security (2013),0.17,0.17,0.0
+Job security (2014),Job continuity (2014),0.01,0.01,0.0
+Job security (2014),Job continuity (2013),-0.19,-0.19,0.0
+Job security (2014),Distributive justice (2014),0.24,0.24,0.0
+Job security (2014),Distributive justice (2013),0.29,0.29,0.0
+Job security (2014),Postmerger personal status (2014),0.31,0.31,0.0
+Job security (2014),Personal status expectation (2013),0.32,0.32,0.0
+Job security (2013),Job continuity (2014),-0.24,-0.24,0.0
+Job security (2013),Job continuity (2013),0.61,0.61,0.0
+Job security (2013),Distributive justice (2014),0.21,0.21,0.0
+Job security (2013),Distributive justice (2013),0.17,0.17,0.0
+Job security (2013),Postmerger personal status (2014),0.06,0.06,0.0
+Job security (2013),Personal status expectation (2013),-0.04,-0.04,0.0
+Job continuity (2014),Job continuity (2013),-0.26,-0.26,0.0
+Job continuity (2014),Distributive justice (2014),0.18,0.18,0.0
+Job continuity (2014),Distributive justice (2013),0.25,0.25,0.0
+Job continuity (2014),Postmerger personal status (2014),0.05,0.05,0.0
+Job continuity (2014),Personal status expectation (2013),0.1,0.1,0.0
+Job continuity (2013),Distributive justice (2014),0.09,0.09,0.0
+Job continuity (2013),Distributive justice (2013),0.52,0.52,0.0
+Job continuity (2013),Postmerger personal status (2014),0.3,0.3,0.0
+Job continuity (2013),Personal status expectation (2013),0.16,0.16,0.0
+Distributive justice (2014),Distributive justice (2013),0.05,0.05,0.0
+Distributive justice (2014),Postmerger personal status (2014),0.18,0.18,0.0
+Distributive justice (2014),Personal status expectation (2013),0.23,0.23,0.0
+Distributive justice (2013),Postmerger personal status (2014),0.12,0.12,0.0
+Distributive justice (2013),Personal status expectation (2013),0.41,0.41,0.0
+Postmerger personal status (2014),Personal status expectation (2013),0.15,0.15,0.0

@@ -1,0 +1,6 @@
+,Turbo distribution,Stockman distribution,Manipulation,Fund size,United distribution
+Turbo distribution,1.0,-0.99,0.27,0.9,-0.99
+Stockman distribution,-0.99,1.0,-0.26,0.9,0.96
+Manipulation,0.27,-0.26,1.0,-0.29,-0.27
+Fund size,0.9,0.9,-0.29,1.0,0.88
+United distribution,-0.99,0.96,-0.27,0.88,1.0

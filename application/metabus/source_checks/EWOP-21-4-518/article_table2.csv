@@ -1,0 +1,11 @@
+,Harmonious passion T1,Obsessive passion T1,Flow experiences T1,Emotional exhaustion T1,Inefficacy T1,Cynicism T1,Flow experiences T2,Emotional exhaustion T2,Inefficacy T2,Cynicism T2
+Harmonious passion T1,1.0,0.01,0.56,-0.43,-0.47,-0.64,0.53,-0.36,-0.63,-0.61
+Obsessive passion T1,0.01,1.0,0.06,0.24,-0.05,0.06,0.09,0.2,-0.1,0.06
+Flow experiences T1,0.56,0.06,1.0,-0.42,-0.66,-0.53,0.67,-0.4,-0.51,-0.54
+Emotional exhaustion T1,-0.43,0.24,-0.42,1.0,0.3,0.63,-0.39,0.71,0.29,0.58
+Inefficacy T1,-0.47,-0.05,-0.66,0.3,1.0,0.51,-0.52,0.29,0.61,0.51
+Cynicism T1,-0.64,0.06,-0.53,0.63,0.51,1.0,-0.52,0.5,0.49,0.8
+Flow experiences T2,0.53,0.09,0.67,-0.39,-0.52,-0.52,1.0,-0.46,-0.63,-0.61
+Emotional exhaustion T2,-0.36,0.2,-0.4,0.71,0.29,0.5,-0.46,1.0,0.37,0.65
+Inefficacy T2,-0.63,-0.1,-0.51,0.29,0.61,0.49,-0.63,0.37,1.0,0.56
+Cynicism T2,-0.61,0.06,-0.54,0.58,0.51,0.8,-0.61,0.65,0.56,1.0
