@@ -1,0 +1,154 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Subjugation,Thinking,Subjugation,Thinking,0.15,0.15,0.0
+Occupation',Thinking,Occupation',Thinking,-0.085,-0.085,0.0
+Occupation',Subjugation,Occupation',Subjugation,-0.18,-0.18,0.0
+Mastery,Thinking,Mastery,Thinking,0.65,0.65,0.0
+Mastery,Subjugation,Mastery,Subjugation,0.21,-0.21,-0.42
+Mastery,Occupation',Mastery,Occupation',-0.06,-0.06,0.0
+Marital statusb,Thinking,Marital statusb,Thinking,-0.185,-0.185,0.0
+Marital statusb,Subjugation,Marital statusb,Subjugation,-0.047,-0.047,0.0
+Marital statusb,Occupation',Marital statusb,Occupation',-0.103,-0.103,0.0
+Marital statusb,Mastery,Marital statusb,Mastery,-0.201,-0.201,0.0
+Human resource management - informal,Thinking,Human resource management - informal,Thinking,-0.361,-0.361,0.0
+Human resource management - informal,Subjugation,Human resource management - informal,Subjugation,0.073,0.073,0.0
+Human resource management - informal,Occupation',Human resource management - informal,Occupation',0.018,0.018,0.0
+Human resource management - informal,Mastery,Human resource management - informal,Mastery,-0.201,-0.201,0.0
+Human resource management - informal,Marital statusb,Human resource management - informal,Marital statusb,0.068,0.068,0.0
+Human resource management - hierarchy,Thinking,Human resource management - hierarchy,Thinking,-0.232,-0.232,0.0
+Human resource management - hierarchy,Subjugation,Human resource management - hierarchy,Subjugation,0.236,0.236,0.0
+Human resource management - hierarchy,Occupation',Human resource management - hierarchy,Occupation',0.033,0.033,0.0
+Human resource management - hierarchy,Mastery,Human resource management - hierarchy,Mastery,-0.168,-0.168,0.0
+Human resource management - hierarchy,Marital statusb,Human resource management - hierarchy,Marital statusb,0.034,0.034,0.0
+Human resource management - hierarchy,Human resource management - informal,Human resource management - hierarchy,Human resource management - informal,0.438,0.438,0.0
+Human resource management - group,Thinking,Human resource management - group,Thinking,-0.235,-0.235,0.0
+Human resource management - group,Subjugation,Human resource management - group,Subjugation,-0.031,-0.031,0.0
+Human resource management - group,Occupation',Human resource management - group,Occupation',0.076,0.076,0.0
+Human resource management - group,Mastery,Human resource management - group,Mastery,-0.117,-0.117,0.0
+Human resource management - group,Marital statusb,Human resource management - group,Marital statusb,0.052,0.052,0.0
+Human resource management - group,Human resource management - informal,Human resource management - group,Human resource management - informal,0.298,0.298,0.0
+Human resource management - group,Human resource management - hierarchy,Human resource management - group,Human resource management - hierarchy,0.057,0.057,0.0
+Human nature - evil,Thinking,Human nature - evil,Thinking,0.238,0.238,0.0
+Human nature - evil,Subjugation,Human nature - evil,Subjugation,0.417,0.417,0.0
+Human nature - evil,Occupation',Human nature - evil,Occupation',-0.233,-0.233,0.0
+Human nature - evil,Mastery,Human nature - evil,Mastery,0.211,0.211,0.0
+Human nature - evil,Marital statusb,Human nature - evil,Marital statusb,0.024,0.024,0.0
+Human nature - evil,Human resource management - informal,Human nature - evil,Human resource management - informal,-0.043,-0.043,0.0
+Human nature - evil,Human resource management - hierarchy,Human nature - evil,Human resource management - hierarchy,0.171,0.171,0.0
+Human nature - evil,Human resource management - group,Human nature - evil,Human resource management - group,-0.068,-0.068,0.0
+Hierarchy,Thinking,Hierarchy,Thinking,0.193,0.193,0.0
+Hierarchy,Subjugation,Hierarchy,Subjugation,0.356,0.356,0.0
+Hierarchy,Occupation',Hierarchy,Occupation',-0.114,-0.114,0.0
+Hierarchy,Mastery,Hierarchy,Mastery,0.22,0.22,0.0
+Hierarchy,Marital statusb,Hierarchy,Marital statusb,-0.064,-0.064,0.0
+Hierarchy,Human resource management - informal,Hierarchy,Human resource management - informal,0.013,0.013,0.0
+Hierarchy,Human resource management - hierarchy,Hierarchy,Human resource management - hierarchy,0.234,0.234,0.0
+Hierarchy,Human resource management - group,Hierarchy,Human resource management - group,-0.057,-0.057,0.0
+Hierarchy,Human nature - evil,Hierarchy,Human nature - evil,0.321,0.321,0.0
+Harmony,Thinking,Harmony,Thinking,0.639,0.639,0.0
+Harmony,Subjugation,Harmony,Subjugation,0.138,0.138,0.0
+Harmony,Occupation',Harmony,Occupation',0.03,0.03,0.0
+Harmony,Mastery,Harmony,Mastery,0.562,0.562,0.0
+Harmony,Marital statusb,Harmony,Marital statusb,-0.172,0.172,0.344
+Harmony,Human resource management - informal,Harmony,Human resource management - informal,-0.272,-0.272,0.0
+Harmony,Human resource management - hierarchy,Harmony,Human resource management - hierarchy,-0.184,-0.184,0.0
+Harmony,Human resource management - group,Harmony,Human resource management - group,-0.108,-0.108,0.0
+Harmony,Human nature - evil,Harmony,Human nature - evil,0.146,0.146,0.0
+Harmony,Hierarchy,Harmony,Hierarchy,0.161,0.161,0.0
+Experience,Thinking,Experience,Thinking,0.129,0.129,0.0
+Experience,Subjugation,Experience,Subjugation,0.076,0.076,0.0
+Experience,Occupation',Experience,Occupation',0.15,0.15,0.0
+Experience,Mastery,Experience,Mastery,0.137,0.137,0.0
+Experience,Marital statusb,Experience,Marital statusb,-0.367,-0.367,0.0
+Experience,Human resource management - informal,Experience,Human resource management - informal,0.006,0.006,0.0
+Experience,Human resource management - hierarchy,Experience,Human resource management - hierarchy,0.035,0.035,0.0
+Experience,Human resource management - group,Experience,Human resource management - group,-0.119,-0.119,0.0
+Experience,Human nature - evil,Experience,Human nature - evil,-0.007,-0.007,0.0
+Experience,Hierarchy,Experience,Hierarchy,0.043,0.043,0.0
+Experience,Harmony,Experience,Harmony,0.165,0.165,0.0
+Education,Thinking,Education,Thinking,-0.094,-0.094,0.0
+Education,Subjugation,Education,Subjugation,-0.364,-0.364,0.0
+Education,Occupation',Education,Occupation',0.504,0.504,0.0
+Education,Mastery,Education,Mastery,-0.09,-0.09,0.0
+Education,Marital statusb,Education,Marital statusb,-0.076,-0.076,0.0
+Education,Human resource management - informal,Education,Human resource management - informal,-0.036,-0.036,0.0
+Education,Human resource management - hierarchy,Education,Human resource management - hierarchy,-0.188,-0.188,0.0
+Education,Human resource management - group,Education,Human resource management - group,0.068,0.068,0.0
+Education,Human nature - evil,Education,Human nature - evil,-0.315,-0.315,0.0
+Education,Hierarchy,Education,Hierarchy,-0.247,-0.247,0.0
+Education,Harmony,Education,Harmony,-0.021,-0.021,0.0
+Education,Experience,Education,Experience,-0.058,-0.058,0.0
+Doing,Thinking,Doing,Thinking,0.549,0.549,0.0
+Doing,Subjugation,Doing,Subjugation,0.271,0.271,0.0
+Doing,Occupation',Doing,Occupation',0.126,0.126,0.0
+Doing,Mastery,Doing,Mastery,0.477,0.477,0.0
+Doing,Marital statusb,Doing,Marital statusb,-0.139,-0.139,0.0
+Doing,Human resource management - informal,Doing,Human resource management - informal,-0.224,-0.224,0.0
+Doing,Human resource management - hierarchy,Doing,Human resource management - hierarchy,-0.051,-0.051,0.0
+Doing,Human resource management - group,Doing,Human resource management - group,-0.205,-0.205,0.0
+Doing,Human nature - evil,Doing,Human nature - evil,0.313,0.313,0.0
+Doing,Hierarchy,Doing,Hierarchy,0.334,0.334,0.0
+Doing,Harmony,Doing,Harmony,0.489,0.489,0.0
+Doing,Experience,Doing,Experience,0.147,0.147,0.0
+Doing,Education,Doing,Education,-0.161,-0.161,0.0
+Collectivism,Thinking,Collectivism,Thinking,0.311,0.311,0.0
+Collectivism,Subjugation,Collectivism,Subjugation,0.252,0.252,0.0
+Collectivism,Occupation',Collectivism,Occupation',0.73,0.73,0.0
+Collectivism,Mastery,Collectivism,Mastery,0.295,0.295,0.0
+Collectivism,Marital statusb,Collectivism,Marital statusb,-0.008,-0.008,0.0
+Collectivism,Human resource management - informal,Collectivism,Human resource management - informal,0.041,0.041,0.0
+Collectivism,Human resource management - hierarchy,Collectivism,Human resource management - hierarchy,0.068,0.068,0.0
+Collectivism,Human resource management - group,Collectivism,Human resource management - group,-0.074,-0.074,0.0
+Collectivism,Human nature - evil,Collectivism,Human nature - evil,0.222,0.222,0.0
+Collectivism,Hierarchy,Collectivism,Hierarchy,0.161,0.161,0.0
+Collectivism,Harmony,Collectivism,Harmony,0.312,0.312,0.0
+Collectivism,Experience,Collectivism,Experience,0.081,0.081,0.0
+Collectivism,Education,Collectivism,Education,-0.067,-0.067,0.0
+Collectivism,Doing,Collectivism,Doing,0.339,0.339,0.0
+Being,Thinking,Being,Thinking,-0.199,-0.199,0.0
+Being,Subjugation,Being,Subjugation,0.356,0.356,0.0
+Being,Occupation',Being,Occupation',0.066,0.066,0.0
+Being,Mastery,Being,Mastery,-0.045,-0.045,0.0
+Being,Marital statusb,Being,Marital statusb,0.105,0.105,0.0
+Being,Human resource management - informal,Being,Human resource management - informal,0.232,0.232,0.0
+Being,Human resource management - hierarchy,Being,Human resource management - hierarchy,0.255,0.255,0.0
+Being,Human resource management - group,Being,Human resource management - group,0.185,0.185,0.0
+Being,Human nature - evil,Being,Human nature - evil,0.2,0.2,0.0
+Being,Hierarchy,Being,Hierarchy,0.284,0.284,0.0
+Being,Harmony,Being,Harmony,-0.08,-0.08,0.0
+Being,Experience,Being,Experience,-0.057,-0.057,0.0
+Being,Education,Being,Education,-0.13,-0.13,0.0
+Being,Doing,Being,Doing,0.01,0.01,0.0
+Being,Collectivism,Being,Collectivism,0.323,0.323,0.0
+Age,Thinking,Age,Thinking,0.125,0.125,0.0
+Age,Subjugation,Age,Subjugation,-0.014,-0.014,0.0
+Age,Occupation',Age,Occupation',0.314,0.314,0.0
+Age,Mastery,Age,Mastery,0.11,0.11,0.0
+Age,Marital statusb,Age,Marital statusb,-0.395,-0.395,0.0
+Age,Human resource management - informal,Age,Human resource management - informal,-0.029,-0.029,0.0
+Age,Human resource management - hierarchy,Age,Human resource management - hierarchy,-0.054,-0.054,0.0
+Age,Human resource management - group,Age,Human resource management - group,-0.071,-0.071,0.0
+Age,Human nature - evil,Age,Human nature - evil,-0.097,-0.097,0.0
+Age,Hierarchy,Age,Hierarchy,-0.036,-0.036,0.0
+Age,Harmony,Age,Harmony,0.187,0.187,0.0
+Age,Experience,Age,Experience,0.709,0.709,0.0
+Age,Education,Age,Education,0.2,0.2,0.0
+Age,Doing,Age,Doing,0.112,0.112,0.0
+Age,Collectivism,Age,Collectivism,0.165,0.165,0.0
+Age,Being,Age,Being,-0.069,-0.069,0.0
+Gender',Thinking,Gender',Thinking,0.046,0.046,0.0
+Gender',Subjugation,Gender',Subjugation,0.041,0.041,0.0
+Gender',Occupation',Gender',Occupation',-0.193,-0.193,0.0
+Gender',Mastery,Gender',Mastery,-0.018,-0.018,0.0
+Gender',Marital statusb,Gender',Marital statusb,0.174,0.174,0.0
+Gender',Human resource management - informal,Gender',Human resource management - informal,0.03,0.03,0.0
+Gender',Human resource management - hierarchy,Gender',Human resource management - hierarchy,-0.064,-0.064,0.0
+Gender',Human resource management - group,Gender',Human resource management - group,-0.051,-0.051,0.0
+Gender',Human nature - evil,Gender',Human nature - evil,0.004,0.004,0.0
+Gender',Hierarchy,Gender',Hierarchy,-0.118,-0.118,0.0
+Gender',Harmony,Gender',Harmony,0.048,0.048,0.0
+Gender',Experience,Gender',Experience,-0.136,-0.136,0.0
+Gender',Education,Gender',Education,-0.066,-0.066,0.0
+Gender',Doing,Gender',Doing,0.008,0.008,0.0
+Gender',Collectivism,Gender',Collectivism,-0.064,-0.064,0.0
+Gender',Being,Gender',Being,-0.051,-0.051,0.0
+Gender',Age,Gender',Age,-0.134,-0.134,0.0

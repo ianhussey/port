@@ -1,0 +1,67 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Tenure (in months),Violation,Tenure (in months),Violation,0.01,0.01,0.0
+Social desirability,Violation,Social desirability,Violation,-0.04,-0.04,0.0
+Social desirability,Tenure (in months),Social desirability,Tenure (in months),0.05,0.05,0.0
+Self-control,Violation,Self-control,Violation,0.54,0.54,0.0
+Self-control,Tenure (in months),Self-control,Tenure (in months),0.0,0.0,0.0
+Self-control,Social desirability,Self-control,Social desirability,-0.03,-0.03,0.0
+Revenge,Violation,Revenge,Violation,0.7,0.7,0.0
+Revenge,Tenure (in months),Revenge,Tenure (in months),0.06,0.06,0.0
+Revenge,Social desirability,Revenge,Social desirability,-0.2,-0.2,0.0
+Revenge,Self-control,Revenge,Self-control,-0.34,-0.34,0.0
+Global breach,Violation,Global breach,Violation,0.73,0.73,0.0
+Global breach,Tenure (in months),Global breach,Tenure (in months),0.01,0.01,0.0
+Global breach,Social desirability,Global breach,Social desirability,-0.07,-0.07,0.0
+Global breach,Self-control,Global breach,Self-control,-0.31,-0.31,0.0
+Global breach,Revenge,Global breach,Revenge,0.55,0.55,0.0
+Gender,Violation,Gender,Violation,0.03,0.03,0.0
+Gender,Tenure (in months),Gender,Tenure (in months),-0.06,-0.06,0.0
+Gender,Social desirability,Gender,Social desirability,0.03,0.03,0.0
+Gender,Self-control,Gender,Self-control,-0.02,-0.02,0.0
+Gender,Revenge,Gender,Revenge,0.03,0.03,0.0
+Gender,Global breach,Gender,Global breach,0.0,0.0,0.0
+Employment status,Violation,Employment status,Violation,-0.13,-0.13,0.0
+Employment status,Tenure (in months),Employment status,Tenure (in months),-0.43,-0.43,0.0
+Employment status,Social desirability,Employment status,Social desirability,0.19,0.19,0.0
+Employment status,Self-control,Employment status,Self-control,0.03,0.03,0.0
+Employment status,Revenge,Employment status,Revenge,-0.28,-0.28,0.0
+Employment status,Global breach,Employment status,Global breach,-0.23,-0.23,0.0
+Employment status,Gender,Employment status,Gender,0.03,0.03,0.0
+Education,Violation,Education,Violation,-0.03,-0.03,0.0
+Education,Tenure (in months),Education,Tenure (in months),-0.09,-0.09,0.0
+Education,Social desirability,Education,Social desirability,0.09,0.09,0.0
+Education,Self-control,Education,Self-control,-0.14,-0.14,0.0
+Education,Revenge,Education,Revenge,-0.09,-0.09,0.0
+Education,Global breach,Education,Global breach,0.02,0.02,0.0
+Education,Gender,Education,Gender,-0.04,-0.04,0.0
+Education,Employment status,Education,Employment status,0.04,0.04,0.0
+Aggressive culture,Violation,Aggressive culture,Violation,0.32,0.32,0.0
+Aggressive culture,Tenure (in months),Aggressive culture,Tenure (in months),0.17,0.17,0.0
+Aggressive culture,Social desirability,Aggressive culture,Social desirability,-0.21,-0.21,0.0
+Aggressive culture,Self-control,Aggressive culture,Self-control,0.02,0.02,0.0
+Aggressive culture,Revenge,Aggressive culture,Revenge,0.21,0.21,0.0
+Aggressive culture,Global breach,Aggressive culture,Global breach,0.03,0.03,0.0
+Aggressive culture,Gender,Aggressive culture,Gender,0.32,0.32,0.0
+Aggressive culture,Employment status,Aggressive culture,Employment status,-0.24,-0.24,0.0
+Aggressive culture,Education,Aggressive culture,Education,-0.25,-0.25,0.0
+Age,Violation,Age,Violation,0.12,0.12,0.0
+Age,Tenure (in months),Age,Tenure (in months),0.45,0.45,0.0
+Age,Social desirability,Age,Social desirability,-0.04,-0.04,0.0
+Age,Self-control,Age,Self-control,-0.01,-0.01,0.0
+Age,Revenge,Age,Revenge,0.12,0.12,0.0
+Age,Global breach,Age,Global breach,0.16,0.16,0.0
+Age,Gender,Age,Gender,-0.18,-0.18,0.0
+Age,Employment status,Age,Employment status,-0.73,-0.73,0.0
+Age,Education,Age,Education,0.09,0.09,0.0
+Age,Aggressive culture,Age,Aggressive culture,0.08,0.08,0.0
+Peer-rated deviance,Violation,Peer-rated deviance,Violation,0.49,0.49,0.0
+Peer-rated deviance,Tenure (in months),Peer-rated deviance,Tenure (in months),0.1,0.1,0.0
+Peer-rated deviance,Social desirability,Peer-rated deviance,Social desirability,-0.15,-0.15,0.0
+Peer-rated deviance,Self-control,Peer-rated deviance,Self-control,-0.37,-0.37,0.0
+Peer-rated deviance,Revenge,Peer-rated deviance,Revenge,0.52,0.52,0.0
+Peer-rated deviance,Global breach,Peer-rated deviance,Global breach,0.44,0.44,0.0
+Peer-rated deviance,Gender,Peer-rated deviance,Gender,-0.02,-0.02,0.0
+Peer-rated deviance,Employment status,Peer-rated deviance,Employment status,-0.25,-0.25,0.0
+Peer-rated deviance,Education,Peer-rated deviance,Education,-0.11,-0.11,0.0
+Peer-rated deviance,Aggressive culture,Peer-rated deviance,Aggressive culture,0.3,0.3,0.0
+Peer-rated deviance,Age,Peer-rated deviance,Age,0.21,0.21,0.0

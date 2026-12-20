@@ -1,0 +1,11 @@
+,Trust Climate,Task Interdependence,Service Sector (Dummy),Production Sector (Dummy),Organisational Size (log),Commitment-Based HR Prachces,Average Organisational Tenure,Average Age in Organisation,Asymmetries in Task Dependence,Organisational Effectiveness
+Trust Climate,1.0,0.17,0.23,-0.27,-0.52,0.65,-0.41,-0.31,-0.25,0.36
+Task Interdependence,0.17,1.0,-0.06,0.16,-0.12,0.08,0.1,0.2,0.06,0.28
+Service Sector (Dummy),0.23,-0.06,1.0,-0.46,-0.12,0.29,-0.2,-0.19,-0.3,-0.04
+Production Sector (Dummy),-0.27,0.16,-0.46,1.0,0.21,-0.22,0.12,0.31,0.14,0.02
+Organisational Size (log),-0.52,-0.12,-0.12,0.21,1.0,-0.22,0.26,0.35,0.07,-0.25
+Commitment-Based HR Prachces,0.65,0.08,0.29,-0.22,-0.22,1.0,-0.31,0.3,-0.2,0.53
+Average Organisational Tenure,-0.41,0.1,-0.2,0.12,0.26,-0.31,1.0,0.46,0.39,-0.08
+Average Age in Organisation,-0.31,0.2,-0.19,0.31,0.35,0.3,0.46,1.0,0.19,-0.21
+Asymmetries in Task Dependence,-0.25,0.06,-0.3,0.14,0.07,-0.2,0.39,0.19,1.0,-0.05
+Organisational Effectiveness,0.36,0.28,-0.04,0.02,-0.25,0.53,-0.08,-0.21,-0.05,1.0
