@@ -6,6 +6,55 @@ format:
     toc: true
 ---
 
+# Paper plans
+
+Working plan (December 2026) for turning the ingredients in this repo (and the MetaBUS checks) into articles. Four papers, each moving heavy material to supplements. The notes further down this file are mostly for paper 2.
+
+## Paper A: a realistic correlation-table generator
+
+- **Claim:** a hierarchical clustered-constructs DGP, with every parameter justified and calibrated to MetaBUS, reproduces real tables far better than standard generators (onion, arbitrary structures). Holds up in out-of-sample checks and an article bootstrap.
+- **Audience:** wider than the forensic work. Methodologists simulating for factor analysis, SEM, meta-analysis or network models need plausible matrices.
+- **Deliverable:** a small function, exported from port or in its own tiny package, with defaults set to the calibration.
+- **Format:** short paper, e.g. an AMPPS Tutorial or a short Behavior Research Methods article.
+- **Sources:** `simulations/00_dgp_justification.qmd`, `simulations/01_correlation_generators.qmd`. Nearly written already.
+- **Payoff:** papers B and D cite it in a sentence instead of spending pages on it.
+
+## Paper B: rounding alone makes tables non-PSD, and a certified test (port / RIPS)
+
+- **Main text:** non-PD tables are common; rounding alone causes many of them, and to what degree depends on table properties (`02_rounding_simulation.qmd`); prior literature and its limits (see Introduction below); port/RIPS, which goes beyond it.
+- **Headline result:** once improved, port returns zero inconsistent verdicts on rounded realistic tables, where a simple PSD check flags many.
+- **Supplement:** the full rounding grid, and the proofs behind the certified verdicts.
+
+## Paper C: port applied to MetaBUS (the high-impact one)
+
+- **Main text:** port across MetaBUS, separating tables that rounding explains from ones that need something more, and auditing the worst against the source articles. In the 21 already checked, about half the problems were MetaBUS coding errors and half were errors in the papers themselves.
+- **Reproducibility revisit:** re-examine the earlier study of analyses that don't reproduce from their reported matrices, and ask what share rounding explains versus something more.
+- **Supplement:** per-article comparisons, and a corrections list for MetaBUS (detecting and correcting MetaBUS errors).
+- Cites preprints A and B for its methods, so it can be short and punchy.
+
+## Paper D: power and false positives
+
+- **Detection power:** when matrices contain errors, or are fabricated or hacked, what kinds of perturbation does port detect, and how severe must they be? Largely unexplored so far; needs the most new simulation work.
+- **False positives from benign assumption violations:** e.g. pairwise deletion (`03_pairwise_deletion_simulation.qmd`), mixed precision, typos.
+- **Practical line:** the possible-versus-plausible tier.
+- **Supplement:** the full perturbation grid, and validation of the cutoff formula.
+
+## Where the lines fall
+
+- A gives the tool for realistic tables; B proves what rounding can do; D measures what errors and other causes do; C uses both on real data.
+- Any of this can move to supplementary materials; not everything has to go in a main text.
+- C could become a section of B for fewer papers, but it is the most newsworthy part, so keep it separate.
+- The possible-versus-plausible cutoff from 03 can appear early as a section of B or C, so D doesn't block anything.
+
+## Sequence and preprint strategy
+
+1. **A: preprint now, journal later.** Nearly written, and later papers need something to cite.
+2. **B: preprint as soon as the planned port changes and validation land.** The methodological anchor. Submit to a journal in parallel rather than waiting for acceptance.
+3. **C: the high-impact paper.** Main new work is the reproducibility revisit; the 21-article checks and corpus-wide run are mostly done.
+4. **D: last.** Most new simulation work, but blocks nothing.
+
+- **Risk of racing to C:** reviewers will ask why rounding can't explain the flagged tables, and why port's flags can be trusted. Having preprints A and B up first answers both.
+
 # Introduction
 
 Brief points to develop into prose. Each bullet is a claim to make, with the source to cite.
