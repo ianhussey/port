@@ -42,6 +42,9 @@
 #'   the same quantity as `excusable_delta`)
 #' @export
 excusable_delta <- function(R, tol = 1e-6) {
+  if (!is.numeric(tol) || length(tol) != 1L || !is.finite(tol) || tol <= 0) {
+    stop("`tol` must be a single positive finite number.", call. = FALSE)
+  }
   R <- if (is.matrix(R) && is.numeric(R) && anyNA(R)) {
     .validate_corr_na(R)
   } else {
