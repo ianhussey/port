@@ -1,5 +1,13 @@
 # port (development version)
 
+## Robustness fixes from an input and edge-case audit
+
+* `localize_psd_fault()` no longer errors on 2 x 2 matrices (leave-one-out of a 2 x 2 left a 1 x 1 matrix).
+* Matrices with missing cells: `NaN` and `Inf` are now rejected instead of being treated as missing, and small asymmetries are symmetrized with a warning (as for complete matrices) instead of being passed on unsymmetrized.
+* `implied_interval()` rejects cell indices outside `1..p`; `excusable_delta()` rejects a non-positive `tol`.
+* The sparse-correction search comment now describes what the greedy step actually does.
+* New tests for print methods, the path without Rcsdp, and the heterogeneous precheck; line coverage is about 90%.
+
 ## Fixes for missing cells and near-boundary severity
 
 * `excusable_delta()` now accepts missing (`NA`) cells, treated as free in `[-1, 1]` as in `check_corr_psd()`.

@@ -17,6 +17,12 @@
   restoring <- integer(0)
   for (k in seq_len(p)) {
     sub <- R[-k, -k, drop = FALSE]
+    if (nrow(sub) < 2L) {
+      # A single remaining variable is trivially a valid correlation matrix.
+      verdicts[k] <- "consistent"
+      restoring <- c(restoring, k)
+      next
+    }
     res <- check_corr_psd(sub, delta = delta)
     verdicts[k] <- res$verdict
     if (identical(res$verdict, "consistent")) restoring <- c(restoring, k)

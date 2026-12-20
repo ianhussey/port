@@ -259,8 +259,10 @@
       )
       return(list(cells = cells, magnitudes = mags, cardinality = nrow(cells)))
     }
-    # otherwise greedily commit the cell whose addition most lowers the witness
-    # violation (approximate); pick the first remaining as a simple heuristic
+    # Otherwise commit a cell and continue. This is a simple heuristic (the first
+    # remaining cell, in column order), not a scored greedy choice, so for
+    # large p the returned support is an upper bound on the sparsest correction,
+    # not necessarily the sparsest.
     chosen <- rbind(chosen, remaining[1, , drop = FALSE])
     remaining <- remaining[-1, , drop = FALSE]
     if (nrow(remaining) == 0L) break
