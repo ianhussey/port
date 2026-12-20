@@ -1,0 +1,38 @@
+---
+title: "Manuscript: certified weak-PSD checks for rounded correlation tables"
+subtitle: "Working notes (not yet prose)"
+format:
+  html:
+    toc: true
+---
+
+# Introduction
+
+Brief points to develop into prose. Each bullet is a claim to make, with the source to cite.
+
+## Positioning relative to Hladík (2018)
+
+- The question port answers has a name in interval linear algebra: *weak positive semidefiniteness* of an interval matrix, i.e., whether *any* PSD matrix lies inside the box of intervals implied by the reported (rounded) values.
+- Hladík (2018) names the problem and notes that it can be solved by semidefinite programming (SDP), crediting the SDP route to Jaulin & Henrion (2005).
+- Hladík does not propose a specific test. Calling port's procedure "Hladík's test" would overclaim on his behalf.
+- Accurate framing: "a certified test of weak positive semidefiniteness (Hladík, 2018) for rounded correlation tables." The literature supplies the question; the certified procedure is ours.
+- A name of its own is therefore justified, e.g. **RIPS** (the Rounding-Interval PSD test), implemented in the `port` package.
+
+## How port differs from a plain SDP check
+
+- **Certified verdicts.** port proves each verdict. Inconsistent tables are certified by a rigorous, floating-point-safe witness bound; consistent tables by exhibiting an in-box matrix that passes Rump's (2006) verified positive-definiteness test. A plain SDP gives a verdict read off a solver tolerance, so borderline cases are not proven either way.
+- **Specific to correlation tables.** The diagonal is fixed at 1; each cell can carry its own number of decimals; truncation (not just rounding) is handled; missing cells are allowed.
+- **Planned SDP fallback, not SDP verdicts.** Where an SDP solver is added, it will only propose candidate matrices. port still does the certifying.
+- **Beyond the yes/no verdict.** Fault localisation (which cells or variables are responsible for an inconsistency) and the possible-versus-plausible tier (consistent only under implausible values, e.g. after disattenuation).
+
+## Further points
+
+- *(Placeholder: Ian's message ended with "Also capture…". Add the remaining points here.)*
+
+# References
+
+Hladík, M. (2018). Positive semidefiniteness and positive definiteness of a linear parametric interval matrix. In M. Ceberio & V. Kreinovich (Eds.), *Constraint programming and decision making: Theory and applications* (pp. 77–88). Springer. https://doi.org/10.1007/978-3-319-61753-4_11
+
+Jaulin, L., & Henrion, D. (2005). Contracting optimally an interval matrix without loosing any positive semi-definite matrix is a tractable problem. *Reliable Computing*, 11(1), 1–17. https://doi.org/10.1007/s11155-005-5939-3
+
+Rump, S. M. (2006). Verification of positive definiteness. *BIT Numerical Mathematics*, 46(2), 433–452. https://doi.org/10.1007/s10543-006-0056-1
