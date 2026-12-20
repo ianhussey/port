@@ -39,11 +39,9 @@ library(tidyr)
 library(purrr)
 library(ggplot2)
 library(knitr)
-library(port)                             # check_corr_psd(), excusable_delta(), localize_psd_fault()
+library(port)                             # check_corr_psd(), excusable_delta(), localize_psd_fault(), generators
 stopifnot(requireNamespace("Rcsdp", quietly = TRUE))  # port's optional SDP tier
 
-source("functions/generators.R")          # gen_clustered()
-source("functions/stress_generators.R")   # gen_clustered_high_loadings(), gen_clustered_composite()
 
 checks_dir <- "../application/metabus/source_checks"  # tables transcribed from the source articles
 options(scipen = 999)

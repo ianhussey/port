@@ -14,7 +14,7 @@ They are not part of the R package (the folder is in `.Rbuildignore`).
 | `03_pairwise_deletion_simulation.qmd` | ADEMP simulation of MCAR pairwise deletion, alone and with rounding, and a cutoff −(2σ√p + 3.5δ), σ = √((1/(1−m)² − 1)/n). |
 | `04_weak_psd.qmd` | Strict versus weak PSD: compares port's rounding-box test (`check_corr_psd()`, `excusable_delta()`, `localize_psd_fault()`) with the eigenvalue bounds and the 02 cutoff on simulated tables (false alarms, detection of injected errors, localisation), the 24 tables checked against the source articles (`../application/metabus/source_checks/`) and all non-PD MetaBUS matrices. Needs the suggested package Rcsdp. |
 
-`functions/` holds the generators (`generators.R`, `stress_generators.R`) and the calibration helpers (`dgp_calibration.R`). The MetaBUS matrices are read from `application/metabus/data/raw/matrixList.RData`.
+The generators (`gen_clustered()`, `gen_clustered_high_loadings()`, `gen_clustered_composite()`, `gen_onion()`) are in the port package, so install it first (`devtools::install()` from the repository root). `functions/` holds the calibration helpers (`dgp_calibration.R`) and `offdiag()` (`helpers.R`). The MetaBUS matrices are read from `application/metabus/data/raw/matrixList.RData`.
 
 ## Caching and run time
 

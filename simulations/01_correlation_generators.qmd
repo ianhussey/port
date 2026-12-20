@@ -22,6 +22,7 @@ library(dplyr)
 library(tidyr)
 library(purrr)
 library(ggplot2)
+library(port)        # gen_onion(), gen_clustered(), stress variants
 
 set.seed(42)
 
@@ -31,9 +32,8 @@ ps         <- c(5, 10, 20)
 
 offdiag <- function(R) R[upper.tri(R)]
 
-gen_onion <- function(p, eta) {
-  cov2cor(genPositiveDefMat(dim = p, covMethod = "onion", eta = eta)$Sigma)
-}
+# gen_onion() is port's: the same draws as
+# cov2cor(genPositiveDefMat(dim = p, covMethod = "onion", eta = eta)$Sigma)
 
 gen_eigen <- function(p) {
   # package defaults: eigenvalues ~ U(lambdaLow = 1, lambdaLow * ratioLambda = 10)
@@ -253,7 +253,8 @@ The comparisons below are therefore checks of a calibrated generator, not the ba
 
 ```{r}
 #| label: clustered-generator
-#| file: functions/generators.R
+# The generator is gen_clustered() in the port package (documentation: ?gen_clustered).
+gen_clustered
 ```
 
 ### Real percentiles
@@ -740,7 +741,9 @@ Neither is meant as a realistic generator for all tables. Each shows what a shar
 
 ```{r}
 #| label: stress-generators
-#| file: functions/stress_generators.R
+# Both are in the port package (documentation: ?gen_clustered).
+gen_clustered_high_loadings
+gen_clustered_composite
 ```
 
 ```{r}

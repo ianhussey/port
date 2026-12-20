@@ -1,5 +1,12 @@
 # port (development version)
 
+## Generators for realistic correlation matrices
+
+* New `gen_clustered()`: simulates published-style correlation matrices from a hierarchical clustered-constructs model (correlated constructs, Beta loadings, reverse-keyed variables, table-level construct-correlation and loading levels, optional Wishart sampling error), with defaults calibrated on the port-consistent MetaBUS tables. Previously in the simulation scripts.
+* New stress-test variants `gen_clustered_high_loadings()` and `gen_clustered_composite()` (a total score next to its subscales, so the matrix is singular).
+* New `gen_onion()`: LKJ correlation matrices by the onion method, with draws identical to `clusterGeneration::genPositiveDefMat(covMethod = "onion")` without depending on that package.
+* The generators take `seed` and `details`. `details = TRUE` returns, along with the matrix, the population matrix, n, the seed and random number state, K, construct membership, loadings, Φ and the table-level ρⱼ and μⱼ, as Waller's generators in fungible do. With the defaults, the draws and the random number stream are unchanged, so existing seeded simulations reproduce exactly.
+
 ## Robustness fixes from an input and edge-case audit
 
 * `localize_psd_fault()` no longer errors on 2 x 2 matrices (leave-one-out of a 2 x 2 left a 1 x 1 matrix).
