@@ -359,15 +359,15 @@ Numbers below are from the run rendered here (K = 2000 per cell, saved in `data/
 
 1. **The negative control behaves.** With no missing data and no rounding, the pairwise matrix equals the complete-data matrix exactly and no matrix is invalid.
 2. **Pairwise deletion is a far stronger source of invalid matrices than rounding.** At MetaBUS-like n and 2 decimals, the clustered reference generator gives:
-   - 5% missing: 0.8% invalid at p = 12, 4.2% at p = 20 and 21% at p = 40;
-   - 20% missing: 7.6%, 26% and 60%.
+   - 5% missing: 0.9% invalid at p = 12, 3.7% at p = 20 and 18% at p = 40;
+   - 20% missing: 6.0%, 20% and 54%.
 
-   The high-loadings generator gives 11% invalid at p = 20 with 5% missing, and 40% at p = 40 (53% and 88% with 20% missing). Rounding alone, at MetaBUS-like n and 2 decimals, gave at most 1.9% (clustered) and 6.3% (high loadings).
-3. **Sample size and p drive it, as for rounding, but much more steeply.** With n = 1000, 30% missing gives at most 14% invalid matrices for the reference generator (65% for high loadings). With n = 50, 5% missing gives 19% invalid at p = 20 and 89% at p = 30 (66% and almost 100% for high loadings).
+   The high-loadings generator gives 10% invalid at p = 20 with 5% missing, and 40% at p = 40 (53% and 91% with 20% missing). Rounding alone, at MetaBUS-like n and 2 decimals, gave at most 1.1% (clustered) and 7.8% (high loadings).
+3. **Sample size and p drive it, as for rounding, but much more steeply.** With n = 1000, 30% missing gives at most 3.5% invalid matrices for the reference generator (78% for high loadings). With n = 50, 5% missing gives 12% invalid at p = 20 and 90% at p = 30 (72% and 100% for high loadings).
 4. **Once there is missing data, rounding adds almost nothing.** The unrounded and 2-decimal panels are nearly identical. The deletion shift is usually one or two orders of magnitude larger than the rounding shift.
-5. **The deletion shift scales with σ√p,** where σ = √((1/(1 − m)² − 1)/n) is the extra noise in each pairwise correlation. Its 0.5th percentile is −k·σ√p, with k typically between about 0.4 and 0.9 (median 0.58) and at most 2.03, essentially at the semicircle-law value of 2.
-6. **Cutoff.** A conservative cutoff for pairwise deletion plus rounding is **−(2σ√p + 3.5δ)**, which lies at or below the simulated cutoff in 99% of cells (99.05%; the same coverage as using the worst observed k). Unlike the rounding cutoff, it depends heavily on n and m. For example, with n = 200, 5% missing and p = 20, σ√p ≈ .10 and the cutoff is about −.225, more than ten times the rounding-only cutoff (−.0175).
-7. **For MetaBUS**, many of the 945 non-PD matrices that rounding cannot explain (Simulation 2) could be explained by pairwise deletion with modest missingness. MetaBUS does not record missingness, so this cannot be checked directly. Articles that report a range of N, or footnote pairwise deletion, are the natural place to look.
+5. **The deletion shift scales with σ√p,** where σ = √((1/(1 − m)² − 1)/n) is the extra noise in each pairwise correlation. Its 0.5th percentile is −k·σ√p, with k typically between about 0.3 and 1.1 (10th to 90th percentile across cells; median 0.56) and at most 1.80, below the semicircle-law value of 2.
+6. **Cutoff.** A conservative cutoff for pairwise deletion plus rounding is **−(2σ√p + 3.5δ)**, which lies at or below the simulated cutoff in 99% of cells (using the worst observed k, 1.80, instead of 2 gives 98%). Unlike the rounding cutoff, it depends heavily on n and m. For example, with n = 200, 5% missing and p = 20, σ√p ≈ .10 and the cutoff is about −.225, more than ten times the rounding-only cutoff (−.0175).
+7. **For MetaBUS**, many of the 951 non-PD matrices that rounding cannot explain (Simulation 2) could be explained by pairwise deletion with modest missingness. MetaBUS does not record missingness, so this cannot be checked directly. Articles that report a range of N, or footnote pairwise deletion, are the natural place to look.
 
 # Limitations
 

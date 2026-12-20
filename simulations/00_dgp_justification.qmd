@@ -62,12 +62,87 @@ The generator is `gen_dgp()` in `functions/dgp_calibration.R`. The loading distr
 load("../application/metabus/data/raw/matrixList.RData")                         # matrixList
 meta <- read.csv("data/metabus_min_eigen.csv")        # matrix_id, article, N, p, decimals, min_eigen
 stopifnot(identical(meta$matrix_id, names(matrixList)))
+meta_all <- meta
+```
+
+## Only tables that port finds consistent
+
+MetaBUS is the reference the generator is calibrated and tested against, so tables that cannot be a rounded valid correlation matrix should not be part of the reference. A table is kept if port finds it **weakly PSD**: some valid correlation matrix (PSD, unit diagonal) rounds to the table as printed. Tables that port certifies as inconsistent are excluded. They are errors of some kind (in the article or in the extraction), and the checks of the worst MetaBUS tables against their source articles found exactly that. Errors are not what the generator is meant to reproduce: the later simulations add rounding, pairwise deletion and errors to the generator's matrices themselves.
+
+Every table with a non-negative smallest eigenvalue is PSD as printed and so trivially consistent. Each table with a negative smallest eigenvalue is checked with `check_corr_psd()` at its reported number of decimals (rounding to nearest, SDP fallback when Rcsdp is installed). For the `r sum(is.na(meta$decimals))` tables whose number of decimals MetaBUS does not record, the number of decimals is read off the values themselves (the fewest decimals that reproduce every cell, and 4 if the stored values have more).
+
+```{r}
+#| label: port-screen
+screen_file <- "data/metabus_port_screen.csv"
+if (rerun_simulation || !file.exists(screen_file)) {
+  shown_decimals <- function(R) {
+    x <- offdiag(R)
+    fits <- vapply(0:4, \(k) all(abs(x * 10^k - round(x * 10^k)) < 1e-6), TRUE)
+    if (any(fits)) which(fits)[1] - 1 else 4
+  }
+  todo <- which(meta$min_eigen < 0)
+  res <- mclapply(todo, function(i) {
+    R <- matrixList[[i]]
+    d <- if (is.na(meta$decimals[i])) shown_decimals(R) else meta$decimals[i]
+    r <- port::check_corr_psd(R, decimals = d)
+    tibble(matrix_id = meta$matrix_id[i], decimals_used = d, verdict = r$verdict, tier = r$tier,
+           certified = r$certified, boundary = isTRUE(r$boundary))
+  }, mc.cores = cores) |> bind_rows()
+  screen <- meta |>
+    select(matrix_id, decimals) |>
+    left_join(res, by = "matrix_id") |>
+    mutate(decimals_used = coalesce(decimals_used, decimals),
+           verdict = coalesce(verdict, "PSD as printed"),
+           tier = coalesce(tier, "eigenvalue"),
+           certified = coalesce(certified, TRUE),
+           boundary = coalesce(boundary, FALSE)) |>
+    select(-decimals)
+  write.csv(screen, screen_file, row.names = FALSE)
+}
+screen <- read.csv(screen_file)
+stopifnot(identical(screen$matrix_id, meta$matrix_id))
+meta <- meta |> mutate(screen = screen$verdict)
+```
+
+```{r}
+#| label: tbl-screen
+#| tbl-cap: "MetaBUS tables by number of variables: PSD as printed, not PSD but consistent with rounding (weakly PSD), and certified inconsistent (excluded). The last two columns give the tables and articles retained for calibration and testing."
+screen_tab <- function(d) {
+  d |>
+    summarise(Tables = n(),
+              `PSD as printed` = sum(screen == "PSD as printed"),
+              `Non-PSD, consistent` = sum(screen == "consistent"),
+              `Undecided` = sum(screen == "undecided"),
+              `Inconsistent (excluded)` = sum(screen == "inconsistent"),
+              `% excluded` = 100 * mean(screen == "inconsistent"),
+              `Retained` = sum(screen != "inconsistent"),
+              `Articles retained` = n_distinct(article[screen != "inconsistent"]))
+}
+screen_by_p <- bind_rows(
+  meta |> mutate(bin = p_bins(p)) |> group_by(bin) |> screen_tab() |> mutate(bin = as.character(bin)),
+  meta |> screen_tab() |> mutate(bin = "All")
+)
+screen_by_p |> kable(digits = 1, format.args = list(big.mark = ","))
+n_excl   <- sum(meta$screen == "inconsistent")
+art_lost <- n_distinct(meta$article) - n_distinct(meta$article[meta$screen != "inconsistent"])
+```
+
+Of the `r format(nrow(meta), big.mark = ",")` MetaBUS tables, `r format(sum(meta$min_eigen < 0), big.mark = ",")` are not PSD as printed. Of those, port finds `r format(sum(meta$screen == "consistent"), big.mark = ",")` consistent with rounding and certifies `r format(n_excl, big.mark = ",")` (`r round(100 * n_excl / nrow(meta), 1)`% of all tables) as inconsistent; `r sum(meta$screen == "undecided")` are undecided and kept. `r format(sum(meta$screen == "consistent" & screen$boundary), big.mark = ",")` of the consistent tables sit on the boundary (consistent, but not certified). The exclusion is strongly size-selective: `r round(screen_by_p[["% excluded"]][1], 1)`% of tables with 3–5 variables are excluded against `r round(screen_by_p[["% excluded"]][4], 1)`% of tables with 16 or more, as expected, since a large table has more cells that can be wrong. So the targets for large tables change most: the retained tables with 16 or more variables have slightly fewer extreme correlations (1st and 99th percentiles of r −.42 and .76, against −.45 and .78 in all tables) and a slightly smaller SD of r within each table. The changes are small. The exclusion takes `r format(art_lost, big.mark = ",")` articles out of the data entirely (articles whose only tables are inconsistent).
+
+All calibration targets, the fit of N, the calibration and validation samples of (p, N) and the article bootstrap below use only the `r format(sum(meta$screen != "inconsistent"), big.mark = ",")` retained tables. There is no sensitivity analysis on the full set: the excluded tables are known to be wrong, and a generator that reproduced them would be worse, not better.
+
+```{r}
+#| label: data-retained
+keep <- meta$screen != "inconsistent"
+meta <- meta[keep, ]
+matrixList <- matrixList[keep]
+stopifnot(identical(meta$matrix_id, names(matrixList)))
 
 real <- summarise_matrices(matrixList)
 real_per <- per_matrix_stats(matrixList) |> mutate(source = "MetaBUS")
 ```
 
-MetaBUS holds `r format(nrow(meta), big.mark = ",")` correlation matrices from `r format(n_distinct(meta$article), big.mark = ",")` articles, with p from `r min(meta$p)` to `r max(meta$p)` variables (median `r median(meta$p)`) and a sample size N for each matrix. The generator is compared with five sets of summaries, each computed separately for p = 3–5, 6–10, 11–15 and 16 or more:
+The retained MetaBUS tables number `r format(nrow(meta), big.mark = ",")` correlation matrices from `r format(n_distinct(meta$article), big.mark = ",")` articles, with p from `r min(meta$p)` to `r max(meta$p)` variables (median `r median(meta$p)`) and a sample size N for each matrix. Below, "MetaBUS" means these retained tables. The generator is compared with five sets of summaries, each computed separately for p = 3–5, 6–10, 11–15 and 16 or more:
 
 - **Pooled r:** the 1st to 99th percentiles of all off-diagonal correlations.
 - **Per-matrix mean r** and **per-matrix SD of r:** the 10th to 90th percentiles across matrices. These carry the between-matrix heterogeneity that pooled percentiles hide.
@@ -94,7 +169,7 @@ bind_rows(
 
 **Mechanism.** Each reported matrix is a sample estimate, so its sampling error depends on N. Small N relative to p is also what puts matrices near the PD boundary, so the lower tail of N matters most for the later simulations.
 
-**Starting point.** N ~ log-normal with median 200 and SD of log N = .88, matched to the MetaBUS quartiles (115 and 377). Only two quartiles were used, which leaves the tails unchecked.
+**Starting point.** N ~ log-normal with median 200 and SD of log N = .88, matched to the quartiles of all MetaBUS tables (115 and 377; the retained tables have `r quantile(meta$N, .25)` and `r quantile(meta$N, .75)`, so the match still holds). Only two quartiles were used, which leaves the tails unchecked.
 
 **Alternatives fitted here** by maximum likelihood to all `r format(nrow(meta), big.mark = ",")` values of N: log-normal (full MLE), log-logistic, gamma, Weibull and negative binomial. The negative binomial is the standard model for counts. At counts this large it behaves like a gamma distribution (it is a gamma mixture of Poissons, and the Poisson part adds almost nothing), so it is not expected to differ from the gamma.
 
@@ -524,7 +599,7 @@ A calibration can look better than it is. Two sources of overfitting matter here
 
 *Check:* each candidate is re-evaluated on six fresh samples, each with 4,000 newly drawn (p, N) pairs and new random numbers, never used during the search. The comparison between candidates on these fresh samples is the honest one. The spread across the six replicates shows how large a difference has to be before it means anything. Within each replicate all candidates share the same draws, so they can also be compared replicate by replicate.
 
-**2. Overfitting the particular MetaBUS sample.** The targets are summaries of 12,547 matrices from 10,221 articles. A different sample of articles from the same literature would give slightly different targets, and a generator tuned to quirks of this sample would fit another sample worse. This is not a true hold-out test (MetaBUS is all the real data there is), but the size of the problem can be measured.
+**2. Overfitting the particular MetaBUS sample.** The targets are summaries of `r format(nrow(meta), big.mark = ",")` matrices from `r format(n_distinct(meta$article), big.mark = ",")` articles. A different sample of articles from the same literature would give slightly different targets, and a generator tuned to quirks of this sample would fit another sample worse. This is not a true hold-out test (MetaBUS is all the real data there is), but the size of the problem can be measured.
 
 *Check:* a bootstrap over articles. Articles are resampled with replacement 200 times, the targets are recomputed each time, and the loss of each candidate is recomputed against each bootstrap set of targets. If the target noise is small relative to the differences between candidates, and the candidates keep their order across bootstrap samples, the choice between them does not depend on which articles happened to be in MetaBUS.
 
@@ -542,6 +617,8 @@ val_tab <- validation |>
 vt    <- setNames(val_tab$Total, val_tab$candidate)
 vt_sd <- setNames(val_tab$`SD of loss`, val_tab$candidate)
 in_sample <- c(fixed = min(map_dbl(refined_base, "value")), hier = min(map_dbl(refined_hier, "value")))
+optimism <- round(100 * (vt[c("Calibrated, fixed", "Calibrated, hierarchical")] / in_sample - 1))
+opt_txt <- if (diff(range(optimism)) == 0) paste0(optimism[1], "%") else paste0(min(optimism), "% to ", max(optimism), "%")
 wins <- validation |> select(candidate, rep, loss) |> pivot_wider(names_from = candidate, values_from = loss)
 wins_hier <- sum(wins$`Calibrated, hierarchical` < wins$`Calibrated, fixed`)
 wins_final <- sum(wins$`Final (hierarchical, rounded)` < wins$`Calibrated, fixed`)
@@ -578,10 +655,10 @@ p_b1 | p_b2
 
 **What the checks show.**
 
-- **Simulation noise is the bigger risk, and it is real.** On the calibration sample the fixed version reached a loss of `r round(in_sample["fixed"], 3)` and the hierarchical one `r round(in_sample["hier"], 3)`. On fresh samples the losses are `r round(vt["Calibrated, fixed"], 3)` and `r round(vt["Calibrated, hierarchical"], 3)`: both lose 15% to 20% of their apparent fit, which is the optimism the fresh samples remove. Judged on the calibration sample alone, every calibrated set would look better than it is.
+- **Simulation noise is the bigger risk, and it is real.** On the calibration sample the fixed version reached a loss of `r round(in_sample["fixed"], 3)` and the hierarchical one `r round(in_sample["hier"], 3)`. On fresh samples the losses are `r round(vt["Calibrated, fixed"], 3)` and `r round(vt["Calibrated, hierarchical"], 3)`: the loss is `r opt_txt` higher than on the calibration sample, which is the optimism the fresh samples remove. Judged on the calibration sample alone, every calibrated set would look better than it is.
 - **The hierarchical advantage survives.** On fresh samples the hierarchical version beats the fixed one in `r wins_hier` of 6 replicates, and the rounded final version in `r wins_final` of 6. The difference (`r round(vt["Calibrated, fixed"] - vt["Final (hierarchical, rounded)"], 3)`) is larger than the replicate SD (`r round(vt_sd["Final (hierarchical, rounded)"], 3)`). Rounding the hierarchical values for reporting costs almost nothing (`r round(vt["Final (hierarchical, rounded)"], 3)` against `r round(vt["Calibrated, hierarchical"], 3)`).
-- **Target noise is small.** Across the article bootstrap, the loss of each candidate varies with an SD of about `r round(mean(boot_sd), 3)`, smaller than the replicate SD from simulation noise. The final generator fits better than the fixed one in `r round(100 * boot_share)`% of bootstrap samples (difference `r round(boot_diff[2], 3)`, 95% interval `r round(boot_diff[1], 3)` to `r round(boot_diff[3], 3)`). So the choice does not depend on which articles happened to be in MetaBUS.
-- **Where the gain comes from.** The hierarchical version mainly improves the Kaiser count and the proportion negative, the features that depend on how tables differ from each other, and the per-matrix SD of r slightly. It fits the pooled r and the per-matrix mean r slightly worse (@tbl-validation): the net gain is the balance of these.
+- **Target noise is small.** Across the article bootstrap, the loss of each candidate varies with an SD of about `r round(mean(boot_sd), 3)`, smaller than the replicate SD from simulation noise. So the targets themselves do not depend much on which articles happened to be in MetaBUS. Against the bootstrap targets the final and fixed generators are practically tied: the final one fits better in `r round(100 * boot_share)`% of bootstrap samples, but the difference is tiny (fixed − final `r sprintf("%.4f", boot_diff[2])`, 95% interval `r sprintf("%.4f", boot_diff[1])` to `r sprintf("%.4f", boot_diff[3])`), well below the replicate SD. The bootstrap compares one simulated twin set per candidate, so its ranking carries the simulation noise of that one set; the six fresh samples average over it and are the better guide to which candidate fits better.
+- **Where the gain comes from.** On fresh samples the calibrated hierarchical version fits pooled r, the per-matrix mean r, the proportion negative and the Kaiser count slightly better than the fixed version, and the per-matrix SD about equally (@tbl-validation). No single summary drives the gain.
 
 # Does m need to depend on p? {#m-by-p}
 
@@ -698,8 +775,8 @@ kf <- filter(ms$grid, m == final$m)
 
 **Result: m does not need to depend on p.**
 
-- **Grid.** With the other parameters at their final values, the grid is flat in β: at m = `r final$m`, the total loss ranges from `r round(min(kf$loss[abs(kf$m_slope) <= .5]), 3)` to `r round(max(kf$loss[abs(kf$m_slope) <= .5]), 3)` for β between −0.5 and 0.5, with no consistent direction (both β = −0.5 and β = +0.25 come out slightly lower than β = 0). Differences of this size are within the simulation noise of a single grid evaluation (compare the replicate SD in @tbl-validation). The grid therefore gives no reason for a slope in either direction; only steep slopes (|β| ≥ 0.75) are clearly worse.
-- **Joint calibration.** This is the more reliable test, because the optimiser can adjust the other parameters as well. Started from β = 0, Nelder–Mead leaves β near zero (`r paste(round(beta_from0, 3), collapse = " and ")`). Started from β = −0.5, it moves β back towards zero (`r paste(round(beta_fromneg, 2), collapse = " and ")`) and ends at a worse loss (`r paste(round(loss_fromneg, 3), collapse = " and ")`, against `r paste(round(loss_from0, 3), collapse = " and ")` from β = 0). On fresh samples the solutions with a real slope also fit worse than those without (@tbl-mslope).
+- **Grid.** With the other parameters at their final values, the grid has its minimum at β = 0: at m = `r final$m`, the total loss is `r round(kf$loss[kf$m_slope == 0], 3)` at β = 0, `r round(kf$loss[kf$m_slope == -.25], 3)` and `r round(kf$loss[kf$m_slope == .25], 3)` at β = −0.25 and 0.25, and `r round(kf$loss[kf$m_slope == -.5], 3)` and `r round(kf$loss[kf$m_slope == .5], 3)` at β = −0.5 and 0.5. Differences at ±0.25 are close to the simulation noise of a single grid evaluation (compare the replicate SD in @tbl-validation); slopes of ±0.5 and steeper are clearly worse. The grid gives no reason for a slope in either direction.
+- **Joint calibration.** This is the more reliable test, because the optimiser can adjust the other parameters as well. Started from β = 0, Nelder–Mead leaves β near zero (`r paste(round(beta_from0, 3), collapse = " and ")`). Started from β = −0.5, it moves β back towards zero (`r paste(round(beta_fromneg, 2), collapse = " and ")`) and ends at the same or a worse loss (`r paste(round(loss_fromneg, 3), collapse = " and ")`, against `r paste(round(loss_from0, 3), collapse = " and ")` from β = 0). On fresh samples the solutions with and without a slope fit within about one replicate SD of each other (@tbl-mslope), so a slope buys nothing out of sample. The table also shows overfitting at work: re-optimising the hierarchical version from β = 0 lowers its in-sample loss but raises its fresh-sample loss above that of the original hierarchical calibration, although the parameters barely move.
 - **Why.** The binomial construct count already makes the number of variables per construct grow with p (@tbl-vars-per-construct: on average `r vpc_at(3)` at p = 3, `r vpc_at(10)` at p = 10 and `r vpc_at(40)` at p = 40). That built-in dependence is about as much as the data support.
 
 So the constant m is a tested choice rather than an untested assumption.
@@ -802,6 +879,18 @@ tribble(
 ) |> kable()
 ```
 
+```{r}
+#| label: tbl-final-vs-previous
+#| tbl-cap: "Final values calibrated on the retained (port-consistent) tables, against the previous calibration on all MetaBUS tables (including the certified-inconsistent ones), and the mean construct correlation each implies."
+previous <- list(m = 4, mu = .57, phi = 2.4, pi_rev = .08, rho = .60, w = .72, s_rho = .55, s_mu = .32)
+par_names <- names(previous)
+tibble(Parameter = c(par_names, "(1 − w)ρ"),
+       `Previous (all tables)` = c(unlist(previous), (1 - previous$w) * previous$rho),
+       `Final (consistent tables)` = c(unlist(final[par_names]), (1 - final$w) * final$rho)) |>
+  mutate(Change = `Final (consistent tables)` - `Previous (all tables)`) |>
+  kable(digits = 2)
+```
+
 # Conclusions
 
 What each part of the final generator rests on:
@@ -817,9 +906,10 @@ What each part of the final generator rests on:
 | Onion η | η | 1 | Assumed | Makes almost no difference |
 | Sampling error | Wishart, N − 1 df | — | Exact for normal data | Nothing to calibrate |
 
-1. **The hierarchical generator is the recommended DGP.** It fits MetaBUS better than the fixed version, and the advantage holds on fresh samples (`r wins_final` of 6 replicates) and across `r round(100 * boot_share)`% of article-bootstrap samples, so it is not an artefact of overfitting. It also has the best face validity: real tables differ in how closely related their constructs are and how reliable their measures are, and the fixed version assumes they do not. It nests the fixed version, so nothing is lost by using it. It is slightly more conservative for the PD-ness simulations: its smallest eigenvalues have a somewhat lower 10th percentile (@tbl-eigen-check).
+1. **The hierarchical generator is the recommended DGP.** It fits MetaBUS better than the fixed version, and the advantage holds on fresh samples (calibrated: `r wins_hier` of 6 replicates; rounded final: `r wins_final` of 6), so it is not an artefact of overfitting. The gain is modest, and against article-bootstrap targets the two are practically tied. It also has the best face validity: real tables differ in how closely related their constructs are and how reliable their measures are, and the fixed version assumes they do not. It nests the fixed version, so nothing is lost by using it. Its smallest eigenvalues are close to those of the fixed version (@tbl-eigen-check).
 2. **Each step has a mechanism**, and the form of each step was checked against alternatives. Where the form mattered (random rather than fixed K, which also makes the number of variables per construct grow with table size; wide rather than narrow loadings; sampling error; between-table variation), the data favour the choice made. Where it did not matter (onion η, the exact way ρ and w combine, a p-dependent m), the simpler choice is kept.
-3. **Fit was judged out of sample.** Every calibrated set looked 15% to 20% better on the sample it was tuned on than on fresh samples. All comparisons and the final choice rest on the fresh-sample results, and the article bootstrap shows that the choice does not hinge on which articles are in MetaBUS.
-4. **Several parameters are weakly identified.** MetaBUS summaries cannot distinguish "few constructs that correlate strongly" from "more constructs that correlate weakly". The downstream conclusions should therefore not hinge on any one of m, ρ or w; the fixed calibrated version is a natural sensitivity check.
-5. **One misfit remains.** MetaBUS has more large tables with a high mean r than the generator produces (the right tail of the per-matrix mean in @fig-per-matrix, at p ≥ 11). No parameter setting tried reproduces it while keeping the rest of the fit. Plausible causes are tables of many measures of one construct (item-level or multi-informant tables) and matrices that mix subscales with their total score. Modelling those would need a mixture of table types.
-6. **For N, the quartile-matched log-normal is kept.** It is close where it matters (the lower tail) and is easy to vary and report.
+3. **Calibration and testing used only tables that port finds consistent with rounding.** The `r format(n_excl, big.mark = ",")` certified-inconsistent tables (`r round(100 * n_excl / nrow(meta_all), 1)`%, `r round(screen_by_p[["% excluded"]][4], 1)`% of tables with 16 or more variables) were excluded. Compared with the previous calibration on all tables, the main change is in the between-table variation: more spread in construct correlations (s_ρ `r previous$s_rho` → `r final$s_rho`) and less in mean loadings (s_μ `r previous$s_mu` → `r final$s_mu`), with slightly more variables per construct (m `r previous$m` → `r final$m`). The mean construct correlation (1 − w)ρ is unchanged (@tbl-final-vs-previous).
+4. **Fit was judged out of sample.** Every calibrated set had a `r opt_txt` lower loss on the sample it was tuned on than on fresh samples. All comparisons and the final choice rest on the fresh-sample results, and the article bootstrap shows that the choice does not hinge on which articles are in MetaBUS.
+5. **Several parameters are weakly identified.** MetaBUS summaries cannot distinguish "few constructs that correlate strongly" from "more constructs that correlate weakly". The downstream conclusions should therefore not hinge on any one of m, ρ or w; the fixed calibrated version is a natural sensitivity check.
+6. **One misfit remains.** MetaBUS has more large tables with a high mean r than the generator produces (the right tail of the per-matrix mean in @fig-per-matrix, at p ≥ 11). No parameter setting tried reproduces it while keeping the rest of the fit. Plausible causes are tables of many measures of one construct (item-level or multi-informant tables) and matrices that mix subscales with their total score. Modelling those would need a mixture of table types.
+7. **For N, the quartile-matched log-normal is kept.** It is close where it matters (the lower tail) and is easy to vary and report.
