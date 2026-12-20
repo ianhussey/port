@@ -1,5 +1,9 @@
 # port (development version)
 
+## Documentation website
+
+* New pkgdown site at <https://ianhussey.github.io/port/>, with articles on why rounded tables need a weak-PSD test and on generating realistic correlation matrices (comparing `gen_clustered()` and popular generators' defaults with the port-consistent MetaBUS tables).
+
 ## Generators for realistic correlation matrices
 
 * New `gen_clustered()`: simulates published-style correlation matrices from a hierarchical clustered-constructs model (correlated constructs, Beta loadings, reverse-keyed variables, table-level construct-correlation and loading levels, optional Wishart sampling error), with defaults calibrated on the port-consistent MetaBUS tables. Previously in the simulation scripts.
