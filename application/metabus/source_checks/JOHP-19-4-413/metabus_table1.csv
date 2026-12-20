@@ -1,0 +1,7 @@
+,Workplace bullying (T2),Workplace bullying (T1),Emotional exhaustion (T2),Emotional exhaustion (T1),Coworker support (T1),Coworker support (T2)
+Workplace bullying (T2),1.0,0.91,-0.23,0.69,0.44,0.54
+Workplace bullying (T1),0.91,1.0,0.94,0.93,0.91,0.92
+Emotional exhaustion (T2),-0.23,0.94,1.0,0.43,0.65,-0.32
+Emotional exhaustion (T1),0.69,0.93,0.43,1.0,-0.28,-0.27
+Coworker support (T1),0.44,0.91,0.65,-0.28,1.0,-0.31
+Coworker support (T2),0.54,0.92,-0.32,-0.27,-0.31,1.0

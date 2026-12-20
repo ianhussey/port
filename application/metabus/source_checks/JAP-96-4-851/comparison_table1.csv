@@ -1,0 +1,106 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Team potency,Team-level OCB,Team potency,Team-level OCB,0.48,0.48,0.0
+Team performance,Team-level OCB,Team performance,Team-level OCB,0.72,0.72,0.0
+Team performance,Team potency,Team performance,Team potency,0.59,0.59,0.0
+Team mean age (years),Team-level OCB,Team mean age (years),Team-level OCB,0.18,0.18,0.0
+Team mean age (years),Team potency,Team mean age (years),Team potency,0.09,0.09,0.0
+Team mean age (years),Team performance,Team mean age (years),Team performance,0.14,0.14,0.0
+Servant leadership,Team-level OCB,Servant leadership,Team-level OCB,0.58,0.58,0.0
+Servant leadership,Team potency,Servant leadership,Team potency,0.59,0.59,0.0
+Servant leadership,Team performance,Servant leadership,Team performance,0.6,0.6,0.0
+Servant leadership,Team mean age (years),Servant leadership,Team mean age (years),0.27,0.27,0.0
+Process clarity,Team-level OCB,Process clarity,Team-level OCB,0.33,0.33,0.0
+Process clarity,Team potency,Process clarity,Team potency,0.3,0.3,0.0
+Process clarity,Team performance,Process clarity,Team performance,0.32,0.32,0.0
+Process clarity,Team mean age (years),Process clarity,Team mean age (years),0.13,0.13,0.0
+Process clarity,Servant leadership,Process clarity,Servant leadership,0.12,0.12,0.0
+Organizational tenure (years),Team-level OCB,Organizational tenure (years),Team-level OCB,0.18,0.18,0.0
+Organizational tenure (years),Team potency,Organizational tenure (years),Team potency,0.09,0.09,0.0
+Organizational tenure (years),Team performance,Organizational tenure (years),Team performance,0.09,0.09,0.0
+Organizational tenure (years),Team mean age (years),Organizational tenure (years),Team mean age (years),0.92,0.92,0.0
+Organizational tenure (years),Servant leadership,Organizational tenure (years),Servant leadership,0.25,0.25,0.0
+Organizational tenure (years),Process clarity,Organizational tenure (years),Process clarity,0.04,0.04,0.0
+Organization 5,Team-level OCB,Organization 5,Team-level OCB,-0.24,-0.24,0.0
+Organization 5,Team potency,Organization 5,Team potency,-0.3,-0.3,0.0
+Organization 5,Team performance,Organization 5,Team performance,-0.21,-0.21,0.0
+Organization 5,Team mean age (years),Organization 5,Team mean age (years),-0.12,-0.12,0.0
+Organization 5,Servant leadership,Organization 5,Servant leadership,-0.21,-0.21,0.0
+Organization 5,Process clarity,Organization 5,Process clarity,-0.29,-0.29,0.0
+Organization 5,Organizational tenure (years),Organization 5,Organizational tenure (years),-0.17,-0.17,0.0
+Organization 4,Team-level OCB,Organization 4,Team-level OCB,0.24,0.24,0.0
+Organization 4,Team potency,Organization 4,Team potency,-0.27,-0.27,0.0
+Organization 4,Team performance,Organization 4,Team performance,-0.31,-0.31,0.0
+Organization 4,Team mean age (years),Organization 4,Team mean age (years),0.32,0.32,0.0
+Organization 4,Servant leadership,Organization 4,Servant leadership,-0.17,-0.17,0.0
+Organization 4,Process clarity,Organization 4,Process clarity,0.07,0.07,0.0
+Organization 4,Organizational tenure (years),Organization 4,Organizational tenure (years),0.35,0.35,0.0
+Organization 4,Organization 5,Organization 4,Organization 5,-0.15,-0.15,0.0
+Organization 3,Team-level OCB,Organization 3,Team-level OCB,-0.07,-0.07,0.0
+Organization 3,Team potency,Organization 3,Team potency,0.06,0.06,0.0
+Organization 3,Team performance,Organization 3,Team performance,0.1,0.1,0.0
+Organization 3,Team mean age (years),Organization 3,Team mean age (years),-0.23,-0.23,0.0
+Organization 3,Servant leadership,Organization 3,Servant leadership,-0.02,-0.02,0.0
+Organization 3,Process clarity,Organization 3,Process clarity,0.16,0.16,0.0
+Organization 3,Organizational tenure (years),Organization 3,Organizational tenure (years),-0.37,-0.37,0.0
+Organization 3,Organization 5,Organization 3,Organization 5,-0.16,-0.16,0.0
+Organization 3,Organization 4,Organization 3,Organization 4,-0.26,-0.26,0.0
+Organization 2,Team-level OCB,Organization 2,Team-level OCB,-0.04,-0.04,0.0
+Organization 2,Team potency,Organization 2,Team potency,0.01,0.01,0.0
+Organization 2,Team performance,Organization 2,Team performance,-0.2,-0.2,0.0
+Organization 2,Team mean age (years),Organization 2,Team mean age (years),-0.33,-0.33,0.0
+Organization 2,Servant leadership,Organization 2,Servant leadership,-0.01,-0.01,0.0
+Organization 2,Process clarity,Organization 2,Process clarity,-0.14,-0.14,0.0
+Organization 2,Organizational tenure (years),Organization 2,Organizational tenure (years),-0.3,-0.3,0.0
+Organization 2,Organization 5,Organization 2,Organization 5,-0.16,-0.16,0.0
+Organization 2,Organization 4,Organization 2,Organization 4,-0.27,-0.27,0.0
+Organization 2,Organization 3,Organization 2,Organization 3,-0.28,-0.28,0.0
+Organization 1,Team-level OCB,Organization 1,Team-level OCB,0.51,0.51,0.0
+Organization 1,Team potency,Organization 1,Team potency,0.46,0.46,0.0
+Organization 1,Team performance,Organization 1,Team performance,0.54,0.54,0.0
+Organization 1,Team mean age (years),Organization 1,Team mean age (years),0.33,0.33,0.0
+Organization 1,Servant leadership,Organization 1,Servant leadership,0.41,0.41,0.0
+Organization 1,Process clarity,Organization 1,Process clarity,0.13,0.13,0.0
+Organization 1,Organizational tenure (years),Organization 1,Organizational tenure (years),0.4,0.4,0.0
+Organization 1,Organization 5,Organization 1,Organization 5,-0.18,-0.18,0.0
+Organization 1,Organization 4,Organization 1,Organization 4,-0.29,-0.29,0.0
+Organization 1,Organization 3,Organization 1,Organization 3,-0.3,-0.3,0.0
+Organization 1,Organization 2,Organization 1,Organization 2,0.31,0.31,0.0
+Mean team tenure (years),Team-level OCB,Mean team tenure (years),Team-level OCB,0.03,0.03,0.0
+Mean team tenure (years),Team potency,Mean team tenure (years),Team potency,-0.13,-0.13,0.0
+Mean team tenure (years),Team performance,Mean team tenure (years),Team performance,0.06,0.06,0.0
+Mean team tenure (years),Team mean age (years),Mean team tenure (years),Team mean age (years),0.73,0.73,0.0
+Mean team tenure (years),Servant leadership,Mean team tenure (years),Servant leadership,0.07,0.07,0.0
+Mean team tenure (years),Process clarity,Mean team tenure (years),Process clarity,-0.04,-0.04,0.0
+Mean team tenure (years),Organizational tenure (years),Mean team tenure (years),Organizational tenure (years),0.76,0.76,0.0
+Mean team tenure (years),Organization 5,Mean team tenure (years),Organization 5,-0.04,-0.04,0.0
+Mean team tenure (years),Organization 4,Mean team tenure (years),Organization 4,0.31,0.31,0.0
+Mean team tenure (years),Organization 3,Mean team tenure (years),Organization 3,-0.21,-0.21,0.0
+Mean team tenure (years),Organization 2,Mean team tenure (years),Organization 2,-0.36,-0.36,0.0
+Mean team tenure (years),Organization 1,Mean team tenure (years),Organization 1,0.28,0.28,0.0
+Goal clarity,Team-level OCB,Goal clarity,Team-level OCB,0.33,0.33,0.0
+Goal clarity,Team potency,Goal clarity,Team potency,0.32,0.32,0.0
+Goal clarity,Team performance,Goal clarity,Team performance,0.42,0.42,0.0
+Goal clarity,Team mean age (years),Goal clarity,Team mean age (years),-0.1,-0.1,0.0
+Goal clarity,Servant leadership,Goal clarity,Servant leadership,0.2,0.2,0.0
+Goal clarity,Process clarity,Goal clarity,Process clarity,0.72,0.72,0.0
+Goal clarity,Organizational tenure (years),Goal clarity,Organizational tenure (years),-0.21,-0.21,0.0
+Goal clarity,Organization 5,Goal clarity,Organization 5,-0.21,-0.21,0.0
+Goal clarity,Organization 4,Goal clarity,Organization 4,-0.03,-0.03,0.0
+Goal clarity,Organization 3,Goal clarity,Organization 3,0.17,0.17,0.0
+Goal clarity,Organization 2,Goal clarity,Organization 2,0.01,0.01,0.0
+Goal clarity,Organization 1,Goal clarity,Organization 1,0.1,0.1,0.0
+Goal clarity,Mean team tenure (years),Goal clarity,Mean team tenure (years),-0.28,-0.28,0.0
+Task interdependence,Team-level OCB,Task interdependence,Team-level OCB,0.78,0.78,0.0
+Task interdependence,Team potency,Task interdependence,Team potency,0.5,0.5,0.0
+Task interdependence,Team performance,Task interdependence,Team performance,0.58,0.58,0.0
+Task interdependence,Team mean age (years),Task interdependence,Team mean age (years),0.04,0.04,0.0
+Task interdependence,Servant leadership,Task interdependence,Servant leadership,0.46,0.46,0.0
+Task interdependence,Process clarity,Task interdependence,Process clarity,0.37,0.37,0.0
+Task interdependence,Organizational tenure (years),Task interdependence,Organizational tenure (years),0.08,0.08,0.0
+Task interdependence,Organization 5,Task interdependence,Organization 5,-0.2,-0.2,0.0
+Task interdependence,Organization 4,Task interdependence,Organization 4,-0.19,-0.19,0.0
+Task interdependence,Organization 3,Task interdependence,Organization 3,-0.15,-0.15,0.0
+Task interdependence,Organization 2,Task interdependence,Organization 2,0.01,0.01,0.0
+Task interdependence,Organization 1,Task interdependence,Organization 1,0.44,0.44,0.0
+Task interdependence,Mean team tenure (years),Task interdependence,Mean team tenure (years),-0.01,-0.01,0.0
+Task interdependence,Goal clarity,Task interdependence,Goal clarity,0.37,0.37,0.0

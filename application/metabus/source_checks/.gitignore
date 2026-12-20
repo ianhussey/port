@@ -1,3 +1,5 @@
 *.pdf
 *.txt
 pubpeer_drafts.md
+_work/
+*.xml

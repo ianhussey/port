@@ -1,0 +1,11 @@
+,Work engagement (Women),Work engagement (Men),Vigor (Women),Vigor (Men),Perspective taking (Men),Dedication (Women),Dedication (Men),Absorption (Women),Absorption (Men),Perspective taking (Women)
+Work engagement (Women),1.0,0.21,0.92,0.21,0.06,0.93,0.16,0.9,0.18,0.23
+Work engagement (Men),0.21,1.0,0.2,0.9,0.19,0.21,0.93,0.16,0.89,0.05
+Vigor (Women),0.92,0.2,1.0,0.2,0.07,0.82,0.17,0.71,0.16,0.19
+Vigor (Men),0.21,0.9,0.2,1.0,0.16,0.21,0.39,0.16,0.66,0.07
+Perspective taking (Men),0.06,0.19,0.07,0.16,1.0,0.06,0.2,0.04,0.14,0.0
+Dedication (Women),0.93,0.21,0.82,0.21,0.06,1.0,0.16,0.75,0.2,0.24
+Dedication (Men),0.16,0.93,0.17,0.39,0.2,0.16,1.0,0.12,0.34,0.02
+Absorption (Women),0.9,0.16,0.71,0.16,0.04,0.75,0.12,1.0,0.15,0.21
+Absorption (Men),0.18,0.89,0.16,0.66,0.14,0.2,0.34,0.15,1.0,0.04
+Perspective taking (Women),0.23,0.05,0.19,0.07,0.0,0.24,0.02,0.21,0.04,1.0

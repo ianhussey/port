@@ -1,0 +1,154 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Presenteeism (T2),Self-efficacy (T1),Presenteeism (T2),Self-efficacy (T1),-0.05,-0.05,0.0
+Presenteeism (T1),Self-efficacy (T1),Presenteeism (T1),Self-efficacy (T1),-0.03,-0.03,0.0
+Presenteeism (T1),Presenteeism (T2),Presenteeism (T1),Presenteeism (T2),0.18,-0.18,-0.36
+Physical health (T2),Self-efficacy (T1),Physical health (T2),Self-efficacy (T1),0.09,0.09,0.0
+Physical health (T2),Presenteeism (T2),Physical health (T2),Presenteeism (T2),-0.39,-0.39,0.0
+Physical health (T2),Presenteeism (T1),Physical health (T2),Presenteeism (T1),-0.08,-0.08,0.0
+Physical health (T I ),Self-efficacy (T1),Physical health (T1),Self-efficacy (T1),0.12,0.12,0.0
+Physical health (T I ),Presenteeism (T2),Physical health (T1),Presenteeism (T2),-0.14,-0.14,0.0
+Physical health (T I ),Presenteeism (T1),Physical health (T1),Presenteeism (T1),-0.27,-0.27,0.0
+Physical health (T I ),Physical health (T2),Physical health (T1),Physical health (T2),0.29,0.29,0.0
+Neuroticism (T1),Self-efficacy (T1),Neuroticism (T1),Self-efficacy (T1),-0.28,-0.28,0.0
+Neuroticism (T1),Presenteeism (T2),Neuroticism (T1),Presenteeism (T2),0.14,0.14,0.0
+Neuroticism (T1),Presenteeism (T1),Neuroticism (T1),Presenteeism (T1),0.25,0.25,0.0
+Neuroticism (T1),Physical health (T2),Neuroticism (T1),Physical health (T2),-0.22,-0.22,0.0
+Neuroticism (T1),Physical health (T I ),Neuroticism (T1),Physical health (T1),-0.44,-0.44,0.0
+Mental health (T2),Self-efficacy (T1),Mental health (T2),Self-efficacy (T1),0.19,0.19,0.0
+Mental health (T2),Presenteeism (T2),Mental health (T2),Presenteeism (T2),-0.34,-0.34,0.0
+Mental health (T2),Presenteeism (T1),Mental health (T2),Presenteeism (T1),-0.04,-0.04,0.0
+Mental health (T2),Physical health (T2),Mental health (T2),Physical health (T2),0.67,0.67,0.0
+Mental health (T2),Physical health (T I ),Mental health (T2),Physical health (T1),0.22,0.22,0.0
+Mental health (T2),Neuroticism (T1),Mental health (T2),Neuroticism (T1),-0.26,-0.26,0.0
+Mental health (T1),Self-efficacy (T1),Mental health (T1),Self-efficacy (T1),0.36,-0.36,-0.72
+Mental health (T1),Presenteeism (T2),Mental health (T1),Presenteeism (T2),-0.08,-0.08,0.0
+Mental health (T1),Presenteeism (T1),Mental health (T1),Presenteeism (T1),-0.23,-0.23,0.0
+Mental health (T1),Physical health (T2),Mental health (T1),Physical health (T2),0.28,0.28,0.0
+Mental health (T1),Physical health (T I ),Mental health (T1),Physical health (T1),0.56,0.56,0.0
+Mental health (T1),Neuroticism (T1),Mental health (T1),Neuroticism (T1),-0.67,-0.67,0.0
+Mental health (T1),Mental health (T2),Mental health (T1),Mental health (T2),0.33,0.33,0.0
+Job satisfaction (T2),Self-efficacy (T1),Job satisfaction (T2),Self-efficacy (T1),0.21,0.21,0.0
+Job satisfaction (T2),Presenteeism (T2),Job satisfaction (T2),Presenteeism (T2),-0.21,-0.21,0.0
+Job satisfaction (T2),Presenteeism (T1),Job satisfaction (T2),Presenteeism (T1),0.05,0.05,0.0
+Job satisfaction (T2),Physical health (T2),Job satisfaction (T2),Physical health (T2),0.32,0.32,0.0
+Job satisfaction (T2),Physical health (T I ),Job satisfaction (T2),Physical health (T1),0.11,0.11,0.0
+Job satisfaction (T2),Neuroticism (T1),Job satisfaction (T2),Neuroticism (T1),-0.15,-0.15,0.0
+Job satisfaction (T2),Mental health (T2),Job satisfaction (T2),Mental health (T2),0.33,0.33,0.0
+Job satisfaction (T2),Mental health (T1),Job satisfaction (T2),Mental health (T1),0.2,0.2,0.0
+Job satisfaction (T1),Self-efficacy (T1),Job satisfaction (T1),Self-efficacy (T1),0.28,0.28,0.0
+Job satisfaction (T1),Presenteeism (T2),Job satisfaction (T1),Presenteeism (T2),-0.02,-0.02,0.0
+Job satisfaction (T1),Presenteeism (T1),Job satisfaction (T1),Presenteeism (T1),-0.08,-0.08,0.0
+Job satisfaction (T1),Physical health (T2),Job satisfaction (T1),Physical health (T2),0.1,0.1,0.0
+Job satisfaction (T1),Physical health (T I ),Job satisfaction (T1),Physical health (T1),0.32,0.32,0.0
+Job satisfaction (T1),Neuroticism (T1),Job satisfaction (T1),Neuroticism (T1),-0.32,-0.32,0.0
+Job satisfaction (T1),Mental health (T2),Job satisfaction (T1),Mental health (T2),0.14,0.14,0.0
+Job satisfaction (T1),Mental health (T1),Job satisfaction (T1),Mental health (T1),0.41,0.41,0.0
+Job satisfaction (T1),Job satisfaction (T2),Job satisfaction (T1),Job satisfaction (T2),0.39,0.39,0.0
+Job performance (T1),Self-efficacy (T1),Job performance (T1),Self-efficacy (T1),0.45,0.45,0.0
+Job performance (T1),Presenteeism (T2),Job performance (T1),Presenteeism (T2),-0.02,-0.02,0.0
+Job performance (T1),Presenteeism (T1),Job performance (T1),Presenteeism (T1),0.04,0.04,0.0
+Job performance (T1),Physical health (T2),Job performance (T1),Physical health (T2),0.02,0.02,0.0
+Job performance (T1),Physical health (T I ),Job performance (T1),Physical health (T1),0.22,0.22,0.0
+Job performance (T1),Neuroticism (T1),Job performance (T1),Neuroticism (T1),-0.2,-0.2,0.0
+Job performance (T1),Mental health (T2),Job performance (T1),Mental health (T2),0.03,0.03,0.0
+Job performance (T1),Mental health (T1),Job performance (T1),Mental health (T1),0.26,0.26,0.0
+Job performance (T1),Job satisfaction (T2),Job performance (T1),Job satisfaction (T2),0.14,0.14,0.0
+Job performance (T1),Job satisfaction (T1),Job performance (T1),Job satisfaction (T1),0.33,-0.33,-0.66
+Exhaustion (T2),Self-efficacy (T1),Exhaustion (T2),Self-efficacy (T1),-0.16,-0.16,0.0
+Exhaustion (T2),Presenteeism (T2),Exhaustion (T2),Presenteeism (T2),0.36,0.36,0.0
+Exhaustion (T2),Presenteeism (T1),Exhaustion (T2),Presenteeism (T1),0.07,0.07,0.0
+Exhaustion (T2),Physical health (T2),Exhaustion (T2),Physical health (T2),-0.28,-0.28,0.0
+Exhaustion (T2),Physical health (T I ),Exhaustion (T2),Physical health (T1),-0.27,-0.27,0.0
+Exhaustion (T2),Neuroticism (T1),Exhaustion (T2),Neuroticism (T1),0.25,0.25,0.0
+Exhaustion (T2),Mental health (T2),Exhaustion (T2),Mental health (T2),-0.42,-0.42,0.0
+Exhaustion (T2),Mental health (T1),Exhaustion (T2),Mental health (T1),-0.33,-0.33,0.0
+Exhaustion (T2),Job satisfaction (T2),Exhaustion (T2),Job satisfaction (T2),-0.39,-0.39,0.0
+Exhaustion (T2),Job satisfaction (T1),Exhaustion (T2),Job satisfaction (T1),-0.16,-0.16,0.0
+Exhaustion (T2),Job performance (T1),Exhaustion (T2),Job performance (T1),-0.05,-0.05,0.0
+Exhaustion (T1),Self-efficacy (T1),Exhaustion (T1),Self-efficacy (T1),-0.24,-0.24,0.0
+Exhaustion (T1),Presenteeism (T2),Exhaustion (T1),Presenteeism (T2),0.17,0.17,0.0
+Exhaustion (T1),Presenteeism (T1),Exhaustion (T1),Presenteeism (T1),0.26,0.26,0.0
+Exhaustion (T1),Physical health (T2),Exhaustion (T1),Physical health (T2),-0.24,-0.24,0.0
+Exhaustion (T1),Physical health (T I ),Exhaustion (T1),Physical health (T1),-0.54,-0.54,0.0
+Exhaustion (T1),Neuroticism (T1),Exhaustion (T1),Neuroticism (T1),0.54,-0.54,-1.08
+Exhaustion (T1),Mental health (T2),Exhaustion (T1),Mental health (T2),-0.25,-0.25,0.0
+Exhaustion (T1),Mental health (T1),Exhaustion (T1),Mental health (T1),-0.66,-0.66,0.0
+Exhaustion (T1),Job satisfaction (T2),Exhaustion (T1),Job satisfaction (T2),-0.19,-0.19,0.0
+Exhaustion (T1),Job satisfaction (T1),Exhaustion (T1),Job satisfaction (T1),-0.49,-0.49,0.0
+Exhaustion (T1),Job performance (T1),Exhaustion (T1),Job performance (T1),-0.18,-0.18,0.0
+Exhaustion (T1),Exhaustion (T2),Exhaustion (T1),Exhaustion (T2),0.4,0.4,0.0
+Avoidance motives (T2),Self-efficacy (T1),Avoidance motives (T2),Self-efficacy (T1),-0.07,-0.07,0.0
+Avoidance motives (T2),Presenteeism (T2),Avoidance motives (T2),Presenteeism (T2),0.29,0.29,0.0
+Avoidance motives (T2),Presenteeism (T1),Avoidance motives (T2),Presenteeism (T1),0.11,0.11,0.0
+Avoidance motives (T2),Physical health (T2),Avoidance motives (T2),Physical health (T2),-0.26,-0.26,0.0
+Avoidance motives (T2),Physical health (T I ),Avoidance motives (T2),Physical health (T1),-0.14,-0.14,0.0
+Avoidance motives (T2),Neuroticism (T1),Avoidance motives (T2),Neuroticism (T1),0.15,0.15,0.0
+Avoidance motives (T2),Mental health (T2),Avoidance motives (T2),Mental health (T2),-0.33,-0.33,0.0
+Avoidance motives (T2),Mental health (T1),Avoidance motives (T2),Mental health (T1),-0.23,-0.23,0.0
+Avoidance motives (T2),Job satisfaction (T2),Avoidance motives (T2),Job satisfaction (T2),-0.17,-0.17,0.0
+Avoidance motives (T2),Job satisfaction (T1),Avoidance motives (T2),Job satisfaction (T1),-0.17,-0.17,0.0
+Avoidance motives (T2),Job performance (T1),Avoidance motives (T2),Job performance (T1),0.01,0.01,0.0
+Avoidance motives (T2),Exhaustion (T2),Avoidance motives (T2),Exhaustion (T2),0.34,0.34,0.0
+Avoidance motives (T2),Exhaustion (T1),Avoidance motives (T2),Exhaustion (T1),0.2,0.2,0.0
+Avoidance motives (T1),Self-efficacy (T1),Avoidance motives (T1),Self-efficacy (T1),-0.08,-0.08,0.0
+Avoidance motives (T1),Presenteeism (T2),Avoidance motives (T1),Presenteeism (T2),0.11,0.11,0.0
+Avoidance motives (T1),Presenteeism (T1),Avoidance motives (T1),Presenteeism (T1),0.26,-0.26,-0.52
+Avoidance motives (T1),Physical health (T2),Avoidance motives (T1),Physical health (T2),-0.07,-0.07,0.0
+Avoidance motives (T1),Physical health (T I ),Avoidance motives (T1),Physical health (T1),-0.14,-0.14,0.0
+Avoidance motives (T1),Neuroticism (T1),Avoidance motives (T1),Neuroticism (T1),0.22,0.22,0.0
+Avoidance motives (T1),Mental health (T2),Avoidance motives (T1),Mental health (T2),-0.08,-0.08,0.0
+Avoidance motives (T1),Mental health (T1),Avoidance motives (T1),Mental health (T1),-0.35,-0.35,0.0
+Avoidance motives (T1),Job satisfaction (T2),Avoidance motives (T1),Job satisfaction (T2),-0.04,-0.04,0.0
+Avoidance motives (T1),Job satisfaction (T1),Avoidance motives (T1),Job satisfaction (T1),-0.22,-0.22,0.0
+Avoidance motives (T1),Job performance (T1),Avoidance motives (T1),Job performance (T1),-0.05,-0.05,0.0
+Avoidance motives (T1),Exhaustion (T2),Avoidance motives (T1),Exhaustion (T2),0.13,0.13,0.0
+Avoidance motives (T1),Exhaustion (T1),Avoidance motives (T1),Exhaustion (T1),0.38,0.38,0.0
+Avoidance motives (T1),Avoidance motives (T2),Avoidance motives (T1),Avoidance motives (T2),0.34,0.34,0.0
+Approach motives (T2),Self-efficacy (T1),Approach motives (T2),Self-efficacy (T1),0.13,0.13,0.0
+Approach motives (T2),Presenteeism (T2),Approach motives (T2),Presenteeism (T2),0.11,0.11,0.0
+Approach motives (T2),Presenteeism (T1),Approach motives (T2),Presenteeism (T1),0.12,0.12,0.0
+Approach motives (T2),Physical health (T2),Approach motives (T2),Physical health (T2),-0.07,-0.07,0.0
+Approach motives (T2),Physical health (T I ),Approach motives (T2),Physical health (T1),-0.11,-0.11,0.0
+Approach motives (T2),Neuroticism (T1),Approach motives (T2),Neuroticism (T1),0.07,0.07,0.0
+Approach motives (T2),Mental health (T2),Approach motives (T2),Mental health (T2),-0.05,-0.05,0.0
+Approach motives (T2),Mental health (T1),Approach motives (T2),Mental health (T1),-0.05,-0.05,0.0
+Approach motives (T2),Job satisfaction (T2),Approach motives (T2),Job satisfaction (T2),0.1,0.1,0.0
+Approach motives (T2),Job satisfaction (T1),Approach motives (T2),Job satisfaction (T1),0.11,0.11,0.0
+Approach motives (T2),Job performance (T1),Approach motives (T2),Job performance (T1),0.2,0.2,0.0
+Approach motives (T2),Exhaustion (T2),Approach motives (T2),Exhaustion (T2),0.13,0.13,0.0
+Approach motives (T2),Exhaustion (T1),Approach motives (T2),Exhaustion (T1),0.14,0.14,0.0
+Approach motives (T2),Avoidance motives (T2),Approach motives (T2),Avoidance motives (T2),0.11,0.11,0.0
+Approach motives (T2),Avoidance motives (T1),Approach motives (T2),Avoidance motives (T1),0.04,0.04,0.0
+Approach motives (T1),Self-efficacy (T1),Approach motives (T1),Self-efficacy (T1),0.26,-0.26,-0.52
+Approach motives (T1),Presenteeism (T2),Approach motives (T1),Presenteeism (T2),0.07,0.07,0.0
+Approach motives (T1),Presenteeism (T1),Approach motives (T1),Presenteeism (T1),0.27,0.27,0.0
+Approach motives (T1),Physical health (T2),Approach motives (T1),Physical health (T2),-0.01,-0.01,0.0
+Approach motives (T1),Physical health (T I ),Approach motives (T1),Physical health (T1),-0.02,-0.02,0.0
+Approach motives (T1),Neuroticism (T1),Approach motives (T1),Neuroticism (T1),0.02,0.02,0.0
+Approach motives (T1),Mental health (T2),Approach motives (T1),Mental health (T2),0.04,0.04,0.0
+Approach motives (T1),Mental health (T1),Approach motives (T1),Mental health (T1),0.04,0.04,0.0
+Approach motives (T1),Job satisfaction (T2),Approach motives (T1),Job satisfaction (T2),0.12,0.12,0.0
+Approach motives (T1),Job satisfaction (T1),Approach motives (T1),Job satisfaction (T1),0.13,0.13,0.0
+Approach motives (T1),Job performance (T1),Approach motives (T1),Job performance (T1),0.28,0.28,0.0
+Approach motives (T1),Exhaustion (T2),Approach motives (T1),Exhaustion (T2),-0.02,-0.02,0.0
+Approach motives (T1),Exhaustion (T1),Approach motives (T1),Exhaustion (T1),0.01,0.01,0.0
+Approach motives (T1),Avoidance motives (T2),Approach motives (T1),Avoidance motives (T2),0.01,0.01,0.0
+Approach motives (T1),Avoidance motives (T1),Approach motives (T1),Avoidance motives (T1),0.07,0.07,0.0
+Approach motives (T1),Approach motives (T2),Approach motives (T1),Approach motives (T2),0.32,-0.32,-0.64
+Job performance (T2),Self-efficacy (T1),Job performance (T2),Self-efficacy (T1),0.22,-0.22,-0.44
+Job performance (T2),Presenteeism (T2),Job performance (T2),Presenteeism (T2),-0.16,-0.16,0.0
+Job performance (T2),Presenteeism (T1),Job performance (T2),Presenteeism (T1),0.0,0.0,0.0
+Job performance (T2),Physical health (T2),Job performance (T2),Physical health (T2),0.1,0.1,0.0
+Job performance (T2),Physical health (T I ),Job performance (T2),Physical health (T1),0.12,0.12,0.0
+Job performance (T2),Neuroticism (T1),Job performance (T2),Neuroticism (T1),-0.14,-0.14,0.0
+Job performance (T2),Mental health (T2),Job performance (T2),Mental health (T2),0.11,0.11,0.0
+Job performance (T2),Mental health (T1),Job performance (T2),Mental health (T1),0.12,0.12,0.0
+Job performance (T2),Job satisfaction (T2),Job performance (T2),Job satisfaction (T2),0.33,0.33,0.0
+Job performance (T2),Job satisfaction (T1),Job performance (T2),Job satisfaction (T1),0.07,0.07,0.0
+Job performance (T2),Job performance (T1),Job performance (T2),Job performance (T1),0.39,0.39,0.0
+Job performance (T2),Exhaustion (T2),Job performance (T2),Exhaustion (T2),-0.17,-0.17,0.0
+Job performance (T2),Exhaustion (T1),Job performance (T2),Exhaustion (T1),-0.04,-0.04,0.0
+Job performance (T2),Avoidance motives (T2),Job performance (T2),Avoidance motives (T2),-0.11,-0.11,0.0
+Job performance (T2),Avoidance motives (T1),Job performance (T2),Avoidance motives (T1),0.13,0.13,0.0
+Job performance (T2),Approach motives (T2),Job performance (T2),Approach motives (T2),0.25,0.25,0.0
+Job performance (T2),Approach motives (T1),Job performance (T2),Approach motives (T1),0.08,0.08,0.0

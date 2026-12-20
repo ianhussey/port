@@ -1,0 +1,6 @@
+suppressMessages(library(port))
+a <- commandArgs(TRUE)
+R <- as.matrix(read.csv(a[1], header=TRUE, row.names=1, check.names=FALSE)); d <- as.integer(a[2])
+colnames(R) <- rownames(R) <- substr(rownames(R),1,35)
+l <- localize_psd_fault(R, decimals=d)
+print(l)

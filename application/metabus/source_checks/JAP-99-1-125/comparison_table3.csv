@@ -1,0 +1,56 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Restraining condition,WTP for development (3 items) WTP = willingness to pay,Restraining condition,WTP for development (3 items),-0.05,-0.05,0.0
+Pre-feedback estimated MSCEIT,WTP for development (3 items) WTP = willingness to pay,Pre-feedback estimated MSCEIT,WTP for development (3 items),-0.1,-0.1,0.0
+Pre-feedback estimated MSCEIT,Restraining condition,Pre-feedback estimated MSCEIT,Restraining condition,0.16,0.16,0.0
+Pre-feedback estimated EI,WTP for development (3 items) WTP = willingness to pay,Pre-feedback estimated EI,WTP for development (3 items),-0.1,-0.1,0.0
+Pre-feedback estimated EI,Restraining condition,Pre-feedback estimated EI,Restraining condition,-0.01,-0.01,0.0
+Pre-feedback estimated EI,Pre-feedback estimated MSCEIT,Pre-feedback estimated EI,Pre-feedback estimated MSCEIT,0.8,0.8,0.0
+Post-feedback relevance rating,WTP for development (3 items) WTP = willingness to pay,Post-feedback relevance rating,WTP for development (3 items),0.29,0.33,0.040000000000000036
+Post-feedback relevance rating,Restraining condition,Post-feedback relevance rating,Restraining condition,0.16,0.16,0.0
+Post-feedback relevance rating,Pre-feedback estimated MSCEIT,Post-feedback relevance rating,Pre-feedback estimated MSCEIT,-0.05,-0.05,0.0
+Post-feedback relevance rating,Pre-feedback estimated EI,Post-feedback relevance rating,Pre-feedback estimated EI,-0.14,-0.14,0.0
+Post-feedback estimated EI,WTP for development (3 items) WTP = willingness to pay,Post-feedback estimated EI,WTP for development (3 items),-0.02,-0.02,0.0
+Post-feedback estimated EI,Restraining condition,Post-feedback estimated EI,Restraining condition,0.06,0.06,0.0
+Post-feedback estimated EI,Pre-feedback estimated MSCEIT,Post-feedback estimated EI,Pre-feedback estimated MSCEIT,0.31,0.31,0.0
+Post-feedback estimated EI,Pre-feedback estimated EI,Post-feedback estimated EI,Pre-feedback estimated EI,0.25,0.25,0.0
+Post-feedback estimated EI,Post-feedback relevance rating,Post-feedback estimated EI,Post-feedback relevance rating,0.02,0.02,0.0
+Post-feedback accuracy rating,WTP for development (3 items) WTP = willingness to pay,Post-feedback accuracy rating,WTP for development (3 items),0.45,0.45,0.0
+Post-feedback accuracy rating,Restraining condition,Post-feedback accuracy rating,Restraining condition,-0.19,-0.19,0.0
+Post-feedback accuracy rating,Pre-feedback estimated MSCEIT,Post-feedback accuracy rating,Pre-feedback estimated MSCEIT,-0.09,-0.09,0.0
+Post-feedback accuracy rating,Pre-feedback estimated EI,Post-feedback accuracy rating,Pre-feedback estimated EI,-0.1,-0.1,0.0
+Post-feedback accuracy rating,Post-feedback relevance rating,Post-feedback accuracy rating,Post-feedback relevance rating,0.09,0.09,0.0
+Post-feedback accuracy rating,Post-feedback estimated EI,Post-feedback accuracy rating,Post-feedback estimated EI,-0.05,-0.05,0.0
+lEst. EI-Act. EII,WTP for development (3 items) WTP = willingness to pay,|Est. EI-Act. EI|,WTP for development (3 items),-0.4,-0.4,0.0
+lEst. EI-Act. EII,Restraining condition,|Est. EI-Act. EI|,Restraining condition,0.07,0.07,0.0
+lEst. EI-Act. EII,Pre-feedback estimated MSCEIT,|Est. EI-Act. EI|,Pre-feedback estimated MSCEIT,0.22,0.22,0.0
+lEst. EI-Act. EII,Pre-feedback estimated EI,|Est. EI-Act. EI|,Pre-feedback estimated EI,0.38,0.38,0.0
+lEst. EI-Act. EII,Post-feedback relevance rating,|Est. EI-Act. EI|,Post-feedback relevance rating,-0.34,0.33,0.67
+lEst. EI-Act. EII,Post-feedback estimated EI,|Est. EI-Act. EI|,Post-feedback estimated EI,-0.08,-0.08,0.0
+lEst. EI-Act. EII,Post-feedback accuracy rating,|Est. EI-Act. EI|,Post-feedback accuracy rating,-0.43,-0.43,0.0
+General improvement intentions,WTP for development (3 items) WTP = willingness to pay,General improvement intentions,WTP for development (3 items),0.4,0.4,0.0
+General improvement intentions,Restraining condition,General improvement intentions,Restraining condition,-0.07,-0.07,0.0
+General improvement intentions,Pre-feedback estimated MSCEIT,General improvement intentions,Pre-feedback estimated MSCEIT,-0.16,-0.16,0.0
+General improvement intentions,Pre-feedback estimated EI,General improvement intentions,Pre-feedback estimated EI,-0.14,-0.14,0.0
+General improvement intentions,Post-feedback relevance rating,General improvement intentions,Post-feedback relevance rating,0.33,0.33,0.0
+General improvement intentions,Post-feedback estimated EI,General improvement intentions,Post-feedback estimated EI,-0.18,-0.18,0.0
+General improvement intentions,Post-feedback accuracy rating,General improvement intentions,Post-feedback accuracy rating,0.32,0.32,0.0
+General improvement intentions,lEst. EI-Act. EII,General improvement intentions,|Est. EI-Act. EI|,-0.35,-0.35,0.0
+Actual EI,WTP for development (3 items) WTP = willingness to pay,Actual EI,WTP for development (3 items),0.39,0.39,0.0
+Actual EI,Restraining condition,Actual EI,Restraining condition,-0.06,-0.06,0.0
+Actual EI,Pre-feedback estimated MSCEIT,Actual EI,Pre-feedback estimated MSCEIT,-0.0,0.0,0.0
+Actual EI,Pre-feedback estimated EI,Actual EI,Pre-feedback estimated EI,-0.08,-0.08,0.0
+Actual EI,Post-feedback relevance rating,Actual EI,Post-feedback relevance rating,0.32,0.32,0.0
+Actual EI,Post-feedback estimated EI,Actual EI,Post-feedback estimated EI,0.26,0.26,0.0
+Actual EI,Post-feedback accuracy rating,Actual EI,Post-feedback accuracy rating,0.48,0.48,0.0
+Actual EI,lEst. EI-Act. EII,Actual EI,|Est. EI-Act. EI|,-0.84,-0.84,0.0
+Actual EI,General improvement intentions,Actual EI,General improvement intentions,0.31,0.31,0.0
+lEst. MSCEIT-Act. EII,WTP for development (3 items) WTP = willingness to pay,|Est. MSCEIT-Act. EI|,WTP for development (3 items),-0.4,-0.4,0.0
+lEst. MSCEIT-Act. EII,Restraining condition,|Est. MSCEIT-Act. EI|,Restraining condition,0.16,0.16,0.0
+lEst. MSCEIT-Act. EII,Pre-feedback estimated MSCEIT,|Est. MSCEIT-Act. EI|,Pre-feedback estimated MSCEIT,0.38,0.38,0.0
+lEst. MSCEIT-Act. EII,Pre-feedback estimated EI,|Est. MSCEIT-Act. EI|,Pre-feedback estimated EI,0.33,0.33,0.0
+lEst. MSCEIT-Act. EII,Post-feedback relevance rating,|Est. MSCEIT-Act. EI|,Post-feedback relevance rating,-0.29,0.33,0.62
+lEst. MSCEIT-Act. EII,Post-feedback estimated EI,|Est. MSCEIT-Act. EI|,Post-feedback estimated EI,-0.01,-0.01,0.0
+lEst. MSCEIT-Act. EII,Post-feedback accuracy rating,|Est. MSCEIT-Act. EI|,Post-feedback accuracy rating,-0.4,-0.4,0.0
+lEst. MSCEIT-Act. EII,lEst. EI-Act. EII,|Est. MSCEIT-Act. EI|,|Est. EI-Act. EI|,0.93,0.93,0.0
+lEst. MSCEIT-Act. EII,General improvement intentions,|Est. MSCEIT-Act. EI|,General improvement intentions,-0.36,-0.36,0.0
+lEst. MSCEIT-Act. EII,Actual EI,|Est. MSCEIT-Act. EI|,Actual EI,-0.79,-0.79,0.0

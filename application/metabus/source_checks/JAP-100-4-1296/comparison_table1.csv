@@ -1,0 +1,191 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Supervisor age,Supervisor gender,Supervisor age (T1),Supervisor gender (T1),0.07,0.07,0.0
+Social desirability,Supervisor gender,Social desirability (T1),Supervisor gender (T1),0.0,0.0,0.0
+Social desirability,Supervisor age,Social desirability (T1),Supervisor age (T1),0.01,0.01,0.0
+Satisfaction with the feedback,Supervisor gender,Satisfaction with the feedback (T1),Supervisor gender (T1),0.08,0.08,0.0
+Satisfaction with the feedback,Supervisor age,Satisfaction with the feedback (T1),Supervisor age (T1),0.02,0.02,0.0
+Satisfaction with the feedback,Social desirability,Satisfaction with the feedback (T1),Social desirability (T1),0.13,0.13,0.0
+Relative age in dyad,Supervisor gender,Relative age in dyad (T1),Supervisor gender (T1),0.07,0.07,0.0
+Relative age in dyad,Supervisor age,Relative age in dyad (T1),Supervisor age (T1),0.18,0.18,0.0
+Relative age in dyad,Social desirability,Relative age in dyad (T1),Social desirability (T1),-0.04,-0.04,0.0
+Relative age in dyad,Satisfaction with the feedback,Relative age in dyad (T1),Satisfaction with the feedback (T1),-0.03,-0.03,0.0
+Perceived utility,Supervisor gender,Perceived utility (T1),Supervisor gender (T1),0.06,0.06,0.0
+Perceived utility,Supervisor age,Perceived utility (T1),Supervisor age (T1),0.01,0.01,0.0
+Perceived utility,Social desirability,Perceived utility (T1),Social desirability (T1),0.07,0.07,0.0
+Perceived utility,Satisfaction with the feedback,Perceived utility (T1),Satisfaction with the feedback (T1),0.71,0.71,0.0
+Perceived utility,Relative age in dyad,Perceived utility (T1),Relative age in dyad (T1),0.07,0.07,0.0
+Perceived accuracy,Supervisor gender,Perceived accuracy (T1),Supervisor gender (T1),0.09,0.09,0.0
+Perceived accuracy,Supervisor age,Perceived accuracy (T1),Supervisor age (T1),0.04,0.04,0.0
+Perceived accuracy,Social desirability,Perceived accuracy (T1),Social desirability (T1),0.05,0.05,0.0
+Perceived accuracy,Satisfaction with the feedback,Perceived accuracy (T1),Satisfaction with the feedback (T1),0.64,0.64,0.0
+Perceived accuracy,Relative age in dyad,Perceived accuracy (T1),Relative age in dyad (T1),0.04,0.04,0.0
+Perceived accuracy,Perceived utility,Perceived accuracy (T1),Perceived utility (T1),0.52,0.52,0.0
+Number of prior supervisor feedback events,Supervisor gender,Number of prior supervisor feedback events (T1),Supervisor gender (T1),0.05,0.05,0.0
+Number of prior supervisor feedback events,Supervisor age,Number of prior supervisor feedback events (T1),Supervisor age (T1),0.1,0.1,0.0
+Number of prior supervisor feedback events,Social desirability,Number of prior supervisor feedback events (T1),Social desirability (T1),0.02,0.02,0.0
+Number of prior supervisor feedback events,Satisfaction with the feedback,Number of prior supervisor feedback events (T1),Satisfaction with the feedback (T1),0.07,0.07,0.0
+Number of prior supervisor feedback events,Relative age in dyad,Number of prior supervisor feedback events (T1),Relative age in dyad (T1),-0.04,-0.04,0.0
+Number of prior supervisor feedback events,Perceived utility,Number of prior supervisor feedback events (T1),Perceived utility (T1),0.04,0.04,0.0
+Number of prior supervisor feedback events,Perceived accuracy,Number of prior supervisor feedback events (T1),Perceived accuracy (T1),0.06,0.06,0.0
+Leader-member exchange,Supervisor gender,Leader-member exchange (T1),Supervisor gender (T1),0.06,0.06,0.0
+Leader-member exchange,Supervisor age,Leader-member exchange (T1),Supervisor age (T1),0.17,0.17,0.0
+Leader-member exchange,Social desirability,Leader-member exchange (T1),Social desirability (T1),0.09,0.09,0.0
+Leader-member exchange,Satisfaction with the feedback,Leader-member exchange (T1),Satisfaction with the feedback (T1),0.39,0.39,0.0
+Leader-member exchange,Relative age in dyad,Leader-member exchange (T1),Relative age in dyad (T1),-0.09,-0.09,0.0
+Leader-member exchange,Perceived utility,Leader-member exchange (T1),Perceived utility (T1),0.3,0.3,0.0
+Leader-member exchange,Perceived accuracy,Leader-member exchange (T1),Perceived accuracy (T1),0.33,0.33,0.0
+Leader-member exchange,Number of prior supervisor feedback events,Leader-member exchange (T1),Number of prior supervisor feedback events (T1),0.11,0.11,0.0
+Feedback quality,Supervisor gender,Feedback quality (T1),Supervisor gender (T1),0.07,0.07,0.0
+Feedback quality,Supervisor age,Feedback quality (T1),Supervisor age (T1),0.06,0.06,0.0
+Feedback quality,Social desirability,Feedback quality (T1),Social desirability (T1),0.01,0.01,0.0
+Feedback quality,Satisfaction with the feedback,Feedback quality (T1),Satisfaction with the feedback (T1),0.46,0.46,0.0
+Feedback quality,Relative age in dyad,Feedback quality (T1),Relative age in dyad (T1),0.01,0.01,0.0
+Feedback quality,Perceived utility,Feedback quality (T1),Perceived utility (T1),0.39,0.39,0.0
+Feedback quality,Perceived accuracy,Feedback quality (T1),Perceived accuracy (T1),0.3,0.3,0.0
+Feedback quality,Number of prior supervisor feedback events,Feedback quality (T1),Number of prior supervisor feedback events (T1),0.11,0.11,0.0
+Feedback quality,Leader-member exchange,Feedback quality (T1),Leader-member exchange (T1),0.57,0.57,0.0
+Feedback orientation-Utility,Supervisor gender,Feedback orientation-Utility (T1),Supervisor gender (T1),0.01,0.01,0.0
+Feedback orientation-Utility,Supervisor age,Feedback orientation-Utility (T1),Supervisor age (T1),-0.02,-0.02,0.0
+Feedback orientation-Utility,Social desirability,Feedback orientation-Utility (T1),Social desirability (T1),0.04,0.04,0.0
+Feedback orientation-Utility,Satisfaction with the feedback,Feedback orientation-Utility (T1),Satisfaction with the feedback (T1),0.22,0.22,0.0
+Feedback orientation-Utility,Relative age in dyad,Feedback orientation-Utility (T1),Relative age in dyad (T1),0.02,0.02,0.0
+Feedback orientation-Utility,Perceived utility,Feedback orientation-Utility (T1),Perceived utility (T1),0.34,0.34,0.0
+Feedback orientation-Utility,Perceived accuracy,Feedback orientation-Utility (T1),Perceived accuracy (T1),0.15,0.15,0.0
+Feedback orientation-Utility,Number of prior supervisor feedback events,Feedback orientation-Utility (T1),Number of prior supervisor feedback events (T1),0.04,0.04,0.0
+Feedback orientation-Utility,Leader-member exchange,Feedback orientation-Utility (T1),Leader-member exchange (T1),0.14,0.14,0.0
+Feedback orientation-Utility,Feedback quality,Feedback orientation-Utility (T1),Feedback quality (T1),0.24,0.24,0.0
+Feedback orientation-Social awareness,Supervisor gender,Feedback orientation-Social awareness (T1),Supervisor gender (T1),0.01,0.01,0.0
+Feedback orientation-Social awareness,Supervisor age,Feedback orientation-Social awareness (T1),Supervisor age (T1),0.02,0.02,0.0
+Feedback orientation-Social awareness,Social desirability,Feedback orientation-Social awareness (T1),Social desirability (T1),0.05,0.05,0.0
+Feedback orientation-Social awareness,Satisfaction with the feedback,Feedback orientation-Social awareness (T1),Satisfaction with the feedback (T1),0.12,0.12,0.0
+Feedback orientation-Social awareness,Relative age in dyad,Feedback orientation-Social awareness (T1),Relative age in dyad (T1),0.04,0.04,0.0
+Feedback orientation-Social awareness,Perceived utility,Feedback orientation-Social awareness (T1),Perceived utility (T1),0.18,0.18,0.0
+Feedback orientation-Social awareness,Perceived accuracy,Feedback orientation-Social awareness (T1),Perceived accuracy (T1),0.07,0.07,0.0
+Feedback orientation-Social awareness,Number of prior supervisor feedback events,Feedback orientation-Social awareness (T1),Number of prior supervisor feedback events (T1),-0.03,-0.03,0.0
+Feedback orientation-Social awareness,Leader-member exchange,Feedback orientation-Social awareness (T1),Leader-member exchange (T1),0.07,0.07,0.0
+Feedback orientation-Social awareness,Feedback quality,Feedback orientation-Social awareness (T1),Feedback quality (T1),0.1,0.1,0.0
+Feedback orientation-Social awareness,Feedback orientation-Utility,Feedback orientation-Social awareness (T1),Feedback orientation-Utility (T1),,0.21,
+Feedback orientation-Self-efficacy,Supervisor gender,Feedback orientation-Self-efficacy (T1),Supervisor gender (T1),0.03,0.03,0.0
+Feedback orientation-Self-efficacy,Supervisor age,Feedback orientation-Self-efficacy (T1),Supervisor age (T1),0.05,0.05,0.0
+Feedback orientation-Self-efficacy,Social desirability,Feedback orientation-Self-efficacy (T1),Social desirability (T1),0.19,0.19,0.0
+Feedback orientation-Self-efficacy,Satisfaction with the feedback,Feedback orientation-Self-efficacy (T1),Satisfaction with the feedback (T1),0.18,0.18,0.0
+Feedback orientation-Self-efficacy,Relative age in dyad,Feedback orientation-Self-efficacy (T1),Relative age in dyad (T1),0.03,0.03,0.0
+Feedback orientation-Self-efficacy,Perceived utility,Feedback orientation-Self-efficacy (T1),Perceived utility (T1),0.22,0.22,0.0
+Feedback orientation-Self-efficacy,Perceived accuracy,Feedback orientation-Self-efficacy (T1),Perceived accuracy (T1),0.12,0.12,0.0
+Feedback orientation-Self-efficacy,Number of prior supervisor feedback events,Feedback orientation-Self-efficacy (T1),Number of prior supervisor feedback events (T1),0.03,0.03,0.0
+Feedback orientation-Self-efficacy,Leader-member exchange,Feedback orientation-Self-efficacy (T1),Leader-member exchange (T1),0.04,0.04,0.0
+Feedback orientation-Self-efficacy,Feedback quality,Feedback orientation-Self-efficacy (T1),Feedback quality (T1),0.2,0.2,0.0
+Feedback orientation-Self-efficacy,Feedback orientation-Utility,Feedback orientation-Self-efficacy (T1),Feedback orientation-Utility (T1),0.21,0.27,0.060000000000000026
+Feedback orientation-Self-efficacy,Feedback orientation-Social awareness,Feedback orientation-Self-efficacy (T1),Feedback orientation-Social awareness (T1),,0.22,
+Feedback orientation-Accountability,Supervisor gender,Feedback orientation-Accountability (T1),Supervisor gender (T1),0.02,0.02,0.0
+Feedback orientation-Accountability,Supervisor age,Feedback orientation-Accountability (T1),Supervisor age (T1),-0.03,-0.03,0.0
+Feedback orientation-Accountability,Social desirability,Feedback orientation-Accountability (T1),Social desirability (T1),0.16,0.16,0.0
+Feedback orientation-Accountability,Satisfaction with the feedback,Feedback orientation-Accountability (T1),Satisfaction with the feedback (T1),0.12,0.12,0.0
+Feedback orientation-Accountability,Relative age in dyad,Feedback orientation-Accountability (T1),Relative age in dyad (T1),-0.01,-0.01,0.0
+Feedback orientation-Accountability,Perceived utility,Feedback orientation-Accountability (T1),Perceived utility (T1),0.13,0.13,0.0
+Feedback orientation-Accountability,Perceived accuracy,Feedback orientation-Accountability (T1),Perceived accuracy (T1),0.08,0.08,0.0
+Feedback orientation-Accountability,Number of prior supervisor feedback events,Feedback orientation-Accountability (T1),Number of prior supervisor feedback events (T1),0.01,0.01,0.0
+Feedback orientation-Accountability,Leader-member exchange,Feedback orientation-Accountability (T1),Leader-member exchange (T1),0.12,0.12,0.0
+Feedback orientation-Accountability,Feedback quality,Feedback orientation-Accountability (T1),Feedback quality (T1),0.1,0.1,0.0
+Feedback orientation-Accountability,Feedback orientation-Utility,Feedback orientation-Accountability (T1),Feedback orientation-Utility (T1),0.27,0.34,0.07
+Feedback orientation-Accountability,Feedback orientation-Social awareness,Feedback orientation-Accountability (T1),Feedback orientation-Social awareness (T1),0.22,0.26,0.04000000000000001
+Feedback orientation-Accountability,Feedback orientation-Self-efficacy,Feedback orientation-Accountability (T1),Feedback orientation-Self-efficacy (T1),,0.38,
+Feedback delivery,Supervisor gender,Feedback delivery (T1),Supervisor gender (T1),0.08,0.08,0.0
+Feedback delivery,Supervisor age,Feedback delivery (T1),Supervisor age (T1),0.09,0.09,0.0
+Feedback delivery,Social desirability,Feedback delivery (T1),Social desirability (T1),0.04,0.04,0.0
+Feedback delivery,Satisfaction with the feedback,Feedback delivery (T1),Satisfaction with the feedback (T1),0.49,0.49,0.0
+Feedback delivery,Relative age in dyad,Feedback delivery (T1),Relative age in dyad (T1),-0.04,-0.04,0.0
+Feedback delivery,Perceived utility,Feedback delivery (T1),Perceived utility (T1),0.29,0.29,0.0
+Feedback delivery,Perceived accuracy,Feedback delivery (T1),Perceived accuracy (T1),0.33,0.33,0.0
+Feedback delivery,Number of prior supervisor feedback events,Feedback delivery (T1),Number of prior supervisor feedback events (T1),0.1,0.1,0.0
+Feedback delivery,Leader-member exchange,Feedback delivery (T1),Leader-member exchange (T1),0.62,0.62,0.0
+Feedback delivery,Feedback quality,Feedback delivery (T1),Feedback quality (T1),0.52,0.52,0.0
+Feedback delivery,Feedback orientation-Utility,Feedback delivery (T1),Feedback orientation-Utility (T1),0.16,0.16,0.0
+Feedback delivery,Feedback orientation-Social awareness,Feedback delivery (T1),Feedback orientation-Social awareness (T1),0.06,0.06,0.0
+Feedback delivery,Feedback orientation-Self-efficacy,Feedback delivery (T1),Feedback orientation-Self-efficacy (T1),0.11,0.11,0.0
+Feedback delivery,Feedback orientation-Accountability,Feedback delivery (T1),Feedback orientation-Accountability (T1),0.07,0.07,0.0
+Favorability of feedback,Supervisor gender,Favorability of feedback (T1),Supervisor gender (T1),0.03,0.03,0.0
+Favorability of feedback,Supervisor age,Favorability of feedback (T1),Supervisor age (T1),0.11,0.11,0.0
+Favorability of feedback,Social desirability,Favorability of feedback (T1),Social desirability (T1),0.03,0.03,0.0
+Favorability of feedback,Satisfaction with the feedback,Favorability of feedback (T1),Satisfaction with the feedback (T1),0.47,0.47,0.0
+Favorability of feedback,Relative age in dyad,Favorability of feedback (T1),Relative age in dyad (T1),0.06,0.06,0.0
+Favorability of feedback,Perceived utility,Favorability of feedback (T1),Perceived utility (T1),0.39,0.39,0.0
+Favorability of feedback,Perceived accuracy,Favorability of feedback (T1),Perceived accuracy (T1),0.34,0.34,0.0
+Favorability of feedback,Number of prior supervisor feedback events,Favorability of feedback (T1),Number of prior supervisor feedback events (T1),0.17,0.17,0.0
+Favorability of feedback,Leader-member exchange,Favorability of feedback (T1),Leader-member exchange (T1),0.44,0.44,0.0
+Favorability of feedback,Feedback quality,Favorability of feedback (T1),Feedback quality (T1),0.47,0.47,0.0
+Favorability of feedback,Feedback orientation-Utility,Favorability of feedback (T1),Feedback orientation-Utility (T1),0.2,0.2,0.0
+Favorability of feedback,Feedback orientation-Social awareness,Favorability of feedback (T1),Feedback orientation-Social awareness (T1),0.09,0.09,0.0
+Favorability of feedback,Feedback orientation-Self-efficacy,Favorability of feedback (T1),Feedback orientation-Self-efficacy (T1),0.16,0.16,0.0
+Favorability of feedback,Feedback orientation-Accountability,Favorability of feedback (T1),Feedback orientation-Accountability (T1),0.08,0.08,0.0
+Favorability of feedback,Feedback delivery,Favorability of feedback (T1),Feedback delivery (T1),0.43,0.43,0.0
+Dyad tenure (in years),Supervisor gender,Dyad tenure (in years) (T1),Supervisor gender (T1),0.05,0.05,0.0
+Dyad tenure (in years),Supervisor age,Dyad tenure (in years) (T1),Supervisor age (T1),0.26,0.26,0.0
+Dyad tenure (in years),Social desirability,Dyad tenure (in years) (T1),Social desirability (T1),-0.01,-0.01,0.0
+Dyad tenure (in years),Satisfaction with the feedback,Dyad tenure (in years) (T1),Satisfaction with the feedback (T1),0.02,0.02,0.0
+Dyad tenure (in years),Relative age in dyad,Dyad tenure (in years) (T1),Relative age in dyad (T1),-0.11,-0.11,0.0
+Dyad tenure (in years),Perceived utility,Dyad tenure (in years) (T1),Perceived utility (T1),0.01,0.01,0.0
+Dyad tenure (in years),Perceived accuracy,Dyad tenure (in years) (T1),Perceived accuracy (T1),0.01,0.01,0.0
+Dyad tenure (in years),Number of prior supervisor feedback events,Dyad tenure (in years) (T1),Number of prior supervisor feedback events (T1),0.51,0.51,0.0
+Dyad tenure (in years),Leader-member exchange,Dyad tenure (in years) (T1),Leader-member exchange (T1),0.06,0.06,0.0
+Dyad tenure (in years),Feedback quality,Dyad tenure (in years) (T1),Feedback quality (T1),0.01,0.01,0.0
+Dyad tenure (in years),Feedback orientation-Utility,Dyad tenure (in years) (T1),Feedback orientation-Utility (T1),0.05,0.05,0.0
+Dyad tenure (in years),Feedback orientation-Social awareness,Dyad tenure (in years) (T1),Feedback orientation-Social awareness (T1),0.01,0.01,0.0
+Dyad tenure (in years),Feedback orientation-Self-efficacy,Dyad tenure (in years) (T1),Feedback orientation-Self-efficacy (T1),0.03,0.03,0.0
+Dyad tenure (in years),Feedback orientation-Accountability,Dyad tenure (in years) (T1),Feedback orientation-Accountability (T1),-0.02,-0.02,0.0
+Dyad tenure (in years),Feedback delivery,Dyad tenure (in years) (T1),Feedback delivery (T1),0.04,0.04,0.0
+Dyad tenure (in years),Favorability of feedback,Dyad tenure (in years) (T1),Favorability of feedback (T1),0.02,0.02,0.0
+Dyad gender congruence,Supervisor gender,Dyad gender congruence (T1),Supervisor gender (T1),-0.15,-0.15,0.0
+Dyad gender congruence,Supervisor age,Dyad gender congruence (T1),Supervisor age (T1),0.01,0.01,0.0
+Dyad gender congruence,Social desirability,Dyad gender congruence (T1),Social desirability (T1),-0.01,-0.01,0.0
+Dyad gender congruence,Satisfaction with the feedback,Dyad gender congruence (T1),Satisfaction with the feedback (T1),-0.08,-0.08,0.0
+Dyad gender congruence,Relative age in dyad,Dyad gender congruence (T1),Relative age in dyad (T1),-0.08,-0.08,0.0
+Dyad gender congruence,Perceived utility,Dyad gender congruence (T1),Perceived utility (T1),-0.14,-0.14,0.0
+Dyad gender congruence,Perceived accuracy,Dyad gender congruence (T1),Perceived accuracy (T1),-0.1,-0.1,0.0
+Dyad gender congruence,Number of prior supervisor feedback events,Dyad gender congruence (T1),Number of prior supervisor feedback events (T1),0.01,0.01,0.0
+Dyad gender congruence,Leader-member exchange,Dyad gender congruence (T1),Leader-member exchange (T1),0.08,0.08,0.0
+Dyad gender congruence,Feedback quality,Dyad gender congruence (T1),Feedback quality (T1),-0.04,-0.04,0.0
+Dyad gender congruence,Feedback orientation-Utility,Dyad gender congruence (T1),Feedback orientation-Utility (T1),0.01,0.01,0.0
+Dyad gender congruence,Feedback orientation-Social awareness,Dyad gender congruence (T1),Feedback orientation-Social awareness (T1),0.04,0.04,0.0
+Dyad gender congruence,Feedback orientation-Self-efficacy,Dyad gender congruence (T1),Feedback orientation-Self-efficacy (T1),0.02,0.02,0.0
+Dyad gender congruence,Feedback orientation-Accountability,Dyad gender congruence (T1),Feedback orientation-Accountability (T1),-0.05,-0.05,0.0
+Dyad gender congruence,Feedback delivery,Dyad gender congruence (T1),Feedback delivery (T1),0.02,0.02,0.0
+Dyad gender congruence,Favorability of feedback,Dyad gender congruence (T1),Favorability of feedback (T1),0.02,0.02,0.0
+Dyad gender congruence,Dyad tenure (in years),Dyad gender congruence (T1),Dyad tenure (in years) (T1),-0.01,-0.01,0.0
+Age,Supervisor gender,Age (T1),Supervisor gender (T1),-0.01,-0.01,0.0
+Age,Supervisor age,Age (T1),Supervisor age (T1),0.13,0.13,0.0
+Age,Social desirability,Age (T1),Social desirability (T1),0.05,0.05,0.0
+Age,Satisfaction with the feedback,Age (T1),Satisfaction with the feedback (T1),-0.12,-0.12,0.0
+Age,Relative age in dyad,Age (T1),Relative age in dyad (T1),-0.59,-0.59,0.0
+Age,Perceived utility,Age (T1),Perceived utility (T1),-0.16,-0.16,0.0
+Age,Perceived accuracy,Age (T1),Perceived accuracy (T1),-0.12,-0.12,0.0
+Age,Number of prior supervisor feedback events,Age (T1),Number of prior supervisor feedback events (T1),0.14,0.14,0.0
+Age,Leader-member exchange,Age (T1),Leader-member exchange (T1),0.03,0.03,0.0
+Age,Feedback quality,Age (T1),Feedback quality (T1),0.04,0.04,0.0
+Age,Feedback orientation-Utility,Age (T1),Feedback orientation-Utility (T1),-0.22,-0.22,0.0
+Age,Feedback orientation-Social awareness,Age (T1),Feedback orientation-Social awareness (T1),0.25,0.25,0.0
+Age,Feedback orientation-Self-efficacy,Age (T1),Feedback orientation-Self-efficacy (T1),0.04,0.04,0.0
+Age,Feedback orientation-Accountability,Age (T1),Feedback orientation-Accountability (T1),0.05,0.05,0.0
+Age,Feedback delivery,Age (T1),Feedback delivery (T1),-0.03,-0.03,0.0
+Age,Favorability of feedback,Age (T1),Favorability of feedback (T1),0.01,0.01,0.0
+Age,Dyad tenure (in years),Age (T1),Dyad tenure (in years) (T1),0.33,0.33,0.0
+Age,Dyad gender congruence,Age (T1),Dyad gender congruence (T1),0.01,0.01,0.0
+Overall feedback reaction,Supervisor gender,Overall feedback reaction (T1),Supervisor gender (T1),0.08,0.08,0.0
+Overall feedback reaction,Supervisor age,Overall feedback reaction (T1),Supervisor age (T1),0.02,0.02,0.0
+Overall feedback reaction,Social desirability,Overall feedback reaction (T1),Social desirability (T1),0.06,0.06,0.0
+Overall feedback reaction,Satisfaction with the feedback,Overall feedback reaction (T1),Satisfaction with the feedback (T1),0.86,0.86,0.0
+Overall feedback reaction,Relative age in dyad,Overall feedback reaction (T1),Relative age in dyad (T1),0.05,0.05,0.0
+Overall feedback reaction,Perceived utility,Overall feedback reaction (T1),Perceived utility (T1),0.84,0.84,0.0
+Overall feedback reaction,Perceived accuracy,Overall feedback reaction (T1),Perceived accuracy (T1),0.81,0.81,0.0
+Overall feedback reaction,Number of prior supervisor feedback events,Overall feedback reaction (T1),Number of prior supervisor feedback events (T1),0.06,0.06,0.0
+Overall feedback reaction,Leader-member exchange,Overall feedback reaction (T1),Leader-member exchange (T1),0.35,0.35,0.0
+Overall feedback reaction,Feedback quality,Overall feedback reaction (T1),Feedback quality (T1),0.38,0.38,0.0
+Overall feedback reaction,Feedback orientation-Utility,Overall feedback reaction (T1),Feedback orientation-Utility (T1),0.25,0.25,0.0
+Overall feedback reaction,Feedback orientation-Social awareness,Overall feedback reaction (T1),Feedback orientation-Social awareness (T1),0.18,0.18,0.0
+Overall feedback reaction,Feedback orientation-Self-efficacy,Overall feedback reaction (T1),Feedback orientation-Self-efficacy (T1),0.18,0.18,0.0
+Overall feedback reaction,Feedback orientation-Accountability,Overall feedback reaction (T1),Feedback orientation-Accountability (T1),0.12,0.12,0.0
+Overall feedback reaction,Feedback delivery,Overall feedback reaction (T1),Feedback delivery (T1),0.33,0.33,0.0
+Overall feedback reaction,Favorability of feedback,Overall feedback reaction (T1),Favorability of feedback (T1),0.43,0.43,0.0
+Overall feedback reaction,Dyad tenure (in years),Overall feedback reaction (T1),Dyad tenure (in years) (T1),0.01,0.01,0.0
+Overall feedback reaction,Dyad gender congruence,Overall feedback reaction (T1),Dyad gender congruence (T1),-0.12,-0.12,0.0
+Overall feedback reaction,Age,Overall feedback reaction (T1),Age (T1),0.13,0.13,0.0

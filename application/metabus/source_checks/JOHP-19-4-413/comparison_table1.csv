@@ -1,0 +1,16 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Workplace bullying (T1),Workplace bullying (T2),Workplace bullying (T1),Workplace bullying (T2),0.69,0.91,0.22000000000000008
+Emotional exhaustion (T2),Workplace bullying (T2),Emotional exhaustion (T2),Workplace bullying (T2),0.55,-0.23,-0.78
+Emotional exhaustion (T2),Workplace bullying (T1),Emotional exhaustion (T2),Workplace bullying (T1),0.43,0.94,0.51
+Emotional exhaustion (T1),Workplace bullying (T2),Emotional exhaustion (T1),Workplace bullying (T2),0.44,0.69,0.24999999999999994
+Emotional exhaustion (T1),Workplace bullying (T1),Emotional exhaustion (T1),Workplace bullying (T1),0.49,0.93,0.44000000000000006
+Emotional exhaustion (T1),Emotional exhaustion (T2),Emotional exhaustion (T1),Emotional exhaustion (T2),0.65,0.43,-0.22000000000000003
+Coworker support (T1),Workplace bullying (T2),Coworker support (T1),Workplace bullying (T2),-0.26,0.44,0.7
+Coworker support (T1),Workplace bullying (T1),Coworker support (T1),Workplace bullying (T1),-0.28,0.91,1.19
+Coworker support (T1),Emotional exhaustion (T2),Coworker support (T1),Emotional exhaustion (T2),-0.23,0.65,0.88
+Coworker support (T1),Emotional exhaustion (T1),Coworker support (T1),Emotional exhaustion (T1),-0.2,-0.28,-0.08000000000000002
+Coworker support (T2),Workplace bullying (T2),Coworker support (T2),Workplace bullying (T2),-0.32,0.54,0.8600000000000001
+Coworker support (T2),Workplace bullying (T1),Coworker support (T2),Workplace bullying (T1),-0.27,0.92,1.19
+Coworker support (T2),Emotional exhaustion (T2),Coworker support (T2),Emotional exhaustion (T2),-0.31,-0.32,-0.010000000000000009
+Coworker support (T2),Emotional exhaustion (T1),Coworker support (T2),Emotional exhaustion (T1),-0.31,-0.27,0.03999999999999998
+Coworker support (T2),Coworker support (T1),Coworker support (T2),Coworker support (T1),0.54,-0.31,-0.8500000000000001
