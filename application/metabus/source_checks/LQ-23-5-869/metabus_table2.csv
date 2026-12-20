@@ -1,0 +1,11 @@
+,Supervisor self-control,Supervisor psychological contract violation,Supervisor procedural justice,Supervisor interactional justice,Supervisor gender,Subordinate power distance beliefs,Subordinate neuroticism,Siblings' ratings of supervisors' previous experience of undermining,Length of working relationship,Subordinate perceptions of abusive supervision
+Supervisor self-control,1.0,-0.07,0.37,-0.4,-0.17,0.06,-0.23,0.09,-0.16,-0.19
+Supervisor psychological contract violation,-0.07,1.0,-0.1,-0.24,-0.15,-0.11,0.24,0.13,-0.07,0.3
+Supervisor procedural justice,0.37,-0.1,1.0,0.65,-0.05,0.31,-0.15,-0.25,0.01,-0.26
+Supervisor interactional justice,-0.4,-0.24,0.65,1.0,0.06,0.31,-0.2,0.08,0.02,-0.44
+Supervisor gender,-0.17,-0.15,-0.05,0.06,1.0,-0.01,0.1,-0.17,0.1,-0.26
+Subordinate power distance beliefs,0.06,-0.11,0.31,0.31,-0.01,1.0,-0.08,-0.16,0.22,0.31
+Subordinate neuroticism,-0.23,0.24,-0.15,-0.2,0.1,-0.08,1.0,0.22,-0.2,0.45
+Siblings' ratings of supervisors' previous experience of undermining,0.09,0.13,-0.25,0.08,-0.17,-0.16,0.22,1.0,-0.19,0.32
+Length of working relationship,-0.16,-0.07,0.01,0.02,0.1,0.22,-0.2,-0.19,1.0,-0.25
+Subordinate perceptions of abusive supervision,-0.19,0.3,-0.26,-0.44,-0.26,0.31,0.45,0.32,-0.25,1.0

@@ -1,0 +1,154 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Social activity,Validation,Social activity,Validation,0.43,0.43,0.0
+Self-esteem,Validation,Self-esteem,Validation,-0.12,-0.12,0.0
+Self-esteem,Social activity,Self-esteem,Social activity,0.06,0.06,0.0
+Romantic,Validation,Romantic,Validation,0.3,0.3,0.0
+Romantic,Social activity,Romantic,Social activity,0.46,0.46,0.0
+Romantic,Self-esteem,Romantic,Self-esteem,-0.05,-0.05,0.0
+Openness,Validation,Openness,Validation,-0.01,-0.01,0.0
+Openness,Social activity,Openness,Social activity,0.1,0.1,0.0
+Openness,Self-esteem,Openness,Self-esteem,0.16,0.16,0.0
+Openness,Romantic,Openness,Romantic,-0.03,-0.03,0.0
+Neuroticism,Validation,Neuroticism,Validation,0.14,0.14,0.0
+Neuroticism,Social activity,Neuroticism,Social activity,-0.04,-0.04,0.0
+Neuroticism,Self-esteem,Neuroticism,Self-esteem,-0.64,-0.64,0.0
+Neuroticism,Romantic,Neuroticism,Romantic,-0.05,-0.05,0.0
+Neuroticism,Openness,Neuroticism,Openness,-0.07,-0.07,0.0
+Narcissism,Validation,Narcissism,Validation,0.21,0.21,0.0
+Narcissism,Social activity,Narcissism,Social activity,0.03,0.03,0.0
+Narcissism,Self-esteem,Narcissism,Self-esteem,0.05,0.05,0.0
+Narcissism,Romantic,Narcissism,Romantic,0.05,0.05,0.0
+Narcissism,Openness,Narcissism,Openness,0.14,0.14,0.0
+Narcissism,Neuroticism,Narcissism,Neuroticism,-0.04,-0.04,0.0
+Intellectual,Validation,Intellectual,Validation,0.29,0.29,0.0
+Intellectual,Social activity,Intellectual,Social activity,0.54,0.54,0.0
+Intellectual,Self-esteem,Intellectual,Self-esteem,0.04,0.04,0.0
+Intellectual,Romantic,Intellectual,Romantic,0.21,0.21,0.0
+Intellectual,Openness,Intellectual,Openness,0.31,0.31,0.0
+Intellectual,Neuroticism,Intellectual,Neuroticism,-0.03,-0.03,0.0
+Intellectual,Narcissism,Intellectual,Narcissism,0.08,0.08,0.0
+Information,Validation,Information,Validation,0.55,0.55,0.0
+Information,Social activity,Information,Social activity,0.52,0.52,0.0
+Information,Self-esteem,Information,Self-esteem,0.13,0.13,0.0
+Information,Romantic,Information,Romantic,0.27,0.27,0.0
+Information,Openness,Information,Openness,0.24,0.24,0.0
+Information,Neuroticism,Information,Neuroticism,-0.02,-0.02,0.0
+Information,Narcissism,Information,Narcissism,0.06,0.06,0.0
+Information,Intellectual,Information,Intellectual,0.55,0.55,0.0
+Extraversion,Validation,Extraversion,Validation,0.14,0.14,0.0
+Extraversion,Social activity,Extraversion,Social activity,0.24,0.24,0.0
+Extraversion,Self-esteem,Extraversion,Self-esteem,0.4,0.4,0.0
+Extraversion,Romantic,Extraversion,Romantic,0.11,0.11,0.0
+Extraversion,Openness,Extraversion,Openness,0.22,0.22,0.0
+Extraversion,Neuroticism,Extraversion,Neuroticism,-0.42,-0.42,0.0
+Extraversion,Narcissism,Extraversion,Narcissism,0.31,0.31,0.0
+Extraversion,Intellectual,Extraversion,Intellectual,0.15,0.15,0.0
+Extraversion,Information,Extraversion,Information,0.23,0.23,0.0
+Expression,Validation,Expression,Validation,0.72,0.72,0.0
+Expression,Social activity,Expression,Social activity,0.54,0.54,0.0
+Expression,Self-esteem,Expression,Self-esteem,-0.06,-0.06,0.0
+Expression,Romantic,Expression,Romantic,0.27,0.27,0.0
+Expression,Openness,Expression,Openness,0.15,0.15,0.0
+Expression,Neuroticism,Expression,Neuroticism,0.06,0.06,0.0
+Expression,Narcissism,Expression,Narcissism,0.14,0.14,0.0
+Expression,Intellectual,Expression,Intellectual,0.49,0.49,0.0
+Expression,Information,Expression,Information,0.64,0.64,0.0
+Expression,Extraversion,Expression,Extraversion,0.16,0.16,0.0
+Diet/exercise,Validation,Diet/exercise,Validation,0.41,0.41,0.0
+Diet/exercise,Social activity,Diet/exercise,Social activity,0.49,0.49,0.0
+Diet/exercise,Self-esteem,Diet/exercise,Self-esteem,-0.06,-0.06,0.0
+Diet/exercise,Romantic,Diet/exercise,Romantic,0.34,0.34,0.0
+Diet/exercise,Openness,Diet/exercise,Openness,0.03,0.03,0.0
+Diet/exercise,Neuroticism,Diet/exercise,Neuroticism,-0.04,-0.04,0.0
+Diet/exercise,Narcissism,Diet/exercise,Narcissism,0.19,0.19,0.0
+Diet/exercise,Intellectual,Diet/exercise,Intellectual,0.44,0.44,0.0
+Diet/exercise,Information,Diet/exercise,Information,0.31,0.31,0.0
+Diet/exercise,Extraversion,Diet/exercise,Extraversion,0.18,0.18,0.0
+Diet/exercise,Expression,Diet/exercise,Expression,0.41,0.41,0.0
+Conscientious,Validation,Conscientious,Validation,-0.09,-0.09,0.0
+Conscientious,Social activity,Conscientious,Social activity,0.09,0.09,0.0
+Conscientious,Self-esteem,Conscientious,Self-esteem,0.58,0.58,0.0
+Conscientious,Romantic,Conscientious,Romantic,-0.01,-0.01,0.0
+Conscientious,Openness,Conscientious,Openness,0.13,0.13,0.0
+Conscientious,Neuroticism,Conscientious,Neuroticism,-0.54,0.54,1.08
+Conscientious,Narcissism,Conscientious,Narcissism,-0.04,-0.04,0.0
+Conscientious,Intellectual,Conscientious,Intellectual,0.01,0.01,0.0
+Conscientious,Information,Conscientious,Information,0.12,0.12,0.0
+Conscientious,Extraversion,Conscientious,Extraversion,0.23,0.23,0.0
+Conscientious,Expression,Conscientious,Expression,-0.04,-0.04,0.0
+Conscientious,Diet/exercise,Conscientious,Diet/exercise,-0.02,-0.02,0.0
+Communicate,Validation,Communicate,Validation,0.52,0.52,0.0
+Communicate,Social activity,Communicate,Social activity,0.55,0.55,0.0
+Communicate,Self-esteem,Communicate,Self-esteem,0.14,0.14,0.0
+Communicate,Romantic,Communicate,Romantic,0.31,0.31,0.0
+Communicate,Openness,Communicate,Openness,0.17,0.17,0.0
+Communicate,Neuroticism,Communicate,Neuroticism,-0.02,-0.02,0.0
+Communicate,Narcissism,Communicate,Narcissism,0.02,0.02,0.0
+Communicate,Intellectual,Communicate,Intellectual,0.41,0.41,0.0
+Communicate,Information,Communicate,Information,0.75,0.75,0.0
+Communicate,Extraversion,Communicate,Extraversion,0.24,0.24,0.0
+Communicate,Expression,Communicate,Expression,0.56,0.56,0.0
+Communicate,Diet/exercise,Communicate,Diet/exercise,0.26,0.26,0.0
+Communicate,Conscientious,Communicate,Conscientious,0.13,0.13,0.0
+Children,Validation,Children,Validation,0.19,0.19,0.0
+Children,Social activity,Children,Social activity,0.37,0.37,0.0
+Children,Self-esteem,Children,Self-esteem,-0.03,-0.03,0.0
+Children,Romantic,Children,Romantic,0.27,0.27,0.0
+Children,Openness,Children,Openness,0.04,0.04,0.0
+Children,Neuroticism,Children,Neuroticism,0.05,0.05,0.0
+Children,Narcissism,Children,Narcissism,-0.03,-0.03,0.0
+Children,Intellectual,Children,Intellectual,0.1,0.1,0.0
+Children,Information,Children,Information,0.16,0.16,0.0
+Children,Extraversion,Children,Extraversion,0.04,0.04,0.0
+Children,Expression,Children,Expression,0.16,0.16,0.0
+Children,Diet/exercise,Children,Diet/exercise,0.14,0.14,0.0
+Children,Conscientious,Children,Conscientious,0.06,0.06,0.0
+Children,Communicate,Children,Communicate,0.38,0.38,0.0
+Agreeable,Validation,Agreeable,Validation,0.01,0.01,0.0
+Agreeable,Social activity,Agreeable,Social activity,0.13,0.13,0.0
+Agreeable,Self-esteem,Agreeable,Self-esteem,0.37,0.37,0.0
+Agreeable,Romantic,Agreeable,Romantic,-0.01,-0.01,0.0
+Agreeable,Openness,Agreeable,Openness,0.15,0.15,0.0
+Agreeable,Neuroticism,Agreeable,Neuroticism,-0.36,-0.36,0.0
+Agreeable,Narcissism,Agreeable,Narcissism,-0.21,-0.21,0.0
+Agreeable,Intellectual,Agreeable,Intellectual,0.05,0.05,0.0
+Agreeable,Information,Agreeable,Information,0.13,0.13,0.0
+Agreeable,Extraversion,Agreeable,Extraversion,0.29,0.29,0.0
+Agreeable,Expression,Agreeable,Expression,0.02,0.02,0.0
+Agreeable,Diet/exercise,Agreeable,Diet/exercise,0.04,0.04,0.0
+Agreeable,Conscientious,Agreeable,Conscientious,0.37,0.37,0.0
+Agreeable,Communicate,Agreeable,Communicate,0.16,0.16,0.0
+Agreeable,Children,Agreeable,Children,0.06,0.06,0.0
+Achieve,Validation,Achieve,Validation,0.42,0.42,0.0
+Achieve,Social activity,Achieve,Social activity,0.62,0.62,0.0
+Achieve,Self-esteem,Achieve,Self-esteem,0.07,0.07,0.0
+Achieve,Romantic,Achieve,Romantic,0.36,0.36,0.0
+Achieve,Openness,Achieve,Openness,0.18,0.18,0.0
+Achieve,Neuroticism,Achieve,Neuroticism,0.01,0.01,0.0
+Achieve,Narcissism,Achieve,Narcissism,0.14,0.14,0.0
+Achieve,Intellectual,Achieve,Intellectual,0.53,0.53,0.0
+Achieve,Information,Achieve,Information,0.49,0.49,0.0
+Achieve,Extraversion,Achieve,Extraversion,0.2,0.2,0.0
+Achieve,Expression,Achieve,Expression,0.5,0.5,0.0
+Achieve,Diet/exercise,Achieve,Diet/exercise,0.4,0.4,0.0
+Achieve,Conscientious,Achieve,Conscientious,0.04,0.04,0.0
+Achieve,Communicate,Achieve,Communicate,0.49,0.49,0.0
+Achieve,Children,Achieve,Children,0.33,0.33,0.0
+Achieve,Agreeable,Achieve,Agreeable,0.14,0.14,0.0
+Like/comment,Validation,Like/comment,Validation,0.07,0.07,0.0
+Like/comment,Social activity,Like/comment,Social activity,0.12,0.12,0.0
+Like/comment,Self-esteem,Like/comment,Self-esteem,0.1,0.1,0.0
+Like/comment,Romantic,Like/comment,Romantic,0.2,0.2,0.0
+Like/comment,Openness,Like/comment,Openness,-0.01,-0.01,0.0
+Like/comment,Neuroticism,Like/comment,Neuroticism,-0.13,-0.13,0.0
+Like/comment,Narcissism,Like/comment,Narcissism,0.08,0.08,0.0
+Like/comment,Intellectual,Like/comment,Intellectual,0.05,0.05,0.0
+Like/comment,Information,Like/comment,Information,0.08,0.08,0.0
+Like/comment,Extraversion,Like/comment,Extraversion,0.18,0.18,0.0
+Like/comment,Expression,Like/comment,Expression,0.03,0.03,0.0
+Like/comment,Diet/exercise,Like/comment,Diet/exercise,0.07,0.07,0.0
+Like/comment,Conscientious,Like/comment,Conscientious,0.14,0.14,0.0
+Like/comment,Communicate,Like/comment,Communicate,0.14,0.14,0.0
+Like/comment,Children,Like/comment,Children,0.26,0.26,0.0
+Like/comment,Agreeable,Like/comment,Agreeable,0.19,0.19,0.0
+Like/comment,Achieve,Like/comment,Achieve,0.19,0.19,0.0

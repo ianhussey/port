@@ -107,3 +107,28 @@ MetaBUS errors follow the same patterns as in batch 1:
 - One −.11 entered as 1.00.
 
 Two printed tables computed with pairwise deletion (stated n ranges) were nonetheless PSD.
+
+## Batch 3: open-access repository copies (Dec 2026)
+
+Source: after the environment's network allowlist was widened to the repositories hosting green/bronze open-access copies of the 801 flagged articles, 29 not-yet-checked articles could be downloaded (accepted manuscripts or published versions). The rest were blocked by publishers or bot checks (SSRN, ScienceDirect, Wiley), turned out to be the wrong file, or had already been checked. PDFs are git-ignored; copies are in `_work/oa/` on Ian's Mac.
+
+Method: as in batch 2. Tables were read from the PDF text layer via PyMuPDF (unmapped minus glyphs restored); rotated or garbled tables were transcribed by eye from page images. Every cell was compared with MetaBUS, and the printed table was checked with port and `localize_psd_fault()`. Results, one line each, are in `batch3_results.csv`; code in `code/batch3/`.
+
+Caveat: many copies are accepted manuscripts, so the printed (journal) table can differ. Two cases showed clear version differences (EWOP-23-4-511, JOB-21-2-185) and are marked inconclusive.
+
+Results for 30 tables in 29 articles:
+
+| Verdict | Tables |
+|---|---|
+| MetaBUS extraction error (printed table is consistent) | 7 |
+| Printed table inconsistent: clear typo localized to one cell or row (fixing it restores PSD) | 8 |
+| Printed table inconsistent: probable typos plus pairwise deletion | 1 |
+| Printed table inconsistent: diffuse, no single cause | 1 |
+| Both a printed typo and MetaBUS sign errors | 1 |
+| Benign structure (composites next to their parts, difference scores, compositional shares, multilevel tables) | 9 |
+| Inconclusive (manuscript differs from published version) | 2 |
+| Not checkable (scanned PDF) | 1 |
+
+Typical printed-table typos: a dropped "0" after the decimal point (".73" for .073, "0,65" for .065, "-0.95" for -0.095); sign flips that contradict the same cell in another sample or time point (self-control x violation +.54 vs -.56; exhaustion x cynicism -.51; exhaustion T1 x T2 printed "-75"); and one corrupted row (HRMJ-26-2-151: an education row at a different precision, without stars). The decimal typos are recognisable because the value has a different number of decimals from the rest of the table and no significance star.
+
+MetaBUS errors are again mostly dropped minus signs (IJSA-11-4-253 has 14), plus -.01 read as -1.00, 0.00 read as 1.00, and an alpha read as a correlation.
