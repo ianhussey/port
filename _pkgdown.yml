@@ -18,6 +18,7 @@ articles:
   navbar: Testing correlation matrices
   contents:
   - articles/rounding-and-psd
+  - articles/diagnosing-inconsistent-tables
 - title: Simulating correlation matrices
   navbar: Simulating correlation matrices
   contents:
