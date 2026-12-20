@@ -155,7 +155,7 @@ ggplot() +
 - For a simulation meant to represent typical published tables in applied psychology and management, use the defaults, with `n = "metabus"` or a sample size of your choice.
 - To study a different field or a specific condition, change one parameter at a time (for example `mu` for more reliable measures, or `rho` for more closely related constructs), and say that you left the calibrated region.
 - For near-boundary stress tests, use `gen_clustered_high_loadings()` and `gen_clustered_composite()`.
-- For structural equation modeling with model error, take `d$L` and `d$Phi` from `details = TRUE` and pass them to `fungible::simFA()` as a user-specified pattern and Φ, then add model error with `fungible::noisemaker()`.
+- Real data never fit a factor model exactly. For studies of factor analysis or structural equation models, `gen_model_error()` adds model error at a chosen RMSEA and/or CFI to a `details = TRUE` draw. It passes the loadings and Φ to fungible's `simFA()` and adds minor-factor error with `noisemaker()` (Tucker–Koopman–Linn, Cudeck–Browne or Wu–Browne). For example, `gen_model_error(gen_clustered(12, details = TRUE), target_rmsea = 0.05, n = "metabus")`. It needs the suggested package fungible.
 
 ## Reproducing this article
 

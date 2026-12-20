@@ -40,8 +40,10 @@ not occur on the CRAN check farm.)
   The optional solver (suggested package 'Rcsdp') is run in a per-process
   subdirectory of `tempdir()`, because it writes a parameter file to its
   working directory; the original working directory is restored on exit.
-* Suggested packages ('Rcsdp', 'clusterGeneration') are used conditionally,
-  and tests that need them are skipped when they are not installed.
+* Suggested packages ('Rcsdp', 'clusterGeneration', 'fungible') are used conditionally,
+  and tests that need them are skipped when they are not installed. The
+  example for gen_model_error() uses @examplesIf, because 'fungible' needs
+  R >= 4.5.
 * The simulation functions (`gen_*()`) call `set.seed()` only when the user
   passes a `seed` argument; by default they leave the random number stream
   alone.
