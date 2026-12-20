@@ -1,0 +1,60 @@
+# Package index
+
+## Testing a reported matrix
+
+Is any positive semidefinite matrix consistent with the rounded values?
+
+- [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  : Decide whether a rounded correlation matrix can be positive
+  semidefinite
+
+- [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
+  : Screen a corpus of correlation matrices
+
+- [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md)
+  :
+
+  Extract the inconsistency certificate from a `corr_psd_check`
+
+- [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
+  : Smallest reporting imprecision that could excuse a matrix
+
+## Locating and explaining a violation
+
+- [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  : Localize the fault in an inconsistent-given-rounding correlation
+  matrix
+- [`localize_psd_fault_batch()`](https://ianhussey.github.io/port/reference/localize_psd_fault_batch.md)
+  : Batch fault localization over a list of matrices
+- [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md)
+  : Scan for rounding-robust inconsistent triples
+- [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  : Implied interval for a correlation cell (and single-cell imputation)
+- [`fault_evidence()`](https://ianhussey.github.io/port/reference/fault_evidence.md)
+  : Accessor for the raw fault-localization evidence
+
+## Disattenuated correlations
+
+- [`disattenuate()`](https://ianhussey.github.io/port/reference/disattenuate.md)
+  : Disattenuate a correlation matrix for measurement (un)reliability
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  : Check whether a disattenuated correlation matrix can be valid
+
+## Simulating realistic correlation matrices
+
+Generators calibrated on published correlation tables, and stress-test
+variants.
+
+- [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  [`gen_clustered_high_loadings()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  : Simulate realistic published correlation matrices (clustered
+  constructs)
+- [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
+  : Random correlation matrices by the onion method
+
+## Package
+
+- [`port`](https://ianhussey.github.io/port/reference/port-package.md)
+  [`port-package`](https://ianhussey.github.io/port/reference/port-package.md)
+  : port: Certify Whether a Rounded Correlation Matrix Can Be PSD

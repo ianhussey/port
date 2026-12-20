@@ -1,0 +1,13 @@
+# Articles
+
+### Testing correlation matrices
+
+- [Why rounded tables need a weak-PSD
+  test](https://ianhussey.github.io/port/articles/rounding-and-psd.md):
+- [Diagnosing an inconsistent
+  table](https://ianhussey.github.io/port/articles/diagnosing-inconsistent-tables.md):
+
+### Simulating correlation matrices
+
+- [Generating realistic correlation
+  matrices](https://ianhussey.github.io/port/articles/realistic-matrices.md):

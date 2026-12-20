@@ -1,0 +1,162 @@
+# Changelog
+
+## port (development version)
+
+### Documentation website
+
+- New pkgdown site at <https://ianhussey.github.io/port/>, with articles
+  on why rounded tables need a weak-PSD test and on generating realistic
+  correlation matrices (comparing
+  [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  and popular generators’ defaults with the port-consistent MetaBUS
+  tables).
+
+### Generators for realistic correlation matrices
+
+- New
+  [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md):
+  simulates published-style correlation matrices from a hierarchical
+  clustered-constructs model (correlated constructs, Beta loadings,
+  reverse-keyed variables, table-level construct-correlation and loading
+  levels, optional Wishart sampling error), with defaults calibrated on
+  the port-consistent MetaBUS tables. Previously in the simulation
+  scripts.
+- New stress-test variants
+  [`gen_clustered_high_loadings()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  and
+  [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  (a total score next to its subscales, so the matrix is singular).
+- New
+  [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md):
+  LKJ correlation matrices by the onion method, with draws identical to
+  `clusterGeneration::genPositiveDefMat(covMethod = "onion")` without
+  depending on that package.
+- The generators take `seed` and `details`. `details = TRUE` returns,
+  along with the matrix, the population matrix, n, the seed and random
+  number state, K, construct membership, loadings, Φ and the table-level
+  ρⱼ and μⱼ, as Waller’s generators in fungible do. With the defaults,
+  the draws and the random number stream are unchanged, so existing
+  seeded simulations reproduce exactly.
+
+### Robustness fixes from an input and edge-case audit
+
+- [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  no longer errors on 2 x 2 matrices (leave-one-out of a 2 x 2 left a 1
+  x 1 matrix).
+- Matrices with missing cells: `NaN` and `Inf` are now rejected instead
+  of being treated as missing, and small asymmetries are symmetrized
+  with a warning (as for complete matrices) instead of being passed on
+  unsymmetrized.
+- [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  rejects cell indices outside `1..p`;
+  [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
+  rejects a non-positive `tol`.
+- The sparse-correction search comment now describes what the greedy
+  step actually does.
+- New tests for print methods, the path without Rcsdp, and the
+  heterogeneous precheck; line coverage is about 90%.
+
+### Fixes for missing cells and near-boundary severity
+
+- [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
+  now accepts missing (`NA`) cells, treated as free in `[-1, 1]` as in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+- [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
+  and the severity in
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  no longer count a widening as too small when the cheap tiers merely
+  failed to decide it. Only a certified inconsistency counts, and the
+  box feasibility oracle now uses the SDP fallback when Rcsdp is
+  installed. Previously a consistent matrix could get
+  `excusable_delta(R) > delta` (MetaBUS JVB-50-2-291: 1.004 delta, now
+  0.998 delta). `excusable_delta(R) > delta` now agrees with
+  `check_corr_psd(R, delta = delta)` returning `inconsistent`.
+- The SDP fallback in internal oracles can be switched off with
+  `options(port.sdp = "never")`.
+- [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md)
+  accepts `NA` cells (triples containing one are never flagged).
+- [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
+  gains `rounding`, passed through to
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+- [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  gives a clear error for a malformed `cells` argument.
+
+### SDP fallback tier and boundary verdict
+
+- [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  and
+  [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
+  gain `sdp = c("fallback", "never", "always")`. When port’s own tiers
+  leave a matrix `undecided` (or consistent but uncertified) and the
+  suggested package Rcsdp is installed, a semidefinite program for the
+  attainable minimum eigenvalue `t*` (Jaulin & Henrion 2005;
+  Hladík 2018) is solved. The solver only proposes: its dual eigenvector
+  or matrix `Z = WW'` must pass port’s floating-point-safe witness bound
+  to give `inconsistent`, and its primal matrix must pass box clipping
+  and Rump verification to give `consistent`. Results keep the
+  guarantees of 0.1.0; the new tier only makes the method more complete.
+  On the 9 MetaBUS matrices that 0.1.0 left undecided it returns 8
+  certified inconsistent and 1 certified consistent.
+- New matrix witnesses (`Z = WW'`, rank \> 1) with a rigorous
+  floating-point bound, used when the solver’s dual is not rank one.
+- New `boundary` flag: when the SDP tier shows rigorously that `t*` lies
+  within `boundary_tol` (default `1e-8`) of zero but neither side can be
+  certified, the verdict is `consistent` with `boundary = TRUE` and a
+  note that consistency relies on a singular or near-singular fit.
+  Results also carry `bracket`, `t_hat`, and `witness_matrix`;
+  [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md)
+  returns them, the print method shows them, and the batch tibble gains
+  `boundary` and `t_hat` columns.
+
+## port 0.1.0
+
+First release.
+
+`port` decides whether a reported, rounded Pearson correlation matrix is
+consistent with any positive semidefinite (PSD) matrix inside its
+rounding box, and grades and localizes the violation when it is not.
+
+### Core check
+
+- [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  returns a rounding-box verdict of `inconsistent`, `consistent`, or
+  `undecided`, backed by a floating-point-safe witness bound
+  (Higham 2002) on the inconsistency side and a Rump-verified in-box PSD
+  matrix (Rump 2006) on the consistency side, with no dependency on an
+  external SDP solver.
+- Every result carries a `certified` flag, and
+  [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md)
+  extracts the witness vector.
+- Supports asymmetric rounding rules
+  (`rounding = "truncate"/"floor"/"ceiling"`), per-cell precision via a
+  `decimals`/`delta` matrix, and missing (`NA`) cells freed to
+  `[-1, 1]`.
+- [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
+  screens a list of matrices into a tidy tibble, including the
+  off-diagonal correlation summary (`r_min`, `r_max`, `r_mean`, `r_sd`).
+
+### Severity and localization
+
+- [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
+  folds the verdict and its severity into one number in precision units.
+- [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  classifies where the fault sits (`cell`, `cell_tentative`, `triad`,
+  `variable`, `joint`, `diffuse`, or `none`) and separates benign
+  structural causes from substantive violations;
+  [`localize_psd_fault_batch()`](https://ianhussey.github.io/port/reference/localize_psd_fault_batch.md)
+  runs it over a list.
+- [`fault_evidence()`](https://ianhussey.github.io/port/reference/fault_evidence.md)
+  exposes the raw box-aware evidence,
+  [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md)
+  the standalone triple scan, and
+  [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  the interval a cell (including a missing one) could occupy.
+
+### Disattenuation
+
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  checks reliability-corrected construct matrices, adding a
+  `consistent but implausible` level, and reports the critical
+  reliability when reliabilities are unreported;
+  [`disattenuate()`](https://ianhussey.github.io/port/reference/disattenuate.md)
+  applies the Spearman correction.

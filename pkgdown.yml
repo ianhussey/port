@@ -1,0 +1,12 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  articles/diagnosing-inconsistent-tables: diagnosing-inconsistent-tables.html
+  port: port.html
+  articles/realistic-matrices: realistic-matrices.html
+  articles/rounding-and-psd: rounding-and-psd.html
+last_built: 2026-12-20T23:03Z
+urls:
+  reference: https://ianhussey.github.io/port/reference
+  article: https://ianhussey.github.io/port/articles

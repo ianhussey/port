@@ -1,0 +1,251 @@
+# Simulate realistic published correlation matrices (clustered constructs)
+
+`gen_clustered()` draws one correlation matrix of the kind reported in
+published research: variables that measure a few correlated constructs,
+with moderate and varying loadings, some reverse-keyed variables, and
+optionally sampling error. The defaults were calibrated against the
+MetaBUS corpus of published correlation tables (only the tables that
+[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+finds consistent with rounding were used); the calibration is documented
+in `simulations/00_dgp_justification.qmd` in the package's source
+repository.
+
+## Usage
+
+``` r
+gen_clustered(
+  p,
+  m = 5,
+  mu = 0.55,
+  phi = 2.6,
+  pi_rev = 0.09,
+  rho = 0.56,
+  w = 0.69,
+  s_rho = 1.01,
+  s_mu = 0.12,
+  n = NULL,
+  seed = NULL,
+  details = FALSE
+)
+
+gen_clustered_high_loadings(p, n = "metabus", ...)
+
+gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE)
+```
+
+## Arguments
+
+- p:
+
+  Number of variables (at least 1; at least 3 for
+  `gen_clustered_composite()`).
+
+- m:
+
+  Construct-size parameter: \\K = 1 + \mathrm{Binomial}(p - 1, 1/m)\\,
+  so the expected number of variables per construct grows with \\p\\
+  towards `m`.
+
+- mu, phi:
+
+  Mean and precision of the Beta distribution of absolute loadings (`mu`
+  is the across-table mean of the table-level mean loading \\\mu_j\\).
+
+- pi_rev:
+
+  Probability that a variable is reverse-keyed.
+
+- rho:
+
+  Across-table typical construct-correlation level (the table-level
+  \\\rho_j\\ is centered on it on the logit scale).
+
+- w:
+
+  Weight of the onion component in \\\Phi\\.
+
+- s_rho, s_mu:
+
+  Between-table standard deviations, on the logit scale, of \\\rho_j\\
+  and \\\mu_j\\.
+
+- n:
+
+  Sample size. `NULL` returns the population matrix (not for
+  `gen_clustered_composite()`, whose composite is built from a sample
+  covariance matrix); `"metabus"` draws \\n\\ from a log-normal with
+  median 200 and SD of \\\log n\\ = .88, matching the MetaBUS quartiles;
+  a number uses that \\n\\. \\n\\ is raised to \\p + 10\\ if smaller.
+
+- seed:
+
+  `NULL` (default) to use the current random number stream, or a number
+  passed to [`set.seed()`](https://rdrr.io/r/base/Random.html) before
+  drawing.
+
+- details:
+
+  `FALSE` (default) returns the correlation matrix only. `TRUE` returns
+  a list with the matrix and everything needed to describe or reproduce
+  it (see Value).
+
+- ...:
+
+  For `gen_clustered_high_loadings()`, further arguments passed to
+  `gen_clustered()` (for example `seed` or `details`).
+
+## Value
+
+With `details = FALSE`, a \\p \times p\\ correlation matrix. With
+`details = TRUE`, a list (as Waller's generators in the fungible package
+return) with elements
+
+- `R`:
+
+  The returned correlation matrix (sampled if `n` was given).
+
+- `R_pop`:
+
+  The population matrix \\\Lambda\Phi\Lambda'\\ with unit diagonal.
+
+- `n`:
+
+  The sample size used, or `NULL` for a population matrix.
+
+- `seed`:
+
+  The `seed` argument (`NULL` if none was given).
+
+- `rng_state`:
+
+  `.Random.seed` at entry (see Details).
+
+- `K`:
+
+  Number of constructs.
+
+- `cluster`:
+
+  Each variable's construct, an integer vector in 1, ..., `K`.
+
+- `loadings`:
+
+  Signed loadings \\\lambda\\ (negative = reverse-keyed).
+
+- `L`:
+
+  The \\p \times K\\ loading matrix \\\Lambda\\.
+
+- `Phi`:
+
+  The \\K \times K\\ construct correlation matrix.
+
+- `rho_j`, `mu_j`:
+
+  This table's construct-correlation level and mean loading.
+
+- `params`:
+
+  The generator's parameters.
+
+For `gen_clustered_composite()` the list has `R`, `n`, `seed`,
+`rng_state`, `composite_of` (the indices of the summed variables) and
+`items`, the `details = TRUE` list of the underlying population draw of
+the \\p - 1\\ variables.
+
+## Details
+
+The data-generating process for one table, with \\p\\ variables:
+
+1.  **Table-level draws.** The table's construct-correlation level and
+    mean loading are drawn on the logit scale: \\\mathrm{logit}(\rho_j)
+    \sim N(\mathrm{logit}(\rho), s\_\rho)\\ and \\\mathrm{logit}(\mu_j)
+    \sim N(\mathrm{logit}(\mu), s\_\mu)\\; \\\mu_j\\ is kept within
+    \[.02, .98\]. Setting `s_rho = 0` and `s_mu = 0` gives the same
+    levels for every table.
+
+2.  **Constructs.** The number of constructs is \\K = 1 +
+    \mathrm{Binomial}(p - 1, 1/m)\\, and each variable is assigned to
+    one of them at random.
+
+3.  **Loadings.** \\\|\lambda_i\| \sim \mathrm{Beta}(\mu_j\phi, (1 -
+    \mu_j)\phi)\\, capped at .99; each variable is reverse-keyed (its
+    loading made negative) with probability `pi_rev`.
+
+4.  **Construct correlations.** \\\Phi = (1 - w) J(\rho_j) + w
+    R\_{onion}(K, \eta = 1)\\, where \\J(\rho_j)\\ has unit diagonal and
+    every off-diagonal at \\\rho_j\\, and \\R\_{onion}\\ is drawn by
+    [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md).
+
+5.  **Population matrix.** \\R = \Lambda\Phi\Lambda' + \mathrm{diag}(1 -
+    \lambda^2)\\, which is positive definite by construction.
+
+6.  **Sampling error (optional).** With a sample size `n`, the returned
+    matrix is the correlation matrix of a Wishart draw with \\n - 1\\
+    degrees of freedom and scale \\R\\.
+
+`gen_clustered_high_loadings()` is the same generator with loadings
+around .83 (`mu = .83`, `phi = 7.2`): tables of highly reliable, closely
+related measures, a stress test for tests of positive semidefiniteness.
+
+`gen_clustered_composite()` draws \\p - 1\\ variables with
+`gen_clustered()` and sampling error, and appends one composite: the sum
+of 2 to 5 of them (a total score reported next to its subscales). The
+composite's correlations are computed exactly from the sample covariance
+matrix, so the returned matrix is singular (its smallest eigenvalue is 0
+up to floating-point error).
+
+**Reproducibility.** With `seed = NULL` the functions draw from the
+current random number stream and leave it as they found it apart from
+their own draws, so a simulation seeded once with
+[`set.seed()`](https://rdrr.io/r/base/Random.html) gets the same
+matrices as before these arguments existed. A number for `seed` calls
+`set.seed(seed)` first, as Waller's generators in the fungible package
+do; note that this resets the global stream. With `details = TRUE` the
+state of the stream at entry is returned as `rng_state`: assigning it to
+`.Random.seed` in the global environment and repeating the call with the
+same arguments reproduces the draw, also when no seed was given.
+
+## See also
+
+[`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
+for the construct-correlation component;
+[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+for the test these generators were built to study.
+
+## Examples
+
+``` r
+set.seed(1)
+R <- gen_clustered(8, n = "metabus")
+round(R, 2)
+#>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]
+#> [1,] 1.00 0.35 0.09 0.14 0.45 0.59 0.36 0.34
+#> [2,] 0.35 1.00 0.19 0.20 0.51 0.58 0.33 0.39
+#> [3,] 0.09 0.19 1.00 0.22 0.24 0.18 0.16 0.03
+#> [4,] 0.14 0.20 0.22 1.00 0.34 0.28 0.28 0.31
+#> [5,] 0.45 0.51 0.24 0.34 1.00 0.76 0.51 0.65
+#> [6,] 0.59 0.58 0.18 0.28 0.76 1.00 0.60 0.61
+#> [7,] 0.36 0.33 0.16 0.28 0.51 0.60 1.00 0.37
+#> [8,] 0.34 0.39 0.03 0.31 0.65 0.61 0.37 1.00
+
+# Everything behind the draw
+d <- gen_clustered(8, n = 250, seed = 42, details = TRUE)
+d$K
+#> [1] 3
+d$cluster
+#> [1] 2 2 1 3 3 1 1 2
+round(d$Phi, 2)
+#>      [,1] [,2] [,3]
+#> [1,] 1.00 0.19 0.37
+#> [2,] 0.19 1.00 0.27
+#> [3,] 0.37 0.27 1.00
+identical(d$R, gen_clustered(8, n = 250, seed = 42))
+#> [1] TRUE
+
+# Stress-test variants
+R_high <- gen_clustered_high_loadings(8)
+R_comp <- gen_clustered_composite(8)
+min(eigen(R_comp, only.values = TRUE)$values)
+#> [1] 5.239732e-18
+```
