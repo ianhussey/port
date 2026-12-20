@@ -1,0 +1,26 @@
+# Why rounded correlation tables can be non-PSD: a realistic data-generating process and simulations
+
+These Quarto documents demonstrate the problem that `port` addresses. Reported correlation matrices are rounded, and rounding (and pairwise deletion) can turn a valid correlation matrix into one that is not positive semidefinite (PSD). How often does that happen for realistic matrices, how far does it move the smallest eigenvalue, and which non-PSD tables in a real corpus (MetaBUS) can these mechanisms explain?
+
+They are not part of the R package (the folder is in `.Rbuildignore`).
+
+## Files (run in order)
+
+| File | What it does |
+|---|---|
+| `00_dgp_justification.qmd` | Builds and calibrates a data-generating process for realistic published correlation matrices: a hierarchical clustered-constructs model (variables load on correlated constructs; per-table construct correlation and loading levels) with Wishart sampling error and a log-normal n. Each step and parameter is justified, alternatives are compared, and the parameters are calibrated against five MetaBUS summaries with out-of-sample checks against overfitting. MetaBUS is treated as a reference, not ground truth. |
+| `01_correlation_generators.qmd` | Compares the generator (and stress-test variants: high loadings, a composite next to its components) with MetaBUS and with common generators (onion, eigen), including the smallest eigenvalue. Writes `data/metabus_min_eigen.csv` for 02. |
+| `02_rounding_simulation.qmd` | ADEMP simulation of rounding: rounding half away from zero, half up and truncation to 1 to 3 decimals, crossed with n. Violation rates, the shift in the smallest eigenvalue, and a simulation-based cutoff (rule of thumb −3.5δ, δ = 0.5·10^−d). Includes background on prior work on non-PSD correlation matrices and on interval (weak) PSD checks. |
+| `03_pairwise_deletion_simulation.qmd` | ADEMP simulation of MCAR pairwise deletion, alone and with rounding, and a cutoff −(2σ√p + 3.5δ), σ = √((1/(1−m)² − 1)/n). |
+
+`functions/` holds the generators (`generators.R`, `stress_generators.R`) and the calibration helpers (`dgp_calibration.R`). The MetaBUS matrices are read from `application/metabus/data/raw/matrixList.RData`.
+
+## Caching and run time
+
+Each simulation saves its results to `data/` the first time it runs and loads them afterwards; set `rerun_simulation <- TRUE` to re-run. All caches are included, so the documents render in a few minutes. Re-running the simulations takes roughly 25 minutes (00), 5 minutes (02) and 10 minutes (03) on 3 cores. Render with `LANG=C.UTF-8` on Linux so that Greek letters print correctly.
+
+## Key results
+
+- The calibrated generator never produces a non-PSD population matrix, and after sampling error and rounding almost never does (0.9% at 21+ variables), whereas 12% of MetaBUS matrices are non-PSD (41% at 21+ variables).
+- Rounding to 2 or 3 decimals moves the smallest eigenvalue by about ±1δ, not the worst case (p − 1)δ. A smallest eigenvalue above −3.5δ is consistent with rounding alone under every generator and sample size studied.
+- About two thirds of non-PSD MetaBUS matrices fall below that cutoff, so rounding is an implausible explanation for them. Pairwise deletion with modest missingness is a far stronger source of non-PSD matrices than rounding.

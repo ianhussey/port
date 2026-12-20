@@ -1,0 +1,825 @@
+---
+title: "Simulation 0: Building and calibrating the clustered-constructs data-generating process"
+subtitle: "Run before 01_correlation_generators.qmd"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    number-sections: true
+    code-fold: show
+execute:
+  warning: false
+  message: false
+---
+
+# Purpose
+
+Every later simulation (01 to 03) draws its matrices from the clustered-constructs generator. Its results are only as credible as that generator. This document builds the generator one step at a time and asks of each step:
+
+1. **Mechanism.** What process in the production of published correlation tables does the step stand for?
+2. **Value.** Where does the parameter value come from: read off the data, calibrated against the data, or assumed?
+3. **Consequence.** How much does the fit to MetaBUS change when the value changes, and what would an alternative value or form do?
+
+The aim is not to recover the true data-generating process. MetaBUS mixes fields, designs and selection processes, and it contains extraction errors: checking 21 of the worst non-PD matrices against their source articles found that about half were extraction errors (mostly dropped minus signs) and the rest were errors or pairwise deletion in the printed tables. The aim is a generator that is mechanistically plausible, matches the data we have about as well as any nearby setting, and is explicit about which of its choices are data-driven and which are assumptions.
+
+**Conclusion in brief.** The recommended generator is the *hierarchical* clustered-constructs generator: each table gets its own construct-correlation level and mean loading, drawn around values calibrated against MetaBUS (section [Final generator](#final-generator)). It fits MetaBUS better than the version where every table shares the same values, the improvement holds up on fresh samples rather than only on the sample it was fitted to, and it has the best face validity: real tables differ in how related their constructs are and how reliable their measures are.
+
+```{r}
+#| label: setup
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+library(actuar)      # log-logistic distribution
+library(knitr)
+
+source("functions/generators.R")       # offdiag(), gen_onion(), gen_clustered()
+source("functions/dgp_calibration.R")  # gen_dgp(), summaries and loss
+
+rerun_simulation <- FALSE   # TRUE re-runs the calibration (about 25 minutes on 3 cores)
+cache_file       <- "data/simulation_0_results.rds"
+cores <- if (.Platform$OS.type == "windows") 1 else max(1, detectCores() - 1)
+
+theme_sim <- theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
+The generator is `gen_dgp()` in `functions/dgp_calibration.R`. The loading distribution is written in terms of its mean μ and precision φ, Beta(μφ, (1 − μ)φ). The onion η, two between-matrix SDs (`s_rho`, `s_mu`, explained in section [Joint calibration](#joint-calibration)) and a slope for m (`m_slope`, section [Does m need to depend on p?](#m-by-p)) are parameters; with `s_rho = s_mu = 0` it is the fixed-parameter version.
+
+```{r}
+#| label: show-generator
+#| file: functions/dgp_calibration.R
+#| eval: false
+```
+
+# The data
+
+```{r}
+#| label: data
+load("../application/metabus/data/raw/matrixList.RData")                         # matrixList
+meta <- read.csv("data/metabus_min_eigen.csv")        # matrix_id, article, N, p, decimals, min_eigen
+stopifnot(identical(meta$matrix_id, names(matrixList)))
+
+real <- summarise_matrices(matrixList)
+real_per <- per_matrix_stats(matrixList) |> mutate(source = "MetaBUS")
+```
+
+MetaBUS holds `r format(nrow(meta), big.mark = ",")` correlation matrices from `r format(n_distinct(meta$article), big.mark = ",")` articles, with p from `r min(meta$p)` to `r max(meta$p)` variables (median `r median(meta$p)`) and a sample size N for each matrix. The generator is compared with five sets of summaries, each computed separately for p = 3–5, 6–10, 11–15 and 16 or more:
+
+- **Pooled r:** the 1st to 99th percentiles of all off-diagonal correlations.
+- **Per-matrix mean r** and **per-matrix SD of r:** the 10th to 90th percentiles across matrices. These carry the between-matrix heterogeneity that pooled percentiles hide.
+- **Proportion of negative correlations.**
+- **Kaiser count:** the number of eigenvalues above 1, divided by p. This is a rough index of how many separate clusters of variables a matrix contains.
+
+The smallest eigenvalue is deliberately **not** a target. It is the quantity the later simulations study, and MetaBUS's smallest eigenvalues are partly driven by extraction errors. It is kept as an out-of-target check at the end.
+
+```{r}
+#| label: tbl-targets
+#| tbl-cap: "Target summaries from MetaBUS, by number of variables."
+bind_rows(
+  as_tibble(t(real$r), rownames = "bin") |> mutate(stat = "Pooled r, median") |> select(bin, stat, value = `50%`),
+  as_tibble(t(real$mean_r), rownames = "bin") |> mutate(stat = "Per-matrix mean r, median") |> select(bin, stat, value = `50%`),
+  as_tibble(t(real$sd_r), rownames = "bin") |> mutate(stat = "Per-matrix SD of r, median") |> select(bin, stat, value = `50%`),
+  tibble(bin = names(real$neg), stat = "Proportion negative", value = real$neg),
+  tibble(bin = names(real$kaiser), stat = "Kaiser count / p", value = real$kaiser)
+) |>
+  pivot_wider(names_from = bin, values_from = value) |>
+  kable(digits = 3)
+```
+
+# Step 0: sample size
+
+**Mechanism.** Each reported matrix is a sample estimate, so its sampling error depends on N. Small N relative to p is also what puts matrices near the PD boundary, so the lower tail of N matters most for the later simulations.
+
+**Starting point.** N ~ log-normal with median 200 and SD of log N = .88, matched to the MetaBUS quartiles (115 and 377). Only two quartiles were used, which leaves the tails unchecked.
+
+**Alternatives fitted here** by maximum likelihood to all `r format(nrow(meta), big.mark = ",")` values of N: log-normal (full MLE), log-logistic, gamma, Weibull and negative binomial. The negative binomial is the standard model for counts. At counts this large it behaves like a gamma distribution (it is a gamma mixture of Poissons, and the Poisson part adds almost nothing), so it is not expected to differ from the gamma.
+
+```{r}
+#| label: n-fits
+N <- meta$N
+fit_2par <- function(logdens, start) {
+  o <- optim(start, function(th) -sum(logdens(N, exp(th[1]), exp(th[2]))), control = list(maxit = 2000))
+  list(ll = -o$value, a = exp(o$par[1]), b = exp(o$par[2]))
+}
+ml  <- mean(log(N)); sl <- sqrt(mean((log(N) - ml)^2))
+n_fits <- list(
+  `Log-normal (quartile match)` = list(q = function(p) qlnorm(p, log(200), 0.88),
+                                                ll = sum(dlnorm(N, log(200), 0.88, log = TRUE))),
+  `Log-normal (MLE)` = list(q = function(p) qlnorm(p, ml, sl), ll = sum(dlnorm(N, ml, sl, log = TRUE)),
+                            par = c(ml, sl)),
+  `Log-logistic` = fit_2par(function(x, a, b) dllogis(x, shape = a, scale = b, log = TRUE), c(log(2), log(200))),
+  `Gamma`        = fit_2par(function(x, a, b) dgamma(x, shape = a, rate = b, log = TRUE), c(0, log(1 / 500))),
+  `Weibull`      = fit_2par(function(x, a, b) dweibull(x, shape = a, scale = b, log = TRUE), c(0, log(300))),
+  `Negative binomial` = fit_2par(function(x, a, b) dnbinom(round(x), size = a, mu = b, log = TRUE), c(0, log(1000)))
+)
+n_fits$`Log-logistic`$q      <- function(p) qllogis(p, shape = n_fits$`Log-logistic`$a, scale = n_fits$`Log-logistic`$b)
+n_fits$Gamma$q               <- function(p) qgamma(p, shape = n_fits$Gamma$a, rate = n_fits$Gamma$b)
+n_fits$Weibull$q             <- function(p) qweibull(p, shape = n_fits$Weibull$a, scale = n_fits$Weibull$b)
+n_fits$`Negative binomial`$q <- function(p) qnbinom(p, size = n_fits$`Negative binomial`$a, mu = n_fits$`Negative binomial`$b)
+
+probs_n <- c(.01, .05, .10, .25, .50, .75, .90, .95, .99)
+q_row <- function(x) setNames(as.list(round(x)), paste0(probs_n * 100, "%"))
+n_tab <- bind_rows(
+  tibble(model = "MetaBUS", !!!q_row(quantile(N, probs_n))),
+  imap_dfr(n_fits, \(f, nm) tibble(model = nm, logLik = f$ll, AIC = -2 * f$ll + 2 * 2,
+                                   !!!q_row(f$q(probs_n)))) |> arrange(AIC)
+) |>
+  relocate(logLik, AIC, .after = model)
+```
+
+```{r}
+#| label: tbl-n-fits
+#| tbl-cap: "Distributions fitted to MetaBUS sample sizes: log-likelihood, AIC (lower is better) and percentiles of N. The quartile-matched log-normal was not fitted by likelihood; its log-likelihood is shown for comparison."
+n_tab |> kable(digits = 0, format.args = list(big.mark = ","))
+```
+
+```{r}
+#| label: fig-n-qq
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Fitted against real percentiles of N (1st to 99th), log scale. Points on the diagonal mean the model reproduces that percentile. The shaded band is the range of N that matters most for the later simulations (N below 100, where p/N can be large)."
+pp <- seq(.01, .99, by = .01)
+qq <- imap_dfr(n_fits, \(f, nm) tibble(model = nm, prob = pp, real = quantile(N, pp), fitted = f$q(pp)))
+ggplot(qq, aes(real, fitted)) +
+  annotate("rect", xmin = 0, xmax = 100, ymin = 0, ymax = Inf, alpha = .1) +
+  geom_abline(linetype = "dashed", colour = "grey50") +
+  geom_point(size = .8) +
+  scale_x_log10() + scale_y_log10() +
+  facet_wrap(~ model, nrow = 2) +
+  labs(x = "MetaBUS N (percentile)", y = "Fitted N (same percentile)") +
+  theme_sim
+```
+
+```{r}
+#| label: n-by-p
+n_by_p <- meta |>
+  mutate(bin = p_bins(p)) |>
+  group_by(bin) |>
+  summarise(matrices = n(), q25 = quantile(N, .25), median = median(N), q75 = quantile(N, .75),
+            `median p/N` = median(p / N), `share p/N > .1` = mean(p / N > .1))
+rho_np <- cor(meta$p, log(meta$N), method = "spearman")
+```
+
+```{r}
+#| label: tbl-n-by-p
+#| tbl-cap: "Sample size by number of variables."
+n_by_p |> kable(digits = 3)
+```
+
+**What this shows.**
+
+- No two-parameter distribution fits the whole range. MetaBUS N has a body of ordinary survey samples and a long right tail of archival and panel data, up to `r format(max(N), big.mark = ",")`. Fitting the log-normal to all the data (MLE) moves its median up (`r round(exp(ml))` against `r median(N)`) without capturing the tail either (99th percentile `r format(round(qlnorm(.99, ml, sl)), big.mark = ",")` against `r format(round(quantile(N, .99)), big.mark = ",")`).
+- The log-logistic has the best likelihood of the two-parameter forms. The gamma, Weibull and negative binomial are far worse: on the log scale they put too much mass at very small N. As expected, the negative binomial is indistinguishable from the gamma.
+- The right tail hardly matters for these simulations: above N ≈ 1000, sampling error in r is below .03 and p/N is tiny. What matters is the lower tail and its relation to p. The quartile-matched log-normal puts its 1st and 5th percentiles at `r round(qlnorm(.01, log(200), .88))` and `r round(qlnorm(.05, log(200), .88))`, against `r quantile(N, .01)` and `r quantile(N, .05)` in MetaBUS, so it is close where it matters.
+- N and p are only weakly related (Spearman ρ between p and log N = `r round(rho_np, 2)`). Larger tables come from slightly larger samples. Drawing N independently of p slightly overstates p/N for large tables.
+
+**Decision.** Keep a parametric log-normal, because it can be varied in a design and written down in a paper. Of the two log-normals, keep the quartile-matched one (median 200, SD of log N = .88): it is the closer of the two in the lower tail, which is the range that matters, while the MLE version puts its 1st and 5th percentiles at `r round(qlnorm(.01, ml, sl))` and `r round(qlnorm(.05, ml, sl))` and so overstates how often N is very small. N is drawn independently of p; the weak p–N relation is ignored. The log-logistic would be the best two-parameter choice if the whole range mattered. The calibration below uses (p, N) pairs drawn from MetaBUS, so that the fit of the other parameters is judged against the real sample sizes rather than against a model of them.
+
+```{r}
+#| label: calibration-run
+#| include: false
+if (rerun_simulation || !file.exists(cache_file)) {
+  set.seed(20261220)
+  design <- meta[sample(nrow(meta), 1500), c("p", "N")]    # calibration sample: (p, N) pairs drawn jointly from MetaBUS
+
+  # 1. random search ---------------------------------------------------------------------
+  draw_pars <- function(k, hier, seed) {
+    set.seed(seed)
+    tibble(m = runif(k, 2, 15), mu = runif(k, .30, .85), phi = exp(runif(k, log(1), log(30))),
+           pi_rev = runif(k, 0, .35), rho = runif(k, 0, .8), w = runif(k, 0, 1),
+           s_rho = if (hier) runif(k, 0, 2) else 0, s_mu = if (hier) runif(k, 0, 1.5) else 0)
+  }
+  run_search <- function(d) {
+    res <- mclapply(seq_len(nrow(d)), function(i) evaluate_set(as.list(d[i, ]), design, real, 1),
+                    mc.cores = cores)
+    bind_cols(d, as_tibble(do.call(rbind, res))) |> mutate(loss = r + mean_r + sd_r + neg + kaiser)
+  }
+  search_base <- run_search(draw_pars(600, FALSE, 1))
+  search_hier <- run_search(draw_pars(1000, TRUE, 2))
+
+  # 2. Nelder-Mead refinement (unconstrained scale) ---------------------------------------
+  to_u   <- function(x) c(log(x$m - 1), qlogis(x$mu), log(x$phi), qlogis(max(x$pi_rev, 1e-3)),
+                          qlogis(max(x$rho, 1e-3)), qlogis(min(max(x$w, 1e-3), .999)),
+                          log(max(x$s_rho, 1e-3)), log(max(x$s_mu, 1e-3)))
+  from_u <- function(u, hier) list(m = 1 + exp(u[1]), mu = plogis(u[2]), phi = exp(u[3]),
+                                   pi_rev = plogis(u[4]), rho = plogis(u[5]), w = plogis(u[6]),
+                                   s_rho = if (hier) exp(u[7]) else 0, s_mu = if (hier) exp(u[8]) else 0)
+  refine <- function(start, hier, maxit) {
+    u0 <- to_u(start); if (!hier) u0 <- u0[1:6]
+    f  <- function(u) sum(evaluate_set(from_u(if (hier) u else c(u, 0, 0), hier), design, real, 1))
+    o  <- optim(u0, f, control = list(maxit = maxit, reltol = 1e-4))
+    list(value = o$value, par = from_u(if (hier) o$par else c(o$par, 0, 0), hier))
+  }
+  refined_base <- mclapply(1:3, function(i) refine(arrange(search_base, loss)[i, ], FALSE, 350), mc.cores = cores)
+  best_base    <- refined_base[[which.min(map_dbl(refined_base, "value"))]]$par
+  # hierarchical version, started from the best fixed-parameter solution with several between-matrix SDs
+  refined_hier <- mclapply(list(c(.5, .3), c(1, .1), c(.2, .6)), function(s) {
+    st <- best_base; st$s_rho <- s[1]; st$s_mu <- s[2]
+    refine(st, TRUE, 450)
+  }, mc.cores = cores)
+  best_hier <- refined_hier[[which.min(map_dbl(refined_hier, "value"))]]$par
+
+  # 3. final generator: the hierarchical solution, rounded for reporting ----------------------
+  final <- with(best_hier, list(m = round(m), mu = round(mu, 2), phi = round(phi, 1), pi_rev = round(pi_rev, 2),
+                                rho = round(rho, 2), w = round(w, 2), eta = 1,
+                                s_rho = round(s_rho, 2), s_mu = round(s_mu, 2)))
+
+  # 4. one-at-a-time sensitivity around the final values ------------------------------------
+  sens_grid <- list(
+    m      = c(2, 3, 4, 6, 9, 12, 15),
+    mu     = c(.35, .45, .50, .55, .60, .65, .75),
+    phi    = c(1, 1.5, 2.5, 4, 6, 10, 20),
+    pi_rev = c(0, .05, .10, .15, .20, .25, .30),
+    rho    = c(0, .15, .30, .45, .60, .70, .80),
+    w      = c(0, .2, .4, .6, .8, 1),
+    eta    = c(.5, 1, 2, 5, 10),
+    s_rho  = c(0, .25, .5, 1, 1.5),
+    s_mu   = c(0, .2, .4, .6, 1)
+  ) |> imap(\(v, nm) sort(unique(c(v, final[[nm]]))))       # always include the final value
+  sens_design <- imap_dfr(sens_grid, \(v, nm) tibble(param = nm, value = v)) |>
+    crossing(seed = 1:2)
+  set.seed(20261221)
+  design_sens <- meta[sample(nrow(meta), 3000), c("p", "N")]
+  sens <- mclapply(seq_len(nrow(sens_design)), function(i) {
+    pars <- final; pars[[sens_design$param[i]]] <- sens_design$value[i]
+    s <- summarise_matrices(simulate_set(pars, design_sens, sens_design$seed[i]))
+    list(summ = s, loss = loss_parts(s, real))
+  }, mc.cores = cores)
+  sens_design$summ <- map(sens, "summ")
+  sens_design <- bind_cols(sens_design, as_tibble(do.call(rbind, map(sens, "loss"))))
+
+  # population matrices (no sampling error), final values
+  pop <- summarise_matrices(simulate_set(final, mutate(design_sens, N = NA), 1))
+
+  # 5. out-of-sample check: new (p, N) draws and new random numbers ---------------------------
+  cands <- list(`Calibrated, fixed` = best_base, `Calibrated, hierarchical` = best_hier,
+                `Final (hierarchical, rounded)` = final)
+  val_grid <- expand_grid(candidate = names(cands), rep = 1:6)
+  val <- mclapply(seq_len(nrow(val_grid)), function(i) {
+    set.seed(100 + val_grid$rep[i])
+    d <- meta[sample(nrow(meta), 4000), c("p", "N")]
+    evaluate_set(cands[[val_grid$candidate[i]]], d, real, 1000 + val_grid$rep[i])
+  }, mc.cores = cores)
+  validation <- bind_cols(val_grid, as_tibble(do.call(rbind, val))) |>
+    mutate(loss = r + mean_r + sd_r + neg + kaiser)
+
+  # 6. one large twin set per candidate, for figures and the article bootstrap ---------------
+  twin_cands <- cands[c("Calibrated, fixed", "Final (hierarchical, rounded)")]
+  twins <- mclapply(names(twin_cands), function(nm) {
+    mats <- simulate_set(twin_cands[[nm]], meta[, c("p", "N")], 7)
+    list(summ = summarise_matrices(mats), per = per_matrix_stats(mats) |> mutate(source = nm))
+  }, mc.cores = cores) |> set_names(names(twin_cands))
+
+  # 7. article bootstrap of the MetaBUS targets ------------------------------------------------
+  parts <- summary_parts(matrixList)
+  art_rows <- split(seq_len(nrow(meta)), meta$article)
+  boot <- map_dfr(1:200, \(b) {
+    set.seed(5000 + b)
+    idx <- unlist(sample(art_rows, length(art_rows), replace = TRUE), use.names = FALSE)
+    tgt <- summarise_parts(parts, idx)
+    imap_dfr(twins, \(x, nm) tibble(b = b, candidate = nm, loss = sum(loss_parts(x$summ, tgt))))
+  })
+
+  saveRDS(list(sens = sens_design, pop = pop, search_base = search_base, search_hier = search_hier,
+               refined_base = refined_base, refined_hier = refined_hier,
+               best_base = best_base, best_hier = best_hier, final = final, cands = cands,
+               validation = validation, twins = twins, boot = boot),
+          cache_file, compress = "xz")
+}
+cal <- readRDS(cache_file)
+list2env(cal, environment())
+sens <- sens |> mutate(loss = r + mean_r + sd_r + neg + kaiser)
+```
+
+```{r}
+#| label: sens-helpers
+# pull one summary out of the sensitivity runs, averaged over the two seeds
+sens_stat <- function(param_name, block, q = NULL) {
+  sens |>
+    filter(param == param_name) |>
+    mutate(val = map(summ, \(s) {
+      x <- s[[block]]
+      if (is.null(q)) x else x[q, ]
+    })) |>
+    mutate(val = map(val, \(x) tibble(bin = names(x), stat = unname(x)))) |>
+    unnest(val) |>
+    group_by(value, bin) |>
+    summarise(stat = mean(stat), .groups = "drop")
+}
+real_stat <- function(block, q = NULL) {
+  x <- real[[block]]; if (!is.null(q)) x <- x[q, ]
+  tibble(bin = names(x), stat = unname(x))
+}
+sens_plot <- function(param_name, block, q = NULL, xlab, ylab, cur = final[[param_name]]) {
+  ggplot(sens_stat(param_name, block, q), aes(value, stat)) +
+    geom_hline(data = real_stat(block, q), aes(yintercept = stat), colour = "#c0392b", linetype = "dashed") +
+    geom_vline(xintercept = cur, colour = "grey60", linetype = "dotted") +
+    geom_line() + geom_point(size = 1.2) +
+    facet_wrap(~ bin, nrow = 1) +
+    labs(x = xlab, y = ylab) +
+    theme_sim
+}
+```
+
+The figures in the next four sections vary one parameter at a time, holding the others at their final values (the calibrated hierarchical generator of section [Final generator](#final-generator); it is introduced here first so that each step can be shown in context). Each simulated matrix is a twin of a MetaBUS matrix: it has the same p and N, drawn jointly from MetaBUS (3,000 twins per setting, two replicates averaged). The red dashed line is MetaBUS and the dotted vertical line is the final value.
+
+# Step 1: variables measure a few constructs
+
+**Mechanism.** Authors report several measures of a few constructs: two self-efficacy scales, three facets of burnout, a performance rating from two sources. Pairs of variables from the same construct correlate strongly and pairs from different constructs weakly. This is what gives real tables their long right tail.
+
+**Form.** With p variables the number of constructs is K = 1 + Binomial(p − 1, 1/m): the first variable starts a construct and each further variable starts a new one with probability 1/m. So m is the expected number of variables per construct only in large tables; small tables have fewer (see the decision below). Variables are assigned to constructs at random.
+
+- *Why random K, not K = round(p/m)?* A fixed K jumps from 1 to 2 at some p, and the mean r jumps with it. Random K makes everything smooth in p and adds realistic variation between tables of the same size.
+- *Alternative:* assign variables in blocks of fixed size (for example, subscales of a questionnaire). That suits item-level tables; MetaBUS tables are mostly scale-level, where the number of measures per construct varies.
+
+**Value.** m is informed by the Kaiser count. More variables per construct (larger m) means fewer clusters and fewer eigenvalues above 1.
+
+```{r}
+#| label: fig-m
+#| fig-width: 10
+#| fig-height: 6.5
+#| fig-cap: "Effect of m (variables per construct) on the Kaiser count per variable (top) and the median per-matrix mean r (bottom). Red dashed: MetaBUS."
+sens_plot("m", "kaiser", xlab = "m (variables per construct)", ylab = "Kaiser count / p") /
+  sens_plot("m", "mean_r", "50%", xlab = "m (variables per construct)", ylab = "Median per-matrix mean r")
+```
+
+The two summaries pull m in opposite directions. The Kaiser count falls steadily with m, so it favours few variables per construct. The per-matrix mean r rises with m (fewer constructs means more within-construct pairs), so it favours more. Both also depend on how strongly constructs correlate (Step 4), and the Kaiser count depends heavily on sampling error (Step 5). So m is only identified jointly with the other parameters: fewer variables per construct can be offset by stronger construct correlations. The joint calibration settles on m = `r final$m`.
+
+**Decision.** m is a single constant, m = `r final$m`, the same for every table size; m itself is *not* a function of p. But the number of variables per construct still changes a lot with p, by construction. A small table cannot hold many constructs, and the binomial makes the expected number of constructs 1 + (p − 1)/m, so small tables have fewer variables per construct and large tables approach m:
+
+```{r}
+#| label: tbl-vars-per-construct
+#| tbl-cap: "What the final m implies at different table sizes: expected number of constructs and average number of variables per construct (simulated, 100,000 tables per p)."
+set.seed(1)
+vpc <- tibble(p = c(3, 5, 10, 20, 40)) |>
+  mutate(K = map(p, \(p) 1 + rbinom(1e5, p - 1, 1 / final$m)),
+         `Expected constructs` = map_dbl(K, mean),
+         `Average variables per construct` = map2_dbl(p, K, \(p, K) mean(p / K))) |>
+  select(-K)
+vpc |> kable(digits = 1)
+vpc_at <- \(pp) round(vpc$`Average variables per construct`[vpc$p == pp], 1)
+```
+
+So with a constant m = `r final$m`, a table of 3 variables has on average `r vpc_at(3)` variables per construct, a table of 10 has `r vpc_at(10)`, and a table of 40 has `r vpc_at(40)`. Section [Does m need to depend on p?](#m-by-p) tests whether m itself should *also* depend on p.
+
+# Step 2: loadings
+
+**Mechanism.** Each variable measures its construct with error. Its standardised loading λ is the correlation between the variable and the construct; λ² is roughly its reliability. Two variables of the same construct correlate λᵢλⱼ (times the construct correlation for different constructs).
+
+**Form.** λ ~ Beta(μφ, (1 − μ)φ), where μ is the mean loading and φ the precision (larger φ means loadings closer to μ).
+
+- *Why a Beta?* Loadings live between 0 and 1, and the Beta is the standard flexible distribution on that interval. It is a distribution of loadings, not a beta regression.
+- *Alternatives:* a fixed loading (φ → ∞), a uniform on an interval, or a truncated normal. The φ dimension covers the main difference between these: how spread out the loadings are.
+
+**Value.** The mean loading μ sets the level of r. φ sets how often very high loadings (λ > .9) occur, which drive the 99th percentile of r (about .8 in MetaBUS, which needs λ ≈ .9 for both variables).
+
+```{r}
+#| label: fig-loadings
+#| fig-width: 10
+#| fig-height: 9.5
+#| fig-cap: "Effect of the mean loading μ on the median of pooled r (top) and of the loading precision φ on the 99th percentile of r (middle) and on the median per-matrix SD of r (bottom). Red dashed: MetaBUS."
+sens_plot("mu", "r", "50%", xlab = "μ (mean loading)", ylab = "Median r") /
+  sens_plot("phi", "r", "99%", xlab = "φ (loading precision)", ylab = "99th percentile of r") /
+  sens_plot("phi", "sd_r", "50%", xlab = "φ (loading precision)", ylab = "Median per-matrix SD of r")
+```
+
+```{r}
+#| label: fig-loading-dens
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-cap: "Loading distributions: the final mean loading distribution, and two alternatives for comparison. In the final generator each table's mean loading varies around μ, so the distribution of loadings pooled over tables is slightly wider than shown."
+tibble(lambda = seq(0.001, 0.999, length.out = 400)) |>
+  mutate(`Final: Beta(μφ, (1 − μ)φ)` = dbeta(lambda, final$mu * final$phi, (1 - final$mu) * final$phi),
+         `Precise (μ = .55, φ = 20)` = dbeta(lambda, .55 * 20, .45 * 20),
+         `Uniform(0, 1)` = 1) |>
+  pivot_longer(-lambda) |>
+  ggplot(aes(lambda, value, colour = name)) +
+  geom_line(linewidth = .8) +
+  labs(x = "Loading λ", y = "Density", colour = NULL) +
+  theme_sim + guides(colour = guide_legend(nrow = 2))
+```
+
+The median r rises steeply with μ, so μ is well identified. φ is identified by the upper tail: high precision (φ ≥ 10) removes the loadings near 1 and pulls the 99th percentile well below MetaBUS. Precise loadings also make within-matrix SD too small. So the wide, low-precision loading distribution (φ ≈ 2 to 3; final φ = `r final$phi`) is what the data ask for. Substantively this says that tables combine very reliable measures (multi-item scales, λ ≈ .9) with weak ones (single items, ratings from other sources).
+
+# Step 3: reverse-keyed variables
+
+**Mechanism.** Some variables are scored in the opposite direction to the rest of the table: burnout in a table about well-being, turnover intention in a table about commitment. Their correlations with the others are negative.
+
+**Form.** Each variable is reversed with probability π. A pair of variables is then negative when exactly one of them is reversed, which happens with probability 2π(1 − π). On top of this, sampling error and negative construct correlations (from the onion part, Step 4) make some small correlations negative.
+
+**Value.** π is informed by the proportion of negative correlations, which is `r round(mean(unlist(map(matrixList, offdiag)) < 0), 3)` in MetaBUS overall. One caveat: the checks of the worst MetaBUS tables found that dropped minus signs are the most common extraction error, so the true proportion is probably a little higher.
+
+```{r}
+#| label: fig-pi
+#| fig-width: 10
+#| fig-height: 6.5
+#| fig-cap: "Effect of the reverse-keying probability π on the proportion of negative correlations (top) and the 5th percentile of r (bottom). Red dashed: MetaBUS."
+neg0 <- sens_stat("pi_rev", "neg") |> filter(value == 0) |> pull(stat) |> range() |> (\(x) round(100 * x))()
+sens_plot("pi_rev", "neg", xlab = "π (probability a variable is reverse-keyed)", ylab = "Proportion of r < 0") /
+  sens_plot("pi_rev", "r", "5%", xlab = "π (probability a variable is reverse-keyed)", ylab = "5th percentile of r")
+```
+
+Even with π = 0, `r neg0[1]`% to `r neg0[2]`% of correlations are negative (more in larger tables), from sampling error around small true correlations and from the onion part of Φ. π then adds negatives steadily, and the final π = `r final$pi_rev` gives about the right proportion and lower tail. π is one of the best-identified parameters.
+
+# Step 4: how constructs relate to each other
+
+**Mechanism.** Constructs that appear in the same table were chosen because the authors expected them to relate, and most are measured in the same direction (good things correlate with good things). So construct correlations should be mostly positive, but not all the same.
+
+**Form.** Φ = (1 − w)·J(ρ) + w·R_onion(K, η). J(ρ) has every off-diagonal equal to ρ: a general positive manifold. R_onion is a random correlation matrix from the onion (LKJ) method: construct-specific variation around that manifold. The mixture is a valid correlation matrix because both parts are. The mean construct correlation is (1 − w)·ρ.
+
+- *Why onion?* It is the standard way to draw a random valid correlation matrix of any size, with one parameter (η) that sets how spread out its correlations are. η = 1 is uniform over all valid correlation matrices. 01 shows that onion on its own is a poor model of *observed* variables, because it is centred on zero. Here it is used only for the variation of *construct* correlations around a positive manifold, where symmetry around the manifold is a reasonable default.
+- *Alternatives:* a second-order factor model for Φ (a positive manifold with its own loadings), or drawing Φ from a Wishart distribution around J(ρ). Both produce the same qualitative structure. The w and η sensitivity below shows how much the exact form matters.
+
+```{r}
+#| label: fig-phi
+#| fig-width: 10
+#| fig-height: 9.5
+#| fig-cap: "Effect of the manifold level ρ (top), the onion weight w (middle), and the onion η (bottom) on the median per-matrix mean r and the proportion of negative r. Red dashed: MetaBUS."
+(sens_plot("rho", "mean_r", "50%", xlab = "ρ (manifold level)", ylab = "Median mean r") |
+   sens_plot("rho", "neg", xlab = "ρ (manifold level)", ylab = "Proportion r < 0")) /
+  (sens_plot("w", "mean_r", "50%", xlab = "w (onion weight)", ylab = "Median mean r") |
+     sens_plot("w", "neg", xlab = "w (onion weight)", ylab = "Proportion r < 0")) /
+  (sens_plot("eta", "mean_r", "50%", xlab = "η (onion)", ylab = "Median mean r") |
+     sens_plot("eta", "neg", xlab = "η (onion)", ylab = "Proportion r < 0"))
+```
+
+ρ raises the mean r, mostly in larger tables where between-construct pairs dominate. w mainly adds spread to the construct correlations, and so raises the proportion of negative r. The two trade off against each other and against m: many combinations with a similar mean construct correlation (1 − w)·ρ fit about equally well (final: ρ = `r final$rho`, w = `r final$w`, (1 − w)·ρ = `r round((1 - final$w) * final$rho, 2)`). η changes the mean r and the proportion negative by no more than the simulation noise, except for a slight drop in negatives at η ≥ 5. The exact form of the construct-level variation therefore matters little, and onion with η = 1 is a harmless default.
+
+# Step 5: sampling error
+
+**Mechanism.** The reported matrix is the sample correlation matrix of N observations, not the population matrix.
+
+**Form.** The population matrix R = ΛΦΛ′ + diag(1 − λ²) is turned into a sample matrix by a Wishart draw with N − 1 degrees of freedom. This gives exactly the distribution of the sample correlation matrix of N multivariate normal observations, without simulating the raw data.
+
+**Value.** N comes from MetaBUS (Step 0). There is nothing to calibrate. The question is how much of what we see in MetaBUS is sampling error.
+
+```{r}
+#| label: tbl-sampling-error
+#| tbl-cap: "Population matrices (no sampling error) against matrices with sampling error at MetaBUS N, both with the final values, and MetaBUS."
+sampled_cur <- sens |> filter(param == "m", value == final$m, seed == 1) |> pull(summ) |> pluck(1)
+se_tab <- function(s, nm) tibble(source = nm, bin = colnames(s$r),
+                                 `SD of r, median per matrix` = s$sd_r["50%", ],
+                                 `Proportion r < 0` = s$neg, `Kaiser count / p` = s$kaiser,
+                                 `1st pct r` = s$r["1%", ], `99th pct r` = s$r["99%", ])
+bind_rows(se_tab(pop, "Population"), se_tab(sampled_cur, "With sampling error"), se_tab(real, "MetaBUS")) |>
+  arrange(bin, source) |>
+  kable(digits = 3)
+se_neg <- round(100 * (sampled_cur$neg[["p 16+"]] - pop$neg[["p 16+"]]))
+se_k   <- round(c(pop$kaiser[["p 16+"]], sampled_cur$kaiser[["p 16+"]], real$kaiser[["p 16+"]]), 2)
+```
+
+At MetaBUS sample sizes, sampling error adds `r se_neg` percentage points to the proportion of negative correlations (p = 16 or more), and it accounts for a large part of the Kaiser count (at p = 16 or more, `r se_k[1]` without sampling error against `r se_k[2]` with it and `r se_k[3]` in MetaBUS). It widens the per-matrix SD of r only slightly. It is a necessary part of the generator, not an optional refinement. It is also why the later simulations cross the generator with N.
+
+# Joint calibration {#joint-calibration}
+
+The one-at-a-time plots show what each parameter does, but the parameters interact (for example m with ρ, and ρ with w). So all of them were fitted at once.
+
+**Loss.** For each candidate parameter set, 1,500 twins of MetaBUS matrices are simulated, with (p, N) drawn jointly from MetaBUS. The loss is the sum of five parts, each in correlation units: the root mean squared difference between simulated and MetaBUS summaries for pooled r percentiles, per-matrix mean r percentiles, per-matrix SD percentiles, proportion negative and Kaiser count / p, over all four p bins. The five blocks get equal weight. All candidates use the same random numbers (common random numbers), so differences between them are not noise from the simulation.
+
+**Search.** 600 random parameter sets within wide ranges, then Nelder–Mead from the best three.
+
+**Two versions.**
+
+- **Fixed.** Every table shares the same ρ (construct-correlation level) and μ (mean loading).
+- **Hierarchical.** Each table j gets its own ρⱼ and μⱼ, drawn around the overall values: logit(ρⱼ) = logit(ρ) + N(0, s_ρ) and logit(μⱼ) = logit(μ) + N(0, s_μ). Substantively, some tables are about closely related constructs and some about distant ones, and some use more reliable measures than others. The fixed version is the special case s_ρ = s_μ = 0. This adds two parameters, calibrated in the same way (1,000 random sets, then Nelder–Mead started from the best fixed solution with three different pairs of SDs).
+
+```{r}
+#| label: fig-profiles
+#| fig-width: 10
+#| fig-height: 6
+#| fig-cap: "Random search (fixed version): loss of each parameter set against each parameter value (grey points). The black line is the lowest loss reached in each tenth of the range, a rough profile. A sharp minimum means the data pin the parameter down; a flat profile means they do not. Red: calibrated fixed value. Blue dashed: final (hierarchical, rounded) value."
+best_vals  <- as_tibble(best_base) |> select(-s_rho, -s_mu) |> pivot_longer(everything(), names_to = "param")
+final_vals <- as_tibble(final) |> select(m, mu, phi, pi_rev, rho, w) |> pivot_longer(everything(), names_to = "param")
+prof <- search_base |>
+  select(m:w, loss) |>
+  pivot_longer(-loss, names_to = "param") |>
+  group_by(param) |>
+  mutate(bin = cut(value, 10)) |>
+  group_by(param, bin) |>
+  mutate(env = min(loss), mid = median(value)) |>
+  ungroup()
+ggplot(prof, aes(value, loss)) +
+  geom_point(size = .5, colour = "grey70") +
+  geom_line(data = distinct(prof, param, mid, env), aes(mid, env)) +
+  geom_vline(data = best_vals, aes(xintercept = value), colour = "#c0392b") +
+  geom_vline(data = final_vals, aes(xintercept = value), colour = "#2471a3", linetype = "dashed") +
+  facet_wrap(~ param, scales = "free_x", nrow = 2,
+             labeller = as_labeller(c(m = "m", mu = "μ", phi = "φ", pi_rev = "π", rho = "ρ", w = "w"))) +
+  coord_cartesian(ylim = c(min(prof$loss), quantile(prof$loss, .5))) +
+  labs(x = "Parameter value", y = "Loss") +
+  theme_sim
+```
+
+The one-at-a-time runs around the final values (the figures in Steps 1 to 4) agree: on each axis, the loss at the final value is within about .01 of the lowest value found, which is within simulation noise. The data pin down some parameters and not others. μ (mean loading) and π (reverse keying) have sharp profiles. m, ρ and w have broad, flat profiles: many combinations fit about equally well, because they trade off against each other (more constructs per table can be offset by stronger construct correlations). φ is pinned down from above (precise loadings fit badly) but not sharply below.
+
+# Guarding against overfitting: out-of-sample checks {#out-of-sample}
+
+A calibration can look better than it is. Two sources of overfitting matter here, and each gets its own check.
+
+**1. Overfitting the simulation noise.** The loss of a parameter set is itself an estimate: it depends on which 1,500 (p, N) pairs were drawn and on the random numbers used to simulate the twins. Because every candidate is evaluated with the same draws, the optimiser can find parameter values that happen to suit those particular draws, and its loss on the calibration sample is then optimistic. This is the same problem as judging a regression model by its fit to the data it was estimated on. The more parameters are tuned and the more candidates are compared, the larger the optimism.
+
+*Check:* each candidate is re-evaluated on six fresh samples, each with 4,000 newly drawn (p, N) pairs and new random numbers, never used during the search. The comparison between candidates on these fresh samples is the honest one. The spread across the six replicates shows how large a difference has to be before it means anything. Within each replicate all candidates share the same draws, so they can also be compared replicate by replicate.
+
+**2. Overfitting the particular MetaBUS sample.** The targets are summaries of 12,547 matrices from 10,221 articles. A different sample of articles from the same literature would give slightly different targets, and a generator tuned to quirks of this sample would fit another sample worse. This is not a true hold-out test (MetaBUS is all the real data there is), but the size of the problem can be measured.
+
+*Check:* a bootstrap over articles. Articles are resampled with replacement 200 times, the targets are recomputed each time, and the loss of each candidate is recomputed against each bootstrap set of targets. If the target noise is small relative to the differences between candidates, and the candidates keep their order across bootstrap samples, the choice between them does not depend on which articles happened to be in MetaBUS.
+
+What neither check can do is guard against systematic differences between MetaBUS and the literature it is meant to stand for (selection, extraction errors). That is why the targets avoid the smallest eigenvalue and why the remaining misfit is discussed separately below.
+
+```{r}
+#| label: val-numbers
+val_tab <- validation |>
+  group_by(candidate) |>
+  summarise(`SD of loss` = sd(loss), across(c(r, mean_r, sd_r, neg, kaiser, loss), mean)) |>
+  relocate(`SD of loss`, .after = loss) |>
+  rename(`Pooled r` = r, `Per-matrix mean` = mean_r, `Per-matrix SD` = sd_r,
+         `Prop. negative` = neg, `Kaiser / p` = kaiser, Total = loss) |>
+  arrange(Total)
+vt    <- setNames(val_tab$Total, val_tab$candidate)
+vt_sd <- setNames(val_tab$`SD of loss`, val_tab$candidate)
+in_sample <- c(fixed = min(map_dbl(refined_base, "value")), hier = min(map_dbl(refined_hier, "value")))
+wins <- validation |> select(candidate, rep, loss) |> pivot_wider(names_from = candidate, values_from = loss)
+wins_hier <- sum(wins$`Calibrated, hierarchical` < wins$`Calibrated, fixed`)
+wins_final <- sum(wins$`Final (hierarchical, rounded)` < wins$`Calibrated, fixed`)
+boot_w <- boot |> pivot_wider(names_from = candidate, values_from = loss)
+boot_sd <- boot |> group_by(candidate) |> summarise(sd = sd(loss)) |> tibble::deframe()
+boot_share <- mean(boot_w$`Final (hierarchical, rounded)` < boot_w$`Calibrated, fixed`)
+boot_diff <- quantile(boot_w$`Calibrated, fixed` - boot_w$`Final (hierarchical, rounded)`, c(.025, .5, .975))
+```
+
+```{r}
+#| label: tbl-validation
+#| tbl-cap: "Fit on six fresh samples (4,000 new MetaBUS twins each, new random numbers). Mean of each loss part (lower is better) and SD of the total across the replicates. The in-sample loss is the loss on the calibration sample that the optimiser saw."
+val_tab |>
+  left_join(tibble(candidate = c("Calibrated, fixed", "Calibrated, hierarchical"), `In-sample` = in_sample),
+            by = "candidate") |>
+  kable(digits = 4)
+```
+
+```{r}
+#| label: fig-boot
+#| fig-width: 8
+#| fig-height: 3.5
+#| fig-cap: "Article bootstrap: loss of each candidate against 200 bootstrap resamples of the MetaBUS targets (resampling articles). Left: distribution of the loss. Right: difference fixed − final in each bootstrap sample; values above zero mean the final generator fits better."
+p_b1 <- ggplot(boot, aes(loss, fill = candidate)) +
+  geom_histogram(bins = 40, alpha = .6, position = "identity") +
+  scale_fill_manual(values = c(`Calibrated, fixed` = "#e67e22", `Final (hierarchical, rounded)` = "#c0392b"), name = NULL) +
+  labs(x = "Loss", y = "Bootstrap samples") + theme_sim + guides(fill = guide_legend(nrow = 2))
+p_b2 <- ggplot(boot_w, aes(`Calibrated, fixed` - `Final (hierarchical, rounded)`)) +
+  geom_histogram(bins = 40, fill = "grey50") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  labs(x = "Loss difference (fixed − final)", y = "Bootstrap samples") + theme_sim
+p_b1 | p_b2
+```
+
+**What the checks show.**
+
+- **Simulation noise is the bigger risk, and it is real.** On the calibration sample the fixed version reached a loss of `r round(in_sample["fixed"], 3)` and the hierarchical one `r round(in_sample["hier"], 3)`. On fresh samples the losses are `r round(vt["Calibrated, fixed"], 3)` and `r round(vt["Calibrated, hierarchical"], 3)`: both lose 15% to 20% of their apparent fit, which is the optimism the fresh samples remove. Judged on the calibration sample alone, every calibrated set would look better than it is.
+- **The hierarchical advantage survives.** On fresh samples the hierarchical version beats the fixed one in `r wins_hier` of 6 replicates, and the rounded final version in `r wins_final` of 6. The difference (`r round(vt["Calibrated, fixed"] - vt["Final (hierarchical, rounded)"], 3)`) is larger than the replicate SD (`r round(vt_sd["Final (hierarchical, rounded)"], 3)`). Rounding the hierarchical values for reporting costs almost nothing (`r round(vt["Final (hierarchical, rounded)"], 3)` against `r round(vt["Calibrated, hierarchical"], 3)`).
+- **Target noise is small.** Across the article bootstrap, the loss of each candidate varies with an SD of about `r round(mean(boot_sd), 3)`, smaller than the replicate SD from simulation noise. The final generator fits better than the fixed one in `r round(100 * boot_share)`% of bootstrap samples (difference `r round(boot_diff[2], 3)`, 95% interval `r round(boot_diff[1], 3)` to `r round(boot_diff[3], 3)`). So the choice does not depend on which articles happened to be in MetaBUS.
+- **Where the gain comes from.** The hierarchical version mainly improves the Kaiser count and the proportion negative, the features that depend on how tables differ from each other, and the per-matrix SD of r slightly. It fits the pooled r and the per-matrix mean r slightly worse (@tbl-validation): the net gain is the balance of these.
+
+# Does m need to depend on p? {#m-by-p}
+
+Step 1 kept m constant. The Kaiser count hinted that fewer variables per construct might fit larger tables better, while the mean r pulled the other way. This section tests that directly by letting m change with p:
+
+m(p) = m · (p / 10)^β
+
+so m is the value at p = 10 and β is the slope on the log–log scale. β = 0 is a constant m; β < 0 means fewer variables per construct in larger tables. The test has two parts:
+
+1. **Grid.** m and β varied over a grid, with all other parameters at their final values.
+2. **Joint calibration.** β added as a free parameter to the joint fit, in both versions. Nelder–Mead was started both from β = 0 and from β = −0.5 (the direction the Kaiser count suggested), so the result does not depend on the starting point.
+
+The fit is then checked on the same six fresh samples as above.
+
+```{r}
+#| label: mslope-run
+#| include: false
+mslope_file <- "data/simulation_0_mslope.rds"
+if (rerun_simulation || !file.exists(mslope_file)) {
+  set.seed(20261220)
+  design <- meta[sample(nrow(meta), 1500), c("p", "N")]   # the same calibration sample as above
+
+  # 1. grid over m and beta, other parameters at their final values
+  ms_grid <- expand_grid(m = c(2, 3, 4, 5, 6, 8), m_slope = c(-1, -.75, -.5, -.25, 0, .25, .5))
+  g <- mclapply(seq_len(nrow(ms_grid)), function(i) {
+    pr <- modifyList(final, list(m = ms_grid$m[i], m_slope = ms_grid$m_slope[i]))
+    evaluate_set(pr, design, real, 1)
+  }, mc.cores = cores)
+  ms_grid <- bind_cols(ms_grid, as_tibble(do.call(rbind, g))) |> mutate(loss = r + mean_r + sd_r + neg + kaiser)
+
+  # 2. joint calibration with beta
+  to_u   <- function(x) c(log(x$m - 1), qlogis(x$mu), log(x$phi), qlogis(x$pi_rev), qlogis(x$rho),
+                          qlogis(x$w), x$m_slope, log(max(x$s_rho, 1e-3)), log(max(x$s_mu, 1e-3)))
+  from_u <- function(u, hier) list(m = 1 + exp(u[1]), mu = plogis(u[2]), phi = exp(u[3]), pi_rev = plogis(u[4]),
+                                   rho = plogis(u[5]), w = plogis(u[6]), m_slope = u[7],
+                                   s_rho = if (hier) exp(u[8]) else 0, s_mu = if (hier) exp(u[9]) else 0)
+  refine_slope <- function(st, hier) {
+    u0 <- to_u(st); if (!hier) u0 <- u0[1:7]
+    f  <- function(u) sum(evaluate_set(from_u(if (hier) u else c(u, 0, 0), hier), design, real, 1))
+    o  <- optim(u0, f, control = list(maxit = 500, reltol = 1e-5))
+    list(start_loss = f(u0), value = o$value, par = from_u(if (hier) o$par else c(o$par, 0, 0), hier))
+  }
+  ms_starts <- tribble(
+    ~model,                     ~start,   ~st,                                              ~hier,
+    "Calibrated + β",           "β = 0",  modifyList(best_base, list(m_slope = 0)),          FALSE,
+    "Calibrated + β",           "β = −0.5", modifyList(best_base, list(m_slope = -0.5)),     FALSE,
+    "Hierarchical + β",         "β = 0",  modifyList(best_hier, list(m_slope = 0)),          TRUE,
+    "Hierarchical + β",         "β = −0.5", modifyList(best_hier, list(m_slope = -0.5)),     TRUE
+  )
+  ms_ref <- mclapply(seq_len(nrow(ms_starts)), function(i) refine_slope(ms_starts$st[[i]], ms_starts$hier[i]),
+                     mc.cores = cores)
+  ms_starts <- ms_starts |>
+    mutate(start_loss = map_dbl(ms_ref, "start_loss"), loss = map_dbl(ms_ref, "value"), par = map(ms_ref, "par"))
+
+  # 3. fresh-sample check of the best solution from each starting point (same samples and seeds as above)
+  ms_val <- expand_grid(i = seq_len(nrow(ms_starts)), rep = 1:6)
+  v <- mclapply(seq_len(nrow(ms_val)), function(j) {
+    set.seed(100 + ms_val$rep[j])
+    d <- meta[sample(nrow(meta), 4000), c("p", "N")]
+    evaluate_set(ms_starts$par[[ms_val$i[j]]], d, real, 1000 + ms_val$rep[j])
+  }, mc.cores = cores)
+  ms_val <- bind_cols(ms_val, as_tibble(do.call(rbind, v))) |>
+    mutate(loss = r + mean_r + sd_r + neg + kaiser,
+           candidate = paste0(ms_starts$model[i], " (start ", ms_starts$start[i], ")"))
+
+  saveRDS(list(grid = ms_grid, starts = select(ms_starts, -st), val = ms_val), mslope_file, compress = "xz")
+}
+ms <- readRDS(mslope_file)
+```
+
+```{r}
+#| label: fig-mslope-grid
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "Loss over m (value at p = 10) and β (slope of log m on log p), all other parameters at their final values. Left: total loss (yellow is better; the best cell is outlined). Right: the Kaiser-count part alone."
+best_cell <- slice_min(ms$grid, loss, n = 1)
+p_tot <- ggplot(ms$grid, aes(factor(m_slope), factor(m), fill = loss)) +
+  geom_tile() +
+  geom_tile(data = best_cell, colour = "black", linewidth = 1, fill = NA) +
+  geom_text(aes(label = sprintf("%.3f", loss)), size = 3, colour = "white") +
+  scale_fill_viridis_c(direction = -1, name = "Total loss") +
+  labs(x = "β", y = "m at p = 10") + theme_sim
+p_kai <- ggplot(ms$grid, aes(factor(m_slope), factor(m), fill = kaiser)) +
+  geom_tile() +
+  geom_text(aes(label = sprintf("%.3f", kaiser)), size = 3, colour = "white") +
+  scale_fill_viridis_c(direction = -1, name = "Kaiser part") +
+  labs(x = "β", y = "m at p = 10") + theme_sim
+p_tot | p_kai
+```
+
+```{r}
+#| label: tbl-mslope
+#| tbl-cap: "Joint calibration with β. Loss on the calibration sample before and after Nelder–Mead, the fitted m and β, and the mean loss on the six fresh samples (the versions without β are repeated for comparison)."
+ms_tab <- ms$starts |>
+  mutate(candidate = paste0(model, " (start ", start, ")"),
+         m = map_dbl(par, "m"), beta = map_dbl(par, "m_slope")) |>
+  left_join(ms$val |> group_by(candidate) |> summarise(fresh = mean(loss), fresh_sd = sd(loss)), by = "candidate") |>
+  select(candidate, `loss at start` = start_loss, `loss fitted` = loss, m, β = beta,
+         `fresh loss` = fresh, `fresh SD` = fresh_sd)
+earlier <- validation |> group_by(candidate) |> summarise(`fresh loss` = mean(loss), `fresh SD` = sd(loss))
+bind_rows(ms_tab, earlier) |> arrange(`fresh loss`) |> kable(digits = 3)
+```
+
+```{r}
+#| label: mslope-numbers
+ms_best_grid <- slice_min(ms$grid, loss, n = 1)
+ms_fit <- ms$starts |> mutate(beta = map_dbl(par, "m_slope"))
+beta_from0   <- ms_fit |> filter(start == "β = 0") |> pull(beta)
+beta_fromneg <- ms_fit |> filter(start != "β = 0") |> pull(beta)
+loss_from0   <- ms_fit |> filter(start == "β = 0") |> pull(loss)
+loss_fromneg <- ms_fit |> filter(start != "β = 0") |> pull(loss)
+kf <- filter(ms$grid, m == final$m)
+```
+
+**Result: m does not need to depend on p.**
+
+- **Grid.** With the other parameters at their final values, the grid is flat in β: at m = `r final$m`, the total loss ranges from `r round(min(kf$loss[abs(kf$m_slope) <= .5]), 3)` to `r round(max(kf$loss[abs(kf$m_slope) <= .5]), 3)` for β between −0.5 and 0.5, with no consistent direction (both β = −0.5 and β = +0.25 come out slightly lower than β = 0). Differences of this size are within the simulation noise of a single grid evaluation (compare the replicate SD in @tbl-validation). The grid therefore gives no reason for a slope in either direction; only steep slopes (|β| ≥ 0.75) are clearly worse.
+- **Joint calibration.** This is the more reliable test, because the optimiser can adjust the other parameters as well. Started from β = 0, Nelder–Mead leaves β near zero (`r paste(round(beta_from0, 3), collapse = " and ")`). Started from β = −0.5, it moves β back towards zero (`r paste(round(beta_fromneg, 2), collapse = " and ")`) and ends at a worse loss (`r paste(round(loss_fromneg, 3), collapse = " and ")`, against `r paste(round(loss_from0, 3), collapse = " and ")` from β = 0). On fresh samples the solutions with a real slope also fit worse than those without (@tbl-mslope).
+- **Why.** The binomial construct count already makes the number of variables per construct grow with p (@tbl-vars-per-construct: on average `r vpc_at(3)` at p = 3, `r vpc_at(10)` at p = 10 and `r vpc_at(40)` at p = 40). That built-in dependence is about as much as the data support.
+
+So the constant m is a tested choice rather than an untested assumption.
+
+# Fit of the fixed and final generators
+
+```{r}
+#| label: twins
+pal_src <- c(MetaBUS = "black", `Calibrated, fixed` = "#e67e22",
+             `Final (hierarchical, rounded)` = "#c0392b")
+per_all <- bind_rows(real_per, map_dfr(twins, "per")) |>
+  mutate(source = factor(source, levels = names(pal_src)),
+         bin = p_bins(p))
+```
+
+```{r}
+#| label: fig-pooled
+#| fig-width: 10
+#| fig-height: 4
+#| fig-cap: "Percentiles (1st to 99th) of pooled r. Points: MetaBUS. Lines: simulated twins of every MetaBUS matrix (same p and N)."
+pooled_q <- function(s, nm) as_tibble(s$r, rownames = "q") |>
+  pivot_longer(-q, names_to = "bin", values_to = "r") |>
+  mutate(source = nm, prob = as.numeric(sub("%", "", q)) / 100)
+pq <- bind_rows(pooled_q(real, "MetaBUS"), imap_dfr(twins, \(x, nm) pooled_q(x$summ, nm))) |>
+  mutate(source = factor(source, levels = names(pal_src)))
+ggplot(pq, aes(prob, r, colour = source)) +
+  geom_line(data = filter(pq, source != "MetaBUS")) +
+  geom_point(data = filter(pq, source == "MetaBUS")) +
+  scale_colour_manual(values = pal_src, name = NULL) +
+  facet_wrap(~ bin, nrow = 1) +
+  labs(x = "Percentile", y = "r") +
+  theme_sim
+```
+
+```{r}
+#| label: fig-per-matrix
+#| fig-width: 10
+#| fig-height: 7
+#| fig-cap: "Between-matrix heterogeneity: distribution across matrices of each matrix's mean r (top) and SD of r (bottom), by number of variables."
+p_mean <- ggplot(per_all, aes(mean_r, colour = source)) +
+  stat_ecdf() +
+  scale_colour_manual(values = pal_src, name = NULL) +
+  facet_wrap(~ bin, nrow = 1) +
+  coord_cartesian(xlim = c(-.2, .7)) +
+  labs(x = "Per-matrix mean r", y = "Cumulative proportion") +
+  theme_sim + theme(legend.position = "none")
+p_sd <- ggplot(per_all, aes(sd_r, colour = source)) +
+  stat_ecdf() +
+  scale_colour_manual(values = pal_src, name = NULL) +
+  facet_wrap(~ bin, nrow = 1) +
+  coord_cartesian(xlim = c(0, .6)) +
+  labs(x = "Per-matrix SD of r", y = "Cumulative proportion") +
+  theme_sim
+p_mean / p_sd
+```
+
+```{r}
+#| label: fig-eigen-check
+#| fig-width: 10
+#| fig-height: 4
+#| fig-cap: "Out-of-target check: smallest eigenvalue, which was not used in the calibration. Left of the dotted line the matrix is not positive definite. The simulated twins have no rounding and no errors, so they cannot produce the non-PD MetaBUS matrices; the comparison is about the bulk of the distribution."
+ggplot(per_all, aes(min_eigen, colour = source)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  stat_ecdf() +
+  scale_colour_manual(values = pal_src, name = NULL) +
+  facet_wrap(~ bin, nrow = 1) +
+  coord_cartesian(xlim = c(-.1, 1)) +
+  labs(x = "Smallest eigenvalue", y = "Cumulative proportion") +
+  theme_sim
+```
+
+```{r}
+#| label: tbl-eigen-check
+#| tbl-cap: "Smallest eigenvalue: median and 10th percentile by number of variables."
+per_all |>
+  group_by(source, bin) |>
+  summarise(q10 = quantile(min_eigen, .10), median = median(min_eigen), .groups = "drop") |>
+  pivot_wider(names_from = bin, values_from = c(q10, median)) |>
+  kable(digits = 3)
+```
+
+# Final generator {#final-generator}
+
+```{r}
+#| label: tbl-final
+#| tbl-cap: "Final generator: the hierarchical calibration, rounded. The implied distributions of each table's own construct-correlation level ρⱼ and mean loading μⱼ are given as 5th to 95th percentiles."
+q_logit <- \(centre, s) plogis(qlogis(centre) + qnorm(c(.05, .95)) * s)
+rho_rng <- q_logit(final$rho, final$s_rho); mu_rng <- q_logit(final$mu, final$s_mu)
+tribble(
+  ~Step, ~Parameter, ~Value, ~Meaning,
+  "Sample size", "N", "log-normal, median 200, SD log .88", "quartile match to MetaBUS",
+  "Constructs", "m", as.character(final$m), sprintf("on average %.1f variables per construct at p = 3, %.1f at p = 10, %.1f at p = 40", vpc_at(3), vpc_at(10), vpc_at(40)),
+  "Loadings", "μ, φ", sprintf("%.2f, %.1f", final$mu, final$phi), sprintf("Beta(%.2f, %.2f)", final$mu * final$phi, (1 - final$mu) * final$phi),
+  "Loadings across tables", "s_μ", sprintf("%.2f", final$s_mu), sprintf("90%% of tables have mean loading %.2f to %.2f", mu_rng[1], mu_rng[2]),
+  "Reverse keying", "π", sprintf("%.2f", final$pi_rev), "probability a variable is reverse-keyed",
+  "Construct relations", "ρ, w", sprintf("%.2f, %.2f", final$rho, final$w), sprintf("mean construct correlation (1 − w)ρ = %.2f", (1 - final$w) * final$rho),
+  "Construct relations across tables", "s_ρ", sprintf("%.2f", final$s_rho), sprintf("90%% of tables have ρⱼ %.2f to %.2f", rho_rng[1], rho_rng[2]),
+  "Onion", "η", "1", "uniform over correlation matrices",
+  "Sampling error", "Wishart", "N − 1 df", "exact for multivariate normal data"
+) |> kable()
+```
+
+# Conclusions
+
+What each part of the final generator rests on:
+
+| Step | Parameter | Final value | Source | How well the data pin it down |
+|---|---|---|---|---|
+| Sample size | N | log-normal, median 200, SD log .88 | Data (two quartiles) | Lower tail close; upper tail too light (irrelevant here) |
+| Constructs | m | `r final$m`, constant across p. Variables per construct still grows with p by construction: on average `r vpc_at(3)` at p = 3, `r vpc_at(10)` at p = 10, `r vpc_at(40)` at p = 40 | Calibrated. Letting m itself vary with p was tested and not supported | Weakly: Kaiser count and mean r pull in opposite directions; trades off with ρ and w |
+| Loadings | μ, φ | `r final$mu`, `r final$phi` | Calibrated | μ well; φ from above (upper tail of r) |
+| Reverse keying | π | `r final$pi_rev` | Calibrated | Well (proportion negative, lower tail) |
+| Construct relations | ρ, w | `r final$rho`, `r final$w` | Calibrated | Weakly: they trade off with each other and with m |
+| Between-table variation | s_ρ, s_μ | `r final$s_rho`, `r final$s_mu` | Calibrated | Improvement over s = 0 confirmed on fresh samples and across the article bootstrap |
+| Onion η | η | 1 | Assumed | Makes almost no difference |
+| Sampling error | Wishart, N − 1 df | — | Exact for normal data | Nothing to calibrate |
+
+1. **The hierarchical generator is the recommended DGP.** It fits MetaBUS better than the fixed version, and the advantage holds on fresh samples (`r wins_final` of 6 replicates) and across `r round(100 * boot_share)`% of article-bootstrap samples, so it is not an artefact of overfitting. It also has the best face validity: real tables differ in how closely related their constructs are and how reliable their measures are, and the fixed version assumes they do not. It nests the fixed version, so nothing is lost by using it. It is slightly more conservative for the PD-ness simulations: its smallest eigenvalues have a somewhat lower 10th percentile (@tbl-eigen-check).
+2. **Each step has a mechanism**, and the form of each step was checked against alternatives. Where the form mattered (random rather than fixed K, which also makes the number of variables per construct grow with table size; wide rather than narrow loadings; sampling error; between-table variation), the data favour the choice made. Where it did not matter (onion η, the exact way ρ and w combine, a p-dependent m), the simpler choice is kept.
+3. **Fit was judged out of sample.** Every calibrated set looked 15% to 20% better on the sample it was tuned on than on fresh samples. All comparisons and the final choice rest on the fresh-sample results, and the article bootstrap shows that the choice does not hinge on which articles are in MetaBUS.
+4. **Several parameters are weakly identified.** MetaBUS summaries cannot distinguish "few constructs that correlate strongly" from "more constructs that correlate weakly". The downstream conclusions should therefore not hinge on any one of m, ρ or w; the fixed calibrated version is a natural sensitivity check.
+5. **One misfit remains.** MetaBUS has more large tables with a high mean r than the generator produces (the right tail of the per-matrix mean in @fig-per-matrix, at p ≥ 11). No parameter setting tried reproduces it while keeping the rest of the fit. Plausible causes are tables of many measures of one construct (item-level or multi-informant tables) and matrices that mix subscales with their total score. Modelling those would need a mixture of table types.
+6. **For N, the quartile-matched log-normal is kept.** It is close where it matters (the lower tail) and is easy to vary and report.
