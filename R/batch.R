@@ -12,7 +12,7 @@
 #'
 #' @param mats A list of matrices (each a candidate correlation matrix). May be
 #'   named; names become the `id` column (otherwise a positional index is used).
-#' @param decimals,delta,tau,sdp,boundary_tol Passed through to
+#' @param decimals,delta,tau,rounding,sdp,boundary_tol Passed through to
 #'   [check_corr_psd()].
 #' @param on_error How to handle a matrix that fails validation: `"row"`
 #'   (default) records a verdict of `"error"` with the message; `"stop"`
@@ -37,6 +37,7 @@ check_corr_psd_batch <- function(
   decimals = 2,
   delta = NULL,
   tau = NULL,
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
   sdp = c("fallback", "never", "always"),
   boundary_tol = 1e-8,
   on_error = c("row", "stop"),
@@ -44,6 +45,7 @@ check_corr_psd_batch <- function(
 ) {
   on_error <- match.arg(on_error)
   sdp <- match.arg(sdp)
+  rounding <- match.arg(rounding)
   if (!is.list(mats)) {
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
@@ -76,6 +78,7 @@ check_corr_psd_batch <- function(
         decimals = decimals,
         delta = delta,
         tau = tau,
+        rounding = rounding,
         sdp = sdp,
         boundary_tol = boundary_tol
       ),

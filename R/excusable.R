@@ -18,9 +18,20 @@
 #'
 #' For a matrix that is already consistent at fine precision the threshold is ~0.
 #' The value is located by bisection over the box feasibility oracle (witness
-#' refutation + Rump-verified POCS), to tolerance `tol`.
+#' refutation, Rump-verified POCS and, when the suggested package Rcsdp is
+#' installed, the SDP fallback of [check_corr_psd()]), to tolerance `tol`. A
+#' widening counts as too small only when inconsistency is certified, so the
+#' value is never inflated by a failed search: a matrix that
+#' `check_corr_psd(R, delta = d)` does not call `inconsistent` has
+#' `excusable_delta(R) <= d`. Without Rcsdp, boxes near the boundary that the
+#' cheap tiers cannot refute count as excusable. Set
+#' `options(port.sdp = "never")` to skip the solver.
 #'
-#' @param R A symmetric numeric correlation matrix with unit diagonal.
+#' Missing (`NA`) cells are treated as unreported and free in `[-1, 1]`, as in
+#' [check_corr_psd()].
+#'
+#' @param R A symmetric numeric correlation matrix with unit diagonal. Missing
+#'   off-diagonal cells may be `NA` (symmetrically).
 #' @param tol Bisection tolerance for the threshold.
 #' @return A single number: the smallest excusing half-width `w`.
 #' @examples
@@ -31,7 +42,11 @@
 #'   the same quantity as `excusable_delta`)
 #' @export
 excusable_delta <- function(R, tol = 1e-6) {
-  R <- .validate_corr(R)
+  R <- if (is.matrix(R) && is.numeric(R) && anyNA(R)) {
+    .validate_corr_na(R)
+  } else {
+    .validate_corr(R)
+  }
   .severity_max(R, delta = 0, tol = tol)
 }
 

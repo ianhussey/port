@@ -7,7 +7,9 @@
 inconsistent_triples(R, decimals = 2, delta = NULL)
 }
 \arguments{
-\item{R}{A symmetric numeric correlation matrix with unit diagonal.}
+\item{R}{A symmetric numeric correlation matrix with unit diagonal. Missing
+(\code{NA}) cells are free in \verb{[-1, 1]}, so a triple containing one is never
+flagged.}
 
 \item{decimals, delta}{Rounding precision, as in \code{\link[=check_corr_psd]{check_corr_psd()}}.}
 }

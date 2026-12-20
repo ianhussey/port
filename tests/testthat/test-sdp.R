@@ -149,3 +149,22 @@ test_that("SDP tier is safe under parallel forks", {
   )
   expect_identical(unname(unlist(par)), unname(serial))
 })
+
+test_that("excusable_delta agrees with check_corr_psd on the undecided MetaBUS fixture", {
+  skip_if_not_installed("Rcsdp")
+  skip_on_cran()
+  fx <- readRDS(test_path("fixtures", "metabus_undecided.rds"))
+  for (f in fx) {
+    d <- 0.5 * 10^(-f$decimals)
+    v <- check_corr_psd(f$R, delta = d)$verdict
+    w <- excusable_delta(f$R)
+    expect_identical(w > d, identical(v, "inconsistent"), info = f$id)
+  }
+})
+
+test_that("options(port.sdp = 'never') switches the solver off in internal oracles", {
+  skip_if_not_installed("Rcsdp")
+  old <- options(port.sdp = "never")
+  on.exit(options(old))
+  expect_false(port:::.sdp_enabled())
+})

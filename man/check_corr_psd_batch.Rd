@@ -9,6 +9,7 @@ check_corr_psd_batch(
   decimals = 2,
   delta = NULL,
   tau = NULL,
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
   sdp = c("fallback", "never", "always"),
   boundary_tol = 1e-08,
   on_error = c("row", "stop"),
@@ -19,7 +20,7 @@ check_corr_psd_batch(
 \item{mats}{A list of matrices (each a candidate correlation matrix). May be
 named; names become the \code{id} column (otherwise a positional index is used).}
 
-\item{decimals, delta, tau, sdp, boundary_tol}{Passed through to
+\item{decimals, delta, tau, rounding, sdp, boundary_tol}{Passed through to
 \code{\link[=check_corr_psd]{check_corr_psd()}}.}
 
 \item{on_error}{How to handle a matrix that fails validation: \code{"row"}

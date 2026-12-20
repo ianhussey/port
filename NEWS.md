@@ -1,5 +1,14 @@
 # port (development version)
 
+## Fixes for missing cells and near-boundary severity
+
+* `excusable_delta()` now accepts missing (`NA`) cells, treated as free in `[-1, 1]` as in `check_corr_psd()`.
+* `excusable_delta()` and the severity in `localize_psd_fault()` no longer count a widening as too small when the cheap tiers merely failed to decide it. Only a certified inconsistency counts, and the box feasibility oracle now uses the SDP fallback when Rcsdp is installed. Previously a consistent matrix could get `excusable_delta(R) > delta` (MetaBUS JVB-50-2-291: 1.004 delta, now 0.998 delta). `excusable_delta(R) > delta` now agrees with `check_corr_psd(R, delta = delta)` returning `inconsistent`.
+* The SDP fallback in internal oracles can be switched off with `options(port.sdp = "never")`.
+* `inconsistent_triples()` accepts `NA` cells (triples containing one are never flagged).
+* `check_corr_psd_batch()` gains `rounding`, passed through to `check_corr_psd()`.
+* `implied_interval()` gives a clear error for a malformed `cells` argument.
+
 ## SDP fallback tier and boundary verdict
 
 * `check_corr_psd()` and `check_corr_psd_batch()` gain `sdp = c("fallback", "never", "always")`. When port's own tiers leave a matrix `undecided` (or consistent but uncertified) and the suggested package Rcsdp is installed, a semidefinite program for the attainable minimum eigenvalue `t*` (Jaulin & Henrion 2005; Hladík 2018) is solved. The solver only proposes: its dual eigenvector or matrix `Z = WW'` must pass port's floating-point-safe witness bound to give `inconsistent`, and its primal matrix must pass box clipping and Rump verification to give `consistent`. Results keep the guarantees of 0.1.0; the new tier only makes the method more complete. On the 9 MetaBUS matrices that 0.1.0 left undecided it returns 8 certified inconsistent and 1 certified consistent.

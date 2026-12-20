@@ -25,6 +25,13 @@
 # when port's own tiers leave a result undecided or uncertified.
 # -----------------------------------------------------------------------------
 
+# Whether internal feasibility oracles (excusable_delta(), localize_psd_fault(),
+# implied_interval(hold = "box")) may call the SDP fallback: Rcsdp installed and
+# not switched off with options(port.sdp = "never").
+.sdp_enabled <- function() {
+  !identical(getOption("port.sdp"), "never") && .sdp_available()
+}
+
 .sdp_available <- function() {
   requireNamespace("Rcsdp", quietly = TRUE)
 }
