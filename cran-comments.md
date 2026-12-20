@@ -4,6 +4,8 @@ This is a new submission.
 
 ## Test environments
 
+- GitHub Actions: macOS (release), Windows (release), Ubuntu (devel, release, oldrel-1)
+- Ubuntu 24.04, R 4.3.3, `R CMD check --as-cran`
 - local macOS (aarch64), R 4.5.2 (release)
 - win-builder (x86_64-w64-mingw32), R-devel, via `devtools::check_win_devel()`
 
@@ -28,3 +30,11 @@ not occur on the CRAN check farm.)
   CRAN (via the `NOT_CRAN` environment variable) and run in full locally and
   in CI, so the check stays well within time limits.
 * The package has no compiled code and writes no files outside `tempdir()`.
+  The optional solver (suggested package 'Rcsdp') is run in a per-process
+  subdirectory of `tempdir()`, because it writes a parameter file to its
+  working directory; the original working directory is restored on exit.
+* Suggested packages ('Rcsdp', 'clusterGeneration') are used conditionally,
+  and tests that need them are skipped when they are not installed.
+* The simulation functions (`gen_*()`) call `set.seed()` only when the user
+  passes a `seed` argument; by default they leave the random number stream
+  alone.
