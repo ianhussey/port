@@ -1,8 +1,8 @@
 Package: port
 Title: Positive-Semi-Definiteness of Rounded Correlation Tables
-Version: 0.2.1
+Version: 0.2.2
 Authors@R:
-    person("Ian", "Hussey", email = "ian.hussey@unibe.ch", role = c("aut", "cre"),
+    person("Ian", "Hussey", email = "ian.hussey@unibe.ch", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-8906-7559"))
 Description: Forensic meta-science tools for auditing reported correlation
     matrices. Published correlations are rounded, so each true value lies
@@ -12,19 +12,25 @@ Description: Forensic meta-science tools for auditing reported correlation
     none can, the reported table cannot have arisen as a single complete
     set of Pearson correlations; the cause may be benign (for example
     missing values handled pairwise, a mix of correlation types, or
-    non-Pearson correlations). Such 'inconsistent' findings rest on a
+    non-Pearson correlations). Such inconsistent findings rest on a
     rigorous floating-point error bound (Higham (2002)
     <doi:10.1137/1.9780898718027>)
     and so do not depend on the tolerances of a numerical solver. A
-    'consistent' finding is confirmed by constructing a valid matrix within
+    consistent finding is confirmed by constructing a valid matrix within
     the ranges and verifying it with a guaranteed Cholesky test (Rump (2006)
     <doi:10.1007/s10543-006-0056-1>). Beyond the verdict, the package points
     to the cells, variables, or triples that drive an inconsistent result,
     grades how far the table is from consistency, and separates benign
-    structural causes from substantive errors. A further layer applies the
-    same checks to reliability-corrected (disattenuated) correlations, and
-    generators simulate realistic correlation matrices, calibrated on
-    published tables, for studying such checks.
+    structural causes from substantive errors. When the suggested package
+    'Rcsdp' is installed, cases the exact tiers leave undecided go to a
+    semidefinite program for the interval matrix (Hladik (2018)
+    <doi:10.1007/978-3-319-61753-4_11>), whose solutions are only accepted
+    after the same rigorous verification. A further layer applies the same
+    checks to reliability-corrected (disattenuated) correlations. Generators
+    simulate realistic correlation matrices, calibrated on published tables,
+    and random correlation matrices by the onion method (Lewandowski,
+    Kurowicka and Joe (2009) <doi:10.1016/j.jmva.2009.04.008>), for
+    studying such checks.
 URL: https://ianhussey.github.io/port/, https://github.com/ianhussey/port, https://doi.org/10.5281/zenodo.21434236
 BugReports: https://github.com/ianhussey/port/issues
 License: MIT + file LICENSE
@@ -39,6 +45,7 @@ Imports:
 Suggests:
     clusterGeneration,
     knitr,
+    parallel,
     Rcsdp,
     rmarkdown,
     spelling,

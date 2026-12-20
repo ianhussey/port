@@ -1,3 +1,14 @@
+# port 0.2.2
+
+Further CRAN preparation, checked against the common reasons CRAN gives for rejecting new submissions. No changes to results.
+
+* DESCRIPTION: the author also has the copyright-holder role (`cph`), and the Description cites the methods behind the optional solver (Hladik 2018) and the onion generator (Lewandowski, Kurowicka & Joe 2009) and names the suggested package 'Rcsdp' in single quotes.
+* The vignette restores the user's `options()` when it finishes, and its closing note now mentions the optional 'Rcsdp' fallback.
+* `man/figures/logo.html` is excluded from the build.
+* The Description no longer puts single quotes around ordinary words (CRAN reserves them for software names), and 'parallel', used in one test, is listed in Suggests.
+* Checked without the suggested packages installed (CRAN's "noSuggests" check): examples, tests and the vignette pass.
+* `cran-comments.md` notes that five DOI links in the README return 403 to automated checkers but work in a browser.
+
 # port 0.2.1
 
 Preparation for CRAN submission. No changes to results.
