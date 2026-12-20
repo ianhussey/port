@@ -1,0 +1,126 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+"Opportunity-enhancing
+HR practices",Tenure,Opportunity-enhancing HR practices,Tenure,-0.011,-0.011,0.0
+"Knowledge-sharing
+behaviour",Tenure,Knowledge-sharing behaviour,Tenure,0.045,0.045,0.0
+"Knowledge-sharing
+behaviour","Opportunity-enhancing
+HR practices",Knowledge-sharing behaviour,Opportunity-enhancing HR practices,0.442,0.442,0.0
+"Intrinsic-motivation-
+enhancing HR practices",Tenure,Intrinsic-motivation- enhancing HR practices,Tenure,0.022,0.022,0.0
+"Intrinsic-motivation-
+enhancing HR practices","Opportunity-enhancing
+HR practices",Intrinsic-motivation- enhancing HR practices,Opportunity-enhancing HR practices,0.532,0.532,0.0
+"Intrinsic-motivation-
+enhancing HR practices","Knowledge-sharing
+behaviour",Intrinsic-motivation- enhancing HR practices,Knowledge-sharing behaviour,0.517,0.517,0.0
+"Intrinsic motivation
+to share knowledge",Tenure,Intrinsic motivation to share knowledge,Tenure,0.067,0.067,0.0
+"Intrinsic motivation
+to share knowledge","Opportunity-enhancing
+HR practices",Intrinsic motivation to share knowledge,Opportunity-enhancing HR practices,0.262,0.262,0.0
+"Intrinsic motivation
+to share knowledge","Knowledge-sharing
+behaviour",Intrinsic motivation to share knowledge,Knowledge-sharing behaviour,0.443,0.443,0.0
+"Intrinsic motivation
+to share knowledge","Intrinsic-motivation-
+enhancing HR practices",Intrinsic motivation to share knowledge,Intrinsic-motivation- enhancing HR practices,0.301,0.301,0.0
+"Extrinsic-motivation-
+enhancing HR practices",Tenure,Extrinsic-motivation- enhancing HR practices,Tenure,-0.054,-0.054,0.0
+"Extrinsic-motivation-
+enhancing HR practices","Opportunity-enhancing
+HR practices",Extrinsic-motivation- enhancing HR practices,Opportunity-enhancing HR practices,0.608,0.608,0.0
+"Extrinsic-motivation-
+enhancing HR practices","Knowledge-sharing
+behaviour",Extrinsic-motivation- enhancing HR practices,Knowledge-sharing behaviour,0.447,0.447,0.0
+"Extrinsic-motivation-
+enhancing HR practices","Intrinsic-motivation-
+enhancing HR practices",Extrinsic-motivation- enhancing HR practices,Intrinsic-motivation- enhancing HR practices,0.433,0.433,0.0
+"Extrinsic-motivation-
+enhancing HR practices","Intrinsic motivation
+to share knowledge",Extrinsic-motivation- enhancing HR practices,Intrinsic motivation to share knowledge,0.267,0.267,0.0
+"Extrinsic motivation
+to share knowledge",Tenure,Extrinsic motivation to share knowledge,Tenure,-0.171,-0.171,0.0
+"Extrinsic motivation
+to share knowledge","Opportunity-enhancing
+HR practices",Extrinsic motivation to share knowledge,Opportunity-enhancing HR practices,0.119,0.119,0.0
+"Extrinsic motivation
+to share knowledge","Knowledge-sharing
+behaviour",Extrinsic motivation to share knowledge,Knowledge-sharing behaviour,0.263,0.263,0.0
+"Extrinsic motivation
+to share knowledge","Intrinsic-motivation-
+enhancing HR practices",Extrinsic motivation to share knowledge,Intrinsic-motivation- enhancing HR practices,0.099,0.099,0.0
+"Extrinsic motivation
+to share knowledge","Intrinsic motivation
+to share knowledge",Extrinsic motivation to share knowledge,Intrinsic motivation to share knowledge,0.259,0.259,0.0
+"Extrinsic motivation
+to share knowledge","Extrinsic-motivation-
+enhancing HR practices",Extrinsic motivation to share knowledge,Extrinsic-motivation- enhancing HR practices,0.273,0.273,0.0
+Education level,Tenure,Education level,Tenure,0.051,0.051,0.0
+Education level,"Opportunity-enhancing
+HR practices",Education level,Opportunity-enhancing HR practices,0.15,0.15,0.0
+Education level,"Knowledge-sharing
+behaviour",Education level,Knowledge-sharing behaviour,0.15,0.15,0.0
+Education level,"Intrinsic-motivation-
+enhancing HR practices",Education level,Intrinsic-motivation- enhancing HR practices,0.107,0.107,0.0
+Education level,"Intrinsic motivation
+to share knowledge",Education level,Intrinsic motivation to share knowledge,0.83,0.83,0.0
+Education level,"Extrinsic-motivation-
+enhancing HR practices",Education level,Extrinsic-motivation- enhancing HR practices,0.68,0.68,0.0
+Education level,"Extrinsic motivation
+to share knowledge",Education level,Extrinsic motivation to share knowledge,0.43,0.43,0.0
+Age,Tenure,Age,Tenure,0.483,0.483,0.0
+Age,"Opportunity-enhancing
+HR practices",Age,Opportunity-enhancing HR practices,0.045,0.045,0.0
+Age,"Knowledge-sharing
+behaviour",Age,Knowledge-sharing behaviour,0.166,0.166,0.0
+Age,"Intrinsic-motivation-
+enhancing HR practices",Age,Intrinsic-motivation- enhancing HR practices,0.001,0.001,0.0
+Age,"Intrinsic motivation
+to share knowledge",Age,Intrinsic motivation to share knowledge,0.086,0.086,0.0
+Age,"Extrinsic-motivation-
+enhancing HR practices",Age,Extrinsic-motivation- enhancing HR practices,-0.007,-0.007,0.0
+Age,"Extrinsic motivation
+to share knowledge",Age,Extrinsic motivation to share knowledge,-0.233,-0.233,0.0
+Age,Education level,Age,Education level,0.165,0.165,0.0
+"Ability-enhancing HR
+practices",Tenure,Ability-enhancing HR practices,Tenure,0.011,0.011,0.0
+"Ability-enhancing HR
+practices","Opportunity-enhancing
+HR practices",Ability-enhancing HR practices,Opportunity-enhancing HR practices,0.532,0.532,0.0
+"Ability-enhancing HR
+practices","Knowledge-sharing
+behaviour",Ability-enhancing HR practices,Knowledge-sharing behaviour,0.464,0.464,0.0
+"Ability-enhancing HR
+practices","Intrinsic-motivation-
+enhancing HR practices",Ability-enhancing HR practices,Intrinsic-motivation- enhancing HR practices,0.43,0.43,0.0
+"Ability-enhancing HR
+practices","Intrinsic motivation
+to share knowledge",Ability-enhancing HR practices,Intrinsic motivation to share knowledge,0.221,0.221,0.0
+"Ability-enhancing HR
+practices","Extrinsic-motivation-
+enhancing HR practices",Ability-enhancing HR practices,Extrinsic-motivation- enhancing HR practices,0.603,0.603,0.0
+"Ability-enhancing HR
+practices","Extrinsic motivation
+to share knowledge",Ability-enhancing HR practices,Extrinsic motivation to share knowledge,0.23,0.23,0.0
+"Ability-enhancing HR
+practices",Education level,Ability-enhancing HR practices,Education level,-0.31,-0.31,0.0
+"Ability-enhancing HR
+practices",Age,Ability-enhancing HR practices,Age,0.015,0.015,0.0
+Experience in profession,Tenure,Experience in profession,Tenure,0.578,0.578,0.0
+Experience in profession,"Opportunity-enhancing
+HR practices",Experience in profession,Opportunity-enhancing HR practices,0.078,0.078,0.0
+Experience in profession,"Knowledge-sharing
+behaviour",Experience in profession,Knowledge-sharing behaviour,0.148,0.148,0.0
+Experience in profession,"Intrinsic-motivation-
+enhancing HR practices",Experience in profession,Intrinsic-motivation- enhancing HR practices,0.031,0.031,0.0
+Experience in profession,"Intrinsic motivation
+to share knowledge",Experience in profession,Intrinsic motivation to share knowledge,0.087,0.087,0.0
+Experience in profession,"Extrinsic-motivation-
+enhancing HR practices",Experience in profession,Extrinsic-motivation- enhancing HR practices,0.064,0.064,0.0
+Experience in profession,"Extrinsic motivation
+to share knowledge",Experience in profession,Extrinsic motivation to share knowledge,-0.178,-0.178,0.0
+Experience in profession,Education level,Experience in profession,Education level,0.66,0.66,0.0
+Experience in profession,Age,Experience in profession,Age,0.8,0.8,0.0
+Experience in profession,"Ability-enhancing HR
+practices",Experience in profession,Ability-enhancing HR practices,0.074,0.074,0.0
