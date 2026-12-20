@@ -1,0 +1,326 @@
+var1,var2,article_r,metabus_r,diff
+Log remuneration,Log ascendancy,0.25,0.25,0.0
+Log remuneration,Log CEO proximity,0.3,0.3,0.0
+Log remuneration,Log employability rating,0.22,0.22,0.0
+Log remuneration,Job satisfaction,0.11,0.11,0.0
+Log remuneration,Life satisfaction,0.16,0.16,0.0
+Log remuneration,Career satisfaction,0.24,0.24,0.0
+Log remuneration,Evenings worked per month,0.19,0.19,0.0
+Log remuneration,Hours worked per week,0.18,0.18,0.0
+Log remuneration,Hours of work desired,0.18,0.18,0.0
+Log remuneration,Work centrality,0.07,0.07,0.0
+Log remuneration,Board of directors position,0.16,0.16,0.0
+Log remuneration,Graduate degree,0.07,0.07,0.0
+Log remuneration,Quality of highest degree,0.16,0.16,0.0
+Log remuneration,Ivy League graduate,0.19,0.19,0.0
+Log remuneration,Business degree,0.06,0.06,0.0
+Log remuneration,Engineering degree,0.0,0.0,0.0
+Log remuneration,Law degree,0.09,0.09,0.0
+Log remuneration,Job tenure,-0.01,-0.01,0.0
+Log remuneration,Organizational tenure,0.03,0.03,0.0
+Log remuneration,International experience,0.16,0.16,0.0
+Log remuneration,Neuroticism,-0.12,-0.12,0.0
+Log remuneration,Extroversion,0.04,0.04,0.0
+Log remuneration,Openness,0.04,0.04,0.0
+Log remuneration,Agreeableness,-0.09,-0.09,0.0
+Log remuneration,Conscientiousness,0.04,0.04,0.0
+Log ascendancy,Log CEO proximity,0.21,0.21,0.0
+Log ascendancy,Log employability rating,0.01,0.01,0.0
+Log ascendancy,Job satisfaction,0.1,0.1,0.0
+Log ascendancy,Life satisfaction,0.07,0.07,0.0
+Log ascendancy,Career satisfaction,0.13,0.13,0.0
+Log ascendancy,Evenings worked per month,0.1,0.1,0.0
+Log ascendancy,Hours worked per week,0.09,0.09,0.0
+Log ascendancy,Hours of work desired,0.05,0.05,0.0
+Log ascendancy,Work centrality,0.04,0.04,0.0
+Log ascendancy,Board of directors position,0.05,0.05,0.0
+Log ascendancy,Graduate degree,-0.18,-0.18,0.0
+Log ascendancy,Quality of highest degree,-0.08,-0.08,0.0
+Log ascendancy,Ivy League graduate,-0.06,-0.06,0.0
+Log ascendancy,Business degree,0.04,0.04,0.0
+Log ascendancy,Engineering degree,0.08,0.08,0.0
+Log ascendancy,Law degree,-0.11,-0.11,0.0
+Log ascendancy,Job tenure,-0.02,-0.02,0.0
+Log ascendancy,Organizational tenure,-0.02,-0.02,0.0
+Log ascendancy,International experience,0.11,0.11,0.0
+Log ascendancy,Neuroticism,-0.15,-0.15,0.0
+Log ascendancy,Extroversion,0.11,0.11,0.0
+Log ascendancy,Openness,-0.01,-0.01,0.0
+Log ascendancy,Agreeableness,-0.03,-0.03,0.0
+Log ascendancy,Conscientiousness,0.06,0.06,0.0
+Log CEO proximity,Log employability rating,0.08,0.08,0.0
+Log CEO proximity,Job satisfaction,0.06,0.06,0.0
+Log CEO proximity,Life satisfaction,0.04,0.04,0.0
+Log CEO proximity,Career satisfaction,0.13,0.13,0.0
+Log CEO proximity,Evenings worked per month,0.05,0.05,0.0
+Log CEO proximity,Hours worked per week,0.05,0.05,0.0
+Log CEO proximity,Hours of work desired,0.04,0.04,0.0
+Log CEO proximity,Work centrality,0.05,0.05,0.0
+Log CEO proximity,Board of directors position,0.06,0.06,0.0
+Log CEO proximity,Graduate degree,-0.01,-0.01,0.0
+Log CEO proximity,Quality of highest degree,0.03,0.03,0.0
+Log CEO proximity,Ivy League graduate,0.02,0.02,0.0
+Log CEO proximity,Business degree,0.07,0.07,0.0
+Log CEO proximity,Engineering degree,-0.03,-0.03,0.0
+Log CEO proximity,Law degree,0.02,0.02,0.0
+Log CEO proximity,Job tenure,0.04,0.04,0.0
+Log CEO proximity,Organizational tenure,-0.19,-0.19,0.0
+Log CEO proximity,International experience,0.09,0.09,0.0
+Log CEO proximity,Neuroticism,-0.07,-0.07,0.0
+Log CEO proximity,Extroversion,0.06,0.06,0.0
+Log CEO proximity,Openness,0.03,0.03,0.0
+Log CEO proximity,Agreeableness,-0.02,-0.02,0.0
+Log CEO proximity,Conscientiousness,0.04,0.04,0.0
+Log employability rating,Job satisfaction,0.07,0.07,0.0
+Log employability rating,Life satisfaction,0.1,0.1,0.0
+Log employability rating,Career satisfaction,0.11,0.11,0.0
+Log employability rating,Evenings worked per month,0.08,0.08,0.0
+Log employability rating,Hours worked per week,0.08,0.08,0.0
+Log employability rating,Hours of work desired,0.05,0.05,0.0
+Log employability rating,Work centrality,-0.02,-0.02,0.0
+Log employability rating,Board of directors position,0.05,0.05,0.0
+Log employability rating,Graduate degree,-0.03,-0.03,0.0
+Log employability rating,Quality of highest degree,0.08,0.08,0.0
+Log employability rating,Ivy League graduate,0.09,0.09,0.0
+Log employability rating,Business degree,0.03,0.03,0.0
+Log employability rating,Engineering degree,0.0,0.0,0.0
+Log employability rating,Law degree,-0.13,-0.13,0.0
+Log employability rating,Job tenure,-0.01,-0.01,0.0
+Log employability rating,Organizational tenure,-0.03,-0.03,0.0
+Log employability rating,International experience,0.04,0.04,0.0
+Log employability rating,Neuroticism,-0.02,-0.02,0.0
+Log employability rating,Extroversion,0.05,0.05,0.0
+Log employability rating,Openness,0.06,0.06,0.0
+Log employability rating,Agreeableness,-0.05,-0.05,0.0
+Log employability rating,Conscientiousness,-0.01,-0.01,0.0
+Job satisfaction,Life satisfaction,0.43,0.43,0.0
+Job satisfaction,Career satisfaction,0.45,0.45,0.0
+Job satisfaction,Evenings worked per month,0.01,0.01,0.0
+Job satisfaction,Hours worked per week,0.05,0.05,0.0
+Job satisfaction,Hours of work desired,0.06,0.06,0.0
+Job satisfaction,Work centrality,0.03,0.03,0.0
+Job satisfaction,Board of directors position,0.04,0.04,0.0
+Job satisfaction,Graduate degree,0.0,0.0,0.0
+Job satisfaction,Quality of highest degree,-0.02,-0.02,0.0
+Job satisfaction,Ivy League graduate,0.01,0.01,0.0
+Job satisfaction,Business degree,-0.05,-0.05,0.0
+Job satisfaction,Engineering degree,0.02,0.02,0.0
+Job satisfaction,Law degree,-0.02,-0.02,0.0
+Job satisfaction,Job tenure,-0.01,-0.01,0.0
+Job satisfaction,Organizational tenure,-0.03,-0.03,0.0
+Job satisfaction,International experience,-0.01,-0.01,0.0
+Job satisfaction,Neuroticism,-0.22,-0.22,0.0
+Job satisfaction,Extroversion,0.15,0.15,0.0
+Job satisfaction,Openness,0.03,0.03,0.0
+Job satisfaction,Agreeableness,0.03,0.03,0.0
+Job satisfaction,Conscientiousness,0.01,0.01,0.0
+Life satisfaction,Career satisfaction,0.65,0.65,0.0
+Life satisfaction,Evenings worked per month,-0.01,-0.01,0.0
+Life satisfaction,Hours worked per week,-0.02,-0.02,0.0
+Life satisfaction,Hours of work desired,0.07,0.07,0.0
+Life satisfaction,Work centrality,-0.16,-0.16,0.0
+Life satisfaction,Board of directors position,0.0,0.0,0.0
+Life satisfaction,Graduate degree,-0.04,-0.04,0.0
+Life satisfaction,Quality of highest degree,-0.02,-0.02,0.0
+Life satisfaction,Ivy League graduate,0.02,0.02,0.0
+Life satisfaction,Business degree,-0.01,-0.01,0.0
+Life satisfaction,Engineering degree,0.0,0.0,0.0
+Life satisfaction,Law degree,-0.04,-0.04,0.0
+Life satisfaction,Job tenure,-0.02,-0.02,0.0
+Life satisfaction,Organizational tenure,0.05,0.05,0.0
+Life satisfaction,International experience,-0.05,-0.05,0.0
+Life satisfaction,Neuroticism,-0.32,-0.32,0.0
+Life satisfaction,Extroversion,0.24,0.24,0.0
+Life satisfaction,Openness,0.02,0.02,0.0
+Life satisfaction,Agreeableness,0.15,0.15,0.0
+Life satisfaction,Conscientiousness,0.09,0.09,0.0
+Career satisfaction,Evenings worked per month,0.03,0.03,0.0
+Career satisfaction,Hours worked per week,0.02,0.02,0.0
+Career satisfaction,Hours of work desired,0.03,0.03,0.0
+Career satisfaction,Work centrality,-0.04,-0.04,0.0
+Career satisfaction,Board of directors position,0.04,0.04,0.0
+Career satisfaction,Graduate degree,-0.03,-0.03,0.0
+Career satisfaction,Quality of highest degree,-0.01,-0.01,0.0
+Career satisfaction,Ivy League graduate,0.01,0.01,0.0
+Career satisfaction,Business degree,-0.05,-0.05,0.0
+Career satisfaction,Engineering degree,0.03,0.03,0.0
+Career satisfaction,Law degree,-0.06,-0.06,0.0
+Career satisfaction,Job tenure,-0.05,-0.05,0.0
+Career satisfaction,Organizational tenure,0.01,0.01,0.0
+Career satisfaction,International experience,-0.02,-0.02,0.0
+Career satisfaction,Neuroticism,-0.25,-0.25,0.0
+Career satisfaction,Extroversion,0.18,0.18,0.0
+Career satisfaction,Openness,0.05,0.05,0.0
+Career satisfaction,Agreeableness,0.07,0.07,0.0
+Career satisfaction,Conscientiousness,0.08,0.08,0.0
+Evenings worked per month,Hours worked per week,0.23,0.23,0.0
+Evenings worked per month,Hours of work desired,0.09,0.09,0.0
+Evenings worked per month,Work centrality,0.08,0.08,0.0
+Evenings worked per month,Board of directors position,0.0,0.0,0.0
+Evenings worked per month,Graduate degree,-0.02,-0.02,0.0
+Evenings worked per month,Quality of highest degree,-0.04,-0.04,0.0
+Evenings worked per month,Ivy League graduate,0.01,0.01,0.0
+Evenings worked per month,Business degree,-0.01,-0.01,0.0
+Evenings worked per month,Engineering degree,0.08,0.08,0.0
+Evenings worked per month,Law degree,-0.06,-0.06,0.0
+Evenings worked per month,Job tenure,-0.02,-0.02,0.0
+Evenings worked per month,Organizational tenure,0.0,0.0,0.0
+Evenings worked per month,International experience,0.12,0.12,0.0
+Evenings worked per month,Neuroticism,-0.01,-0.01,0.0
+Evenings worked per month,Extroversion,0.06,0.06,0.0
+Evenings worked per month,Openness,0.06,0.06,0.0
+Evenings worked per month,Agreeableness,-0.05,-0.05,0.0
+Evenings worked per month,Conscientiousness,0.02,0.02,0.0
+Hours worked per week,Hours of work desired,0.48,0.48,0.0
+Hours worked per week,Work centrality,0.17,0.17,0.0
+Hours worked per week,Board of directors position,0.06,0.06,0.0
+Hours worked per week,Graduate degree,0.03,0.03,0.0
+Hours worked per week,Quality of highest degree,0.0,0.0,0.0
+Hours worked per week,Ivy League graduate,-0.02,-0.02,0.0
+Hours worked per week,Business degree,0.0,0.0,0.0
+Hours worked per week,Engineering degree,-0.02,-0.02,0.0
+Hours worked per week,Law degree,0.02,0.02,0.0
+Hours worked per week,Job tenure,-0.08,-0.08,0.0
+Hours worked per week,Organizational tenure,-0.05,-0.05,0.0
+Hours worked per week,International experience,0.03,0.03,0.0
+Hours worked per week,Neuroticism,0.01,0.01,0.0
+Hours worked per week,Extroversion,0.09,0.09,0.0
+Hours worked per week,Openness,0.08,0.08,0.0
+Hours worked per week,Agreeableness,-0.06,-0.06,0.0
+Hours worked per week,Conscientiousness,0.05,0.05,0.0
+Hours of work desired,Work centrality,0.1,0.1,0.0
+Hours of work desired,Board of directors position,0.0,0.0,0.0
+Hours of work desired,Graduate degree,0.05,0.05,0.0
+Hours of work desired,Quality of highest degree,0.05,0.05,0.0
+Hours of work desired,Ivy League graduate,0.04,0.04,0.0
+Hours of work desired,Business degree,0.05,0.05,0.0
+Hours of work desired,Engineering degree,0.03,0.03,0.0
+Hours of work desired,Law degree,0.01,0.01,0.0
+Hours of work desired,Job tenure,-0.08,-0.08,0.0
+Hours of work desired,Organizational tenure,-0.04,-0.04,0.0
+Hours of work desired,International experience,0.0,0.0,0.0
+Hours of work desired,Neuroticism,-0.09,-0.09,0.0
+Hours of work desired,Extroversion,0.09,0.09,0.0
+Hours of work desired,Openness,0.05,0.05,0.0
+Hours of work desired,Agreeableness,-0.04,-0.04,0.0
+Hours of work desired,Conscientiousness,0.05,0.05,0.0
+Work centrality,Board of directors position,0.02,0.02,0.0
+Work centrality,Graduate degree,0.08,0.08,0.0
+Work centrality,Quality of highest degree,0.05,0.05,0.0
+Work centrality,Ivy League graduate,0.05,0.05,0.0
+Work centrality,Business degree,0.03,0.03,0.0
+Work centrality,Engineering degree,-0.01,-0.01,0.0
+Work centrality,Law degree,0.01,0.01,0.0
+Work centrality,Job tenure,0.03,0.03,0.0
+Work centrality,Organizational tenure,0.0,0.0,0.0
+Work centrality,International experience,0.07,0.07,0.0
+Work centrality,Neuroticism,0.03,0.03,0.0
+Work centrality,Extroversion,-0.02,-0.02,0.0
+Work centrality,Openness,0.08,0.08,0.0
+Work centrality,Agreeableness,-0.08,-0.08,0.0
+Work centrality,Conscientiousness,0.04,0.04,0.0
+Board of directors position,Graduate degree,0.06,0.06,0.0
+Board of directors position,Quality of highest degree,0.04,0.04,0.0
+Board of directors position,Ivy League graduate,0.03,0.03,0.0
+Board of directors position,Business degree,0.03,0.03,0.0
+Board of directors position,Engineering degree,-0.01,-0.01,0.0
+Board of directors position,Law degree,0.04,0.04,0.0
+Board of directors position,Job tenure,0.03,0.03,0.0
+Board of directors position,Organizational tenure,0.01,0.01,0.0
+Board of directors position,International experience,0.03,0.03,0.0
+Board of directors position,Neuroticism,-0.03,-0.03,0.0
+Board of directors position,Extroversion,-0.01,-0.01,0.0
+Board of directors position,Openness,0.01,0.01,0.0
+Board of directors position,Agreeableness,-0.03,-0.03,0.0
+Board of directors position,Conscientiousness,0.02,0.02,0.0
+Graduate degree,Quality of highest degree,0.24,0.24,0.0
+Graduate degree,Ivy League graduate,0.13,0.13,0.0
+Graduate degree,Business degree,0.01,0.01,0.0
+Graduate degree,Engineering degree,-0.14,-0.14,0.0
+Graduate degree,Law degree,0.35,0.35,0.0
+Graduate degree,Job tenure,-0.07,-0.07,0.0
+Graduate degree,Organizational tenure,-0.07,-0.07,0.0
+Graduate degree,International experience,0.06,0.06,0.0
+Graduate degree,Neuroticism,0.07,0.07,0.0
+Graduate degree,Extroversion,-0.12,-0.12,0.0
+Graduate degree,Openness,0.13,0.13,0.0
+Graduate degree,Agreeableness,0.0,0.0,0.0
+Graduate degree,Conscientiousness,-0.02,-0.02,0.0
+Quality of highest degree,Ivy League graduate,0.36,0.36,0.0
+Quality of highest degree,Business degree,0.16,0.16,0.0
+Quality of highest degree,Engineering degree,-0.06,-0.06,0.0
+Quality of highest degree,Law degree,0.13,0.13,0.0
+Quality of highest degree,Job tenure,-0.01,-0.01,0.0
+Quality of highest degree,Organizational tenure,-0.02,-0.02,0.0
+Quality of highest degree,International experience,0.07,0.07,0.0
+Quality of highest degree,Neuroticism,0.03,0.03,0.0
+Quality of highest degree,Extroversion,-0.06,-0.06,0.0
+Quality of highest degree,Openness,0.05,0.05,0.0
+Quality of highest degree,Agreeableness,-0.01,-0.01,0.0
+Quality of highest degree,Conscientiousness,-0.04,-0.04,0.0
+Ivy League graduate,Business degree,0.13,0.13,0.0
+Ivy League graduate,Engineering degree,-0.09,-0.09,0.0
+Ivy League graduate,Law degree,-0.01,-0.01,0.0
+Ivy League graduate,Job tenure,-0.02,-0.02,0.0
+Ivy League graduate,Organizational tenure,-0.01,-0.01,0.0
+Ivy League graduate,International experience,0.1,0.1,0.0
+Ivy League graduate,Neuroticism,-0.01,-0.01,0.0
+Ivy League graduate,Extroversion,-0.01,-0.01,0.0
+Ivy League graduate,Openness,0.07,0.07,0.0
+Ivy League graduate,Agreeableness,-0.02,-0.02,0.0
+Ivy League graduate,Conscientiousness,0.0,0.0,0.0
+Business degree,Engineering degree,-0.49,-0.49,0.0
+Business degree,Law degree,-0.25,-0.25,0.0
+Business degree,Job tenure,-0.03,-0.3,-0.27
+Business degree,Organizational tenure,-0.07,-0.7,-0.63
+Business degree,International experience,0.03,0.03,0.0
+Business degree,Neuroticism,-0.02,-0.2,-0.18
+Business degree,Extroversion,-0.03,-0.3,-0.27
+Business degree,Openness,-0.13,-0.13,0.0
+Business degree,Agreeableness,-0.02,-0.2,-0.18
+Business degree,Conscientiousness,0.02,0.02,0.0
+Engineering degree,Law degree,-0.07,-0.7,-0.63
+Engineering degree,Job tenure,0.05,0.05,0.0
+Engineering degree,Organizational tenure,0.08,0.08,0.0
+Engineering degree,International experience,0.05,0.05,0.0
+Engineering degree,Neuroticism,-0.03,-0.3,-0.27
+Engineering degree,Extroversion,0.0,0.0,0.0
+Engineering degree,Openness,-0.02,-0.2,-0.18
+Engineering degree,Agreeableness,-0.03,-0.3,-0.27
+Engineering degree,Conscientiousness,0.02,0.02,0.0
+Law degree,Job tenure,0.0,0.0,0.0
+Law degree,Organizational tenure,0.02,0.02,0.0
+Law degree,International experience,-0.03,-0.3,-0.27
+Law degree,Neuroticism,0.08,0.08,0.0
+Law degree,Extroversion,-0.03,-0.3,-0.27
+Law degree,Openness,0.05,0.05,0.0
+Law degree,Agreeableness,-0.02,-0.2,-0.18
+Law degree,Conscientiousness,-0.02,-0.2,-0.18
+Job tenure,Organizational tenure,0.25,0.25,0.0
+Job tenure,International experience,0.01,0.01,0.0
+Job tenure,Neuroticism,-0.02,-0.2,-0.18
+Job tenure,Extroversion,-0.02,-0.2,-0.18
+Job tenure,Openness,-0.02,-0.2,-0.18
+Job tenure,Agreeableness,-0.04,-0.4,-0.36
+Job tenure,Conscientiousness,-0.01,-0.1,-0.09
+Organizational tenure,International experience,-0.03,-0.3,-0.27
+Organizational tenure,Neuroticism,-0.04,-0.4,-0.36
+Organizational tenure,Extroversion,0.0,0.0,0.0
+Organizational tenure,Openness,-0.03,-0.3,-0.27
+Organizational tenure,Agreeableness,0.02,0.02,0.0
+Organizational tenure,Conscientiousness,0.03,0.03,0.0
+International experience,Neuroticism,-0.01,-0.1,-0.09
+International experience,Extroversion,-0.01,-0.1,-0.09
+International experience,Openness,0.05,0.05,0.0
+International experience,Agreeableness,-0.07,-0.7,-0.63
+International experience,Conscientiousness,0.03,0.03,0.0
+Neuroticism,Extroversion,-0.42,-0.42,0.0
+Neuroticism,Openness,-0.1,-0.1,0.0
+Neuroticism,Agreeableness,-0.3,-0.3,0.0
+Neuroticism,Conscientiousness,-0.35,-0.35,0.0
+Extroversion,Openness,0.24,0.24,0.0
+Extroversion,Agreeableness,0.32,0.32,0.0
+Extroversion,Conscientiousness,0.29,0.29,0.0
+Openness,Agreeableness,0.09,0.09,0.0
+Openness,Conscientiousness,0.0,0.0,0.0
+Agreeableness,Conscientiousness,0.18,0.18,0.0

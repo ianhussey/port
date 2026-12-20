@@ -1,0 +1,121 @@
+var1,var2,article_r,metabus_r,diff
+Reporting Drug/Alcohol Use,Aggression,-0.13,-0.13,0.0
+Reporting Drug/Alcohol Use,Attitudes Toward Revenge,-0.21,-0.21,0.0
+Reporting Drug/Alcohol Use,Work Locus of Control,-0.16,-0.16,0.0
+Reporting Drug/Alcohol Use,Role Conflict,-0.19,-0.19,0.0
+Reporting Drug/Alcohol Use,Organizational Constraints,-0.2,-0.2,0.0
+Reporting Drug/Alcohol Use,Other Reports: OCB-I,0.13,0.13,0.0
+Reporting Drug/Alcohol Use,Other Reports: OCB-O,0.13,0.13,0.0
+Reporting Drug/Alcohol Use,Other Reports: CWB-I,-0.18,-0.18,0.0
+Reporting Drug/Alcohol Use,Other Reports: CWB-O,-0.15,-0.15,0.0
+Reporting Drug/Alcohol Use,Supervisory Ratings: Interpersonal Skill,0.19,0.19,0.0
+Reporting Drug/Alcohol Use,Disciplinary Actions,-0.17,-0.17,0.0
+Reporting Drug/Alcohol Use,Hours of Sick Leave Taken,0.17,0.17,0.0
+Reporting Drug/Alcohol Use,Job Position Points,0.21,0.21,0.0
+Reporting Drug/Alcohol Use,Gender,0.21,0.21,0.0
+Reporting Drug/Alcohol Use,Age,-0.0,0.0,0.0
+Aggression,Attitudes Toward Revenge,-0.34,0.34,0.68
+Aggression,Work Locus of Control,-0.23,-0.23,0.0
+Aggression,Role Conflict,-0.15,-0.15,0.0
+Aggression,Organizational Constraints,-0.23,-0.23,0.0
+Aggression,Other Reports: OCB-I,0.04,0.04,0.0
+Aggression,Other Reports: OCB-O,0.18,0.18,0.0
+Aggression,Other Reports: CWB-I,-0.19,-0.19,0.0
+Aggression,Other Reports: CWB-O,-0.09,-0.09,0.0
+Aggression,Supervisory Ratings: Interpersonal Skill,0.07,0.07,0.0
+Aggression,Disciplinary Actions,-0.1,-0.1,0.0
+Aggression,Hours of Sick Leave Taken,-0.08,-0.08,0.0
+Aggression,Job Position Points,0.04,0.04,0.0
+Aggression,Gender,-0.07,-0.07,0.0
+Aggression,Age,0.13,0.13,0.0
+Attitudes Toward Revenge,Work Locus of Control,0.45,0.45,0.0
+Attitudes Toward Revenge,Role Conflict,-0.36,-0.36,0.0
+Attitudes Toward Revenge,Organizational Constraints,-0.13,-0.13,0.0
+Attitudes Toward Revenge,Other Reports: OCB-I,-0.0,0.0,0.0
+Attitudes Toward Revenge,Other Reports: OCB-O,0.12,0.12,0.0
+Attitudes Toward Revenge,Other Reports: CWB-I,-0.05,-0.05,0.0
+Attitudes Toward Revenge,Other Reports: CWB-O,-0.03,-0.03,0.0
+Attitudes Toward Revenge,Supervisory Ratings: Interpersonal Skill,0.13,0.13,0.0
+Attitudes Toward Revenge,Disciplinary Actions,-0.2,-0.2,0.0
+Attitudes Toward Revenge,Hours of Sick Leave Taken,-0.06,-0.06,0.0
+Attitudes Toward Revenge,Job Position Points,0.14,0.14,0.0
+Attitudes Toward Revenge,Gender,-0.07,-0.07,0.0
+Attitudes Toward Revenge,Age,0.1,0.1,0.0
+Work Locus of Control,Role Conflict,-0.39,-0.39,0.0
+Work Locus of Control,Organizational Constraints,-0.32,-0.32,0.0
+Work Locus of Control,Other Reports: OCB-I,0.07,0.07,0.0
+Work Locus of Control,Other Reports: OCB-O,0.12,0.12,0.0
+Work Locus of Control,Other Reports: CWB-I,-0.13,-0.13,0.0
+Work Locus of Control,Other Reports: CWB-O,-0.06,-0.06,0.0
+Work Locus of Control,Supervisory Ratings: Interpersonal Skill,0.2,0.2,0.0
+Work Locus of Control,Disciplinary Actions,-0.05,-0.05,0.0
+Work Locus of Control,Hours of Sick Leave Taken,-0.09,-0.09,0.0
+Work Locus of Control,Job Position Points,0.2,0.2,0.0
+Work Locus of Control,Gender,-0.05,-0.05,0.0
+Work Locus of Control,Age,0.05,0.05,0.0
+Role Conflict,Organizational Constraints,-0.55,-0.55,0.0
+Role Conflict,Other Reports: OCB-I,0.12,0.12,0.0
+Role Conflict,Other Reports: OCB-O,0.1,0.1,0.0
+Role Conflict,Other Reports: CWB-I,-0.06,-0.06,0.0
+Role Conflict,Other Reports: CWB-O,-0.02,-0.02,0.0
+Role Conflict,Supervisory Ratings: Interpersonal Skill,0.03,0.03,0.0
+Role Conflict,Disciplinary Actions,-0.02,-0.02,0.0
+Role Conflict,Hours of Sick Leave Taken,-0.1,-0.1,0.0
+Role Conflict,Job Position Points,0.04,0.04,0.0
+Role Conflict,Gender,-0.18,-0.18,0.0
+Role Conflict,Age,0.07,0.07,0.0
+Organizational Constraints,Other Reports: OCB-I,0.11,0.11,0.0
+Organizational Constraints,Other Reports: OCB-O,0.08,0.08,0.0
+Organizational Constraints,Other Reports: CWB-I,-0.13,-0.13,0.0
+Organizational Constraints,Other Reports: CWB-O,0.01,0.01,0.0
+Organizational Constraints,Supervisory Ratings: Interpersonal Skill,-0.09,-0.09,0.0
+Organizational Constraints,Disciplinary Actions,-0.06,-0.06,0.0
+Organizational Constraints,Hours of Sick Leave Taken,-0.06,-0.06,0.0
+Organizational Constraints,Job Position Points,-0.1,-0.1,0.0
+Organizational Constraints,Gender,-0.1,-0.1,0.0
+Organizational Constraints,Age,0.03,0.03,0.0
+Other Reports: OCB-I,Other Reports: OCB-O,-0.73,-0.73,0.0
+Other Reports: OCB-I,Other Reports: CWB-I,0.47,0.47,0.0
+Other Reports: OCB-I,Other Reports: CWB-O,0.55,0.55,0.0
+Other Reports: OCB-I,Supervisory Ratings: Interpersonal Skill,-0.08,-0.08,0.0
+Other Reports: OCB-I,Disciplinary Actions,0.14,0.14,0.0
+Other Reports: OCB-I,Hours of Sick Leave Taken,0.05,0.05,0.0
+Other Reports: OCB-I,Job Position Points,-0.11,-0.11,0.0
+Other Reports: OCB-I,Gender,0.13,0.13,0.0
+Other Reports: OCB-I,Age,0.01,0.01,0.0
+Other Reports: OCB-O,Other Reports: CWB-I,0.43,0.43,0.0
+Other Reports: OCB-O,Other Reports: CWB-O,0.67,0.67,0.0
+Other Reports: OCB-O,Supervisory Ratings: Interpersonal Skill,-0.17,-0.17,0.0
+Other Reports: OCB-O,Disciplinary Actions,0.25,0.25,0.0
+Other Reports: OCB-O,Hours of Sick Leave Taken,0.2,0.2,0.0
+Other Reports: OCB-O,Job Position Points,-0.2,-0.2,0.0
+Other Reports: OCB-O,Gender,0.05,0.05,0.0
+Other Reports: OCB-O,Age,-0.14,-0.14,0.0
+Other Reports: CWB-I,Other Reports: CWB-O,-0.64,-0.64,0.0
+Other Reports: CWB-I,Supervisory Ratings: Interpersonal Skill,-0.01,-0.01,0.0
+Other Reports: CWB-I,Disciplinary Actions,-0.18,-0.18,0.0
+Other Reports: CWB-I,Hours of Sick Leave Taken,0.02,0.02,0.0
+Other Reports: CWB-I,Job Position Points,-0.01,-0.01,0.0
+Other Reports: CWB-I,Gender,-0.21,-0.21,0.0
+Other Reports: CWB-I,Age,0.02,0.02,0.0
+Other Reports: CWB-O,Supervisory Ratings: Interpersonal Skill,0.03,0.03,0.0
+Other Reports: CWB-O,Disciplinary Actions,-0.22,-0.22,0.0
+Other Reports: CWB-O,Hours of Sick Leave Taken,-0.09,-0.09,0.0
+Other Reports: CWB-O,Job Position Points,0.06,0.06,0.0
+Other Reports: CWB-O,Gender,-0.17,-0.17,0.0
+Other Reports: CWB-O,Age,0.14,0.14,0.0
+Supervisory Ratings: Interpersonal Skill,Disciplinary Actions,0.07,0.07,0.0
+Supervisory Ratings: Interpersonal Skill,Hours of Sick Leave Taken,0.17,0.17,0.0
+Supervisory Ratings: Interpersonal Skill,Job Position Points,-0.91,-0.91,0.0
+Supervisory Ratings: Interpersonal Skill,Gender,0.0,0.0,0.0
+Supervisory Ratings: Interpersonal Skill,Age,-0.12,-0.12,0.0
+Disciplinary Actions,Hours of Sick Leave Taken,-0.2,-0.2,0.0
+Disciplinary Actions,Job Position Points,0.11,0.11,0.0
+Disciplinary Actions,Gender,-0.08,-0.08,0.0
+Disciplinary Actions,Age,0.03,0.03,0.0
+Hours of Sick Leave Taken,Job Position Points,0.16,0.16,0.0
+Hours of Sick Leave Taken,Gender,0.1,0.1,0.0
+Hours of Sick Leave Taken,Age,-0.04,-0.04,0.0
+Job Position Points,Gender,-0.0,0.0,0.0
+Job Position Points,Age,-0.11,-0.11,0.0
+Gender,Age,0.18,0.18,0.0

@@ -1,0 +1,106 @@
+var1,var2,article_r,metabus_r,diff
+idealized influence attributes,idealized influence behaviors,0.62,0.72,0.1
+idealized influence attributes,inspirational motivation,0.62,0.84,0.22
+idealized influence attributes,intellectual stimulation,0.63,0.81,0.18
+idealized influence attributes,individualized consideration ,0.65,0.74,0.09
+idealized influence attributes,contingent rewards,0.66,0.72,0.06
+idealized influence attributes,managemenet by exception-active,0.22,0.79,0.57
+idealized influence attributes,management by exception- passive,-0.28,0.7,0.98
+idealized influence attributes,laissez-faire leadership,-0.48,0.77,1.25
+idealized influence attributes,environmental monitoring,0.55,0.77,0.22
+idealized influence attributes,strategy formulation,0.58,0.88,0.3
+idealized influence attributes,path-goal facilitation,0.58,0.85,0.27
+idealized influence attributes,outcome monitoring,0.56,0.92,0.36
+idealized influence attributes,effectiveness,0.72,0.83,0.11
+idealized influence attributes,satisfaction,0.73,0.75,0.02
+idealized influence behaviors,inspirational motivation,0.61,0.62,0.01
+idealized influence behaviors,intellectual stimulation,0.59,0.63,0.04
+idealized influence behaviors,individualized consideration ,0.55,0.65,0.1
+idealized influence behaviors,contingent rewards,0.62,0.66,0.04
+idealized influence behaviors,managemenet by exception-active,0.29,0.22,-0.07
+idealized influence behaviors,management by exception- passive,-0.18,-0.28,-0.1
+idealized influence behaviors,laissez-faire leadership,-0.33,-0.48,-0.15
+idealized influence behaviors,environmental monitoring,0.46,0.55,0.09
+idealized influence behaviors,strategy formulation,0.61,0.58,-0.03
+idealized influence behaviors,path-goal facilitation,0.49,0.58,0.09
+idealized influence behaviors,outcome monitoring,0.53,0.56,0.03
+idealized influence behaviors,effectiveness,0.58,0.72,0.14
+idealized influence behaviors,satisfaction,0.55,0.73,0.18
+inspirational motivation,intellectual stimulation,0.54,0.59,0.05
+inspirational motivation,individualized consideration ,0.49,0.55,0.06
+inspirational motivation,contingent rewards,0.59,0.62,0.03
+inspirational motivation,managemenet by exception-active,0.16,0.29,0.13
+inspirational motivation,management by exception- passive,-0.18,-0.18,0.0
+inspirational motivation,laissez-faire leadership,-0.31,-0.33,-0.02
+inspirational motivation,environmental monitoring,0.43,0.46,0.03
+inspirational motivation,strategy formulation,0.59,0.61,0.02
+inspirational motivation,path-goal facilitation,0.46,0.49,0.03
+inspirational motivation,outcome monitoring,0.47,0.53,0.06
+inspirational motivation,effectiveness,0.58,0.58,0.0
+inspirational motivation,satisfaction,0.54,0.55,0.01
+intellectual stimulation,individualized consideration ,0.62,0.49,-0.13
+intellectual stimulation,contingent rewards,0.6,0.59,-0.01
+intellectual stimulation,managemenet by exception-active,0.22,0.16,-0.06
+intellectual stimulation,management by exception- passive,-0.27,-0.18,0.09
+intellectual stimulation,laissez-faire leadership,-0.4,-0.31,0.09
+intellectual stimulation,environmental monitoring,0.56,0.43,-0.13
+intellectual stimulation,strategy formulation,0.6,0.59,-0.01
+intellectual stimulation,path-goal facilitation,0.54,0.46,-0.08
+intellectual stimulation,outcome monitoring,0.58,0.47,-0.11
+intellectual stimulation,effectiveness,0.64,0.58,-0.06
+intellectual stimulation,satisfaction,0.62,0.54,-0.08
+individualized consideration ,contingent rewards,0.66,0.6,-0.06
+individualized consideration ,managemenet by exception-active,0.17,0.22,0.05
+individualized consideration ,management by exception- passive,-0.2,-0.27,-0.07
+individualized consideration ,laissez-faire leadership,-0.38,-0.4,-0.02
+individualized consideration ,environmental monitoring,0.45,0.56,0.11
+individualized consideration ,strategy formulation,0.53,0.6,0.07
+individualized consideration ,path-goal facilitation,0.57,0.54,-0.03
+individualized consideration ,outcome monitoring,0.66,0.58,-0.08
+individualized consideration ,effectiveness,0.66,0.64,-0.02
+individualized consideration ,satisfaction,0.65,0.62,-0.03
+contingent rewards,managemenet by exception-active,0.27,0.17,-0.1
+contingent rewards,management by exception- passive,-0.25,-0.2,0.05
+contingent rewards,laissez-faire leadership,-0.44,-0.38,0.06
+contingent rewards,environmental monitoring,0.5,0.45,-0.05
+contingent rewards,strategy formulation,0.63,0.53,-0.1
+contingent rewards,path-goal facilitation,0.64,0.57,-0.07
+contingent rewards,outcome monitoring,0.63,0.66,0.03
+contingent rewards,effectiveness,0.7,0.66,-0.04
+contingent rewards,satisfaction,0.66,0.65,-0.01
+managemenet by exception-active,management by exception- passive,-0.05,-0.25,-0.2
+managemenet by exception-active,laissez-faire leadership,-0.1,-0.44,-0.34
+managemenet by exception-active,environmental monitoring,0.16,0.5,0.34
+managemenet by exception-active,strategy formulation,0.24,0.63,0.39
+managemenet by exception-active,path-goal facilitation,0.22,0.64,0.42
+managemenet by exception-active,outcome monitoring,0.27,0.63,0.36
+managemenet by exception-active,effectiveness,0.22,0.7,0.48
+managemenet by exception-active,satisfaction,0.12,0.66,0.54
+management by exception- passive,laissez-faire leadership,0.53,-0.1,-0.63
+management by exception- passive,environmental monitoring,-0.3,0.16,0.46
+management by exception- passive,strategy formulation,-0.25,0.24,0.49
+management by exception- passive,path-goal facilitation,-0.26,0.22,0.48
+management by exception- passive,outcome monitoring,-0.2,0.27,0.47
+management by exception- passive,effectiveness,-0.3,0.22,0.52
+management by exception- passive,satisfaction,-0.31,0.12,0.43
+laissez-faire leadership,environmental monitoring,-0.41,-0.3,0.11
+laissez-faire leadership,strategy formulation,-0.4,-0.25,0.15
+laissez-faire leadership,path-goal facilitation,-0.43,-0.26,0.17
+laissez-faire leadership,outcome monitoring,-0.34,-0.2,0.14
+laissez-faire leadership,effectiveness,-0.52,-0.3,0.22
+laissez-faire leadership,satisfaction,-0.53,-0.31,0.22
+environmental monitoring,strategy formulation,0.48,-0.4,-0.88
+environmental monitoring,path-goal facilitation,0.48,-0.43,-0.91
+environmental monitoring,outcome monitoring,0.41,-0.34,-0.75
+environmental monitoring,effectiveness,0.55,-0.52,-1.07
+environmental monitoring,satisfaction,0.57,-0.53,-1.1
+strategy formulation,path-goal facilitation,0.5,0.48,-0.02
+strategy formulation,outcome monitoring,0.5,0.41,-0.09
+strategy formulation,effectiveness,0.63,0.55,-0.08
+strategy formulation,satisfaction,0.58,0.57,-0.01
+path-goal facilitation,outcome monitoring,0.57,0.5,-0.07
+path-goal facilitation,effectiveness,0.66,0.63,-0.03
+path-goal facilitation,satisfaction,0.59,0.58,-0.01
+outcome monitoring,effectiveness,0.61,0.66,0.05
+outcome monitoring,satisfaction,0.54,0.59,0.05
+effectiveness,satisfaction,0.75,0.54,-0.21

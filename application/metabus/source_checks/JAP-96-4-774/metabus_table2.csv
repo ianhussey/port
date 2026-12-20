@@ -1,0 +1,8 @@
+,Trust,Reported Substantiation and Offers,Reported Q&A,Insight Measure 2,Insight Measure 1,"Culture (United States = 1, India = 2)",Joint gains
+Trust,1.0,-0.3,0.09,0.05,0.11,-0.21,0.15
+Reported Substantiation and Offers,-0.3,1.0,-0.3,-0.15,-0.16,0.37,-0.08
+Reported Q&A,0.09,-0.3,1.0,0.26,0.2,-0.5,0.08
+Insight Measure 2,0.05,-0.15,0.26,1.0,0.73,-0.46,0.36
+Insight Measure 1,0.11,-0.16,0.2,0.73,1.0,-0.44,0.3
+"Culture (United States = 1, India = 2)",-0.21,0.37,-0.5,-0.46,-0.44,1.0,-0.25
+Joint gains,0.15,-0.08,0.08,0.36,0.3,-0.25,1.0

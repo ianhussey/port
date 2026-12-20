@@ -1,0 +1,232 @@
+var1,var2,article_r,metabus_r,diff,article_stars,article_raw
+User satisfaction,System usage,0.17,0.17,0.0,,.17
+User satisfaction,Size of the organization,-0.14,-0.14,0.0,,-.14
+User satisfaction,Sector of the organization,0.36,0.36,0.0,**,.36
+User satisfaction,Age of the web-based human resource management system,-0.36,-0.36,0.0,**,-.36
+User satisfaction,Product type,0.23,0.23,0.0,,.23
+User satisfaction,Level of complexity,-0.27,-0.27,0.0,,-.27
+User satisfaction,Reduced time spent on manual clerical tasks,0.07,0.07,0.0,,.07
+User satisfaction,Ensured timely completion of work,0.33,0.33,0.0,*,.33
+User satisfaction,Decreased the time needed to do work,0.22,0.22,0.0,,.22
+User satisfaction,Enabled rapid communications,0.43,0.43,0.0,*,.43
+User satisfaction,Ensured cost savings,0.06,0.06,0.0,,.06
+User satisfaction,Faster reactions to problems/opportunities,0.39,0.39,0.0,**,.39
+User satisfaction,Increased control over operations,0.04,0.04,0.0,,.04
+User satisfaction,Reduced interruptions,0.24,0.24,0.0,,.24
+User satisfaction,Increased amount of available data,0.4,0.4,0.0,**,.40
+User satisfaction,Provided better access to needed data,0.27,0.27,0.0,,.27
+User satisfaction,Improved decision making,0.13,0.13,0.0,,.13
+User satisfaction,Increased speed in document retrieval,0.21,0.21,0.0,,.21
+User satisfaction,Age,-0.23,-0.23,0.0,,-.23
+User satisfaction,Gender,0.19,0.19,0.0,,.19
+User satisfaction,Prior experience with information technology-based human resource management systems at previous workplaces,0.2,0.2,0.0,,.20
+System usage,Size of the organization,-0.18,-0.18,0.0,,-.18
+System usage,Sector of the organization,-0.19,-0.19,0.0,,-.19
+System usage,Age of the web-based human resource management system,-0.11,-0.11,0.0,,-.11
+System usage,Product type,-0.31,-0.31,0.0,,-.31
+System usage,Level of complexity,-0.47,-0.47,0.0,*,-.47
+System usage,Reduced time spent on manual clerical tasks,0.41,0.41,0.0,**,.41
+System usage,Ensured timely completion of work,0.37,-0.37,-0.74,**,.37
+System usage,Decreased the time needed to do work,0.41,0.41,0.0,*,.41
+System usage,Enabled rapid communications,0.72,0.72,0.0,**,.72
+System usage,Ensured cost savings,0.46,0.46,0.0,*,.46
+System usage,Faster reactions to problems/opportunities,0.27,0.27,0.0,*,.27
+System usage,Increased control over operations,0.4,0.4,0.0,**,.40
+System usage,Reduced interruptions,0.04,0.04,0.0,,.04
+System usage,Increased amount of available data,0.11,0.11,0.0,,.11
+System usage,Provided better access to needed data,0.42,0.42,0.0,**,.42
+System usage,Improved decision making,0.33,0.33,0.0,*,.33
+System usage,Increased speed in document retrieval,0.32,0.32,0.0,*,.32
+System usage,Age,-0.09,-0.09,0.0,,-.09
+System usage,Gender,0.05,0.05,0.0,,.05
+System usage,Prior experience with information technology-based human resource management systems at previous workplaces,0.11,0.11,0.0,,.11
+Size of the organization,Sector of the organization,0.19,0.19,0.0,,.19
+Size of the organization,Age of the web-based human resource management system,0.49,0.49,0.0,*,.49
+Size of the organization,Product type,0.26,0.26,0.0,,.26
+Size of the organization,Level of complexity,0.24,0.24,0.0,,.24
+Size of the organization,Reduced time spent on manual clerical tasks,-0.5,0.5,1.0,,-.50
+Size of the organization,Ensured timely completion of work,-0.09,-0.09,0.0,,-.09
+Size of the organization,Decreased the time needed to do work,-0.23,-0.23,0.0,,-.23
+Size of the organization,Enabled rapid communications,0.14,0.14,0.0,,.14
+Size of the organization,Ensured cost savings,-0.31,-0.31,0.0,,-.31
+Size of the organization,Faster reactions to problems/opportunities,0.36,0.36,0.0,*,.36
+Size of the organization,Increased control over operations,0.04,0.04,0.0,,.04
+Size of the organization,Reduced interruptions,-0.4,-0.4,0.0,,-.40
+Size of the organization,Increased amount of available data,-0.3,-0.3,0.0,*,-.30
+Size of the organization,Provided better access to needed data,-0.13,-0.13,0.0,,-.13
+Size of the organization,Improved decision making,-0.08,-0.08,0.0,,-.08
+Size of the organization,Increased speed in document retrieval,-0.33,-0.33,0.0,*,-.33
+Size of the organization,Age,-0.34,-0.34,0.0,*,-.34
+Size of the organization,Gender,0.06,0.06,0.0,,.06
+Size of the organization,Prior experience with information technology-based human resource management systems at previous workplaces,-0.01,-0.01,0.0,,-.01
+Sector of the organization,Age of the web-based human resource management system,-0.3,-0.3,0.0,,-.30
+Sector of the organization,Product type,0.16,0.16,0.0,,.16
+Sector of the organization,Level of complexity,0.3,0.3,0.0,,.30
+Sector of the organization,Reduced time spent on manual clerical tasks,-0.16,-0.16,0.0,,-.16
+Sector of the organization,Ensured timely completion of work,-0.57,-0.57,0.0,**,-.57
+Sector of the organization,Decreased the time needed to do work,0.09,0.09,0.0,,.09
+Sector of the organization,Enabled rapid communications,-0.45,-0.45,0.0,*,-.45
+Sector of the organization,Ensured cost savings,-0.22,-0.22,0.0,,-.22
+Sector of the organization,Faster reactions to problems/opportunities,-0.12,-0.12,0.0,,-.12
+Sector of the organization,Increased control over operations,-0.17,-0.17,0.0,,-.17
+Sector of the organization,Reduced interruptions,-0.47,-0.47,0.0,*,-.47
+Sector of the organization,Increased amount of available data,-0.28,-0.28,0.0,,-.28
+Sector of the organization,Provided better access to needed data,0.21,0.21,0.0,,.21
+Sector of the organization,Improved decision making,-0.01,-0.01,0.0,,-.01
+Sector of the organization,Increased speed in document retrieval,-0.4,-0.4,0.0,**,-.40
+Sector of the organization,Age,-0.37,-0.37,0.0,**,-.37
+Sector of the organization,Gender,0.07,0.07,0.0,,.07
+Sector of the organization,Prior experience with information technology-based human resource management systems at previous workplaces,-0.09,-0.09,0.0,,-.09
+Age of the web-based human resource management system,Product type,-0.3,-0.3,0.0,,-.30
+Age of the web-based human resource management system,Level of complexity,0.17,0.17,0.0,,.17
+Age of the web-based human resource management system,Reduced time spent on manual clerical tasks,-0.55,-0.55,0.0,**,-.55
+Age of the web-based human resource management system,Ensured timely completion of work,-0.05,-0.05,0.0,,-.05
+Age of the web-based human resource management system,Decreased the time needed to do work,-0.43,-0.43,0.0,*,-.43
+Age of the web-based human resource management system,Enabled rapid communications,0.25,0.25,0.0,,.25
+Age of the web-based human resource management system,Ensured cost savings,-0.4,-0.4,0.0,**,-.40
+Age of the web-based human resource management system,Faster reactions to problems/opportunities,0.65,0.65,0.0,**,.65
+Age of the web-based human resource management system,Increased control over operations,-0.4,-0.4,0.0,,-.40
+Age of the web-based human resource management system,Reduced interruptions,0.06,0.06,0.0,,.06
+Age of the web-based human resource management system,Increased amount of available data,0.08,0.08,0.0,,.08
+Age of the web-based human resource management system,Provided better access to needed data,0.08,0.08,0.0,,.08
+Age of the web-based human resource management system,Improved decision making,0.1,0.1,0.0,,.10
+Age of the web-based human resource management system,Increased speed in document retrieval,0.34,0.34,0.0,,.34
+Age of the web-based human resource management system,Age,0.28,0.28,0.0,,.28
+Age of the web-based human resource management system,Gender,-0.41,-0.41,0.0,*,-.41
+Age of the web-based human resource management system,Prior experience with information technology-based human resource management systems at previous workplaces,-0.01,-0.01,0.0,,-.01
+Product type,Level of complexity,0.21,0.21,0.0,,.21
+Product type,Reduced time spent on manual clerical tasks,-0.06,-0.06,0.0,,-.06
+Product type,Ensured timely completion of work,-0.22,-0.22,0.0,,-.22
+Product type,Decreased the time needed to do work,0.02,0.02,0.0,,.02
+Product type,Enabled rapid communications,-0.18,-0.18,0.0,,-.18
+Product type,Ensured cost savings,0.15,0.15,0.0,,.15
+Product type,Faster reactions to problems/opportunities,-0.06,-0.06,0.0,,-.06
+Product type,Increased control over operations,0.16,0.16,0.0,,.16
+Product type,Reduced interruptions,-0.04,-0.04,0.0,,-.04
+Product type,Increased amount of available data,-0.2,-0.2,0.0,,-.20
+Product type,Provided better access to needed data,-0.59,-0.59,0.0,**,-.59
+Product type,Improved decision making,0.56,0.56,0.0,**,.56
+Product type,Increased speed in document retrieval,-0.02,-0.02,0.0,,-.02
+Product type,Age,-0.2,-0.2,0.0,,-.20
+Product type,Gender,0.14,0.14,0.0,,.14
+Product type,Prior experience with information technology-based human resource management systems at previous workplaces,0.49,0.49,0.0,*,.49
+Level of complexity,Reduced time spent on manual clerical tasks,-0.74,-0.74,0.0,**,-.74
+Level of complexity,Ensured timely completion of work,-0.58,-0.58,0.0,**,-.58
+Level of complexity,Decreased the time needed to do work,-0.47,-0.47,0.0,,-.47
+Level of complexity,Enabled rapid communications,0.057,0.057,0.0,,.057
+Level of complexity,Ensured cost savings,-0.62,-0.62,0.0,,-.62
+Level of complexity,Faster reactions to problems/opportunities,0.59,0.59,0.0,**,.59
+Level of complexity,Increased control over operations,0.05,0.05,0.0,,.05
+Level of complexity,Reduced interruptions,-0.66,-0.66,0.0,**,-.66
+Level of complexity,Increased amount of available data,-0.89,-0.89,0.0,**,-.89
+Level of complexity,Provided better access to needed data,-0.1,-0.1,0.0,,-.10
+Level of complexity,Improved decision making,0.18,0.18,0.0,,.18
+Level of complexity,Increased speed in document retrieval,-0.28,-0.28,0.0,,-.28
+Level of complexity,Age,-0.33,-0.33,0.0,,-.33
+Level of complexity,Gender,-0.09,-0.09,0.0,,-.09
+Level of complexity,Prior experience with information technology-based human resource management systems at previous workplaces,-0.22,-0.22,0.0,,-.22
+Reduced time spent on manual clerical tasks,Ensured timely completion of work,0.66,0.66,0.0,**,.66
+Reduced time spent on manual clerical tasks,Decreased the time needed to do work,0.69,0.69,0.0,**,.69
+Reduced time spent on manual clerical tasks,Enabled rapid communications,0.08,0.08,0.0,,.08
+Reduced time spent on manual clerical tasks,Ensured cost savings,0.83,0.83,0.0,**,.83
+Reduced time spent on manual clerical tasks,Faster reactions to problems/opportunities,-0.28,-0.28,0.0,,-.28
+Reduced time spent on manual clerical tasks,Increased control over operations,0.272,0.272,0.0,,.272
+Reduced time spent on manual clerical tasks,Reduced interruptions,0.54,0.54,0.0,**,.54
+Reduced time spent on manual clerical tasks,Increased amount of available data,0.41,0.41,0.0,**,.41
+Reduced time spent on manual clerical tasks,Provided better access to needed data,0.01,0.01,0.0,,.01
+Reduced time spent on manual clerical tasks,Improved decision making,0.09,0.09,0.0,,.09
+Reduced time spent on manual clerical tasks,Increased speed in document retrieval,0.18,0.18,0.0,,.18
+Reduced time spent on manual clerical tasks,Age,0.01,0.01,0.0,,.01
+Reduced time spent on manual clerical tasks,Gender,-0.04,-0.04,0.0,,-.04
+Reduced time spent on manual clerical tasks,Prior experience with information technology-based human resource management systems at previous workplaces,0.33,0.33,0.0,*,.33
+Ensured timely completion of work,Decreased the time needed to do work,0.6,0.6,0.0,**,.60
+Ensured timely completion of work,Enabled rapid communications,0.64,0.64,0.0,**,.64
+Ensured timely completion of work,Ensured cost savings,0.66,0.66,0.0,**,.66
+Ensured timely completion of work,Faster reactions to problems/opportunities,0.17,0.17,0.0,,.17
+Ensured timely completion of work,Increased control over operations,0.61,0.61,0.0,**,.61
+Ensured timely completion of work,Reduced interruptions,0.57,0.57,0.0,**,.57
+Ensured timely completion of work,Increased amount of available data,0.3,0.3,0.0,*,.30
+Ensured timely completion of work,Provided better access to needed data,-0.01,-0.01,0.0,,-.01
+Ensured timely completion of work,Improved decision making,0.14,0.14,0.0,,.14
+Ensured timely completion of work,Increased speed in document retrieval,0.2,0.2,0.0,,.20
+Ensured timely completion of work,Age,-0.12,-0.12,0.0,,-.12
+Ensured timely completion of work,Gender,0.06,0.06,0.0,,.06
+Ensured timely completion of work,Prior experience with information technology-based human resource management systems at previous workplaces,0.48,0.48,0.0,**,.48
+Decreased the time needed to do work,Enabled rapid communications,0.16,0.16,0.0,,.16
+Decreased the time needed to do work,Ensured cost savings,0.79,-0.79,-1.58,**,.79
+Decreased the time needed to do work,Faster reactions to problems/opportunities,-0.15,-0.15,0.0,,-.15
+Decreased the time needed to do work,Increased control over operations,0.47,0.47,0.0,*,.47
+Decreased the time needed to do work,Reduced interruptions,0.42,0.42,0.0,,.42
+Decreased the time needed to do work,Increased amount of available data,0.46,0.46,0.0,*,.46
+Decreased the time needed to do work,Provided better access to needed data,0.09,0.09,0.0,,.09
+Decreased the time needed to do work,Improved decision making,0.61,0.61,0.0,**,.61
+Decreased the time needed to do work,Increased speed in document retrieval,0.22,0.22,0.0,,.22
+Decreased the time needed to do work,Age,-0.15,-0.15,0.0,,-.15
+Decreased the time needed to do work,Gender,0.43,0.43,0.0,*,.43
+Decreased the time needed to do work,Prior experience with information technology-based human resource management systems at previous workplaces,0.57,0.57,0.0,**,.57
+Enabled rapid communications,Ensured cost savings,0.18,0.18,0.0,,.18
+Enabled rapid communications,Faster reactions to problems/opportunities,0.58,0.58,0.0,**,.58
+Enabled rapid communications,Increased control over operations,0.38,0.38,0.0,,.38
+Enabled rapid communications,Reduced interruptions,-0.18,-0.18,0.0,,-.18
+Enabled rapid communications,Increased amount of available data,0.19,0.19,0.0,,.19
+Enabled rapid communications,Provided better access to needed data,0.35,0.35,0.0,,.35
+Enabled rapid communications,Improved decision making,0.29,0.29,0.0,,.29
+Enabled rapid communications,Increased speed in document retrieval,0.42,0.42,0.0,*,.42
+Enabled rapid communications,Age,-0.11,-0.11,0.0,,-.11
+Enabled rapid communications,Gender,-0.11,-0.11,0.0,,-.11
+Enabled rapid communications,Prior experience with information technology-based human resource management systems at previous workplaces,0.26,0.26,0.0,,.26
+Ensured cost savings,Faster reactions to problems/opportunities,-0.17,-0.17,0.0,,-.17
+Ensured cost savings,Increased control over operations,0.29,0.29,0.0,,.29
+Ensured cost savings,Reduced interruptions,0.57,-0.57,-1.14,**,.57
+Ensured cost savings,Increased amount of available data,0.7,0.7,0.0,**,.70
+Ensured cost savings,Provided better access to needed data,-0.31,-0.31,0.0,,-.31
+Ensured cost savings,Improved decision making,0.41,0.41,0.0,,.41
+Ensured cost savings,Increased speed in document retrieval,0.39,0.39,0.0,,.39
+Ensured cost savings,Age,0.09,0.09,0.0,,.09
+Ensured cost savings,Gender,0.16,0.16,0.0,,.16
+Ensured cost savings,Prior experience with information technology-based human resource management systems at previous workplaces,0.55,-0.55,-1.1,**,.55
+Faster reactions to problems/opportunities,Increased control over operations,0.32,0.32,0.0,*,.32
+Faster reactions to problems/opportunities,Reduced interruptions,-0.22,-0.22,0.0,,-.22
+Faster reactions to problems/opportunities,Increased amount of available data,-0.19,-0.19,0.0,,-.19
+Faster reactions to problems/opportunities,Provided better access to needed data,-0.01,-0.01,0.0,,-.01
+Faster reactions to problems/opportunities,Improved decision making,0.29,0.29,0.0,,.29
+Faster reactions to problems/opportunities,Increased speed in document retrieval,0.13,0.13,0.0,,.13
+Faster reactions to problems/opportunities,Age,-0.29,-0.29,0.0,*,-.29
+Faster reactions to problems/opportunities,Gender,-0.21,-0.21,0.0,,-.21
+Faster reactions to problems/opportunities,Prior experience with information technology-based human resource management systems at previous workplaces,0.18,0.18,0.0,,.18
+Increased control over operations,Reduced interruptions,0.15,0.15,0.0,,.15
+Increased control over operations,Increased amount of available data,-0.16,-0.16,0.0,,-.16
+Increased control over operations,Provided better access to needed data,0.02,0.02,0.0,,.02
+Increased control over operations,Improved decision making,0.29,0.29,0.0,,.29
+Increased control over operations,Increased speed in document retrieval,-0.19,-0.19,0.0,,-.19
+Increased control over operations,Age,-0.6,-0.6,0.0,**,-.60
+Increased control over operations,Gender,0.42,0.42,0.0,**,.42
+Increased control over operations,Prior experience with information technology-based human resource management systems at previous workplaces,0.3,0.3,0.0,**,.30
+Reduced interruptions,Increased amount of available data,0.66,0.66,0.0,**,.66
+Reduced interruptions,Provided better access to needed data,-0.06,-0.06,0.0,,-.06
+Reduced interruptions,Improved decision making,0.46,0.46,0.0,*,.46
+Reduced interruptions,Increased speed in document retrieval,0.57,0.57,0.0,**,.57
+Reduced interruptions,Age,0.34,0.34,0.0,,.34
+Reduced interruptions,Gender,0.07,0.07,0.0,,.07
+Reduced interruptions,Prior experience with information technology-based human resource management systems at previous workplaces,0.42,0.42,0.0,*,.42
+Increased amount of available data,Provided better access to needed data,0.6,0.6,0.0,**,.60
+Increased amount of available data,Improved decision making,0.57,-0.57,-1.14,**,.57
+Increased amount of available data,Increased speed in document retrieval,0.66,0.66,0.0,**,.66
+Increased amount of available data,Age,0.31,0.31,0.0,*,.31
+Increased amount of available data,Gender,-0.08,-0.08,0.0,,-.08
+Increased amount of available data,Prior experience with information technology-based human resource management systems at previous workplaces,0.37,0.37,0.0,**,.37
+Provided better access to needed data,Improved decision making,0.5,0.5,0.0,**,.50
+Provided better access to needed data,Increased speed in document retrieval,0.16,0.16,0.0,,.16
+Provided better access to needed data,Age,-0.16,-0.16,0.0,,-.16
+Provided better access to needed data,Gender,0.06,0.06,0.0,,.06
+Provided better access to needed data,Prior experience with information technology-based human resource management systems at previous workplaces,0.07,0.07,0.0,,.07
+Improved decision making,Increased speed in document retrieval,0.62,0.62,0.0,**,.62
+Improved decision making,Age,-0.17,-0.17,0.0,,-.17
+Improved decision making,Gender,0.05,0.05,0.0,,.05
+Improved decision making,Prior experience with information technology-based human resource management systems at previous workplaces,0.61,0.61,0.0,,.61
+Increased speed in document retrieval,Age,0.43,-0.43,-0.86,**,.43
+Increased speed in document retrieval,Gender,-0.28,-0.28,0.0,,-.28
+Increased speed in document retrieval,Prior experience with information technology-based human resource management systems at previous workplaces,0.39,-0.39,-0.78,**,.39
+Age,Gender,-0.25,-0.25,0.0,,-.25
+Age,Prior experience with information technology-based human resource management systems at previous workplaces,-0.04,-0.04,0.0,,-.04
+Gender,Prior experience with information technology-based human resource management systems at previous workplaces,0.02,0.02,0.0,,.02

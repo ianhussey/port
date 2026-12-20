@@ -1,0 +1,232 @@
+var1,var2,article_r,metabus_r,diff
+Log remuneration,Log ascendancy,0.36,0.36,0.0
+Log remuneration,Log CEO proximity,0.61,0.61,0.0
+Log remuneration,Job satisfaction,0.25,0.25,0.0
+Log remuneration,Life satisfaction,0.13,0.13,0.0
+Log remuneration,Career satisfaction,0.29,0.29,0.0
+Log remuneration,Evenings worked per month,0.19,0.19,0.0
+Log remuneration,Hours worked per week,0.21,0.21,0.0
+Log remuneration,Hours of work desired,0.17,0.17,0.0
+Log remuneration,Work centrality,0.07,0.07,0.0
+Log remuneration,Graduate degree,0.04,0.04,0.0
+Log remuneration,Economics degree,0.15,0.15,0.0
+Log remuneration,Engineering degree,-0.04,-0.4,-0.36
+Log remuneration,Law degree,0.04,0.04,0.0
+Log remuneration,Job tenure,0.16,0.16,0.0
+Log remuneration,Organizational tenure,0.12,0.12,0.0
+Log remuneration,International experience,0.09,0.09,0.0
+Log remuneration,Neuroticism,-0.1,-0.1,0.0
+Log remuneration,Extroversion,0.18,0.18,0.0
+Log remuneration,Openness,0.04,0.04,0.0
+Log remuneration,Agreeableness,-0.06,-0.6,-0.54
+Log remuneration,Conscientiousness,0.09,0.09,0.0
+Log ascendancy,Log CEO proximity,0.38,0.38,0.0
+Log ascendancy,Job satisfaction,0.15,0.15,0.0
+Log ascendancy,Life satisfaction,0.05,0.05,0.0
+Log ascendancy,Career satisfaction,0.18,0.18,0.0
+Log ascendancy,Evenings worked per month,0.12,0.12,0.0
+Log ascendancy,Hours worked per week,0.14,0.14,0.0
+Log ascendancy,Hours of work desired,0.1,0.1,0.0
+Log ascendancy,Work centrality,0.0,0.0,0.0
+Log ascendancy,Graduate degree,-0.03,-0.03,0.0
+Log ascendancy,Economics degree,0.11,0.11,0.0
+Log ascendancy,Engineering degree,-0.05,-0.5,-0.45
+Log ascendancy,Law degree,-0.01,-0.1,-0.09
+Log ascendancy,Job tenure,-0.03,-0.3,-0.27
+Log ascendancy,Organizational tenure,0.15,0.15,0.0
+Log ascendancy,International experience,0.12,0.12,0.0
+Log ascendancy,Neuroticism,-0.04,-0.4,-0.36
+Log ascendancy,Extroversion,0.17,0.17,0.0
+Log ascendancy,Openness,0.01,0.01,0.0
+Log ascendancy,Agreeableness,-0.03,-0.3,-0.27
+Log ascendancy,Conscientiousness,0.04,0.04,0.0
+Log CEO proximity,Job satisfaction,0.28,0.28,0.0
+Log CEO proximity,Life satisfaction,0.1,0.1,0.0
+Log CEO proximity,Career satisfaction,0.29,0.29,0.0
+Log CEO proximity,Evenings worked per month,0.13,0.13,0.0
+Log CEO proximity,Hours worked per week,0.13,0.13,0.0
+Log CEO proximity,Hours of work desired,0.11,0.11,0.0
+Log CEO proximity,Work centrality,0.05,0.05,0.0
+Log CEO proximity,Graduate degree,0.01,0.01,0.0
+Log CEO proximity,Economics degree,0.1,0.1,0.0
+Log CEO proximity,Engineering degree,-0.01,-0.1,-0.09
+Log CEO proximity,Law degree,0.01,0.01,0.0
+Log CEO proximity,Job tenure,0.2,0.2,0.0
+Log CEO proximity,Organizational tenure,0.08,0.08,0.0
+Log CEO proximity,International experience,0.11,0.11,0.0
+Log CEO proximity,Neuroticism,-0.04,-0.4,-0.36
+Log CEO proximity,Extroversion,0.14,0.14,0.0
+Log CEO proximity,Openness,0.0,0.0,0.0
+Log CEO proximity,Agreeableness,-0.09,-0.9,-0.81
+Log CEO proximity,Conscientiousness,0.0,0.0,0.0
+Job satisfaction,Life satisfaction,0.35,0.35,0.0
+Job satisfaction,Career satisfaction,0.45,0.45,0.0
+Job satisfaction,Evenings worked per month,0.02,0.02,0.0
+Job satisfaction,Hours worked per week,0.08,0.08,0.0
+Job satisfaction,Hours of work desired,0.09,0.09,0.0
+Job satisfaction,Work centrality,0.02,0.02,0.0
+Job satisfaction,Graduate degree,0.0,0.0,0.0
+Job satisfaction,Economics degree,0.04,0.04,0.0
+Job satisfaction,Engineering degree,-0.04,-0.4,-0.36
+Job satisfaction,Law degree,-0.01,-0.1,-0.09
+Job satisfaction,Job tenure,0.03,0.03,0.0
+Job satisfaction,Organizational tenure,0.08,0.08,0.0
+Job satisfaction,International experience,0.05,0.05,0.0
+Job satisfaction,Neuroticism,-0.2,-0.2,0.0
+Job satisfaction,Extroversion,0.18,0.18,0.0
+Job satisfaction,Openness,-0.01,-0.1,-0.09
+Job satisfaction,Agreeableness,0.02,0.02,0.0
+Job satisfaction,Conscientiousness,0.05,0.05,0.0
+Life satisfaction,Career satisfaction,0.57,0.57,0.0
+Life satisfaction,Evenings worked per month,-0.05,-0.05,0.0
+Life satisfaction,Hours worked per week,-0.01,-0.01,0.0
+Life satisfaction,Hours of work desired,0.03,0.03,0.0
+Life satisfaction,Work centrality,-0.12,-0.12,0.0
+Life satisfaction,Graduate degree,-0.01,-0.01,0.0
+Life satisfaction,Economics degree,0.03,0.03,0.0
+Life satisfaction,Engineering degree,0.0,0.0,0.0
+Life satisfaction,Law degree,-0.04,-0.4,-0.36
+Life satisfaction,Job tenure,0.0,0.0,0.0
+Life satisfaction,Organizational tenure,0.02,0.02,0.0
+Life satisfaction,International experience,0.05,0.05,0.0
+Life satisfaction,Neuroticism,-0.27,-0.27,0.0
+Life satisfaction,Extroversion,0.21,0.21,0.0
+Life satisfaction,Openness,0.0,0.0,0.0
+Life satisfaction,Agreeableness,0.07,0.07,0.0
+Life satisfaction,Conscientiousness,0.18,0.18,0.0
+Career satisfaction,Evenings worked per month,0.04,0.04,0.0
+Career satisfaction,Hours worked per week,0.09,0.09,0.0
+Career satisfaction,Hours of work desired,0.04,0.04,0.0
+Career satisfaction,Work centrality,0.01,0.01,0.0
+Career satisfaction,Graduate degree,-0.01,-0.01,0.0
+Career satisfaction,Economics degree,0.08,0.08,0.0
+Career satisfaction,Engineering degree,-0.04,-0.4,-0.36
+Career satisfaction,Law degree,-0.05,-0.5,-0.45
+Career satisfaction,Job tenure,0.0,0.0,0.0
+Career satisfaction,Organizational tenure,0.03,0.03,0.0
+Career satisfaction,International experience,0.04,0.04,0.0
+Career satisfaction,Neuroticism,-0.21,-0.21,0.0
+Career satisfaction,Extroversion,0.22,0.22,0.0
+Career satisfaction,Openness,0.06,0.06,0.0
+Career satisfaction,Agreeableness,0.08,0.08,0.0
+Career satisfaction,Conscientiousness,0.17,0.17,0.0
+Evenings worked per month,Hours worked per week,0.21,0.21,0.0
+Evenings worked per month,Hours of work desired,0.12,0.12,0.0
+Evenings worked per month,Work centrality,0.08,0.08,0.0
+Evenings worked per month,Graduate degree,-0.04,-0.04,0.0
+Evenings worked per month,Economics degree,-0.04,-0.4,-0.36
+Evenings worked per month,Engineering degree,0.09,0.09,0.0
+Evenings worked per month,Law degree,0.01,0.01,0.0
+Evenings worked per month,Job tenure,-0.07,-0.7,-0.63
+Evenings worked per month,Organizational tenure,-0.06,-0.6,-0.54
+Evenings worked per month,International experience,0.15,0.15,0.0
+Evenings worked per month,Neuroticism,-0.02,-0.2,-0.18
+Evenings worked per month,Extroversion,0.11,0.11,0.0
+Evenings worked per month,Openness,0.04,0.04,0.0
+Evenings worked per month,Agreeableness,-0.07,-0.7,-0.63
+Evenings worked per month,Conscientiousness,0.04,0.04,0.0
+Hours worked per week,Hours of work desired,0.59,0.59,0.0
+Hours worked per week,Work centrality,0.21,0.21,0.0
+Hours worked per week,Graduate degree,0.03,0.03,0.0
+Hours worked per week,Economics degree,0.01,0.01,0.0
+Hours worked per week,Engineering degree,0.04,0.04,0.0
+Hours worked per week,Law degree,0.02,0.02,0.0
+Hours worked per week,Job tenure,-0.1,-0.1,0.0
+Hours worked per week,Organizational tenure,-0.03,-0.3,-0.27
+Hours worked per week,International experience,0.07,0.07,0.0
+Hours worked per week,Neuroticism,-0.12,-0.12,0.0
+Hours worked per week,Extroversion,0.17,0.17,0.0
+Hours worked per week,Openness,0.04,0.04,0.0
+Hours worked per week,Agreeableness,-0.02,-0.2,-0.18
+Hours worked per week,Conscientiousness,0.12,0.12,0.0
+Hours of work desired,Work centrality,0.19,0.19,0.0
+Hours of work desired,Graduate degree,0.02,0.02,0.0
+Hours of work desired,Economics degree,0.02,0.02,0.0
+Hours of work desired,Engineering degree,0.06,0.06,0.0
+Hours of work desired,Law degree,0.0,0.0,0.0
+Hours of work desired,Job tenure,-0.09,-0.9,-0.81
+Hours of work desired,Organizational tenure,-0.03,-0.3,-0.27
+Hours of work desired,International experience,0.09,0.09,0.0
+Hours of work desired,Neuroticism,-0.18,-0.18,0.0
+Hours of work desired,Extroversion,0.17,0.17,0.0
+Hours of work desired,Openness,0.0,0.0,0.0
+Hours of work desired,Agreeableness,-0.05,-0.5,-0.45
+Hours of work desired,Conscientiousness,0.14,0.14,0.0
+Work centrality,Graduate degree,0.03,0.03,0.0
+Work centrality,Economics degree,0.04,0.04,0.0
+Work centrality,Engineering degree,-0.01,-0.1,-0.09
+Work centrality,Law degree,-0.02,-0.2,-0.18
+Work centrality,Job tenure,-0.05,-0.5,-0.45
+Work centrality,Organizational tenure,-0.02,-0.2,-0.18
+Work centrality,International experience,0.01,0.01,0.0
+Work centrality,Neuroticism,-0.08,-0.8,-0.72
+Work centrality,Extroversion,0.08,0.08,0.0
+Work centrality,Openness,0.01,0.01,0.0
+Work centrality,Agreeableness,-0.04,-0.4,-0.36
+Work centrality,Conscientiousness,0.12,0.12,0.0
+Graduate degree,Economics degree,0.21,0.21,0.0
+Graduate degree,Engineering degree,-0.2,-0.2,0.0
+Graduate degree,Law degree,0.17,0.17,0.0
+Graduate degree,Job tenure,-0.11,-0.11,0.0
+Graduate degree,Organizational tenure,-0.09,-0.9,-0.81
+Graduate degree,International experience,-0.01,-0.1,-0.09
+Graduate degree,Neuroticism,-0.03,-0.03,0.0
+Graduate degree,Extroversion,-0.02,-0.2,-0.18
+Graduate degree,Openness,0.07,0.07,0.0
+Graduate degree,Agreeableness,0.07,0.07,0.0
+Graduate degree,Conscientiousness,-0.02,-0.2,-0.18
+Economics degree,Engineering degree,-0.35,-0.35,0.0
+Economics degree,Law degree,-0.05,-0.5,-0.45
+Economics degree,Job tenure,-0.02,-0.2,-0.18
+Economics degree,Organizational tenure,-0.04,-0.4,-0.36
+Economics degree,International experience,0.02,0.02,0.0
+Economics degree,Neuroticism,-0.01,-0.01,0.0
+Economics degree,Extroversion,0.05,0.05,0.0
+Economics degree,Openness,-0.04,-0.4,-0.36
+Economics degree,Agreeableness,-0.06,-0.6,-0.54
+Economics degree,Conscientiousness,0.06,0.06,0.0
+Engineering degree,Law degree,-0.19,-0.19,0.0
+Engineering degree,Job tenure,-0.03,-0.3,-0.27
+Engineering degree,Organizational tenure,-0.04,-0.4,-0.36
+Engineering degree,International experience,0.03,0.03,0.0
+Engineering degree,Neuroticism,-0.03,-0.3,-0.27
+Engineering degree,Extroversion,-0.01,-0.1,-0.09
+Engineering degree,Openness,-0.05,-0.5,-0.45
+Engineering degree,Agreeableness,-0.02,-0.2,-0.18
+Engineering degree,Conscientiousness,0.0,0.0,0.0
+Law degree,Job tenure,0.02,0.02,0.0
+Law degree,Organizational tenure,0.01,0.01,0.0
+Law degree,International experience,-0.01,-0.1,-0.09
+Law degree,Neuroticism,0.03,0.03,0.0
+Law degree,Extroversion,-0.04,-0.4,-0.36
+Law degree,Openness,0.01,0.01,0.0
+Law degree,Agreeableness,-0.04,-0.4,-0.36
+Law degree,Conscientiousness,-0.08,-0.8,-0.72
+Job tenure,Organizational tenure,0.46,0.46,0.0
+Job tenure,International experience,-0.1,-0.1,0.0
+Job tenure,Neuroticism,0.04,0.04,0.0
+Job tenure,Extroversion,-0.08,-0.8,-0.72
+Job tenure,Openness,-0.05,-0.5,-0.45
+Job tenure,Agreeableness,-0.04,-0.4,-0.36
+Job tenure,Conscientiousness,-0.05,-0.5,-0.45
+Organizational tenure,International experience,-0.03,-0.3,-0.27
+Organizational tenure,Neuroticism,0.04,0.04,0.0
+Organizational tenure,Extroversion,-0.07,-0.7,-0.63
+Organizational tenure,Openness,-0.07,-0.7,-0.63
+Organizational tenure,Agreeableness,-0.02,-0.2,-0.18
+Organizational tenure,Conscientiousness,-0.06,-0.6,-0.54
+International experience,Neuroticism,-0.02,-0.2,-0.18
+International experience,Extroversion,0.13,0.13,0.0
+International experience,Openness,0.06,0.06,0.0
+International experience,Agreeableness,-0.04,-0.4,-0.36
+International experience,Conscientiousness,0.07,0.07,0.0
+Neuroticism,Extroversion,-0.38,-0.38,0.0
+Neuroticism,Openness,-0.18,-0.18,0.0
+Neuroticism,Agreeableness,-0.18,-0.18,0.0
+Neuroticism,Conscientiousness,-0.39,-0.39,0.0
+Extroversion,Openness,0.23,0.23,0.0
+Extroversion,Agreeableness,0.1,0.1,0.0
+Extroversion,Conscientiousness,0.33,0.33,0.0
+Openness,Agreeableness,0.11,0.11,0.0
+Openness,Conscientiousness,0.06,0.06,0.0
+Agreeableness,Conscientiousness,0.12,0.12,0.0

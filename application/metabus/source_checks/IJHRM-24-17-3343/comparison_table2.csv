@@ -1,0 +1,56 @@
+var1,var2,article_r,metabus_r,diff
+Recruitment and selection,Training,0.73,0.73,0.0
+Recruitment and selection,Internal career opportunity,0.67,0.67,0.0
+Recruitment and selection,Performance appraisals,-0.53,-0.53,0.0
+Recruitment and selection,Extrinsic incentives and rewards,0.63,0.63,0.0
+Recruitment and selection,Intrinsic incentives and reward,0.32,0.32,0.0
+Recruitment and selection,Employee Turnover,-0.71,-0.71,0.0
+Recruitment and selection,ROA,0.29,0.29,0.0
+Recruitment and selection,ROE,0.28,0.28,0.0
+Recruitment and selection,Log firm size,0.33,0.33,0.0
+Recruitment and selection,Log firm age,0.26,0.26,0.0
+Training,Internal career opportunity,0.67,0.67,0.0
+Training,Performance appraisals,-0.52,0.52,1.04
+Training,Extrinsic incentives and rewards,0.65,0.65,0.0
+Training,Intrinsic incentives and reward,0.27,0.27,0.0
+Training,Employee Turnover,-0.78,0.78,1.56
+Training,ROA,0.52,0.52,0.0
+Training,ROE,0.44,0.44,0.0
+Training,Log firm size,0.2,0.2,0.0
+Training,Log firm age,0.14,0.14,0.0
+Internal career opportunity,Performance appraisals,-0.52,0.52,1.04
+Internal career opportunity,Extrinsic incentives and rewards,0.67,0.67,0.0
+Internal career opportunity,Intrinsic incentives and reward,0.32,0.32,0.0
+Internal career opportunity,Employee Turnover,-0.68,0.68,1.36
+Internal career opportunity,ROA,0.33,0.33,0.0
+Internal career opportunity,ROE,0.36,0.36,0.0
+Internal career opportunity,Log firm size,0.27,0.27,0.0
+Internal career opportunity,Log firm age,0.17,0.17,0.0
+Performance appraisals,Extrinsic incentives and rewards,-0.6,-0.6,0.0
+Performance appraisals,Intrinsic incentives and reward,-0.15,-0.15,0.0
+Performance appraisals,Employee Turnover,0.4,0.4,0.0
+Performance appraisals,ROA,-0.31,-0.31,0.0
+Performance appraisals,ROE,-0.33,-0.33,0.0
+Performance appraisals,Log firm size,-0.16,-0.16,0.0
+Performance appraisals,Log firm age,-0.32,-0.32,0.0
+Extrinsic incentives and rewards,Intrinsic incentives and reward,0.02,0.02,0.0
+Extrinsic incentives and rewards,Employee Turnover,-0.65,-0.65,0.0
+Extrinsic incentives and rewards,ROA,0.34,0.34,0.0
+Extrinsic incentives and rewards,ROE,0.34,0.34,0.0
+Extrinsic incentives and rewards,Log firm size,0.3,0.3,0.0
+Extrinsic incentives and rewards,Log firm age,0.27,0.27,0.0
+Intrinsic incentives and reward,Employee Turnover,-0.27,-0.27,0.0
+Intrinsic incentives and reward,ROA,0.1,0.1,0.0
+Intrinsic incentives and reward,ROE,0.07,0.07,0.0
+Intrinsic incentives and reward,Log firm size,0.09,0.09,0.0
+Intrinsic incentives and reward,Log firm age,-0.08,-0.08,0.0
+Employee Turnover,ROA,-0.43,-0.43,0.0
+Employee Turnover,ROE,-0.35,-0.35,0.0
+Employee Turnover,Log firm size,-0.22,-0.22,0.0
+Employee Turnover,Log firm age,-0.05,-0.05,0.0
+ROA,ROE,0.76,0.76,0.0
+ROA,Log firm size,-0.21,-0.21,0.0
+ROA,Log firm age,-0.13,-0.13,0.0
+ROE,Log firm size,0.07,0.07,0.0
+ROE,Log firm age,0.08,0.08,0.0
+Log firm size,Log firm age,0.66,0.66,0.0

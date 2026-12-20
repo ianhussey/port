@@ -1,0 +1,46 @@
+var1,var2,article_r,metabus_r,diff
+Tenure,Age,0.55,0.55,0.0
+Tenure,Total Hours Worked,0.36,0.36,0.0
+Tenure,Organizational Size,0.1,0.1,0.0
+Tenure,Male Workforce,0.12,0.12,0.0
+Tenure,Ethnic Workforce,0.04,0.04,0.0
+Tenure,Distributive Justice,0.27,0.27,0.0
+Tenure,Job Autonomy,0.32,0.32,0.0
+Tenure,Job Satisfaction,0.3,0.3,0.0
+Tenure,Turnover Intentions,-0.42,-0.42,0.0
+Age,Total Hours Worked,0.19,0.19,0.0
+Age,Organizational Size,0.02,0.02,0.0
+Age,Male Workforce,-0.07,-0.07,0.0
+Age,Ethnic Workforce,-0.14,-0.14,0.0
+Age,Distributive Justice,0.26,0.26,0.0
+Age,Job Autonomy,0.4,0.4,0.0
+Age,Job Satisfaction,0.26,0.26,0.0
+Age,Turnover Intentions,-0.41,-0.41,0.0
+Total Hours Worked,Organizational Size,-0.0,0.0,0.0
+Total Hours Worked,Male Workforce,0.37,0.37,0.0
+Total Hours Worked,Ethnic Workforce,-0.1,-0.1,0.0
+Total Hours Worked,Distributive Justice,0.26,0.26,0.0
+Total Hours Worked,Job Autonomy,0.36,0.36,0.0
+Total Hours Worked,Job Satisfaction,0.26,0.26,0.0
+Total Hours Worked,Turnover Intentions,-0.37,-0.37,0.0
+Organizational Size,Male Workforce,-0.09,-0.09,0.0
+Organizational Size,Ethnic Workforce,0.12,0.12,0.0
+Organizational Size,Distributive Justice,-0.2,-0.2,0.0
+Organizational Size,Job Autonomy,-0.01,-0.01,0.0
+Organizational Size,Job Satisfaction,-0.02,-0.02,0.0
+Organizational Size,Turnover Intentions,-0.08,-0.08,0.0
+Male Workforce,Ethnic Workforce,0.02,0.02,0.0
+Male Workforce,Distributive Justice,0.23,0.23,0.0
+Male Workforce,Job Autonomy,0.19,0.19,0.0
+Male Workforce,Job Satisfaction,0.21,0.21,0.0
+Male Workforce,Turnover Intentions,-0.18,-0.18,0.0
+Ethnic Workforce,Distributive Justice,0.03,0.03,0.0
+Ethnic Workforce,Job Autonomy,-0.14,-0.14,0.0
+Ethnic Workforce,Job Satisfaction,0.05,0.05,0.0
+Ethnic Workforce,Turnover Intentions,0.03,0.03,0.0
+Distributive Justice,Job Autonomy,0.53,0.53,0.0
+Distributive Justice,Job Satisfaction,0.69,0.69,0.0
+Distributive Justice,Turnover Intentions,-0.5,-0.5,0.0
+Job Autonomy,Job Satisfaction,0.65,0.65,0.0
+Job Autonomy,Turnover Intentions,-0.58,-0.58,0.0
+Job Satisfaction,Turnover Intentions,0.79,0.79,0.0
