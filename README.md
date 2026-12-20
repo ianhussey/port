@@ -104,6 +104,10 @@ When no cheap construction succeeds and the witness margin sits in the precision
 
 **Optional SDP fallback.** If the suggested package [Rcsdp](https://cran.r-project.org/package=Rcsdp) is installed, a matrix still `undecided` (or consistent but uncertified) after these tiers goes to a semidefinite program for the smallest eigenvalue `t*` attainable in the box (Jaulin & Henrion 2005; Hladík 2018). The solver only proposes; it never decides. Its dual eigenvector, or a matrix witness `Z = WWᵀ` when the dual has rank > 1, is accepted as `inconsistent` only if port's own floating-point-safe bound certifies it. Its primal matrix is accepted as `consistent` only after clipping to the box and Rump verification. If both sides can only be bracketed within `boundary_tol` (default `1e-8`) of zero, the verdict is `consistent` with `boundary = TRUE`: the reported values fit only a singular or numerically singular matrix (a composite reported with its components, dummies, ipsative scores), and a note says so. Control this with `sdp = "fallback"` (default), `"never"` (solver-free 0.1.0 behaviour) or `"always"` (also attach the solver estimate `t_hat`). On the MetaBUS screen it resolves all 9 matrices that the solver-free tiers left undecided (8 certified inconsistent, 1 certified consistent), in about a second each.
 
+## Documentation
+
+The website, <https://ianhussey.github.io/port/>, has the function reference and articles on testing correlation matrices, on why rounded tables need a weak-PSD test, on diagnosing an inconsistent table, and on generating realistic correlation matrices.
+
 ## Installation
 
 ```r
@@ -115,7 +119,7 @@ There are no hard third-party dependencies beyond `tibble` (for the batch helper
 
 ## Usage
 
-See also vignette in the R package (`vignette("port")`).
+See also the vignette in the R package (`vignette("port")`) and the [articles on the website](https://ianhussey.github.io/port/articles/).
 
 ```r
 library(port)
@@ -217,6 +221,13 @@ Correlations corrected for measurement (un)reliability, `D_ij = R_ij / sqrt(rho_
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |
 | `check_disattenuated_psd(R, reliability, ..., max_plausible_r)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware; or the critical reliability when unreported |
+| `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model); `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
+| `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
+| `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |
+
+## Simulating realistic correlation matrices
+
+`gen_clustered()` draws correlation matrices like the ones published in applied psychology and management: variables load on a few correlated constructs, with moderate and varying loadings and some reverse-keyed variables, and tables differ in how related their constructs are. The defaults were calibrated on the MetaBUS tables that port finds consistent. `gen_clustered_high_loadings()` and `gen_clustered_composite()` are near-boundary stress tests, and `gen_onion()` draws LKJ (onion-method) matrices. With `details = TRUE` the generators also return the loadings, construct correlations, construct membership, table-level parameters, population matrix, n and seed. See the article ["Generating realistic correlation matrices"](https://ianhussey.github.io/port/articles/realistic-matrices.html) for how they compare with other generators.
 
 ## Provenance of the methods
 
