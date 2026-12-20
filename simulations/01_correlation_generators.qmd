@@ -1,0 +1,846 @@
+---
+title: "Generators of valid correlation matrices and their marginal distributions"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  warning: false
+  message: false
+---
+
+## Purpose
+
+What does the distribution of off-diagonal correlations look like in matrices from common generators? This shows it for the onion method at each value of η and for the package's default "eigen" method, at p = 5, 10 and 20 variables.
+
+The onion, c-vine and unifcorrmat methods all sample from the LKJ distribution. Its marginal for any single correlation is known exactly: r ~ 2·Beta(η − 1 + p/2, η − 1 + p/2) − 1. The plots overlay this exact density on the simulated histograms as a check.
+
+```{r}
+#| label: setup
+library(clusterGeneration)
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggplot2)
+
+set.seed(42)
+
+n_matrices <- 2000          # matrices per cell
+etas       <- c(0.1, 0.5, 1, 2, 5)
+ps         <- c(5, 10, 20)
+
+offdiag <- function(R) R[upper.tri(R)]
+
+gen_onion <- function(p, eta) {
+  cov2cor(genPositiveDefMat(dim = p, covMethod = "onion", eta = eta)$Sigma)
+}
+
+gen_eigen <- function(p) {
+  # package defaults: eigenvalues ~ U(lambdaLow = 1, lambdaLow * ratioLambda = 10)
+  cov2cor(genPositiveDefMat(dim = p, covMethod = "eigen")$Sigma)
+}
+```
+
+## Simulate
+
+```{r}
+#| label: simulate
+sim_onion <- expand_grid(p = ps, eta = etas) |>
+  mutate(r = map2(p, eta, \(p, eta)
+    unlist(replicate(n_matrices, offdiag(gen_onion(p, eta)), simplify = FALSE)))) |>
+  mutate(method = paste0("onion η = ", eta))
+
+sim_eigen <- tibble(p = ps) |>
+  mutate(r = map(p, \(p)
+    unlist(replicate(n_matrices, offdiag(gen_eigen(p)), simplify = FALSE))),
+    method = "eigen (defaults)", eta = NA_real_)
+
+sims <- bind_rows(sim_onion, sim_eigen) |>
+  unnest(r) |>
+  mutate(method = factor(method, levels = c(paste0("onion η = ", etas), "eigen (defaults)")),
+         p_lab  = factor(paste0("p = ", p), levels = paste0("p = ", ps)))
+```
+
+## Exact LKJ marginal densities
+
+```{r}
+#| label: exact
+exact <- expand_grid(p = ps, eta = etas, r = seq(-0.999, 0.999, length.out = 400)) |>
+  mutate(shape   = eta - 1 + p / 2,
+         density = dbeta((r + 1) / 2, shape, shape) / 2,
+         method  = factor(paste0("onion η = ", eta), levels = levels(sims$method)),
+         p_lab   = factor(paste0("p = ", p), levels = paste0("p = ", ps)))
+```
+
+## Plot
+
+```{r}
+#| label: fig-marginals
+#| fig-width: 12
+#| fig-height: 4.2
+#| fig-cap: "Marginal distribution of off-diagonal correlations. Solid lines: exact onion/LKJ density. Thin steps: simulated matrices. Dashed black: the 'eigen' method with package defaults. c-vine and unifcorrmat give identical marginals to onion at the same η."
+pal <- c("onion η = 0.1" = "#c0392b", "onion η = 0.5" = "#e67e22",
+         "onion η = 1"   = "#2c3e50", "onion η = 2"   = "#2980b9",
+         "onion η = 5"   = "#16a085", "eigen (defaults)" = "black")
+
+ggplot() +
+  geom_step(data = sims |> filter(method != "eigen (defaults)"),
+            aes(r, after_stat(density), colour = method),
+            stat = "bin", breaks = seq(-1, 1, length.out = 61),
+            alpha = 0.45, linewidth = 0.4) +
+  geom_line(data = exact, aes(r, density, colour = method), linewidth = 1) +
+  geom_step(data = sims |> filter(method == "eigen (defaults)"),
+            aes(r, after_stat(density), colour = method),
+            stat = "bin", breaks = seq(-1, 1, length.out = 61),
+            linetype = "dashed", linewidth = 0.8) +
+  facet_wrap(~ p_lab, scales = "free_y") +
+  scale_colour_manual(values = pal, name = NULL) +
+  coord_cartesian(xlim = c(-1, 1)) +
+  labs(x = "Off-diagonal correlation r", y = "Density") +
+  theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
+## Summary statistics
+
+```{r}
+#| label: summary
+sims |>
+  group_by(p, method) |>
+  summarise(mean_r       = mean(r),
+            sd_r         = sd(r),
+            prop_abs_gt_.5 = mean(abs(r) > 0.5),
+            .groups = "drop") |>
+  mutate(across(where(is.numeric) & !p, \(x) round(x, 3))) |>
+  knitr::kable()
+```
+
+## Notes
+
+- Every method and η is centred on zero, because the LKJ family and the "eigen" method are both unchanged if you flip the sign of any variable. No setting produces a positive manifold.
+- η changes the spread mainly at small p. As p grows, the shape parameter η − 1 + p/2 is dominated by p/2, so the curves converge.
+- "eigen" with default eigenvalues (1 to 10) keeps the condition number of Σ bounded, which gives the tightest spread of correlations.
+
+## Generators with a positive mean correlation
+
+The onion and eigen methods always centre on zero. Three simple ways to move the mean to a target m (here .1, .2 and .3) while keeping every matrix positive definite:
+
+1. **Blend with a constant matrix.** R = (1 − w)·R_onion + w·J, where J has every off-diagonal at ρ. A weighted average of correlation matrices is always a valid correlation matrix. The mean r is w·ρ. Here w = .5 and ρ = 2m. The shape is the onion curve, shifted and narrowed, so it stays symmetric.
+2. **One-factor model plus onion noise.** F = λλ′ with diag(F) = 1, with loadings λᵢ ~ U(a − .2, a + .2). Then R = (1 − w)·F + w·R_onion with w = .3. Off-diagonal entries of F are products of independent loadings, so the mean r is (1 − w)·a², and a = √(m / (1 − w)).
+3. **`psych::sim.minor()`.** One major factor with loadings ~ U(a − .2, a + .2), a = √m, plus the default minor factors (p/4 factors with loadings of −.2, 0 or .2). With `n = 0` the population matrix is returned directly, with no data step.
+
+All three use η = 1 for any onion part.
+
+```{r}
+#| label: positive-generators
+library(psych)
+
+n_pos   <- 1000                       # matrices per cell
+targets <- c(0.1, 0.2, 0.3)
+
+gen_blend <- function(p, m, w = 0.5) {
+  J <- matrix(2 * m, p, p); diag(J) <- 1
+  (1 - w) * gen_onion(p, eta = 1) + w * J
+}
+
+gen_factor_noise <- function(p, m, w = 0.3, half_width = 0.2) {
+  a      <- sqrt(m / (1 - w))
+  lambda <- runif(p, a - half_width, a + half_width)
+  F      <- tcrossprod(lambda); diag(F) <- 1
+  (1 - w) * F + w * gen_onion(p, eta = 1)
+}
+
+gen_sim_minor <- function(p, m, half_width = 0.2) {
+  a <- sqrt(m)
+  fbig <- matrix(runif(p, a - half_width, a + half_width), ncol = 1)
+  sim.minor(fbig = fbig, n = 0)$model
+}
+
+is_pd <- function(R) min(eigen(R, symmetric = TRUE, only.values = TRUE)$values) > 0
+
+generators <- list(
+  "Blend with constant"     = gen_blend,
+  "One factor + onion noise" = gen_factor_noise,
+  "psych::sim.minor()"      = gen_sim_minor
+)
+
+sim_pos <- expand_grid(p = ps, m = targets, method = names(generators)) |>
+  mutate(mats = pmap(list(p, m, method), \(p, m, method)
+                  replicate(n_pos, generators[[method]](p, m), simplify = FALSE)),
+         prop_pd = map_dbl(mats, \(ms) mean(map_lgl(ms, is_pd))),
+         r       = map(mats, \(ms) unlist(map(ms, offdiag)))) |>
+  select(-mats)
+
+# onion eta = 1 as the zero-mean reference, repeated in every row of the plot
+ref_onion <- sims |>
+  filter(method == "onion η = 1") |>
+  select(p, r) |>
+  expand_grid(m = targets) |>
+  mutate(method = "onion η = 1 (reference)")
+
+pos_long <- sim_pos |>
+  select(p, m, method, r) |>
+  unnest(r) |>
+  bind_rows(ref_onion) |>
+  mutate(method = factor(method, levels = c("onion η = 1 (reference)", names(generators))),
+         p_lab  = factor(paste0("p = ", p), levels = paste0("p = ", ps)),
+         m_lab  = factor(paste0("target mean r = ", m), levels = paste0("target mean r = ", targets)))
+```
+
+```{r}
+#| label: fig-positive
+#| fig-width: 12
+#| fig-height: 9
+#| fig-cap: "Marginal distribution of off-diagonal correlations for three generators with a positive mean, at target mean r of .1, .2 and .3. Dashed vertical lines mark the target. The grey area is onion η = 1 for reference."
+pal_pos <- c("onion η = 1 (reference)"  = "grey70",
+             "Blend with constant"      = "#e67e22",
+             "One factor + onion noise" = "#2980b9",
+             "psych::sim.minor()"       = "#16a085")
+
+ggplot(pos_long, aes(r, colour = method, fill = method)) +
+  geom_density(data = \(d) filter(d, method == "onion η = 1 (reference)"),
+               colour = NA, alpha = 0.5, bounds = c(-1, 1)) +
+  geom_density(data = \(d) filter(d, method != "onion η = 1 (reference)"),
+               fill = NA, linewidth = 0.9, bounds = c(-1, 1)) +
+  geom_vline(aes(xintercept = m), linetype = "dashed", colour = "grey40") +
+  facet_grid(m_lab ~ p_lab, scales = "free_y") +
+  scale_colour_manual(values = pal_pos, name = NULL) +
+  scale_fill_manual(values = pal_pos, name = NULL) +
+  coord_cartesian(xlim = c(-1, 1)) +
+  labs(x = "Off-diagonal correlation r", y = "Density") +
+  theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
+```{r}
+#| label: summary-positive
+pos_long |>
+  filter(method != "onion η = 1 (reference)") |>
+  group_by(p, m, method) |>
+  summarise(mean_r = mean(r), sd_r = sd(r),
+            skew   = mean((r - mean(r))^3) / sd(r)^3,
+            prop_negative = mean(r < 0),
+            .groups = "drop") |>
+  left_join(sim_pos |> select(p, m, method, prop_pd), by = c("p", "m", "method")) |>
+  mutate(across(c(mean_r, sd_r, skew, prop_negative, prop_pd), \(x) round(x, 3))) |>
+  arrange(m, method, p) |>
+  knitr::kable()
+```
+
+### Notes on the positive-mean generators
+
+- All three hit the target mean, and every simulated matrix was positive definite.
+- The blend is the simplest, but it is just the onion shape moved over. It stays symmetric (skew ≈ 0) and its spread still shrinks with p in the same way as onion.
+- The factor-based generators are mildly right-skewed: skew ≈ .05 to .17 for factor + noise, and ≈ .4 to .5 for `sim.minor()`. `sim.minor()`'s spread hardly changes with p, which fits real data better than the 1/p shrinkage of LKJ.
+- With these settings the factor-based curves are narrow (SD ≈ .06 to .14). Widen them by increasing `half_width` (the range of the loadings), the noise weight `w`, or the minor-factor loadings (`fsmall` in `sim.minor()`). Calibrate them against an empirical distribution such as MetaBUS before treating any of them as "realistic".
+- All three are population matrices. Adding sampling error at a realistic n, for example with `MASS::mvrnorm()` then `cor()`, would widen the curves and push the smallest eigenvalue towards zero.
+
+## A mechanism-based generator: clustered constructs, reverse-keyed variables and sampling error
+
+The generators above either centre on zero (onion, eigen) or move the whole curve over by a constant (the three positive-mean generators). None of them has a reason, in terms of how real correlation tables arise, for the shape it produces. This section uses a generator built from a few plausible steps instead, each with one interpretable parameter. Its derivation, the alternatives considered for each step, and the calibration of its values against MetaBUS (judged on fresh samples, to avoid overfitting) are in `00_dgp_justification.qmd`. In brief:
+
+1. **Variables measure a small number of constructs.** Authors report several measures of a few constructs (two self-efficacy scales, three facets of burnout, …). With p variables the number of constructs is K = 1 + Binomial(p − 1, 1/m), with m = 4. Each variable then belongs to one construct at random. Small tables have fewer variables per construct than large ones: on average about 2.3 at p = 3 and 4 at p = 40. Pairs of variables from the same construct give the long right tail.
+2. **Loadings are moderate and vary.** Each variable loads on its construct with λ ~ Beta(μⱼφ, (1 − μⱼ)φ), φ = 2.4, where μⱼ is the table's own mean loading (step 5).
+3. **Some variables are reverse-keyed.** Each variable is flipped in sign with probability π = .08 (for example "burnout" in a table that is otherwise about well-being). This is what gives negative correlations a different shape from positive ones.
+4. **Constructs that get reported together tend to be positively related.** The construct correlation matrix is Φ = (1 − w)·J(ρⱼ) + w·R_onion(K, η = 1), where J(ρⱼ) has every off-diagonal at the table's own level ρⱼ and w = .72: a general positive manifold plus construct-specific variation.
+5. **Tables differ from each other.** Each table draws its own construct-correlation level and mean loading: logit(ρⱼ) ~ N(logit(.60), .55) and logit(μⱼ) ~ N(logit(.57), .32). So 90% of tables have ρⱼ between .38 and .79 and a mean loading between .44 and .69. Some tables are about closely related constructs and some about distant ones; some use more reliable measures than others.
+6. **Population matrix.** R = ΛΦΛ′ + diag(1 − λ²). R is positive definite by construction, because Φ is positive definite and every uniqueness 1 − λ² is above zero. No repair step is needed.
+7. **Sampling error (optional).** Reported matrices are sample estimates. With `n = "metabus"` each matrix gets its own n from a log-normal with median 200 and SD of log n = .88, which matches the MetaBUS quartiles (115 and 377). The sample correlation matrix is drawn from a Wishart distribution with n − 1 degrees of freedom. It is positive definite whenever n > p.
+
+The comparisons below are therefore checks of a calibrated generator, not the basis of its values. The MetaBUS summaries mix many fields, designs and reporting practices, so they are a plausible target, not a known population.
+
+```{r}
+#| label: clustered-generator
+#| file: functions/generators.R
+```
+
+### Real percentiles
+
+The MetaBUS matrices are in `application/metabus/data/raw/matrixList.RData` in this repository. It holds 12,547 correlation matrices from published articles. Each matrix contributes its upper triangle, so every pair of variables is counted once.
+
+The percentiles below are split by the number of variables in the matrix. The p = 5 panel uses matrices with 3 to 5 variables, p = 10 uses 9 to 12, and p = 20 uses 13 to 20. They pool all correlations and ignore which matrix they came from.
+
+```{r}
+#| label: real-data
+load("../application/metabus/data/raw/matrixList.RData")   # object: matrixList
+
+metabus <- tibble(matrix_id = names(matrixList),
+                  p         = map_int(matrixList, ncol),
+                  r         = map(matrixList, offdiag))
+
+metabus_r <- metabus |> unnest(r)
+
+# map each real matrix to the simulated p it is compared with
+in_bin <- function(d) {
+  d |>
+    mutate(p = case_when(p %in% 3:5   ~ 5,
+                         p %in% 9:12  ~ 10,
+                         p %in% 13:20 ~ 20)) |>
+    filter(!is.na(p))
+}
+```
+
+```{r}
+#| label: real-percentiles
+probs <- c(.01, .05, .10, .25, .50, .75, .90, .95, .99)
+
+real_q <- metabus_r |>
+  in_bin() |>
+  group_by(p) |>
+  reframe(prob = probs, q = quantile(r, probs))
+
+# per-matrix mean and SD of r (10th, 25th, 50th, 75th, 90th percentiles across matrices)
+metabus_per_matrix <- metabus |>
+  mutate(mean = map_dbl(r, mean), sd = map_dbl(r, sd)) |>
+  select(matrix_id, p, mean, sd)
+
+real_per_matrix <- metabus_per_matrix |>
+  in_bin() |>
+  pivot_longer(c(mean, sd), names_to = "stat") |>
+  group_by(p, stat) |>
+  summarise(q10 = quantile(value, .10), q25 = quantile(value, .25),
+            q50 = quantile(value, .50), q75 = quantile(value, .75),
+            q90 = quantile(value, .90), .groups = "drop")
+```
+
+### Simulate and compare
+
+```{r}
+#| label: simulate-clustered
+n_clu <- 2000
+
+sim_clu <- expand_grid(p = ps, version = c("population", "with sampling error")) |>
+  mutate(mats = map2(p, version, \(p, v)
+    replicate(n_clu, gen_clustered(p, n = if (v == "population") NULL else "metabus"),
+              simplify = FALSE)),
+    prop_pd = map_dbl(mats, \(ms) mean(map_lgl(ms, is_pd))))
+
+clu_long <- sim_clu |>
+  mutate(r = map(mats, \(ms) unlist(map(ms, offdiag))),
+         method = paste0("Clustered constructs (", version, ")")) |>
+  select(p, method, r) |>
+  unnest(r)
+
+# earlier generators for comparison: onion η = 1, and the two factor-based ones at target mean .1
+compare_long <- bind_rows(
+  sims |> filter(method %in% c("onion η = 1", "eigen (defaults)")) |>
+    transmute(p, method = as.character(method), r),
+  pos_long |> filter(m == 0.1, method != "onion η = 1 (reference)") |>
+    transmute(p, method = paste0(method, ", mean .1"), r),
+  clu_long
+)
+
+sim_q <- compare_long |>
+  group_by(p, method) |>
+  reframe(prob = probs, q = quantile(r, probs))
+```
+
+```{r}
+#| label: fig-percentiles
+#| fig-width: 12
+#| fig-height: 5
+#| fig-cap: "Percentiles of off-diagonal correlations. Black points: MetaBUS matrices. Lines: simulated matrices from each generator. The closer a line runs to the points, the better that generator reproduces the pooled real distribution."
+pal_cmp <- c("onion η = 1"                                  = "grey60",
+             "eigen (defaults)"                             = "grey30",
+             "Blend with constant, mean .1"                 = "#e67e22",
+             "One factor + onion noise, mean .1"            = "#2980b9",
+             "psych::sim.minor(), mean .1"                  = "#16a085",
+             "Clustered constructs (population)"            = "#8e44ad",
+             "Clustered constructs (with sampling error)"   = "#c0392b")
+
+sim_q |>
+  mutate(p_lab = factor(paste0("p = ", p), levels = paste0("p = ", ps))) |>
+  ggplot(aes(prob, q, colour = method)) +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  geom_line(aes(linewidth = grepl("Clustered", method))) +
+  geom_point(data = real_q |> mutate(p_lab = factor(paste0("p = ", p), levels = paste0("p = ", ps))),
+             aes(prob, q), inherit.aes = FALSE, size = 2) +
+  facet_wrap(~ p_lab) +
+  scale_colour_manual(values = pal_cmp, name = NULL) +
+  scale_linewidth_manual(values = c(`FALSE` = 0.5, `TRUE` = 1.1), guide = "none") +
+  scale_x_continuous(breaks = probs, labels = \(x) sub("^0", "", x)) +
+  labs(x = "Percentile", y = "Correlation r") +
+  theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"),
+        axis.text.x = element_text(angle = 90, vjust = 0.5)) +
+  guides(colour = guide_legend(ncol = 3))
+```
+
+```{r}
+#| label: fig-density-clustered
+#| fig-width: 12
+#| fig-height: 4.2
+#| fig-cap: "Marginal density of the clustered-constructs generator, with and without sampling error, against onion η = 1."
+bind_rows(clu_long,
+          sims |> filter(method == "onion η = 1") |> transmute(p, method = as.character(method), r)) |>
+  mutate(p_lab = factor(paste0("p = ", p), levels = paste0("p = ", ps))) |>
+  ggplot(aes(r, colour = method)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_density(bounds = c(-1, 1), linewidth = 0.9) +
+  facet_wrap(~ p_lab, scales = "free_y") +
+  scale_colour_manual(values = pal_cmp, name = NULL) +
+  coord_cartesian(xlim = c(-1, 1)) +
+  labs(x = "Off-diagonal correlation r", y = "Density") +
+  theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
+```{r}
+#| label: summary-clustered
+fit_tab <- sim_q |>
+  inner_join(real_q, by = c("p", "prob"), suffix = c("_sim", "_real")) |>
+  group_by(method, p) |>
+  summarise(rmse = sqrt(mean((q_sim - q_real)^2)), .groups = "drop") |>
+  pivot_wider(names_from = p, values_from = rmse, names_prefix = "RMSE p = ") |>
+  arrange(`RMSE p = 10`)
+
+fit_tab |>
+  mutate(across(where(is.numeric), \(x) round(x, 3))) |>
+  knitr::kable(caption = "Root mean squared difference between simulated and real percentiles (lower is closer).")
+
+sim_clu |>
+  select(p, version, prop_pd) |>
+  knitr::kable(caption = "Proportion of clustered-constructs matrices that are positive definite.")
+```
+
+### Within-matrix nesting
+
+The percentiles above pool every correlation and ignore which matrix it came from. A second check is whether the generator also gives realistic matrices one at a time: the spread, across matrices, of each matrix's own mean r and SD of r.
+
+```{r}
+#| label: fig-per-matrix
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "Distribution across matrices of each matrix's mean r and SD of r. Black: MetaBUS (10th, 25th, 50th, 75th and 90th percentiles). Colours: clustered-constructs generator."
+sim_per_matrix <- sim_clu |>
+  mutate(stats = map(mats, \(ms) tibble(mean = map_dbl(ms, \(R) mean(offdiag(R))),
+                                        sd   = map_dbl(ms, \(R) sd(offdiag(R)))))) |>
+  select(p, version, stats) |>
+  unnest(stats) |>
+  pivot_longer(c(mean, sd), names_to = "stat") |>
+  group_by(p, version, stat) |>
+  summarise(q10 = quantile(value, .10), q25 = quantile(value, .25),
+            q50 = quantile(value, .50), q75 = quantile(value, .75),
+            q90 = quantile(value, .90), .groups = "drop") |>
+  mutate(source = paste0("Clustered constructs (", version, ")")) |>
+  select(-version)
+
+per_matrix <- bind_rows(real_per_matrix |> mutate(source = "MetaBUS"), sim_per_matrix) |>
+  mutate(source = factor(source, levels = c("MetaBUS", "Clustered constructs (population)",
+                                            "Clustered constructs (with sampling error)")),
+         p_lab  = factor(paste0("p = ", p), levels = paste0("p = ", ps)),
+         stat   = recode(stat, mean = "Mean r within a matrix", sd = "SD of r within a matrix"))
+
+ggplot(per_matrix, aes(y = source, colour = source)) +
+  geom_linerange(aes(xmin = q10, xmax = q90), linewidth = 0.6) +
+  geom_linerange(aes(xmin = q25, xmax = q75), linewidth = 2.5) +
+  geom_point(aes(x = q50), size = 2.5, colour = "white") +
+  facet_grid(p_lab ~ stat, scales = "free_x") +
+  scale_colour_manual(values = c("MetaBUS" = "black", pal_cmp), guide = "none") +
+  labs(x = NULL, y = NULL) +
+  theme_classic(base_size = 12) +
+  theme(strip.background = element_blank(), strip.text = element_text(face = "bold"))
+```
+
+### Against the full MetaBUS data
+
+The comparisons above use three fixed values of p. Here every real matrix gets one simulated twin with the same number of variables, so the simulated set has the same mix of p as MetaBUS (3 to 46 variables). The twins are drawn both as population matrices and with sampling error.
+
+```{r}
+#| label: simulate-twins
+set.seed(7)
+
+twins <- metabus |>
+  select(matrix_id, p) |>
+  mutate(population = map(p, \(p) gen_clustered(p)),
+         sampled    = map(p, \(p) gen_clustered(p, n = "metabus")))
+
+twin_long <- bind_rows(
+  metabus   |> transmute(matrix_id, p, source = "MetaBUS", r),
+  twins     |> transmute(matrix_id, p, source = "Clustered constructs (population)",
+                         r = map(population, offdiag)),
+  twins     |> transmute(matrix_id, p, source = "Clustered constructs (with sampling error)",
+                         r = map(sampled, offdiag))
+) |>
+  mutate(source = factor(source, levels = c("MetaBUS", "Clustered constructs (population)",
+                                            "Clustered constructs (with sampling error)")),
+         p_bin  = cut(p, c(2, 5, 8, 12, 20, Inf),
+                      labels = c("p = 3–5", "p = 6–8", "p = 9–12", "p = 13–20", "p = 21+")))
+
+pal_twin <- c("MetaBUS" = "black",
+              "Clustered constructs (population)" = "#8e44ad",
+              "Clustered constructs (with sampling error)" = "#c0392b")
+
+theme_twin <- theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
+```{r}
+#| label: fig-twins-pooled
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "All off-diagonal correlations, pooled over matrices. Left: densities. Right: simulated against real percentiles (1st to 99th); points on the diagonal mean the two distributions agree."
+library(patchwork)
+
+twin_r <- twin_long |> select(source, p_bin, r) |> unnest(r)
+
+dens_all <- ggplot(twin_r, aes(r, colour = source)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_density(bounds = c(-1, 1), linewidth = 0.8) +
+  scale_colour_manual(values = pal_twin, name = NULL) +
+  labs(x = "Off-diagonal correlation r", y = "Density") +
+  theme_twin
+
+qq <- twin_r |>
+  group_by(source) |>
+  reframe(prob = 1:99 / 100, q = quantile(r, 1:99 / 100)) |>
+  pivot_wider(names_from = source, values_from = q) |>
+  pivot_longer(starts_with("Clustered"), names_to = "source", values_to = "q_sim")
+
+qq_plot <- ggplot(qq, aes(MetaBUS, q_sim, colour = source)) +
+  geom_abline(linetype = "dotted") +
+  geom_point(size = 1.2, show.legend = FALSE) +
+  scale_colour_manual(values = pal_twin, name = NULL) +
+  coord_equal(xlim = c(-0.75, 0.95), ylim = c(-0.75, 0.95)) +
+  labs(x = "MetaBUS percentile", y = "Simulated percentile") +
+  theme_twin
+
+dens_all + qq_plot + plot_layout(guides = "collect") &
+  theme(legend.position = "bottom") & guides(colour = guide_legend(nrow = 1))
+```
+
+```{r}
+#| label: fig-twins-by-p
+#| fig-width: 12
+#| fig-height: 4.2
+#| fig-cap: "Off-diagonal correlations by number of variables in the matrix."
+ggplot(twin_r, aes(r, colour = source)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_density(bounds = c(-1, 1), linewidth = 0.7) +
+  facet_wrap(~ p_bin, nrow = 1) +
+  scale_colour_manual(values = pal_twin, name = NULL) +
+  scale_x_continuous(breaks = c(-1, -0.5, 0, 0.5, 1)) +
+  labs(x = "Off-diagonal correlation r", y = "Density") +
+  theme_twin
+```
+
+```{r}
+#| label: fig-twins-per-matrix
+#| fig-width: 12
+#| fig-height: 6.5
+#| fig-cap: "Distribution across matrices of each matrix's own mean r, SD of r and range (max − min) of r, by number of variables."
+twin_stats <- twin_long |>
+  mutate(`Mean r`  = map_dbl(r, mean),
+         `SD of r` = map_dbl(r, sd),
+         `Range of r` = map_dbl(r, \(x) max(x) - min(x))) |>
+  select(source, p_bin, `Mean r`, `SD of r`, `Range of r`) |>
+  pivot_longer(c(`Mean r`, `SD of r`, `Range of r`), names_to = "stat") |>
+  mutate(stat = factor(stat, levels = c("Mean r", "SD of r", "Range of r")))
+
+ggplot(twin_stats, aes(value, colour = source)) +
+  geom_density(linewidth = 0.7) +
+  facet_wrap(stat ~ p_bin, scales = "free", ncol = 5,
+             labeller = label_wrap_gen(multi_line = FALSE)) +
+  scale_colour_manual(values = pal_twin, name = NULL) +
+  labs(x = NULL, y = "Density") +
+  theme_twin
+```
+
+```{r}
+#| label: summary-twins
+twin_long |>
+  mutate(mean_r = map_dbl(r, mean), sd_r = map_dbl(r, sd)) |>
+  group_by(p_bin, source) |>
+  summarise(matrices = n(),
+            pooled_mean_r = mean(unlist(r)),
+            pooled_sd_r   = sd(unlist(r)),
+            prop_negative = mean(unlist(r) < 0),
+            sd_of_matrix_means = sd(mean_r),
+            median_matrix_sd   = median(sd_r),
+            .groups = "drop") |>
+  mutate(across(where(is.double), \(x) round(x, 3))) |>
+  knitr::kable(caption = "Pooled and per-matrix summaries, MetaBUS against simulated twins.")
+```
+
+### What the full-data comparison shows
+
+- Pooled over all matrices, the version with sampling error follows MetaBUS closely from about the 5th to the 99th percentile. The left tail is a little short: the most negative real correlations are slightly more negative than simulated ones.
+- Without sampling error the density has a sharp spike at zero. That spike comes from pairs of variables in weakly related constructs. Sampling error at realistic n removes it, so sampling error is part of why real distributions look the way they do, not a detail.
+- At p = 3 to 5 the real distribution sits further to the right (mean .18 against .16). Small tables in MetaBUS seem to be more often made of closely related variables than the generator assumes.
+- At p = 21 and above the generator's mean r is too low (.07 against .10), and its matrices vary too little from one another in mean r (SD of matrix means .04 against .10; at 13 to 20 variables .07 against .11). Letting each table have its own construct-correlation level and mean loading (step 5) improves the overall fit, as `00_dgp_justification.qmd` shows, but does not close this gap. Large real tables seem to hold together more than a set of constructs with a weak general factor. One reading is that some large tables are many measures of one construct (item-level or multi-informant tables). Another is that MetaBUS selects tables differently by size. The generator has no step for either.
+
+### Eigenvalues: how close matrices sit to the PD boundary
+
+Whether rounding or perturbation makes a matrix non-positive-definite depends mainly on its smallest eigenvalue, that is, how close the matrix already is to the boundary. The marginal distribution of r says little about this, so it gets its own check here.
+
+MetaBUS is not ground truth for this check. Its matrices have already been through rounding in the article, any typos or reporting errors there, pairwise deletion, and extraction into MetaBUS. They therefore look like matrices *after* the processes we want to simulate, not before. The comparison below keeps that in view in two ways:
+
+- The simulated twins are shown before and after rounding to the same number of decimals as their real counterpart. Rounded twins are the fairer comparison for MetaBUS.
+- Each MetaBUS matrix is checked against what rounding alone could do. If every entry is rounded to d decimals, each entry moves by at most δ = 0.5 × 10^−d, so the smallest eigenvalue moves by at most (p − 1)·δ (a bound on the spectral norm of the rounding error matrix). A reported matrix whose smallest eigenvalue is below −(p − 1)·δ cannot have come from a PD matrix by rounding alone. Something else happened, either in the article or in extraction.
+
+```{r}
+#| label: eigen-compute
+min_eig <- function(R) min(eigen(R, symmetric = TRUE, only.values = TRUE)$values)
+cond_num <- function(R) {
+  ev <- eigen(R, symmetric = TRUE, only.values = TRUE)$values
+  if (min(ev) <= 0) NA_real_ else max(ev) / min(ev)
+}
+# number of decimals the reported correlations use
+n_decimals <- function(R) {
+  x <- R[upper.tri(R)]
+  for (d in 0:4) if (all(abs(round(x, d) - x) < 1e-9)) return(d)
+  NA_integer_
+}
+
+metabus_eig <- tibble(matrix_id = names(matrixList), p = map_int(matrixList, ncol)) |>
+  separate(matrix_id, into = c("article", "table", "N"), sep = "\\|", remove = FALSE, convert = TRUE) |>
+  mutate(decimals   = map_int(matrixList, n_decimals),
+         min_eigen  = map_dbl(matrixList, min_eig),
+         cond       = map_dbl(matrixList, cond_num),
+         round_bound = (p - 1) * 0.5 * 10^-decimals,
+         beyond_rounding = min_eigen < -round_bound)
+
+# simulated twins: population, with sampling error, and with sampling error then rounded
+# to the same number of decimals as the matching MetaBUS matrix (2 if unknown)
+twin_eig <- twins |>
+  mutate(decimals = coalesce(metabus_eig$decimals, 2L),
+         rounded  = map2(sampled, decimals, \(R, d) round(R, d))) |>
+  select(matrix_id, p, population, sampled, rounded) |>
+  pivot_longer(c(population, sampled, rounded), names_to = "version", values_to = "R") |>
+  mutate(min_eigen = map_dbl(R, min_eig),
+         cond      = map_dbl(R, cond_num),
+         source    = recode(version,
+                            population = "Clustered constructs (population)",
+                            sampled    = "Clustered constructs (with sampling error)",
+                            rounded    = "Clustered constructs (sampling error + rounded)")) |>
+  select(matrix_id, p, source, min_eigen, cond)
+
+eig_long <- bind_rows(metabus_eig |> transmute(matrix_id, p, source = "MetaBUS", min_eigen, cond),
+                      twin_eig) |>
+  mutate(source = factor(source, levels = c("MetaBUS",
+                                            "Clustered constructs (population)",
+                                            "Clustered constructs (with sampling error)",
+                                            "Clustered constructs (sampling error + rounded)")),
+         p_bin  = cut(p, c(2, 5, 8, 12, 20, Inf),
+                      labels = c("p = 3–5", "p = 6–8", "p = 9–12", "p = 13–20", "p = 21+")))
+
+# saved for 02_rounding_simulation.qmd
+metabus_eig |>
+  select(matrix_id, article, table, N, p, decimals, min_eigen) |>
+  write.csv("data/metabus_min_eigen.csv", row.names = FALSE)
+
+pal_eig <- c(pal_twin, "Clustered constructs (sampling error + rounded)" = "#e67e22")
+```
+
+```{r}
+#| label: fig-min-eigen
+#| fig-width: 12
+#| fig-height: 4.5
+#| fig-cap: "Cumulative distribution of the smallest eigenvalue, by number of variables. Left of the dotted line the matrix is not positive definite. The height of each curve at zero is the proportion of non-PD matrices. The red line (sampling error) lies almost entirely under the orange one (sampling error + rounded)."
+ggplot(eig_long, aes(min_eigen, colour = source)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  stat_ecdf(linewidth = 0.7) +
+  facet_wrap(~ p_bin, nrow = 1) +
+  scale_colour_manual(values = pal_eig, name = NULL) +
+  coord_cartesian(xlim = c(-0.3, 1)) +
+  labs(x = "Smallest eigenvalue", y = "Cumulative proportion of matrices") +
+  theme_twin +
+  guides(colour = guide_legend(nrow = 2))
+```
+
+```{r}
+#| label: fig-cond
+#| fig-width: 12
+#| fig-height: 4.2
+#| fig-cap: "Condition number (largest / smallest eigenvalue) of the positive definite matrices, log scale."
+eig_long |>
+  filter(!is.na(cond)) |>
+  ggplot(aes(cond, colour = source)) +
+  geom_density(linewidth = 0.7) +
+  facet_wrap(~ p_bin, nrow = 1) +
+  scale_x_log10() +
+  scale_colour_manual(values = pal_eig, name = NULL) +
+  labs(x = "Condition number (PD matrices only)", y = "Density") +
+  theme_twin +
+  guides(colour = guide_legend(nrow = 2))
+```
+
+```{r}
+#| label: summary-eigen
+eig_long |>
+  group_by(p_bin, source) |>
+  summarise(prop_non_pd       = mean(min_eigen <= 0),
+            min_eigen_5th     = quantile(min_eigen, .05),
+            min_eigen_median  = median(min_eigen),
+            cond_median_pd    = median(cond, na.rm = TRUE),
+            .groups = "drop") |>
+  left_join(metabus_eig |>
+              mutate(p_bin = cut(p, c(2, 5, 8, 12, 20, Inf),
+                                 labels = c("p = 3–5", "p = 6–8", "p = 9–12", "p = 13–20", "p = 21+"))) |>
+              group_by(p_bin) |>
+              summarise(prop_beyond_rounding = mean(beyond_rounding, na.rm = TRUE)) |>
+              mutate(source = factor("MetaBUS", levels = levels(eig_long$source))),
+            by = c("p_bin", "source")) |>
+  mutate(across(where(is.double), \(x) round(x, 3))) |>
+  knitr::kable(caption = "Smallest eigenvalue and condition number. prop_beyond_rounding: share of MetaBUS matrices that are further from PD than rounding alone could make them.")
+```
+
+### MetaBUS tables to check against the original articles
+
+The tables below are non-PD by more than rounding to their reported number of decimals could explain. Each is either an error in the article (typo, pairwise deletion across very different samples, a table stitched from several studies) or an error in extracting it into MetaBUS. Checking the worst of them against the original articles would show which, and so how far the MetaBUS eigenvalues reflect real reporting rather than the database.
+
+`excess` is how far the smallest eigenvalue is below the rounding bound. The ID is the article code, the matrix number within the article, and N. The full list is written to `data/metabus_beyond_rounding.csv`.
+
+```{r}
+#| label: tables-to-check
+to_check <- metabus_eig |>
+  filter(beyond_rounding) |>
+  mutate(excess = -(min_eigen + round_bound),
+         max_abs_r = map_dbl(matrixList[matrix_id], \(R) max(abs(R[upper.tri(R)])))) |>
+  arrange(desc(excess)) |>
+  select(matrix_id, article, table, N, p, decimals, min_eigen, round_bound, excess, max_abs_r)
+
+write.csv(to_check, "data/metabus_beyond_rounding.csv", row.names = FALSE)
+
+cat(nrow(to_check), "of", nrow(metabus_eig), "MetaBUS matrices are beyond what rounding can explain.\n")
+
+to_check |>
+  slice_head(n = 25) |>
+  mutate(across(c(min_eigen, round_bound, excess, max_abs_r), \(x) round(x, 3))) |>
+  knitr::kable(caption = "The 25 MetaBUS matrices furthest beyond the rounding bound.")
+```
+
+### What the eigenvalue comparison shows
+
+- **The bulk of the matrices.** Up to 20 variables, the generator with sampling error has median smallest eigenvalues and condition numbers close to MetaBUS (for example .21 against .22 at 9 to 12 variables, and .15 against .14 at 13 to 20). At 21+ variables the gap is large: a median smallest eigenvalue of .10 simulated against .03 in MetaBUS.
+- **The lower tail.** The generator never produces a non-PD matrix before rounding. After sampling error and rounding to the reported decimals, it produces almost none (0.9% at 21+ variables, none below). MetaBUS has 2.5% non-PD matrices at 3 to 5 variables, rising to 41% at 21+.
+- **Rounding alone does little to these matrices.** Rounding to 2 or 3 decimals barely moves the smallest eigenvalue of a matrix that is not already almost singular. So, under this generator, most PD failures need something more than rounding. `02_rounding_simulation.qmd` quantifies this.
+- **About half of the non-PD MetaBUS matrices are beyond the rounding bound** (5.7% of all matrices, 23% at 21+ variables). Rounding cannot explain these, whatever the true matrix was. The other half are within the bound, so rounding of a nearly singular matrix could in principle explain them. The generator makes almost no matrices that close to the boundary.
+- **A spike at zero.** 61 MetaBUS matrices contain an r of ±1 and about 180 have a smallest eigenvalue within .001 of zero. A correlation of 1 usually means a duplicated variable, a composite reported next to an identical score, or a transcription error. Real data rarely produce it.
+
+What this means for simulating rounding and perturbation:
+
+1. Rounding studies on generated matrices will mostly report that rounding is harmless, because generated matrices are rarely near-singular. That is a property of the DGP. Whether real pre-rounding matrices are often near-singular is exactly what MetaBUS cannot tell us, because MetaBUS shows matrices after rounding and errors.
+2. One way to probe it is to make some generated matrices nearly singular on purpose. The next section adds two such variants (very high loadings, and a composite reported with its components), and `02_rounding_simulation.qmd` uses them.
+3. Checking the tables above against their articles would separate extraction errors (MetaBUS) from reporting errors (the article). If most of the worst ones are extraction errors, MetaBUS overstates how often real published matrices are non-PD. If most are in the articles, the non-PD share is a real feature of published tables, and the perturbation simulations should aim to reproduce it.
+
+### Stress-test variants: matrices near the boundary
+
+The eigenvalue comparison shows the clustered-constructs generator never makes matrices close to singular, while MetaBUS has many. Some of that gap is errors, but some real tables are close to singular for legitimate reasons. Two variants add those reasons. They are used, with the reference generator, in `02_rounding_simulation.qmd`.
+
+- **High loadings.** Loadings ~ Beta(6, 1.2), mean about .83 instead of .55. Tables of highly reliable, closely related measures. Everything else as in the reference generator.
+- **Composite.** p − 1 variables from the reference generator with sampling error, plus one variable that is the sum of 2 to 5 of them: a total score reported next to its subscales. The matrix is exactly singular.
+
+Neither is meant as a realistic generator for all tables. Each shows what a share of tables of that kind would do. Below, each variant gets one twin per MetaBUS matrix, as above, with sampling error.
+
+```{r}
+#| label: stress-generators
+#| file: functions/stress_generators.R
+```
+
+```{r}
+#| label: simulate-stress
+set.seed(11)
+
+stress <- metabus |>
+  select(matrix_id, p) |>
+  mutate(high_loadings = map(p, \(p) gen_clustered_high_loadings(p)),
+         composite     = map(p, \(p) gen_clustered_composite(p)))
+
+lev_stress <- c("MetaBUS", "Clustered constructs (with sampling error)",
+                "High loadings (with sampling error)", "Composite (with sampling error)")
+pal_stress <- c("MetaBUS" = "black", "Clustered constructs (with sampling error)" = "#c0392b",
+                "High loadings (with sampling error)" = "#8e44ad",
+                "Composite (with sampling error)" = "#e67e22")
+
+stress_long <- bind_rows(
+  tibble(matrix_id = names(matrixList), p = map_int(matrixList, ncol),
+         source = "MetaBUS", R = unname(matrixList)),
+  twins  |> transmute(matrix_id, p, source = "Clustered constructs (with sampling error)", R = sampled),
+  stress |> transmute(matrix_id, p, source = "High loadings (with sampling error)", R = high_loadings),
+  stress |> transmute(matrix_id, p, source = "Composite (with sampling error)", R = composite)
+) |>
+  mutate(r = map(R, offdiag),
+         decimals = metabus_eig$decimals[match(matrix_id, metabus_eig$matrix_id)] |> coalesce(2L),
+         min_eigen = map_dbl(R, min_eig),
+         min_eigen_rounded = map2_dbl(R, decimals, \(R, d) min_eig(round(R, d))),
+         source = factor(source, levels = lev_stress),
+         p_bin  = cut(p, c(2, 5, 8, 12, 20, Inf),
+                      labels = c("p = 3–5", "p = 6–8", "p = 9–12", "p = 13–20", "p = 21+")))
+```
+
+```{r}
+#| label: fig-stress-r
+#| fig-width: 12
+#| fig-height: 4.2
+#| fig-cap: "Off-diagonal correlations of the stress-test variants against MetaBUS and the reference generator."
+stress_long |>
+  select(source, p_bin, r) |>
+  unnest(r) |>
+  ggplot(aes(r, colour = source)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  geom_density(bounds = c(-1, 1), linewidth = 0.7) +
+  facet_wrap(~ p_bin, nrow = 1) +
+  scale_colour_manual(values = pal_stress, name = NULL) +
+  scale_x_continuous(breaks = c(-1, -0.5, 0, 0.5, 1)) +
+  labs(x = "Off-diagonal correlation r", y = "Density") +
+  theme_twin + guides(colour = guide_legend(nrow = 2))
+```
+
+```{r}
+#| label: fig-stress-eigen
+#| fig-width: 12
+#| fig-height: 4.5
+#| fig-cap: "Cumulative distribution of the smallest eigenvalue for the stress-test variants, MetaBUS and the reference generator (all with sampling error, before rounding)."
+ggplot(stress_long, aes(min_eigen, colour = source)) +
+  geom_vline(xintercept = 0, linetype = "dotted") +
+  stat_ecdf(linewidth = 0.7) +
+  facet_wrap(~ p_bin, nrow = 1) +
+  scale_colour_manual(values = pal_stress, name = NULL) +
+  coord_cartesian(xlim = c(-0.3, 1)) +
+  labs(x = "Smallest eigenvalue", y = "Cumulative proportion of matrices") +
+  theme_twin + guides(colour = guide_legend(nrow = 2))
+```
+
+```{r}
+#| label: summary-stress
+stress_long |>
+  mutate(mean_r = map_dbl(r, mean)) |>
+  group_by(p_bin, source) |>
+  summarise(pooled_mean_r      = mean(unlist(r)),
+            pooled_sd_r        = sd(unlist(r)),
+            sd_of_matrix_means = sd(mean_r),
+            median_min_eigen   = median(min_eigen),
+            prop_min_eigen_below_.02 = mean(min_eigen < 0.02),
+            prop_non_pd_after_rounding = mean(min_eigen_rounded < 0),
+            .groups = "drop") |>
+  mutate(across(where(is.double), \(x) round(x, 3))) |>
+  knitr::kable(caption = "Stress-test variants against MetaBUS and the reference generator. For MetaBUS, 'after rounding' is the matrix as reported.")
+```
+
+What the stress-test comparison shows:
+
+- **Neither variant is realistic as a generator for all tables.** High loadings roughly doubles the mean r and raises its SD (pooled mean .14 to .34 against .10 to .18 in MetaBUS). The composite variant is exactly singular every time, while most real tables are not.
+- **Each one matches one feature of MetaBUS that the reference generator misses.** High loadings puts the bulk of large matrices about as close to the boundary as MetaBUS (median smallest eigenvalue .039 at 21+ variables, against .031 in MetaBUS). The composite variant reproduces the point mass at zero seen in MetaBUS.
+- **So MetaBUS looks like a mixture.** Most tables resemble the reference generator. A minority sit near or on the boundary for legitimate reasons, such as very reliable measures or total scores reported with their parts. On top of that come reporting and extraction errors, which no generator here models. `02_rounding_simulation.qmd` therefore reports results separately for each generator rather than for one "realistic" mixture. Results for a given mixture can be read off by weighting them.
+
+### Notes on the clustered-constructs generator
+
+- Every parameter is a statement about how correlation tables come about: variables per construct (`m`), loading size and spread (`mu`, `phi`), share of reverse-keyed variables (`pi_rev`), how strongly reported constructs hang together (`rho`, `w`), how much tables differ in these (`s_rho`, `s_mu`), and sample size (`n`). Each can be varied on its own in a simulation, or set to other values for a field that differs from MetaBUS.
+- The shape comes from the mechanism. The right tail is pairs of variables that measure the same construct. Negative correlations come almost only from reverse-keyed variables, which is why the left tail is shorter than the right.
+- The spread of r changes little with p, as in the real data, because it is set by the loadings and the construct structure, not by p. In the onion family the spread shrinks roughly as 1/√p.
+- Sampling error at realistic n widens the curve a little and is the only step that can push the smallest eigenvalue close to zero. To study PD failures in reported matrices it would still need the other sources: pairwise deletion, rounding, typos and matrices assembled from different samples.
+- The fit to MetaBUS is close but not exact, and it should not be pushed further: MetaBUS mixes fields, designs and selection processes, so matching it exactly would mean matching its biases too. `00_dgp_justification.qmd` judges the calibration on fresh samples and an article bootstrap for the same reason.
+
+### Alternatives that model the nesting
+
+The generator already implements the first and simplest way to model nesting: each table draws its own construct-correlation level and mean loading (step 5 above). `00_dgp_justification.qmd` shows that this fits MetaBUS better than giving every table the same values, on fresh samples as well as on the calibration sample. It does not close every gap: MetaBUS has more large tables with a high mean r than the generator produces (see the full-data comparison above). Options that go further, in rough order of complexity:
+
+1. **More hierarchical parameters, or a mixture of table types.** Let further parameters vary by table (for example `pi_rev` or m), or mix in a second kind of table, such as many measures of a single construct (item-level or multi-informant tables). Each needs one more assumption, calibrated in the same way as in 00.
+2. **Resample real matrix summaries.** Draw a real matrix's p, mean r and SD of r, then generate a matrix with those properties (for example by choosing ρ and the loadings to hit them). This copies the observed heterogeneity without modelling it, so it inherits whatever selection produced MetaBUS.
+3. **Resample real matrices.** Use the MetaBUS matrices themselves (with or without sampling error added) as the population. This is the most realistic and the least controllable, and it cannot go beyond the observed range of p.
