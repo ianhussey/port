@@ -85,6 +85,10 @@
   hi <- matrix(0, p, p)
   lo[off] <- pmax(R[off] - delta, -1)
   hi[off] <- pmin(R[off] + delta, 1)
+  # Missing (NA) cells are unreported: free in [-1, 1].
+  miss <- off & is.na(R)
+  lo[miss] <- -1
+  hi[miss] <- 1
   list(lo = lo, hi = hi, off = off)
 }
 
@@ -239,7 +243,7 @@
 #   status "feasible" (with $X), "infeasible" (with $witness), or "undecided".
 # When verify = FALSE, a POCS point that fails Rump is still reported feasible
 # (labelled solver/search-based) so callers can run cheaply.
-.box_feasible <- function(lo, hi, off, verify = TRUE) {
+.box_feasible <- function(lo, hi, off, verify = TRUE, sdp = .sdp_enabled()) {
   # Witness first: a sound refutation is cheap (O(p^2) directions) and lets the
   # bisection localizers reject infeasible pins without a full POCS search.
   imp <- .box_inconsistent(lo, hi, off)
@@ -254,6 +258,33 @@
   hit <- .pocs_feasible(lo, hi, off)
   if (!is.null(hit)) {
     return(list(status = "feasible", X = hit$X, certified = TRUE))
+  }
+  # Optional SDP fallback (see sdp.R): the solver proposes, port certifies.
+  if (isTRUE(sdp)) {
+    st <- .sdp_tier(lo, hi, off)
+    if (!is.null(st)) {
+      if (identical(st$status, "inconsistent")) {
+        return(list(
+          status = "infeasible",
+          witness = st$witness,
+          witness_matrix = st$witness_matrix,
+          b_upper = st$b_upper,
+          certified = TRUE
+        ))
+      }
+      if (identical(st$status, "consistent")) {
+        return(list(status = "feasible", X = st$X, certified = TRUE))
+      }
+      if (identical(st$status, "boundary")) {
+        # Only singular fits: feasible, generously, but not certified.
+        return(list(
+          status = "feasible",
+          X = st$X,
+          certified = FALSE,
+          boundary = TRUE
+        ))
+      }
+    }
   }
   if (!verify) {
     # Last-resort unverified search: a single low-margin POCS pass.

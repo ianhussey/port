@@ -140,6 +140,12 @@ implied_interval <- function(
   if (is.null(dim(cells))) {
     cells <- matrix(cells, nrow = 1)
   }
+  if (ncol(cells) != 2L) {
+    stop(
+      "`cells` must be a length-2 vector or a 2-column matrix of (i, j) pairs.",
+      call. = FALSE
+    )
+  }
   storage.mode(cells) <- "integer"
 
   rows <- vector("list", nrow(cells))

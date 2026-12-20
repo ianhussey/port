@@ -57,15 +57,25 @@
 }
 
 # severity_max (D2): smallest uniform box-widening eps giving feasibility.
+# A widening counts as infeasible only when inconsistency is certified, so the
+# result never exceeds the truth because a search failed: a box that
+# check_corr_psd() does not call inconsistent gets eps = 0. Missing (NA) cells
+# are free in [-1, 1] at every eps.
 .severity_max <- function(R, delta, verify = TRUE, tol = 1e-6, max_it = 40L) {
   p <- nrow(R)
   off <- upper.tri(R) | lower.tri(R)
+  miss <- off & is.na(R)
   feas <- function(eps) {
     lo <- matrix(0, p, p)
     hi <- matrix(0, p, p)
     lo[off] <- pmax(R[off] - delta - eps, -1)
     hi[off] <- pmin(R[off] + delta + eps, 1)
-    identical(.box_feasible(lo, hi, off, verify = verify)$status, "feasible")
+    lo[miss] <- -1
+    hi[miss] <- 1
+    !identical(.box_feasible(lo, hi, off, verify = verify)$status, "infeasible")
+  }
+  if (feas(0)) {
+    return(0)
   }
   lo_e <- 0
   hi_e <- 2 # eps = 2 makes every box [-1,1]

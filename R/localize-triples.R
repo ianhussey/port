@@ -90,7 +90,9 @@
 #' arithmetic: no solver required. This is component B of [localize_psd_fault()]
 #' exposed on its own.
 #'
-#' @param R A symmetric numeric correlation matrix with unit diagonal.
+#' @param R A symmetric numeric correlation matrix with unit diagonal. Missing
+#'   (`NA`) cells are free in `[-1, 1]`, so a triple containing one is never
+#'   flagged.
 #' @param decimals,delta Rounding precision, as in [check_corr_psd()].
 #' @return A [tibble][tibble::tibble] with one row per inconsistent triple: columns
 #'   `i`, `j`, `k`, and `box_max_det` (the sound upper bound on the box-max
@@ -101,7 +103,11 @@
 #' @seealso [localize_psd_fault()]
 #' @export
 inconsistent_triples <- function(R, decimals = 2, delta = NULL) {
-  R <- .validate_corr(R)
+  R <- if (is.matrix(R) && is.numeric(R) && anyNA(R)) {
+    .validate_corr_na(R)
+  } else {
+    .validate_corr(R)
+  }
   if (is.null(delta)) {
     delta <- 0.5 * 10^(-decimals)
   }

@@ -7,7 +7,8 @@
 excusable_delta(R, tol = 1e-06)
 }
 \arguments{
-\item{R}{A symmetric numeric correlation matrix with unit diagonal.}
+\item{R}{A symmetric numeric correlation matrix with unit diagonal. Missing
+off-diagonal cells may be \code{NA} (symmetrically).}
 
 \item{tol}{Bisection tolerance for the threshold.}
 }
@@ -32,7 +33,17 @@ not excusable even by rounding to 1 decimal place (+/-0.05 would be needed)".
 
 For a matrix that is already consistent at fine precision the threshold is ~0.
 The value is located by bisection over the box feasibility oracle (witness
-refutation + Rump-verified POCS), to tolerance \code{tol}.
+refutation, Rump-verified POCS and, when the suggested package Rcsdp is
+installed, the SDP fallback of \code{\link[=check_corr_psd]{check_corr_psd()}}), to tolerance \code{tol}. A
+widening counts as too small only when inconsistency is certified, so the
+value is never inflated by a failed search: a matrix that
+\code{check_corr_psd(R, delta = d)} does not call \code{inconsistent} has
+\code{excusable_delta(R) <= d}. Without Rcsdp, boxes near the boundary that the
+cheap tiers cannot refute count as excusable. Set
+\code{options(port.sdp = "never")} to skip the solver.
+
+Missing (\code{NA}) cells are treated as unreported and free in \verb{[-1, 1]}, as in
+\code{\link[=check_corr_psd]{check_corr_psd()}}.
 }
 \examples{
 R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
