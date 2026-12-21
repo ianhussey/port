@@ -229,9 +229,9 @@ verdict_gloss <- function(chk) {
       )
     },
     undecided = paste(
-      "The witness margin sits in the precision-limited ambiguous zone and no",
-      "in-box PSD matrix could be certified, including by the",
-      "alternating-projection escalation."
+      "The witness margin sits in the precision-limited ambiguous zone, and",
+      "alternating projections could certify neither an in-box PSD matrix nor",
+      "an inconsistency."
     ),
     ""
   )

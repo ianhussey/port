@@ -193,3 +193,42 @@ test_that("per-variable reliabilities give a forward verdict", {
       c("inconsistent", "consistent but implausible", "consistent", "undecided")
   )
 })
+
+test_that("reliabilities are treated jointly, not cell by cell", {
+  # The corrected matrix is PSD iff R with the reliabilities on its diagonal is.
+  # When a table is called inconsistent, no correlations and reliabilities within
+  # rounding may give a PSD matrix.
+  set.seed(8)
+  n_inc <- 0L
+  for (i in seq_len(n_reps(40, cran = 8L))) {
+    p <- sample(4:8, 1)
+    R <- round(gen_clustered(p), 2)
+    rel <- round(runif(p, 0.55, 0.95), 2)
+    fwd <- check_disattenuated_psd(R, rel, decimals = 2)$forward
+    if (fwd$range_inconsistent) {
+      next
+    }
+    s <- 1 / sqrt(pmin(rel + 0.005, 1))
+    if (identical(fwd$verdict, "inconsistent")) {
+      n_inc <- n_inc + 1L
+      D <- port:::.disattenuated_box(R, rel, 0.005, 0.005)
+      expect_equal(D$lo[1, 2], max((R[1, 2] - 0.005) * s[1] * s[2], -1), tolerance = 1e-10)
+      for (k in 1:20) {
+        rk <- pmin(rel + runif(p, -0.005, 0.005), 1)
+        E <- matrix(runif(p * p, -0.005, 0.005), p)
+        E[lower.tri(E)] <- t(E)[lower.tri(E)]
+        M <- R + E
+        diag(M) <- rk
+        expect_lt(min(eigen(M, TRUE, only.values = TRUE)$values), 0)
+      }
+    }
+  }
+  expect_gt(n_inc, 0L)
+})
+
+test_that("a corrected correlation of exactly 1 is not called impossible", {
+  R <- matrix(c(1, 0.705, 0.705, 1), 2, 2)
+  # smallest admissible |r| is .7, and .7 / sqrt(.7 * .7) = 1
+  res <- check_disattenuated_psd(R, 0.7, decimals = 2, reliability_decimals = Inf)
+  expect_false(res$forward$range_inconsistent)
+})

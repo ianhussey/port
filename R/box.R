@@ -11,7 +11,8 @@
 #   * feasibility ("an in-box PSD matrix exists") is an EXISTENCE claim, proven
 #     by exhibiting a Rump-verified matrix (found by POCS);
 #   * infeasibility ("no in-box matrix is PSD") is proven by a sound witness
-#     vector via .witness_box_bound(), never by a solver status.
+#     vector (.witness_box_bound()) or matrix (.matrix_witness_bound()), never by
+#     a solver status.
 # POCS is only ever a search; the certificates are witness + Rump.
 # -----------------------------------------------------------------------------
 
@@ -255,9 +256,28 @@
       certified = TRUE
     ))
   }
+  # Then the gap certificate (see pocs.R): a short search before looking for an
+  # in-box PSD matrix, a long one after.
+  from_gap <- function(pw) {
+    list(
+      status = "infeasible",
+      witness = pw$witness,
+      witness_matrix = pw$witness_matrix,
+      b_upper = pw$b_upper,
+      certified = TRUE
+    )
+  }
+  pw <- .projection_witness(lo, hi, off, max_iter = 100L)
+  if (!is.null(pw)) {
+    return(from_gap(pw))
+  }
   hit <- .pocs_feasible(lo, hi, off)
   if (!is.null(hit)) {
     return(list(status = "feasible", X = hit$X, certified = TRUE))
+  }
+  pw <- .projection_witness(lo, hi, off)
+  if (!is.null(pw)) {
+    return(from_gap(pw))
   }
   # Optional SDP fallback (see sdp.R): the solver proposes, port certifies.
   if (isTRUE(sdp)) {

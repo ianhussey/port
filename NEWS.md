@@ -1,3 +1,10 @@
+# port 0.8.0
+
+* `check_corr_psd()` can now prove inconsistency without a solver where it needed Rcsdp before. When the rounding box and the PSD cone do not meet, alternating projections converge to the closest pair of points, and the gap between them gives a witness, which is accepted only if it passes the same rigorous bound as before. All 871 inconsistent MetaBUS tables are certified without Rcsdp (previously 863). The tier is `pocs`. `localize_psd_fault()`, `excusable_delta()`, `implied_interval(hold = "box")` and `check_disattenuated_psd()` use it too. Rcsdp stays optional; it still helps with tables that fit only a singular or nearly singular matrix.
+* `check_corr_psd()` now runs the alternating-projection search before calling a table presumed (uncertified) `consistent`, so fewer results are uncertified.
+* `check_disattenuated_psd()` is now exact about the rounding of the reliabilities. It treated each corrected correlation's interval separately, although all the cells of a variable share one reliability, and so called some impossible tables `consistent` (11 of 1,500 simulated tables; none the other way round). The corrected matrix is valid only if the observed matrix with the reliabilities on its diagonal is, and there the upper ends of the reliabilities are always the most favorable. A corrected correlation of exactly 1 is no longer called impossible because of floating-point error.
+* `gen_clustered()` and its variants warn when they raise a sample size you supplied to `p + 10`.
+
 # port 0.7.0
 
 * `implied_interval(hold = "points")` could report a `feasible` interval for a cell when no value of that cell makes the matrix valid, because it did not check that the other cells are consistent among themselves. Such cells now have status `empty`. Exactly singular complements (for example a composite with its parts) are handled instead of being called `empty`. `hold = "box"` was not affected.

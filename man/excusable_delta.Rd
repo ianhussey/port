@@ -38,8 +38,8 @@ installed, the SDP fallback of \code{\link[=check_corr_psd]{check_corr_psd()}}),
 widening counts as too small only when inconsistency is certified, so the
 value is never inflated by a failed search: a matrix that
 \code{check_corr_psd(R, delta = d)} does not call \code{inconsistent} has
-\code{excusable_delta(R) <= d}. Without Rcsdp, boxes near the boundary that the
-cheap tiers cannot refute count as excusable. Set
+\code{excusable_delta(R) <= d}. Without Rcsdp, the few boxes near
+the boundary that alternating projections cannot refute count as excusable. Set
 \code{options(port.sdp = "never")} to skip the solver.
 
 Missing (\code{NA}) cells are treated as unreported and free in \verb{[-1, 1]}, as in

@@ -40,14 +40,9 @@ test_that("corr_psd_fault print covers each localization verdict we can reach", 
 
 test_that("corr_psd_check print covers precheck, undecided and NA notes", {
   expect_output(print(check_corr_psd(matrix(c(1, 1.2, 1.2, 1), 2, 2))), "INCONSISTENT")
-  und <- matrix(c(
-    1, -0.24, -0.27, 0.80, -0.13,
-    -0.24, 1, -0.16, -0.58, 0.18,
-    -0.27, -0.16, 1, 0.32, 0.11,
-    0.80, -0.58, 0.32, 1, -0.10,
-    -0.13, 0.18, 0.11, -0.10, 1
-  ), 5, 5, byrow = TRUE)
-  expect_output(print(check_corr_psd(und, sdp = "never")), "UNDECIDED")
+  und <- matrix(-0.5, 3, 3)
+  diag(und) <- 1 # exactly singular; delta = 0 leaves only this matrix
+  expect_output(print(check_corr_psd(und, delta = 0, tau = 0.01, sdp = "never")), "UNDECIDED")
   R <- diag(3)
   R[1, 2] <- R[2, 1] <- NA
   expect_output(print(check_corr_psd(R)), "missing")
@@ -56,14 +51,9 @@ test_that("corr_psd_check print covers precheck, undecided and NA notes", {
 
 test_that("without Rcsdp the fallback is skipped with a note, never a verdict change", {
   local_mocked_bindings(.sdp_available = function() FALSE, .package = "port")
-  und <- matrix(c(
-    1, -0.24, -0.27, 0.80, -0.13,
-    -0.24, 1, -0.16, -0.58, 0.18,
-    -0.27, -0.16, 1, 0.32, 0.11,
-    0.80, -0.58, 0.32, 1, -0.10,
-    -0.13, 0.18, 0.11, -0.10, 1
-  ), 5, 5, byrow = TRUE)
-  res <- check_corr_psd(und)
+  und <- matrix(-0.5, 3, 3)
+  diag(und) <- 1 # exactly singular; delta = 0 leaves only this matrix
+  res <- check_corr_psd(und, delta = 0, tau = 0.01)
   expect_identical(res$verdict, "undecided")
   expect_match(paste(res$note, collapse = " "), "Rcsdp")
   expect_error(check_corr_psd(diag(3), sdp = "always"), "Rcsdp")

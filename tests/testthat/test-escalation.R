@@ -46,11 +46,10 @@ test_that("POCS resolves the ambiguous case to a certified consistent", {
   expect_true(port:::.verify_psd(res$certified_matrix))
 })
 
-test_that("a near-boundary case is honestly undecided without the SDP tier", {
-  # The best witness port's own search finds has b_upper ~ +6e-5 while no
-  # strictly-PD in-box point exists for the one-sided Cholesky test to certify.
-  # The SDP tier (next test) shows the minimum attainable eigenvalue is in fact
-  # -6.5e-5, i.e. the box misses the PSD cone by a hair.
+test_that("a near-boundary case is certified inconsistent without a solver", {
+  # The largest attainable minimum eigenvalue is -6.5e-5, i.e. the box misses the
+  # PSD cone by a hair. The witness search alone does not find a certificate;
+  # the gap between the box and the cone, found by alternating projections, does.
   R <- matrix(
     c(
       1,
@@ -84,18 +83,48 @@ test_that("a near-boundary case is honestly undecided without the SDP tier", {
     byrow = TRUE
   )
   res <- check_corr_psd(R, decimals = 2, sdp = "never")
-  expect_equal(res$verdict, "undecided")
+  expect_gt(port:::.witness_search(R, 0.005)$B_upper, 0)
+  expect_equal(res$verdict, "inconsistent")
   expect_equal(res$tier, "pocs")
-  expect_false(identical(res$verdict, "inconsistent")) # never a false inconsistent
+  expect_true(res$certified)
+  # the proposed witness passes the independent rigorous vector bound
+  wb <- port:::.witness_bound(R, res$witness, res$delta)
+  expect_lt(wb$B_upper, 0)
 
   skip_if_not_installed("Rcsdp")
-  res2 <- check_corr_psd(R, decimals = 2)
-  expect_equal(res2$verdict, "inconsistent")
-  expect_equal(res2$tier, "sdp")
-  expect_true(res2$certified)
-  # the SDP-proposed witness passes port's own rigorous bound
-  wb <- port:::.witness_bound(R, res2$witness, res2$delta)
-  expect_lt(wb$B_upper, 0)
+  bb <- port:::.box_bounds(R, 0.005)
+  expect_equal(port:::.sdp_tier(bb$lo, bb$hi, bb$off)$status, "inconsistent")
+})
+
+test_that("projection witnesses are found at any rank and never for feasible boxes", {
+  set.seed(21)
+  n_inc <- 0L
+  for (i in seq_len(n_reps(60, cran = 10L))) {
+    p <- sample(4:9, 1)
+    R <- diag(p)
+    R[upper.tri(R)] <- round(runif(p * (p - 1) / 2, -0.7, 0.7), 2)
+    R[lower.tri(R)] <- t(R)[lower.tri(R)]
+    # half-width just short of what the table needs
+    w <- excusable_delta(R)
+    if (!is.finite(w) || w == 0) {
+      next
+    }
+    bb <- port:::.box_bounds(R, 0.99 * w)
+    pw <- port:::.projection_witness(bb$lo, bb$hi, bb$off)
+    expect_false(is.null(pw))
+    W <- if (is.null(pw$witness_matrix)) pw$witness else pw$witness_matrix
+    expect_lt(port:::.matrix_witness_bound(bb$lo, bb$hi, bb$off, W)$B_upper, 0)
+    n_inc <- n_inc + 1L
+    bb <- port:::.box_bounds(R, 1.01 * w)
+    expect_null(port:::.projection_witness(bb$lo, bb$hi, bb$off))
+  }
+  expect_gt(n_inc, 0L)
+})
+
+test_that("a box touching only singular matrices stays undecided without the SDP tier", {
+  R <- matrix(-0.5, 3, 3)
+  diag(R) <- 1
+  expect_equal(check_corr_psd(R, delta = 0, tau = 0.01, sdp = "never")$verdict, "undecided")
 })
 
 test_that(".pocs_consistent returns a verified in-box matrix when one exists", {

@@ -55,7 +55,7 @@ of \eqn{\rho_j} and \eqn{\mu_j}.}
 built from a sample covariance matrix, and defaults to \code{"metabus"}; \code{"metabus"} draws \eqn{n} from a log-normal with
 median 200 and SD of \eqn{\log n} = .88, matching the MetaBUS
 quartiles; a number uses that \eqn{n}. \eqn{n} is raised to \eqn{p + 10}
-if smaller.}
+if smaller, with a warning if you supplied it.}
 
 \item{seed}{\code{NULL} (default) to use the current random number stream, or
 a number passed to \code{\link[=set.seed]{set.seed()}} before drawing.}

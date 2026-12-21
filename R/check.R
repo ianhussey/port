@@ -80,16 +80,17 @@
 #' \describe{
 #'   \item{`inconsistent`}{No PSD matrix exists in the rounding box. Reached at
 #'     tier `precheck` (a reported entry is out of range even at its nearest box
-#'     edge) or `witness` (a test vector `v` gives a rigorously-negative upper
-#'     bound `B_upper < 0`). Always certified.}
+#'     edge), `witness` (a test vector `v` gives a rigorously-negative upper
+#'     bound `B_upper < 0`) or `pocs` (alternating projections find a vector or
+#'     matrix witness with such a bound). Always certified.}
 #'   \item{`consistent`}{`certified = TRUE` when an explicit in-box matrix was
 #'     verified PSD (Rump 2006) -- a rigorous existence certificate.
 #'     `certified = FALSE` marks a *presumed* consistent: the witness margin is
 #'     comfortably positive but no in-box PSD matrix was exhibited, so the
 #'     verdict means only "not shown inconsistent".}
 #'   \item{`undecided`}{The witness margin sits in the precision-limited
-#'     ambiguous zone `[0, tau]` and no in-box PSD matrix could be certified,
-#'     including by the alternating-projection escalation.}
+#'     ambiguous zone `[0, tau]` and alternating projections could certify
+#'     neither an in-box PSD matrix nor an inconsistency.}
 #' }
 #'
 #' @section Rigor guarantee (and what it does not prove):
@@ -120,10 +121,9 @@
 #'   a `p x p` symmetric matrix. Overrides `decimals`; requires
 #'   `rounding = "nearest"`.
 #' @param tau Non-negative width of the precision-limited ambiguous zone. When
-#'   the witness upper bound lies in `[0, tau]` and no in-box PSD matrix is
-#'   certified by the cheap constructions, the result escalates to the
-#'   self-contained alternating-projection search, and is reported `undecided`
-#'   if that too fails. Defaults to `10 *` the (maximum) box half-width.
+#'   neither the cheap tiers nor alternating projections certify a verdict, the
+#'   result is `undecided` if the witness upper bound lies in `[0, tau]`, and a
+#'   presumed (uncertified) `consistent` if it is larger. Defaults to `10 *` the (maximum) box half-width.
 #' @param rounding The rule that produced the reported values: `"nearest"`
 #'   (default; symmetric box of half-width `0.5 * 10^(-decimals)`),
 #'   `"truncate"` (toward zero), `"floor"`, or `"ceiling"` (asymmetric boxes of
@@ -362,9 +362,52 @@ check_corr_psd <- function(
       ))
     }
 
-    # No construction certified. If the witness margin is comfortably positive we
-    # report a PRESUMED "consistent" (not shown inconsistent); otherwise we are in
-    # the ambiguous zone and escalate.
+    # Inconsistency certificate from the gap between the box and the PSD cone:
+    # a short search first (enough for clear cases), then, if no in-box PSD
+    # matrix is found either, a long one.
+    bb <- .box_bounds(R, delta)
+    from_gap <- function(pw) {
+      .new_corr_psd_check(
+        verdict = "inconsistent",
+        tier = "pocs",
+        delta = delta,
+        p = p,
+        certified = TRUE,
+        witness = pw$witness,
+        witness_matrix = pw$witness_matrix,
+        margin = pw$margin,
+        b_upper = pw$b_upper,
+        note = .projection_note(pw)
+      )
+    }
+    pw <- .projection_witness(bb$lo, bb$hi, bb$off, max_iter = 100L)
+    if (!is.null(pw)) {
+      return(from_gap(pw))
+    }
+
+    # Escalate to the self-contained POCS consistency search.
+    pocs <- .pocs_consistent(R, delta)
+    if (!is.null(pocs)) {
+      return(.new_corr_psd_check(
+        verdict = "consistent",
+        tier = "pocs",
+        delta = delta,
+        p = p,
+        certified = TRUE,
+        margin = margin,
+        b_upper = b_upper,
+        certified_matrix = pocs$X,
+        note = pocs$how
+      ))
+    }
+
+    pw <- .projection_witness(bb$lo, bb$hi, bb$off)
+    if (!is.null(pw)) {
+      return(from_gap(pw))
+    }
+
+    # Nothing certified. If the witness margin is comfortably positive we report
+    # a PRESUMED "consistent" (not shown inconsistent); otherwise "undecided".
     if (!is.na(b_upper) && b_upper > tau) {
       return(.new_corr_psd_check(
         verdict = "consistent",
@@ -378,22 +421,6 @@ check_corr_psd <- function(
           "presumed: not shown inconsistent (witness margin above tau);",
           "no in-box PSD matrix was certified"
         )
-      ))
-    }
-
-    # Ambiguous zone: escalate to the self-contained POCS consistency search.
-    pocs <- .pocs_consistent(R, delta)
-    if (!is.null(pocs)) {
-      return(.new_corr_psd_check(
-        verdict = "consistent",
-        tier = "pocs",
-        delta = delta,
-        p = p,
-        certified = TRUE,
-        margin = margin,
-        b_upper = b_upper,
-        certified_matrix = pocs$X,
-        note = pocs$how
       ))
     }
 
@@ -484,6 +511,28 @@ check_corr_psd <- function(
     ))
   }
 
+  # Inconsistency from the gap between the box and the PSD cone: a short search,
+  # repeated at length below if no in-box PSD matrix is found.
+  from_gap <- function(pw) {
+    .new_corr_psd_check(
+      verdict = "inconsistent",
+      tier = "pocs",
+      delta = bx$half_max,
+      p = p,
+      certified = TRUE,
+      rounding = rounding,
+      witness = pw$witness,
+      witness_matrix = pw$witness_matrix,
+      margin = pw$margin,
+      b_upper = pw$b_upper,
+      note = c(.projection_note(pw), na_note)
+    )
+  }
+  pw <- .projection_witness(bx$lo, bx$hi, bx$off, max_iter = 100L)
+  if (!is.null(pw)) {
+    return(from_gap(pw))
+  }
+
   # Consistency: POCS search + Rump verification on the heterogeneous box.
   hit <- .pocs_feasible(bx$lo, bx$hi, bx$off)
   if (!is.null(hit)) {
@@ -502,6 +551,11 @@ check_corr_psd <- function(
         na_note
       )
     ))
+  }
+
+  pw <- .projection_witness(bx$lo, bx$hi, bx$off)
+  if (!is.null(pw)) {
+    return(from_gap(pw))
   }
 
   if (!is.na(imp$b_upper) && imp$b_upper > tau) {

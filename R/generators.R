@@ -114,7 +114,7 @@
 #'   built from a sample covariance matrix, and defaults to `"metabus"`; `"metabus"` draws \eqn{n} from a log-normal with
 #'   median 200 and SD of \eqn{\log n} = .88, matching the MetaBUS
 #'   quartiles; a number uses that \eqn{n}. \eqn{n} is raised to \eqn{p + 10}
-#'   if smaller.
+#'   if smaller, with a warning if you supplied it.
 #' @param mean_r `NULL` (default) or a target mean of the off-diagonal
 #'   correlations of the population matrix, between -1 and 1 (see Details).
 #'   Needs `p` of at least 2.
@@ -386,9 +386,16 @@ check_gen_p <- function(p, min_p) {
 
 resolve_gen_n <- function(n, p) {
   if (is.null(n)) return(NULL)
-  if (identical(n, "metabus")) n <- round(exp(stats::rnorm(1, log(200), 0.88)))
+  given <- !identical(n, "metabus")
+  if (!given) n <- round(exp(stats::rnorm(1, log(200), 0.88)))
   if (!is.numeric(n) || length(n) != 1L || !is.finite(n) || n < 1) {
     stop('`n` must be NULL, "metabus" or a single positive number.', call. = FALSE)
+  }
+  if (given && n < p + 10) {
+    warning(
+      sprintf("`n` = %g is too small for p = %d variables: using n = %d (p + 10).", n, p, p + 10),
+      call. = FALSE
+    )
   }
   max(n, p + 10)
 }
