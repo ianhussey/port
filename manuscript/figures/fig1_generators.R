@@ -10,6 +10,7 @@
 # at its fixed number of variables, drawn once per eligible table, same sampling error).
 # Run from the repository root: Rscript manuscript/figures/fig1_generators.R
 library(ggplot2)
+library(patchwork)
 
 res  <- readRDS("vignettes/articles/generator-comparison/results.rds")
 psy  <- readRDS("manuscript/figures/psych_defaults.rds")
@@ -36,35 +37,34 @@ lines <- list(
 )
 facets <- c("clusterGeneration", "fungible", "psych", "port (this article)")
 d <- do.call(rbind, lapply(lines, function(l)
-  data.frame(package = l[[1]], fun = paste0(l[[1]], "::", l[[2]]), r = mids, density = l[[3]])))
-d$fun <- sub("^port \\(this article\\)::", "port::", d$fun)
-d$package <- factor(d$package, levels = facets)
-d$fun     <- factor(d$fun, levels = unique(d$fun))
-real <- do.call(rbind, lapply(facets, function(f)
-  data.frame(package = factor(f, levels = facets), r = mids, density = from_hist("MetaBUS"))))
+  data.frame(package = l[[1]], fun = l[[2]], r = mids, density = l[[3]])))
+real <- data.frame(r = mids, density = from_hist("MetaBUS"))
+ymax <- max(d$density, real$density)
+okabe <- c("#D55E00", "#0072B2", "#009E73", "#CC79A7")
 
-# Okabe-Ito based palette, distinct within each facet
-pal <- c("#D55E00", "#0072B2",                                 # clusterGeneration
-         "#D55E00", "#0072B2", "#009E73", "#CC79A7",           # fungible
-         "#D55E00", "#0072B2", "#009E73", "#CC79A7",           # psych
-         "black")                                              # port
-lty <- c("solid", "solid", "solid", "solid", "solid", "solid", "solid", "solid", "solid", "solid", "solid")
-names(pal) <- names(lty) <- levels(d$fun)
+# one plot per package, each with its own legend of that package's functions
+panel <- function(pkg) {
+  dd  <- d[d$package == pkg, ]
+  dd$fun <- factor(dd$fun, levels = unique(dd$fun))
+  pal <- if (pkg == "port (this article)") "black" else okabe[seq_along(levels(dd$fun))]
+  ggplot() +
+    geom_area(data = real, aes(r, density), fill = "grey82") +
+    geom_vline(xintercept = 0, colour = "grey60", linewidth = .3) +
+    geom_line(data = dd, aes(r, density, colour = fun), linewidth = .65) +
+    scale_colour_manual(values = setNames(pal, levels(dd$fun)), name = NULL) +
+    coord_cartesian(xlim = c(-.8, 1), ylim = c(0, ymax)) +
+    labs(title = pkg, x = "Off-diagonal correlation r", y = "Density") +
+    guides(colour = guide_legend(ncol = 1)) +
+    theme_classic(base_size = 10.5) +
+    theme(plot.title = element_text(face = "bold", hjust = .5, size = 11),
+          legend.position = "bottom", legend.justification = "left",
+          legend.text = element_text(size = 8.5), legend.key.height = unit(10, "pt"),
+          legend.margin = margin(0, 0, 0, 0))
+}
 
-p <- ggplot() +
-  geom_area(data = real, aes(r, density), fill = "grey82") +
-  geom_vline(xintercept = 0, colour = "grey60", linewidth = .3) +
-  geom_line(data = d, aes(r, density, colour = fun), linewidth = .65) +
-  scale_colour_manual(values = pal, name = NULL) +
-  facet_wrap(~ package, ncol = 2) +
-  coord_cartesian(xlim = c(-.8, 1)) +
-  labs(x = "Off-diagonal correlation r", y = "Density",
-       caption = "Grey area in every panel: MetaBUS tables consistent with rounding (11,676 tables).") +
-  theme_classic(base_size = 11) +
-  theme(legend.position = "bottom", legend.text = element_text(size = 8.5),
-        strip.background = element_blank(), strip.text = element_text(face = "bold", size = 10),
-        plot.caption = element_text(hjust = 0, size = 9)) +
-  guides(colour = guide_legend(ncol = 2, byrow = FALSE))
+p <- wrap_plots(lapply(facets, panel), ncol = 2) +
+  plot_annotation(caption = "Grey area in every panel: MetaBUS tables consistent with rounding (11,676 tables).",
+                  theme = theme(plot.caption = element_text(hjust = 0, size = 9)))
 
-ggsave("manuscript/figures/fig1_generators.png", p, width = 8.8, height = 8, dpi = 300)
-ggsave("manuscript/figures/fig1_generators.pdf", p, width = 8.8, height = 8, device = cairo_pdf)
+ggsave("manuscript/figures/fig1_generators.png", p, width = 8.8, height = 8.6, dpi = 300)
+ggsave("manuscript/figures/fig1_generators.pdf", p, width = 8.8, height = 8.6, device = cairo_pdf)
