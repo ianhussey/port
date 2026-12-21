@@ -63,8 +63,8 @@ uniformly from it. Must lie within (0, \code{alpha}).}
 
 \item{decimals}{Number of decimals of the printed table.}
 
-\item{cells}{Optional two-column matrix of \verb{(row, column)} positions to
-change instead of \code{k} random ones (\code{perturb_p_hack()}, where they must be
+\item{cells}{Optional two-column matrix (or length-2 vector) of \verb{(i, j)}
+cells to change instead of \code{k} random ones (\code{perturb_p_hack()}, where they must be
 non-significant; \code{perturb_fabricate(scope = "cells")}).}
 
 \item{seed}{\code{NULL} (default) to use the current random number stream, or a
@@ -96,7 +96,7 @@ replaced cells.}
 the replaced cells.}
 }
 \value{
-An object of class \code{port_perturbation} (see
+An object of class \code{corr_perturbation} (see
 \code{\link[=perturb_sign_flip]{perturb_sign_flip()}}). In \code{changes}, \code{perturb_p_hack()} adds \code{p_before},
 \code{p_target} and \code{p_after} (from the rounded value). \code{perturb_mediation()}
 adds an element \code{mediation}: a data frame with the paths a, b and c'

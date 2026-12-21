@@ -1,18 +1,19 @@
 R8 <- function(seed = 1, p = 8, n = 200) round(gen_clustered(p, n = n, seed = seed), 2)
 
 expect_valid_result <- function(x, R) {
-  expect_s3_class(x, "port_perturbation")
+  expect_s3_class(x, "corr_perturbation")
   expect_true(isSymmetric(x$R))
   expect_equal(unname(diag(x$R)), rep(1, ncol(R)))
   expect_identical(x$original, R)
   ch <- x$changes
-  expect_true(all(ch$row > ch$col))
+  expect_true(all(ch$i < ch$j))
+  expect_s3_class(ch, "tbl_df")
   # the record lists exactly the changed lower-triangle cells
   lt <- which(lower.tri(R), arr.ind = TRUE)
   diff <- !((is.na(x$R[lt]) & is.na(R[lt])) | (!is.na(x$R[lt]) & !is.na(R[lt]) & x$R[lt] == R[lt]))
-  expect_setequal(paste(lt[diff, 1], lt[diff, 2]), paste(ch$row, ch$col))
-  expect_equal(ch$before, R[cbind(ch$row, ch$col)])
-  expect_equal(ch$after, x$R[cbind(ch$row, ch$col)])
+  expect_setequal(paste(lt[diff, 2], lt[diff, 1]), paste(ch$i, ch$j))
+  expect_equal(ch$before, R[cbind(ch$i, ch$j)])
+  expect_equal(ch$after, x$R[cbind(ch$i, ch$j)])
 }
 
 test_that("sign flips change k cells and respect direction", {
@@ -26,7 +27,9 @@ test_that("sign flips change k cells and respect direction", {
   expect_equal(x$changes$before, -0.12)
   expect_error(perturb_sign_flip(R, k = 2, direction = "drop_minus"), "only 1")
   x <- perturb_sign_flip(R, cells = rbind(c(1, 3)))
-  expect_equal(c(x$changes$row, x$changes$col), c(3, 1))
+  expect_equal(c(x$changes$i, x$changes$j), c(1, 3))
+  y <- perturb_sign_flip(R, cells = c(4, 2))
+  expect_equal(c(y$changes$i, y$changes$j), c(2, 4))
   expect_identical(perturb_sign_flip(R, k = 2, seed = 9)$R, perturb_sign_flip(R, k = 2, seed = 9)$R)
 })
 
@@ -49,7 +52,7 @@ test_that("decimal shifts drop or add a zero", {
   y <- perturb_decimal_shift(R, k = 2, direction = "add_zero", seed = 1)
   expect_equal(y$changes$after, round(y$changes$before / 10, 3))
   z <- perturb_decimal_shift(R, variables = 3, direction = "add_zero")
-  expect_true(all(z$changes$row == 3 | z$changes$col == 3))
+  expect_true(all(z$changes$i == 3 | z$changes$j == 3))
   R3 <- R; R3[3, 1] <- R3[1, 3] <- 0.073
   w <- perturb_decimal_shift(R3, variables = 1, direction = "drop_zero", decimals = 3)
   expect_true(0.73 %in% w$changes$after)
@@ -162,7 +165,7 @@ test_that("fabrication replaces the table, a variable or cells", {
   expect_true(all(abs(x$R[lower.tri(R)]) <= 0.99))
   y <- perturb_fabricate(R, scope = "variable", variables = 4, dist = "uniform", min = 0.2, max = 0.4)
   expect_valid_result(y, R)
-  expect_true(all(y$changes$row == 4 | y$changes$col == 4))
+  expect_true(all(y$changes$i == 4 | y$changes$j == 4))
   expect_true(all(y$changes$after >= 0.2 & y$changes$after <= 0.4))
   z <- perturb_fabricate(R, scope = "cells", k = 3, dist = function(k) rep(0.31, k))
   expect_true(all(z$changes$after == 0.31))

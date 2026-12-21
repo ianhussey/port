@@ -2,9 +2,9 @@
 
 S3method(certificate,corr_psd_check)
 S3method(certificate,default)
+S3method(print,corr_perturbation)
 S3method(print,corr_psd_check)
 S3method(print,disattenuation_check)
-S3method(print,port_perturbation)
 S3method(print,psd_fault)
 export(certificate)
 export(check_corr_psd)

@@ -59,8 +59,8 @@ change, chosen at random among those eligible.}
 \code{"add_minus"}. For \code{perturb_decimal_shift()}: \code{"drop_zero"} or
 \code{"add_zero"}. For \code{perturb_shift_cells()}: \code{"left"} or \code{"right"}.}
 
-\item{cells}{Optional two-column matrix of \verb{(row, column)} positions to
-change instead of \code{k} random ones (\code{perturb_sign_flip()},
+\item{cells}{Optional two-column matrix (or length-2 vector) of \verb{(i, j)}
+cells to change instead of \code{k} random ones (\code{perturb_sign_flip()},
 \code{perturb_decimal_shift()}, \code{perturb_digit_transpose()}).}
 
 \item{seed}{\code{NULL} (default) to use the current random number stream, or a
@@ -80,13 +80,13 @@ a uniform distribution between .70 and .95 (typical reliabilities).}
 pair (then \code{k} is ignored).}
 }
 \value{
-An object of class \code{port_perturbation}: a list with
+An object of class \code{corr_perturbation}: a list with
 \describe{
 \item{\code{R}}{The perturbed matrix.}
 \item{\code{original}}{The matrix that was passed in.}
-\item{\code{changes}}{A data frame with one row per changed cell: \code{row},
-\code{col} (lower triangle, \code{row > col}), \code{before}, \code{after}, and further
-columns for some perturbations.}
+\item{\code{changes}}{A \link[tibble:tibble]{tibble} with one row per changed
+cell: \code{i} < \code{j}, \code{before}, \code{after}, and further columns for some
+perturbations.}
 \item{\code{type}}{The perturbation, such as \code{"sign_flip"}.}
 \item{\code{params}}{The arguments used.}
 \item{\code{min_eigen}}{The smallest eigenvalue before and after (\code{NA} if
@@ -102,9 +102,10 @@ a rounded "reported" table, changes some of its cells and returns the new
 matrix with a record of every change.
 }
 \details{
-Cells are addressed by their position in the lower triangle of the
-printed table (row \code{i} > column \code{j}); every change is applied to both
-\eqn{r_{ij}} and \eqn{r_{ji}}, so the result stays symmetric.
+Cells are given as \verb{(i, j)} pairs, as elsewhere in port; every change is
+applied to both \eqn{r_{ij}} and \eqn{r_{ji}}, so the result stays
+symmetric. Descriptions of rows and columns below refer to the lower
+triangle, as tables are usually printed.
 \itemize{
 \item \code{perturb_sign_flip()}: the sign of \code{k} cells is flipped. With
 \code{direction = "drop_minus"} only negative cells are eligible (a dropped

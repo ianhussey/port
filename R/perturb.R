@@ -8,9 +8,10 @@
 #' matrix with a record of every change.
 #'
 #' @details
-#' Cells are addressed by their position in the lower triangle of the
-#' printed table (row `i` > column `j`); every change is applied to both
-#' \eqn{r_{ij}} and \eqn{r_{ji}}, so the result stays symmetric.
+#' Cells are given as `(i, j)` pairs, as elsewhere in port; every change is
+#' applied to both \eqn{r_{ij}} and \eqn{r_{ji}}, so the result stays
+#' symmetric. Descriptions of rows and columns below refer to the lower
+#' triangle, as tables are usually printed.
 #'
 #' * `perturb_sign_flip()`: the sign of `k` cells is flipped. With
 #'   `direction = "drop_minus"` only negative cells are eligible (a dropped
@@ -53,8 +54,8 @@
 #'   `perturb_digit_transpose()`), variables (`perturb_reverse_variable()`,
 #'   `perturb_shift_cells()`) or column pairs (`perturb_swap_columns()`) to
 #'   change, chosen at random among those eligible.
-#' @param cells Optional two-column matrix of `(row, column)` positions to
-#'   change instead of `k` random ones (`perturb_sign_flip()`,
+#' @param cells Optional two-column matrix (or length-2 vector) of `(i, j)`
+#'   cells to change instead of `k` random ones (`perturb_sign_flip()`,
 #'   `perturb_decimal_shift()`, `perturb_digit_transpose()`).
 #' @param variables Optional indices of the variables to change instead of
 #'   random ones.
@@ -71,13 +72,13 @@
 #' @param seed `NULL` (default) to use the current random number stream, or a
 #'   number passed to [set.seed()] first.
 #'
-#' @return An object of class `port_perturbation`: a list with
+#' @return An object of class `corr_perturbation`: a list with
 #'   \describe{
 #'     \item{`R`}{The perturbed matrix.}
 #'     \item{`original`}{The matrix that was passed in.}
-#'     \item{`changes`}{A data frame with one row per changed cell: `row`,
-#'       `col` (lower triangle, `row > col`), `before`, `after`, and further
-#'       columns for some perturbations.}
+#'     \item{`changes`}{A [tibble][tibble::tibble] with one row per changed
+#'       cell: `i` < `j`, `before`, `after`, and further columns for some
+#'       perturbations.}
 #'     \item{`type`}{The perturbation, such as `"sign_flip"`.}
 #'     \item{`params`}{The arguments used.}
 #'     \item{`min_eigen`}{The smallest eigenvalue before and after (`NA` if
@@ -310,8 +311,8 @@ perturb_fill_order <- function(R) {
 #' @param p_range Range of the p-values the hacked results get, drawn
 #'   uniformly from it. Must lie within (0, `alpha`).
 #' @param alpha Significance level.
-#' @param cells Optional two-column matrix of `(row, column)` positions to
-#'   change instead of `k` random ones (`perturb_p_hack()`, where they must be
+#' @param cells Optional two-column matrix (or length-2 vector) of `(i, j)`
+#'   cells to change instead of `k` random ones (`perturb_p_hack()`, where they must be
 #'   non-significant; `perturb_fabricate(scope = "cells")`).
 #' @param predictor,mediator,outcome For `perturb_mediation()`: the indices
 #'   of X, M and Y. `NULL` picks a random ordered triple whose
@@ -335,7 +336,7 @@ perturb_fill_order <- function(R) {
 #' @param seed `NULL` (default) to use the current random number stream, or a
 #'   number passed to [set.seed()] first.
 #'
-#' @return An object of class `port_perturbation` (see
+#' @return An object of class `corr_perturbation` (see
 #'   [perturb_sign_flip()]). In `changes`, `perturb_p_hack()` adds `p_before`,
 #'   `p_target` and `p_after` (from the rounded value). `perturb_mediation()`
 #'   adds an element `mediation`: a data frame with the paths a, b and c'
@@ -390,9 +391,12 @@ perturb_p_hack <- function(R, n, k = 1, p_range = c(0.01, 0.04), alpha = 0.05,
   R1 <- set_cells(R, lt[sel, , drop = FALSE], new)
   out <- perturb_result(R, R1, lt[sel, , drop = FALSE], "p_hack",
                         list(n = n, p_range = p_range, alpha = alpha, decimals = decimals))
-  out$changes$p_before <- p0[sel]
-  out$changes$p_target <- p_target
-  out$changes$p_after <- r_pvalue(new, n)
+  cl <- lt[sel, , drop = FALSE]
+  m <- match(paste(out$changes$i, out$changes$j),
+             paste(pmin(cl[, 1], cl[, 2]), pmax(cl[, 1], cl[, 2])))
+  out$changes$p_before <- p0[sel][m]
+  out$changes$p_target <- p_target[m]
+  out$changes$p_after <- r_pvalue(new, n)[m]
   out
 }
 
@@ -465,7 +469,7 @@ perturb_mediation <- function(R, n, predictor = NULL, mediator = NULL, outcome =
                         list(n = n, predictor = tr[1], mediator = tr[2], outcome = tr[3], full = full,
                              p_range = p_range, p_target = p_target, alpha = alpha,
                              decimals = decimals))
-  out$mediation <- data.frame(
+  out$mediation <- tibble::tibble(
     when = c("before", "after"),
     a = c(before$a, after$a), b = c(before$b, after$b), c_prime = c(before$c, after$c),
     indirect = c(before$indirect, after$indirect),
@@ -529,16 +533,15 @@ perturb_fabricate <- function(R, scope = c("table", "variable", "cells"), k = 1,
 }
 
 #' @export
-print.port_perturbation <- function(x, ...) {
-  cat(sprintf("<port_perturbation: %s>\n", x$type))
+print.corr_perturbation <- function(x, ...) {
+  cat(sprintf("<corr_perturbation: %s>\n", x$type))
   cat(sprintf("%d cell(s) changed in a %d x %d matrix.\n",
               nrow(x$changes), ncol(x$R), ncol(x$R)))
   if (all(is.finite(x$min_eigen))) {
     cat(sprintf("Smallest eigenvalue: %.4f before, %.4f after.\n",
                 x$min_eigen[1], x$min_eigen[2]))
   }
-  if (nrow(x$changes)) print(utils::head(x$changes, 10), row.names = FALSE)
-  if (nrow(x$changes) > 10) cat(sprintf("... and %d more.\n", nrow(x$changes) - 10))
+  if (nrow(x$changes)) print(x$changes, n = 10)
   invisible(x)
 }
 
@@ -601,6 +604,7 @@ lower_cells <- function(R, by = c("col", "row")) {
 
 pick_cells <- function(lt, ok, k, cells, R, what = "eligible cells") {
   if (!is.null(cells)) {
+    if (is.null(dim(cells)) && length(cells) == 2L) cells <- matrix(cells, 1)
     cells <- as.matrix(cells)
     if (!is.numeric(cells) || ncol(cells) != 2L) {
       stop("`cells` must be a two-column matrix of row and column positions.", call. = FALSE)
@@ -650,15 +654,18 @@ same_value <- function(a, b) (is.na(a) & is.na(b)) | (!is.na(a) & !is.na(b) & a 
 
 perturb_result <- function(R0, R1, cells, type, params) {
   cells <- matrix(cells, ncol = 2)
-  changes <- data.frame(row = as.integer(cells[, 1]), col = as.integer(cells[, 2]),
-                        before = R0[cells], after = R1[cells])
+  ij <- cbind(pmin(cells[, 1], cells[, 2]), pmax(cells[, 1], cells[, 2]))
+  ord <- order(ij[, 1], ij[, 2])
+  ij <- ij[ord, , drop = FALSE]
+  changes <- tibble::tibble(i = as.integer(ij[, 1]), j = as.integer(ij[, 2]),
+                            before = R0[ij], after = R1[ij])
   min_eig <- function(M) {
     if (anyNA(M)) return(NA_real_)
     min(eigen(M, symmetric = TRUE, only.values = TRUE)$values)
   }
   structure(list(R = R1, original = R0, changes = changes, type = type, params = params,
                  min_eigen = c(before = min_eig(R0), after = min_eig(R1))),
-            class = "port_perturbation")
+            class = "corr_perturbation")
 }
 
 # Decimal decimals of |x| rounded to `decimals`, one row per value.
