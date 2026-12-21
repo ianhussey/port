@@ -25,7 +25,7 @@ repository."><meta property="og:image" content="https://ianhussey.github.io/port
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -88,7 +88,9 @@ repository.</p>
 <span>  s_mu <span class="op">=</span> <span class="fl">0.28</span>,</span>
 <span>  n <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  details <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  details <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  mean_r <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  max_tries <span class="op">=</span> <span class="fl">1000</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">gen_clustered_high_loadings</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="st">"metabus"</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -155,6 +157,17 @@ a number passed to <code><a href="https://rdrr.io/r/base/Random.html" class="ext
 or reproduce it (see Value).</p></dd>
 
 
+<dt id="arg-mean-r">mean_r<a class="anchor" aria-label="anchor" href="#arg-mean-r"></a></dt>
+<dd><p><code>NULL</code> (default) or a target mean of the off-diagonal
+correlations of the population matrix, between -1 and 1 (see Details).
+Needs <code>p</code> of at least 2.</p></dd>
+
+
+<dt id="arg-max-tries">max_tries<a class="anchor" aria-label="anchor" href="#arg-max-tries"></a></dt>
+<dd><p>With <code>mean_r</code>, the largest number of candidate tables to
+draw (see Details).</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>For <code>gen_clustered_high_loadings()</code>, further arguments passed
 to <code>gen_clustered()</code> (for example <code>seed</code> or <code>details</code>).</p></dd>
@@ -202,10 +215,19 @@ reverse-keyed).</p></dd>
 mean loading.</p></dd>
 
 <dt><code>params</code></dt>
-<dd><p>The generator's parameters.</p></dd>
+<dd><p>The generator's parameters (with <code>mean_r</code>, also the
+target).</p></dd>
 
 
-</dl><p>For <code>gen_clustered_composite()</code> the list has <code>R</code>, <code>n</code>, <code>seed</code>,
+</dl><p>With <code>mean_r</code>, the list also has <code>mean_r_pop</code> (the population matrix's
+mean off-diagonal r, equal to the target up to floating-point error),
+<code>z_rho</code> and <code>z_mu</code> (how far \(\rho_j\) and \(\mu_j\) are from their
+calibrated centers, in SD on the logit scale; <code>z_rho</code> is <code>NA</code> with one
+construct, where \(\rho_j\) plays no part), <code>candidates</code> (number of
+candidate tables drawn), <code>ess</code> (their effective sample size) and
+<code>percentile</code> (where the target lies among the population mean r of the
+generator's unconditional tables with <code>p</code> variables).
+For <code>gen_clustered_composite()</code> the list has <code>R</code>, <code>n</code>, <code>seed</code>,
 <code>rng_state</code>, <code>composite_of</code> (the indices of the summed variables) and
 <code>items</code>, the <code>details = TRUE</code> list of the underlying population draw of
 the \(p - 1\) variables.</p>
@@ -234,7 +256,39 @@ construction.</p></li>
 <li><p><strong>Sampling error (optional).</strong> With a sample size <code>n</code>, the returned
 matrix is the correlation matrix of a Wishart draw with \(n - 1\)
 degrees of freedom and scale \(R\).</p></li>
-</ol><p><code>gen_clustered_high_loadings()</code> is the same generator with loadings
+</ol><p><strong>Tables with a given mean correlation.</strong> Researchers often know the
+typical correlation in their field (the use case of Waller's <code>Ravgr()</code>,
+2025). With <code>mean_r</code>, <code>gen_clustered()</code> draws from the same generator
+<em>conditional on</em> the population matrix having that mean off-diagonal
+correlation, which it hits exactly. Only the level is fixed: the spread of
+the correlations, the share of negative ones, the clustering and the
+eigenvalues follow the generator's own relationship with the mean, which is
+what makes them realistic. Sampling error (<code>n</code>) is added afterwards, so the
+returned matrix's mean differs from <code>mean_r</code> by sampling error.</p>
+<p>The conditioning works on the two table-level levels: the population mean
+r is linear in \(\rho_j\) and a smooth function of \(\mu_j\). The
+other draws (constructs, membership, loading quantiles, reverse keying and
+the onion component) are drawn as usual for a batch of candidate tables;
+for each, the prior density of the levels on the curve where the mean
+equals <code>mean_r</code> is integrated numerically, and one candidate is chosen with
+probability proportional to it (sampling-importance-resampling) and its
+levels drawn from that curve. Candidates are added until the weights'
+effective sample size reaches 10, or <code>max_tries</code> candidates have been
+drawn. Checked against brute-force rejection sampling, the conditional
+distributions agree.</p>
+<p>A <code>mean_r</code> that the generator rarely produces for tables of <code>p</code> variables
+(for example a mean of .30 or of 0 in a table of 40) is reached through
+unusual tables: few constructs, high loadings or extreme construct
+correlations. Such tables are outside the region the generator was
+calibrated on. A warning says so when the target is outside the central 98% of
+the population mean r of the generator's own tables
+with <code>p</code> variables (returned as <code>percentile</code>; computed once per session
+from 2,000 draws, without changing the random number stream). Targets that
+would need levels more than 8 SD from their calibrated centers are an
+error. The draws use the random number stream differently from the
+unconditional generator, so <code>mean_r</code> does not pick out a subset of the
+tables the same seed gives without it.</p>
+<p><code>gen_clustered_high_loadings()</code> is the same generator with loadings
 around .83 (<code>mu = .83</code>, <code>phi = 7.2</code>): tables of highly reliable, closely
 related measures, a stress test for tests of positive semidefiniteness.</p>
 <p><code>gen_clustered_composite()</code> draws \(p - 1\) variables with
@@ -253,6 +307,13 @@ package do; note that this resets the global stream. With
 <code>rng_state</code>: assigning it to <code>.Random.seed</code> in the global environment and
 repeating the call with the same arguments reproduces the draw, also
 when no seed was given.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <p>Waller, N. G. (2025). A simple and fast algorithm for generating
+correlation matrices with a known average correlation coefficient. <em>The
+American Statistician, 79</em>(1), 23–29.
+<a href="https://doi.org/10.1080/00031305.2024.2350449" class="external-link">doi:10.1080/00031305.2024.2350449</a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -289,11 +350,20 @@ when no seed was given.</p>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R</span>, <span class="fu">gen_clustered</span><span class="op">(</span><span class="fl">8</span>, n <span class="op">=</span> <span class="fl">250</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A table with a given mean correlation (exact in the population matrix)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered</span><span class="op">(</span><span class="fl">12</span>, mean_r <span class="op">=</span> <span class="fl">0.20</span>, n <span class="op">=</span> <span class="fl">300</span>, seed <span class="op">=</span> <span class="fl">1</span>, details <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span><span class="op">$</span><span class="va">mean_r_pop</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>   <span class="co"># differs by sampling error</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1951157</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R_pop</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R_pop</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1599934</span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Stress-test variants</span></span></span>
 <span class="r-in"><span><span class="va">R_high</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered_high_loadings</span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">R_comp</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered_composite</span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/eigen.html" class="external-link">eigen</a></span><span class="op">(</span><span class="va">R_comp</span>, only.values <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">values</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -1.947602e-16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -7.767292e-17</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -411,7 +411,7 @@ worked examples.
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |
 | `check_disattenuated_psd(R, reliability, ..., max_plausible_r)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware; or the critical reliability when unreported |
-| `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model); `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
+| `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, mean_r = NULL, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model), optionally with a given mean correlation; `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
 | `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
 | `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |
 | `gen_model_error(x, target_rmsea = 0.05, ...)` | add model error at a target RMSEA/CFI to a `gen_clustered(details = TRUE)` draw (needs the suggested package fungible) |
@@ -429,10 +429,13 @@ and
 [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
 are near-boundary stress tests, and
 [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
-draws LKJ (onion-method) matrices. With `details = TRUE` the generators
-also return the loadings, construct correlations, construct membership,
-table-level parameters, population matrix, n and seed. See the article
-[“Generating realistic correlation
+draws LKJ (onion-method) matrices. With `mean_r`,
+[`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+draws a table with a given mean correlation (exact in the population
+matrix) whose other features follow the calibrated generator. With
+`details = TRUE` the generators also return the loadings, construct
+correlations, construct membership, table-level parameters, population
+matrix, n and seed. See the article [“Generating realistic correlation
 matrices”](https://ianhussey.github.io/port/articles/realistic-matrices.html)
 for how they compare with other generators.
 

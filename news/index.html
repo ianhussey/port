@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,8 +43,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="port-development-version">port (development version)<a class="anchor" aria-label="anchor" href="#port-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.4.0" id="port-040">port 0.4.0<a class="anchor" aria-label="anchor" href="#port-040"></a></h2>
 <ul><li>
+<code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> has a new <code>mean_r</code> argument: it draws a table conditional on its population mean correlation, which it hits exactly, as <code><a href="https://rdrr.io/pkg/fungible/man/Ravgr.html" class="external-link">fungible::Ravgr()</a></code> does, while the spread, negatives, clustering and eigenvalues follow the calibrated generator’s own relationship with the mean. Targets outside the central 98% of the generator’s tables of that size give a warning (outside the calibrated region). <code>details = TRUE</code> also returns the achieved mean, the table-level levels’ distance from their calibrated centers and the target’s percentile. The “Generating realistic correlation matrices” article compares it with <code>Ravgr()</code> on held-out MetaBUS tables at the same means. Draws without <code>mean_r</code> are unchanged.</li>
+<li>
 <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> has new defaults (<code>m = 4.5</code>, <code>mu = .57</code>, <code>phi = 2.8</code>, <code>pi_rev = .08</code>, <code>rho = .56</code>, <code>w = .73</code>, <code>s_rho = .54</code>, <code>s_mu = .28</code>; previously 5, .55, 2.6, .09, .56, .69, 1.01, .12). The calibration now uses a locked train/test split of the port-consistent MetaBUS tables by article (70/30, stratified by table size): all values are tuned on the training articles, and the held-out articles are used once, to test them. Draws with the default arguments differ from earlier versions; pass the old values explicitly to reproduce them. <code><a href="../reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and <code><a href="../reference/gen_clustered.html">gen_clustered_composite()</a></code> inherit the new defaults.</li>
 </ul></div>
     <div class="section level2">

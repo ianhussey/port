@@ -1,7 +1,20 @@
 # Changelog
 
-## port (development version)
+## port 0.4.0
 
+- [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  has a new `mean_r` argument: it draws a table conditional on its
+  population mean correlation, which it hits exactly, as
+  [`fungible::Ravgr()`](https://rdrr.io/pkg/fungible/man/Ravgr.html)
+  does, while the spread, negatives, clustering and eigenvalues follow
+  the calibrated generator’s own relationship with the mean. Targets
+  outside the central 98% of the generator’s tables of that size give a
+  warning (outside the calibrated region). `details = TRUE` also returns
+  the achieved mean, the table-level levels’ distance from their
+  calibrated centers and the target’s percentile. The “Generating
+  realistic correlation matrices” article compares it with `Ravgr()` on
+  held-out MetaBUS tables at the same means. Draws without `mean_r` are
+  unchanged.
 - [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
   has new defaults (`m = 4.5`, `mu = .57`, `phi = 2.8`, `pi_rev = .08`,
   `rho = .56`, `w = .73`, `s_rho = .54`, `s_mu = .28`; previously 5,

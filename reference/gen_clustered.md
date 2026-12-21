@@ -27,7 +27,9 @@ gen_clustered(
   s_mu = 0.28,
   n = NULL,
   seed = NULL,
-  details = FALSE
+  details = FALSE,
+  mean_r = NULL,
+  max_tries = 1000
 )
 
 gen_clustered_high_loadings(p, n = "metabus", ...)
@@ -91,6 +93,17 @@ gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE)
   a list with the matrix and everything needed to describe or reproduce
   it (see Value).
 
+- mean_r:
+
+  `NULL` (default) or a target mean of the off-diagonal correlations of
+  the population matrix, between -1 and 1 (see Details). Needs `p` of at
+  least 2.
+
+- max_tries:
+
+  With `mean_r`, the largest number of candidate tables to draw (see
+  Details).
+
 - ...:
 
   For `gen_clustered_high_loadings()`, further arguments passed to
@@ -148,12 +161,20 @@ return) with elements
 
 - `params`:
 
-  The generator's parameters.
+  The generator's parameters (with `mean_r`, also the target).
 
-For `gen_clustered_composite()` the list has `R`, `n`, `seed`,
-`rng_state`, `composite_of` (the indices of the summed variables) and
-`items`, the `details = TRUE` list of the underlying population draw of
-the \\p - 1\\ variables.
+With `mean_r`, the list also has `mean_r_pop` (the population matrix's
+mean off-diagonal r, equal to the target up to floating-point error),
+`z_rho` and `z_mu` (how far \\\rho_j\\ and \\\mu_j\\ are from their
+calibrated centers, in SD on the logit scale; `z_rho` is `NA` with one
+construct, where \\\rho_j\\ plays no part), `candidates` (number of
+candidate tables drawn), `ess` (their effective sample size) and
+`percentile` (where the target lies among the population mean r of the
+generator's unconditional tables with `p` variables). For
+`gen_clustered_composite()` the list has `R`, `n`, `seed`, `rng_state`,
+`composite_of` (the indices of the summed variables) and `items`, the
+`details = TRUE` list of the underlying population draw of the \\p - 1\\
+variables.
 
 ## Details
 
@@ -186,6 +207,41 @@ The data-generating process for one table, with \\p\\ variables:
     matrix is the correlation matrix of a Wishart draw with \\n - 1\\
     degrees of freedom and scale \\R\\.
 
+**Tables with a given mean correlation.** Researchers often know the
+typical correlation in their field (the use case of Waller's `Ravgr()`,
+2025). With `mean_r`, `gen_clustered()` draws from the same generator
+*conditional on* the population matrix having that mean off-diagonal
+correlation, which it hits exactly. Only the level is fixed: the spread
+of the correlations, the share of negative ones, the clustering and the
+eigenvalues follow the generator's own relationship with the mean, which
+is what makes them realistic. Sampling error (`n`) is added afterwards,
+so the returned matrix's mean differs from `mean_r` by sampling error.
+
+The conditioning works on the two table-level levels: the population
+mean r is linear in \\\rho_j\\ and a smooth function of \\\mu_j\\. The
+other draws (constructs, membership, loading quantiles, reverse keying
+and the onion component) are drawn as usual for a batch of candidate
+tables; for each, the prior density of the levels on the curve where the
+mean equals `mean_r` is integrated numerically, and one candidate is
+chosen with probability proportional to it
+(sampling-importance-resampling) and its levels drawn from that curve.
+Candidates are added until the weights' effective sample size reaches
+10, or `max_tries` candidates have been drawn. Checked against
+brute-force rejection sampling, the conditional distributions agree.
+
+A `mean_r` that the generator rarely produces for tables of `p`
+variables (for example a mean of .30 or of 0 in a table of 40) is
+reached through unusual tables: few constructs, high loadings or extreme
+construct correlations. Such tables are outside the region the generator
+was calibrated on. A warning says so when the target is outside the
+central 98% of the population mean r of the generator's own tables with
+`p` variables (returned as `percentile`; computed once per session from
+2,000 draws, without changing the random number stream). Targets that
+would need levels more than 8 SD from their calibrated centers are an
+error. The draws use the random number stream differently from the
+unconditional generator, so `mean_r` does not pick out a subset of the
+tables the same seed gives without it.
+
 `gen_clustered_high_loadings()` is the same generator with loadings
 around .83 (`mu = .83`, `phi = 7.2`): tables of highly reliable, closely
 related measures, a stress test for tests of positive semidefiniteness.
@@ -207,6 +263,13 @@ do; note that this resets the global stream. With `details = TRUE` the
 state of the stream at entry is returned as `rng_state`: assigning it to
 `.Random.seed` in the global environment and repeating the call with the
 same arguments reproduces the draw, also when no seed was given.
+
+## References
+
+Waller, N. G. (2025). A simple and fast algorithm for generating
+correlation matrices with a known average correlation coefficient. *The
+American Statistician, 79*(1), 23–29.
+[doi:10.1080/00031305.2024.2350449](https://doi.org/10.1080/00031305.2024.2350449)
 
 ## See also
 
@@ -245,9 +308,18 @@ round(d$Phi, 2)
 identical(d$R, gen_clustered(8, n = 250, seed = 42))
 #> [1] TRUE
 
+# A table with a given mean correlation (exact in the population matrix)
+d <- gen_clustered(12, mean_r = 0.20, n = 300, seed = 1, details = TRUE)
+d$mean_r_pop
+#> [1] 0.2
+mean(d$R[upper.tri(d$R)])   # differs by sampling error
+#> [1] 0.1951157
+sd(d$R_pop[upper.tri(d$R_pop)])
+#> [1] 0.1599934
+
 # Stress-test variants
 R_high <- gen_clustered_high_loadings(8)
 R_comp <- gen_clustered_composite(8)
 min(eigen(R_comp, only.values = TRUE)$values)
-#> [1] -1.947602e-16
+#> [1] -7.767292e-17
 ```

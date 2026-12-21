@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -349,8 +349,8 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <td>is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware; or the critical reliability when unreported</td>
 </tr>
 <tr>
-<td><code>gen_clustered(p, n = NULL, seed = NULL, details = FALSE, ...)</code></td>
-<td>simulate a realistic correlation matrix (calibrated clustered-constructs model); <code>details = TRUE</code> returns loadings, Φ, membership, table-level draws, population matrix, n and seed</td>
+<td><code>gen_clustered(p, n = NULL, seed = NULL, details = FALSE, mean_r = NULL, ...)</code></td>
+<td>simulate a realistic correlation matrix (calibrated clustered-constructs model), optionally with a given mean correlation; <code>details = TRUE</code> returns loadings, Φ, membership, table-level draws, population matrix, n and seed</td>
 </tr>
 <tr>
 <td>
@@ -372,7 +372,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level2">
 <h2 id="simulating-realistic-correlation-matrices">Simulating realistic correlation matrices<a class="anchor" aria-label="anchor" href="#simulating-realistic-correlation-matrices"></a>
 </h2>
-<p><code><a href="reference/gen_clustered.html">gen_clustered()</a></code> draws correlation matrices like the ones published in applied psychology and management: variables load on a few correlated constructs, with moderate and varying loadings and some reverse-keyed variables, and tables differ in how related their constructs are. The defaults were calibrated on the MetaBUS tables that port finds consistent. <code><a href="reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and <code><a href="reference/gen_clustered.html">gen_clustered_composite()</a></code> are near-boundary stress tests, and <code><a href="reference/gen_onion.html">gen_onion()</a></code> draws LKJ (onion-method) matrices. With <code>details = TRUE</code> the generators also return the loadings, construct correlations, construct membership, table-level parameters, population matrix, n and seed. See the article <a href="https://ianhussey.github.io/port/articles/realistic-matrices.html">“Generating realistic correlation matrices”</a> for how they compare with other generators.</p>
+<p><code><a href="reference/gen_clustered.html">gen_clustered()</a></code> draws correlation matrices like the ones published in applied psychology and management: variables load on a few correlated constructs, with moderate and varying loadings and some reverse-keyed variables, and tables differ in how related their constructs are. The defaults were calibrated on the MetaBUS tables that port finds consistent. <code><a href="reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and <code><a href="reference/gen_clustered.html">gen_clustered_composite()</a></code> are near-boundary stress tests, and <code><a href="reference/gen_onion.html">gen_onion()</a></code> draws LKJ (onion-method) matrices. With <code>mean_r</code>, <code><a href="reference/gen_clustered.html">gen_clustered()</a></code> draws a table with a given mean correlation (exact in the population matrix) whose other features follow the calibrated generator. With <code>details = TRUE</code> the generators also return the loadings, construct correlations, construct membership, table-level parameters, population matrix, n and seed. See the article <a href="https://ianhussey.github.io/port/articles/realistic-matrices.html">“Generating realistic correlation matrices”</a> for how they compare with other generators.</p>
 </div>
 <div class="section level2">
 <h2 id="provenance-of-the-methods">Provenance of the methods<a class="anchor" aria-label="anchor" href="#provenance-of-the-methods"></a>
