@@ -24,4 +24,5 @@
 ^pkgdown$
 ^vignettes/articles$
 ^CITATION\.cff$
-^man/figures/logo\.html$
+^man/figures/logo\.R$
+^man/figures/logo-large\.png$
