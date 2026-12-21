@@ -32,6 +32,38 @@ Working plan (December 2026) for turning the ingredients in this repo (and the M
 - **Supplement:** per-article comparisons, and a corrections list for MetaBUS (detecting and correcting MetaBUS errors).
 - Cites preprints A and B for its methods, so it can be short and punchy.
 
+### The study to revisit: Bergh, Sharp, Aguinis & Li (2017)
+
+Citation verified: Bergh, D. D., Sharp, B. M., Aguinis, H., & Li, M. (2017). Is there a credibility crisis in strategic management research? Evidence on the reproducibility of study findings. *Strategic Organization*, 15(3), 423–436. https://doi.org/10.1177/1476127017701076. Full text read from the authors' accepted manuscript (hermanaguinis.com/pdf/SOcredibility.pdf; also on the Liverpool repository, livrepository.liverpool.ac.uk/3007032).
+
+**Method.**
+
+- Sample: *Strategic Management Journal* only. 79 articles reporting OLS regression (50 from 2000–2004, 29 from 2010–2013; found by full-text search for "OLS"/"ordinary least squares"), plus the 10 most-cited SMJ articles using SEM (2016 Web of Science counts). One overlaps, so 88 articles.
+- Reproduction: no raw data. They rebuilt data from the reported means, SDs, correlations and N with Stata's `corr2data` and re-ran the published OLS models (discrepancies re-checked with SPSS matrix input). SEM models were re-fit in Amos from the matrices, with 10 random starts each.
+- Criteria: the sign of each coefficient and its significance band (p < .01, p < .05); magnitude deliberately ignored. The key outcome is whether hypothesis-linked coefficients keep their significance.
+
+**Findings.**
+
+- Only 26 of 88 articles (30%) could be re-tested at all (21 OLS, 5 fully and 16 partly; 6 SEM). 58 of 79 OLS articles could not, mainly because descriptives were missing, dummies (industry, firm, year) were not reported, transformed variables were analysed but untransformed ones described, or subsamples were analysed with full-sample descriptives.
+- **Non-PSD matrices were a stated reason for failure:** 4 of 50 articles (8%) in 2000–2004 and 1 of 29 (3%) in 2010–2013 could not be reproduced at all because the table was not positive semi-definite, and 1 more was only partly reproducible for that reason. Their footnote 1 lists table errors, rounding and pairwise Ns as possible causes (citing Aguinis & Whitehead, 1997), but they did not test which.
+- Signs: 670 of 732 OLS coefficients (91.5%) and 86 of 91 SEM coefficients (95%) matched. Significance bands: 538 of 732 (73.5%) and 79 of 91 (87%).
+- Hypotheses: in OLS, 14 of 144 hypothesis-linked coefficients (10%) went from significant to non-significant, in 6 of 21 articles; 3 went the other way. In SEM, 12 of 55 (22%) lost significance, in 2 of 6 studies, and none gained it. Overall about a third of re-testable studies had a supported hypothesis that did not reproduce.
+- **Rounding:** dismissed informally. Only one reproduced p-value was near the threshold (.053); the other 13 OLS failures had reproduced p from .087 to .909. They did not propagate rounding of the reported correlations, means and SDs through the regressions.
+- Limitations they state: one journal, only OLS and SEM, magnitude ignored, undisclosed SEM starting values; error versus opportunism left open.
+
+**Materials available.**
+
+- Online supplement (SAGE): Appendix 1 lists the 79 OLS and 10 SEM articles; Appendix 2 has the Stata `corr2data` code, illustrative data for one OLS study with reported versus reproduced results, SPSS syntax, and an Amos example. No dataset of all extracted matrices or coefficient-level results is mentioned, and no repository (OSF etc.). (check: the supplement itself is not yet read; the SAGE page could not be reached from the cloud container, so it needs Ian's browser.)
+- Whether they contacted the original authors is not reported.
+
+**Overlap with MetaBUS: none.** The MetaBUS `matrixList` (12,547 matrices) covers 28 journal codes (AMJ, JAP, JM, JOB, PPsych, LQ, OBHDP and others) and has no SMJ. So their sample cannot be matched to MetaBUS; revisiting it means extracting the SMJ tables ourselves. That is feasible: only 26 articles were re-testable, plus the 6 non-PSD ones.
+
+**What a revisit could add (ideas).**
+
+1. **Test their non-PSD verdicts with port.** For the 6 non-PSD tables, is the matrix inconsistent under rounding (an error in the table) or consistent (rounding explains it, and the analysis could have been reproduced from a nearby PSD matrix)? Small, but clean.
+2. **Propagate rounding properly.** Instead of "only one p was near .05", compute the range of each coefficient and p-value over all PSD matrices in the rounding box of the reported correlations (plus the rounding of means and SDs). A reproduction failure is evidence of a problem only if the reported result lies outside that range. This is the natural paper-C contribution and ties directly to paper B.
+3. **Same design on MetaBUS journals.** AMJ (918 matrices) and JM (253) are in MetaBUS, which supplies the matrices that port has already screened and partly audited; the regression results would still have to be extracted from the articles.
+
 ## Paper D: power and false positives
 
 - **Detection power:** when matrices contain errors, or are fabricated or hacked, what kinds of perturbation does port detect, and how severe must they be? Largely unexplored so far; needs the most new simulation work.
@@ -64,6 +96,19 @@ Working plan (December 2026) for turning the ingredients in this repo (and the M
 # Introduction
 
 Brief points to develop into prose. Each bullet is a claim to make, with the source to cite.
+
+## Shared opening: Bergh et al. (2017) (use prominently in A–D)
+
+Ian (21 Dec): this study should feature prominently in the introductions of all the papers. Exact figures, from the full text (details under Paper C above):
+
+- **Non-PSD tables are common enough to matter.** Of 79 SMJ articles reporting OLS regression, 6 (7.6%) had a correlation table that was not positive semi-definite: 5 could not be reproduced at all for that reason and 1 only partly (by period: 5 of 50, 10%, in 2000–2004; 1 of 29, 3%, in 2010–2013). A non-PSD matrix cannot have come from any complete dataset exactly as printed, so the analyses built on it cannot be reproduced from the table.
+- **Results often don't survive re-analysis.** Only 26 of 88 articles reported enough to re-test. Among those, about a third (8 of 27 OLS and SEM studies) had a supported hypothesis that was no longer significant when re-run from the reported matrix (OLS: 14 of 144 hypothesis-linked coefficients, in 6 of 21 articles; SEM: 12 of 55, in 2 of 6). Losses outnumbered gains (3 OLS coefficients became significant; none in SEM).
+- **The open question they left: is it just rounding?** Their footnote names rounding, table errors and pairwise Ns as possible causes of non-PSD tables, but they did not test which applies. For the lost significance they argued rounding was unlikely because only one reproduced p was near .05 (.053), without propagating the rounding of the reported correlations, means and SDs. Our work answers both: port certifies whether a non-PSD table is still consistent with rounding (paper B), and the same rounding box gives the range of results a reported table can support (paper C).
+- **Per paper:**
+  - *A (generator):* motivates realistic tables, including realistic reporting artefacts (rounding), since real tables are analysed and re-analysed in this way.
+  - *B (rounding / port):* the lead example that non-PSD tables are common and that their cause was left open.
+  - *C (MetaBUS application):* the study being revisited; the main framing.
+  - *D (power / false positives):* errors in tables have consequences for substantive conclusions, so detecting them matters.
 
 ## Positioning relative to Hladík (2018)
 
@@ -113,6 +158,10 @@ Brief points to develop into prose. Each bullet is a claim to make, with the sou
 - *(Placeholder: Ian's message ended with "Also capture…". Add the remaining points here.)*
 
 # References
+
+Aguinis, H., & Whitehead, R. (1997). Sampling variance in the correlation coefficient under indirect range restriction: Implications for validity generalization. *Journal of Applied Psychology*, 82(4), 528–538. (check: cited in Bergh et al.'s footnote 1; confirm it is this paper)
+
+Bergh, D. D., Sharp, B. M., Aguinis, H., & Li, M. (2017). Is there a credibility crisis in strategic management research? Evidence on the reproducibility of study findings. *Strategic Organization*, 15(3), 423–436. https://doi.org/10.1177/1476127017701076
 
 Borchers, B. (1999). CSDP, a C library for semidefinite programming. *Optimization Methods and Software*, 11(1–4), 613–623.
 
