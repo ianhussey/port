@@ -20,12 +20,12 @@ pooled_density <- function(set) {
 }
 
 labels <- c(
-  "Onion / LKJ (η = 1)"                      = "Onion / LKJ, η = 1\n(clusterGeneration)",
-  "clusterGeneration eigen (defaults)"       = "Eigenvalue method\n(clusterGeneration defaults)",
-  "fungible simFA (defaults: orthogonal)"    = "simFA defaults, orthogonal\n(fungible)",
-  "fungible simFA (oblique, default Phi)"    = "simFA defaults, oblique\n(fungible)",
-  "fungible Ravgr (MetaBUS mean r)"          = "Ravgr, MetaBUS mean r\n(fungible)",
-  "fungible Ravgr (each table's own mean r)" = "Ravgr, each table's own mean r\n(fungible)"
+  "Onion / LKJ (η = 1)"                      = "clusterGeneration::genPositiveDefMat()\nonion method, η = 1",
+  "clusterGeneration eigen (defaults)"       = "clusterGeneration::genPositiveDefMat()\neigenvalue method (default)",
+  "fungible simFA (defaults: orthogonal)"    = "fungible::simFA()\ndefaults, orthogonal",
+  "fungible simFA (oblique, default Phi)"    = "fungible::simFA()\ndefaults, oblique",
+  "fungible Ravgr (MetaBUS mean r)"          = "fungible::Ravgr()\nMetaBUS mean r",
+  "fungible Ravgr (each table's own mean r)" = "fungible::Ravgr()\neach table's own mean r"
 )
 names(labels)[1] <- grep("^Onion", names(res$sets), value = TRUE)
 
@@ -42,13 +42,14 @@ final$panel <- factor(final$panel, levels = panels)
 p <- ggplot() +
   geom_area(data = real, aes(r, density, fill = "MetaBUS (port-consistent tables)")) +
   geom_vline(xintercept = 0, colour = "grey60", linewidth = .3) +
-  geom_line(data = comp, aes(r, density, colour = "Generator in panel (defaults)"), linewidth = .7) +
-  geom_line(data = final, aes(r, density, colour = "Calibrated hierarchical generator"),
+  geom_line(data = comp, aes(r, density, colour = "Generator in panel"), linewidth = .7) +
+  geom_line(data = final, aes(r, density, colour = "port::gen_clustered() (calibrated, hierarchical)"),
             linewidth = .5, linetype = "dashed") +
   scale_fill_manual(values = c("MetaBUS (port-consistent tables)" = "grey80"), name = NULL) +
-  scale_colour_manual(values = c("Generator in panel (defaults)" = "#c0392b",
-                                 "Calibrated hierarchical generator" = "black"), name = NULL) +
-  guides(colour = guide_legend(override.aes = list(linetype = c("dashed", "solid")))) +
+  scale_colour_manual(values = c("Generator in panel" = "#c0392b",
+                                 "port::gen_clustered() (calibrated, hierarchical)" = "black"), name = NULL,
+                      breaks = c("Generator in panel", "port::gen_clustered() (calibrated, hierarchical)")) +
+  guides(colour = guide_legend(override.aes = list(linetype = c("solid", "dashed")))) +
   facet_wrap(~ panel, ncol = 3) +
   coord_cartesian(xlim = c(-.8, 1)) +
   labs(x = "Off-diagonal correlation r", y = "Density") +
@@ -56,5 +57,5 @@ p <- ggplot() +
   theme(legend.position = "bottom", strip.background = element_blank(),
         strip.text = element_text(face = "bold", size = 9))
 
-ggsave("manuscript/figures/fig1_generators.png", p, width = 8, height = 5.6, dpi = 300)
-ggsave("manuscript/figures/fig1_generators.pdf", p, width = 8, height = 5.6, device = cairo_pdf)
+ggsave("manuscript/figures/fig1_generators.png", p, width = 8.8, height = 5.8, dpi = 300)
+ggsave("manuscript/figures/fig1_generators.pdf", p, width = 8.8, height = 5.8, device = cairo_pdf)
