@@ -3,7 +3,9 @@
 # final hierarchical generator as a reference line in every panel.
 # Reads the cached comparison in vignettes/articles/generator-comparison/results.rds
 # (one generated table per eligible MetaBUS table, same p, Wishart sampling error at
-# log-normal N). Run from the repository root:
+# log-normal N). The onion draws were made with port::gen_onion(), which gives draws
+# identical to clusterGeneration::genPositiveDefMat(covMethod = "onion", eta = 1).
+# Run from the repository root:
 #   Rscript manuscript/figures/fig1_generators.R
 library(ggplot2)
 
@@ -18,7 +20,7 @@ pooled_density <- function(set) {
 }
 
 labels <- c(
-  "Onion / LKJ (η = 1)"                      = "Onion / LKJ, η = 1\n(clusterGeneration, port)",
+  "Onion / LKJ (η = 1)"                      = "Onion / LKJ, η = 1\n(clusterGeneration)",
   "clusterGeneration eigen (defaults)"       = "Eigenvalue method\n(clusterGeneration defaults)",
   "fungible simFA (defaults: orthogonal)"    = "simFA defaults, orthogonal\n(fungible)",
   "fungible simFA (oblique, default Phi)"    = "simFA defaults, oblique\n(fungible)",
