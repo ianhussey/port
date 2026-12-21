@@ -187,6 +187,7 @@ General framing: each step stands for a process in how correlation tables come a
 
 - Mechanism: reported matrix is a sample matrix from N observations.
 - Form: Wishart with N − 1 df, then cov2cor (exact for multivariate normal data, no raw data needed).
+- Precedent: sampling a correlation matrix directly from the Wishart distribution of the sample covariance matrix, rather than simulating raw data, goes back to Browne (1968), using the Bartlett decomposition of the Wishart matrix (Kshirsagar, 1959). It is implemented as `fungible::corSample()` (Waller). Cite all three when describing the step. (Note: fungible's source comments that Browne (1968) has a typo in the degrees of freedom of the Bartlett decomposition and points to Kshirsagar (1959) for the correct (n − i + 1); not relevant to our implementation, which uses `stats::rWishart()`, but a reason to cite Kshirsagar alongside Browne.)
 - How much of MetaBUS spread is sampling error (00 `tbl-sampling-error`).
 
 ## 5.7 Rounding (optional last step)
@@ -339,7 +340,7 @@ Read 20 Dec 2026: fungible 2.4.8 source (GitHub CRAN mirror), `Ravgr()` (Waller,
 
 ## What to borrow (status as of 21 Dec 2026)
 
-Items 1, 2 and 6 are done: port PR 15 moved the generators into the package (`R/generators.R`: `gen_clustered()`, `gen_clustered_high_loadings()`, `gen_clustered_composite()`, `gen_onion()`) with `details = TRUE` returning loadings, Φ, seed and table-level draws; `gen_model_error()` (R/model-error.R) wraps the simFA/noisemaker route (TKL, CB or WB model error at a target RMSEA); the website article and has the defaults table and a proper Ravgr comparison against MetaBUS. Items 3 to 5 and 7 are still open.
+Items 1, 2 and 6 are done: port PR 15 moved the generators into the package (`R/generators.R`: `gen_clustered()`, `gen_clustered_high_loadings()`, `gen_clustered_composite()`, `gen_onion()`) with `details = TRUE` returning loadings, Φ, seed and table-level draws; `gen_model_error()` (R/model-error.R) wraps the simFA/noisemaker route (TKL, CB or WB model error at a target RMSEA); the website article and has the defaults table and a proper Ravgr comparison against MetaBUS. Item 7 is done (21 Dec: citations added in section 5.6). Items 3 to 5 are still open.
 
 1. **Return the structure, not only the matrix** (adopt; small). Waller's functions return the seed and every intermediate object. `gen_clustered()` should return (as attributes or a list) the seed, K, construct membership, loadings, Φ, the table-level ρⱼ and μⱼ, the population matrix and N. That makes runs reproducible and lets users see *why* a matrix looks as it does.
 2. **Interoperate with fungible for model error** (adopt; small). Our population matrix is a factor model, so the loadings and Φ can go straight into `fungible::simFA(Loadings = list(FacPattern = ...), Phi = list(PhiType = "user", UserPhi = ...))` and then `noisemaker()` to add TKL/CB/WB model error at a target RMSEA. Document this rather than reimplementing model error. Answers the "no model error" limitation for SEM users.
@@ -347,7 +348,7 @@ Items 1, 2 and 6 are done: port PR 15 moved the generators into the package (`R/
 4. **Boundary line search as a stress knob** (consider, mainly for papers B and D). Ravgr's step to the PSD boundary along a direction gives exact control of the smallest eigenvalue. Moving a realistic matrix a chosen fraction of the way to the boundary along an error-shaped direction (e.g. a sign flip, a transposed cell) is a cleaner stress variant than the current high-loadings and composite variants, and gives detection power as a function of distance to the boundary.
 5. **Held-out spectrum check** (DONE 21 Dec: λ1/p, λ2/p and eigenvalue SD added next to the smallest eigenvalue, scored on held-out articles). Add the share of variance in the first eigenvalue (or the whole scree shape) as a second held-out summary next to the smallest eigenvalue, in the spirit of `eigGen()`'s major/minor split. Strengthens the overfitting section and the Sauer et al. "target" separation.
 6. **Show how far popular defaults are from calibrated values** (adopt for the Introduction or a supplement table). E.g. `simFA()` loadings U(.3, .7) (mean .5, SD .12) vs our Beta(mean .57, φ = 2.8) (SD .25); factor correlations ≤ .5 vs our construct-level ρ and w. Same for lavaan/psych examples. A concrete way to show that realism has not been calibrated before.
-7. **Cite `corSample()`** (Browne, 1968; Kshirsagar, 1959) as precedent for Wishart sampling of correlation matrices.
+7. **Cite `corSample()`** (Browne, 1968; Kshirsagar, 1959) as precedent for Wishart sampling of correlation matrices. *Done 21 Dec 2026: cited in section 5.6; references checked against Crossref.*
 
 # 11. Open materials
 
@@ -383,8 +384,8 @@ Items 1, 2 and 6 are done: port PR 15 moved the generators into the package (`R/
 - Sauer, C., Lange, F. J. D., Thurow, M., Dormuth, I., & Boulesteix, A.-L. (2026). Statistical parametric simulation studies based on real data. *WIREs Computational Statistics*, 18(3) (check volume). https://doi.org/10.1002/wics.70074. Preprint: arXiv:2504.04864 (v3, Nov 2025).
 - Waller, N. G. (2020). Generating correlation matrices with specified eigenvalues using the method of alternating projections. *The American Statistician*, 74(1), 21–28.
 - Waller, N. G. (2025). A simple and fast algorithm for generating correlation matrices with a known average correlation coefficient. *The American Statistician*, 79(1), 23–29.
-- Browne, M. W. (1968). A comparison of factor analytic techniques. *Psychometrika*, 33, 267–334. (check: cited by fungible for corSample)
-- Kshirsagar, A. M. (1959). Bartlett decomposition and Wishart distribution. *Annals of Mathematical Statistics*, 30, 239–241. (check)
+- Browne, M. W. (1968). A comparison of factor analytic techniques. *Psychometrika*, 33(3), 267–334. https://doi.org/10.1007/BF02289327
+- Kshirsagar, A. M. (1959). Bartlett decomposition and Wishart distribution. *The Annals of Mathematical Statistics*, 30(1), 239–241. https://doi.org/10.1214/aoms/1177706379
 - Waller, N. G. fungible: Psychometric functions from the Waller Lab (R package, version 2.4.8).
 - Siepe, B. S., et al. (2024). Simulation studies for methodological research in psychology: A standardized template for planning, preregistration, and reporting. *Psychological Methods*. (check details)
 - Pawel, S., Kook, L., & Reeve, K. (2024). Pitfalls and potentials in simulation studies: Questionable research practices in comparative simulation studies allow for spurious claims of superiority of any method. *Biometrical Journal*, 66(1). (check)
