@@ -63,8 +63,8 @@
 #' (for example a mean of .30 or of 0 in a table of 40) is reached through
 #' unusual tables: few constructs, high loadings or extreme construct
 #' correlations. Such tables are outside the region the generator was
-#' calibrated on. A warning says so when the target is below the 1st or above
-#' the 99th percentile of the population mean r of the generator's own tables
+#' calibrated on. A warning says so when the target is outside the central 98% of
+#' the population mean r of the generator's own tables
 #' with `p` variables (returned as `percentile`; computed once per session
 #' from 2,000 draws, without changing the random number stream). Targets that
 #' would need levels more than 8 SD from their calibrated centers are an
