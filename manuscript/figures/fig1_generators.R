@@ -39,6 +39,7 @@ final$panel <- factor(final$panel, levels = panels)
 
 p <- ggplot() +
   geom_area(data = real, aes(r, density, fill = "MetaBUS (port-consistent tables)")) +
+  geom_vline(xintercept = 0, colour = "grey60", linewidth = .3) +
   geom_line(data = comp, aes(r, density, colour = "Generator in panel (defaults)"), linewidth = .7) +
   geom_line(data = final, aes(r, density, colour = "Calibrated hierarchical generator"),
             linewidth = .5, linetype = "dashed") +
