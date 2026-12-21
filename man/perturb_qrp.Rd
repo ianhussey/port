@@ -13,7 +13,7 @@ perturb_p_hack(
   k = 1,
   p_range = c(0.01, 0.04),
   alpha = 0.05,
-  digits = 2,
+  decimals = 2,
   cells = NULL,
   seed = NULL
 )
@@ -21,13 +21,13 @@ perturb_p_hack(
 perturb_mediation(
   R,
   n,
-  x = NULL,
-  m = NULL,
-  y = NULL,
+  predictor = NULL,
+  mediator = NULL,
+  outcome = NULL,
   full = FALSE,
   p_range = c(0.01, 0.04),
   alpha = 0.05,
-  digits = 2,
+  decimals = 2,
   seed = NULL
 )
 
@@ -35,19 +35,20 @@ perturb_fabricate(
   R,
   scope = c("table", "variable", "cells"),
   k = 1,
+  cells = NULL,
   variables = NULL,
   dist = "normal",
   mean = NULL,
   sd = NULL,
   min = NULL,
   max = NULL,
-  digits = 2,
+  decimals = 2,
   seed = NULL
 )
 }
 \arguments{
 \item{R}{A correlation matrix (symmetric, unit diagonal), usually rounded
-to \code{digits} as reported.}
+to \code{decimals} as reported.}
 
 \item{n}{Sample size behind the correlations.}
 
@@ -60,16 +61,17 @@ uniformly from it. Must lie within (0, \code{alpha}).}
 
 \item{alpha}{Significance level.}
 
-\item{digits}{Number of decimals of the printed table.}
+\item{decimals}{Number of decimals of the printed table.}
 
 \item{cells}{Optional two-column matrix of \verb{(row, column)} positions to
-hack instead of random non-significant ones.}
+change instead of \code{k} random ones (\code{perturb_p_hack()}, where they must be
+non-significant; \code{perturb_fabricate(scope = "cells")}).}
 
 \item{seed}{\code{NULL} (default) to use the current random number stream, or a
 number passed to \code{\link[=set.seed]{set.seed()}} first.}
 
-\item{x, m, y}{For \code{perturb_mediation()}: the indices of the predictor,
-mediator and outcome. \code{NULL} picks a random ordered triple whose
+\item{predictor, mediator, outcome}{For \code{perturb_mediation()}: the indices
+of X, M and Y. \code{NULL} picks a random ordered triple whose
 indirect effect is not significant (and, with \code{full = TRUE}, whose
 direct effect is significant or whose indirect effect is not).}
 
@@ -119,7 +121,7 @@ sample size \code{n} (two-sided test of \eqn{r = 0}) are each moved, keeping
 their sign, to a value whose p-value is drawn uniformly from \code{p_range},
 so that the hacked results vary (by default between p = .01 and .04)
 rather than all sitting just below .05. The new values are rounded to
-\code{digits} decimals, and the p-value is recomputed from the rounded value:
+\code{decimals} decimals, and the p-value is recomputed from the rounded value:
 if rounding made it non-significant, the value is moved one rounding step
 further. The other cells are left alone, including those correlated
 with the hacked ones.

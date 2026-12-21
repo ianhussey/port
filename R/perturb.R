@@ -26,7 +26,7 @@
 #'   (`"add_zero"`: .7 becomes .07). Either `k` random eligible cells, or
 #'   all eligible cells of the given `variables` (an error repeated down a
 #'   column).
-#' * `perturb_digit_transpose()`: two adjacent decimal digits are swapped
+#' * `perturb_digit_transpose()`: two adjacent decimal decimals are swapped
 #'   (.38 becomes .83).
 #' * `perturb_shift_cells()`: one row of the lower triangle is shifted by one
 #'   column. Shifted `"left"`, its first value is lost and the diagonal entry
@@ -45,7 +45,7 @@
 #'   correlation table.) Tables of fewer than 4 variables are unchanged.
 #'
 #' The severity knobs are in real units: the number of cells, variables or
-#' columns affected (`k`). Changed values are rounded to `digits` decimals,
+#' columns affected (`k`). Changed values are rounded to `decimals` decimals,
 #' as they would be printed.
 #'
 #' @param R A correlation matrix (symmetric, unit diagonal).
@@ -54,7 +54,8 @@
 #'   `perturb_shift_cells()`) or column pairs (`perturb_swap_columns()`) to
 #'   change, chosen at random among those eligible.
 #' @param cells Optional two-column matrix of `(row, column)` positions to
-#'   change instead of random ones.
+#'   change instead of `k` random ones (`perturb_sign_flip()`,
+#'   `perturb_decimal_shift()`, `perturb_digit_transpose()`).
 #' @param variables Optional indices of the variables to change instead of
 #'   random ones.
 #' @param columns Optional pair of column indices to swap instead of a random
@@ -65,7 +66,7 @@
 #' @param diag_values For `perturb_shift_cells(direction = "left")`: the
 #'   values printed on the diagonal, one per variable. `NULL` draws them from
 #'   a uniform distribution between .70 and .95 (typical reliabilities).
-#' @param digits Number of decimals of the printed table; changed values are
+#' @param decimals Number of decimals of the printed table; changed values are
 #'   rounded to it.
 #' @param seed `NULL` (default) to use the current random number stream, or a
 #'   number passed to [set.seed()] first.
@@ -131,39 +132,40 @@ perturb_reverse_variable <- function(R, k = 1, variables = NULL, seed = NULL) {
 #' @rdname perturb_transcription
 #' @export
 perturb_decimal_shift <- function(R, k = 1, direction = c("drop_zero", "add_zero"),
-                                  variables = NULL, digits = 2, seed = NULL) {
+                                  cells = NULL, variables = NULL, decimals = 2,
+                                  seed = NULL) {
   check_perturb_R(R)
-  check_digits(digits)
+  check_decimals(decimals)
   direction <- match.arg(direction)
   if (!is.null(seed)) set.seed(seed)
   lt <- lower_cells(R)
-  a <- abs(round(R[lt], digits))
+  a <- abs(round(R[lt], decimals))
   ok <- !is.na(a) & if (direction == "drop_zero") a > 0 & a < 0.1 else a >= 0.1
   if (!is.null(variables)) {
     variables <- check_variables(variables, ncol(R))
     sel <- which(ok & (lt[, 1] %in% variables | lt[, 2] %in% variables))
     if (!length(sel)) stop("None of these variables' cells can take this shift.", call. = FALSE)
   } else {
-    sel <- pick_cells(lt, ok, k, NULL, R)
+    sel <- pick_cells(lt, ok, k, cells, R)
   }
-  v <- round(R[lt[sel, , drop = FALSE]], digits)
-  new <- if (direction == "drop_zero") round(v * 10, digits) else round(v / 10, digits + 1)
+  v <- round(R[lt[sel, , drop = FALSE]], decimals)
+  new <- if (direction == "drop_zero") round(v * 10, decimals) else round(v / 10, decimals + 1)
   R1 <- set_cells(R, lt[sel, , drop = FALSE], new)
   perturb_result(R, R1, lt[sel, , drop = FALSE], "decimal_shift",
-                 list(direction = direction, variables = variables, digits = digits))
+                 list(direction = direction, variables = variables, decimals = decimals))
 }
 
 #' @rdname perturb_transcription
 #' @export
-perturb_digit_transpose <- function(R, k = 1, digits = 2, seed = NULL) {
+perturb_digit_transpose <- function(R, k = 1, cells = NULL, decimals = 2, seed = NULL) {
   check_perturb_R(R)
-  check_digits(digits)
-  if (digits < 2) stop("`digits` must be at least 2 to swap two digits.", call. = FALSE)
+  check_decimals(decimals)
+  if (decimals < 2) stop("`decimals` must be at least 2 to swap two decimals.", call. = FALSE)
   if (!is.null(seed)) set.seed(seed)
   lt <- lower_cells(R)
-  dig <- digit_matrix(R[lt], digits)
+  dig <- digit_matrix(R[lt], decimals)
   ok <- !is.na(R[lt]) & apply(dig, 1, function(d) any(diff(d) != 0))
-  sel <- pick_cells(lt, ok, k, NULL, R)
+  sel <- pick_cells(lt, ok, k, cells, R)
   new <- vapply(sel, function(s) {
     d <- dig[s, ]
     pos <- which(diff(d) != 0)
@@ -171,24 +173,24 @@ perturb_digit_transpose <- function(R, k = 1, digits = 2, seed = NULL) {
     d[c(q, q + 1)] <- d[c(q + 1, q)]
     sign(R[lt[s, 1], lt[s, 2]]) * sum(d * 10^-(seq_along(d)))
   }, numeric(1))
-  new <- round(new, digits)
+  new <- round(new, decimals)
   R1 <- set_cells(R, lt[sel, , drop = FALSE], new)
-  perturb_result(R, R1, lt[sel, , drop = FALSE], "digit_transpose", list(digits = digits))
+  perturb_result(R, R1, lt[sel, , drop = FALSE], "digit_transpose", list(decimals = decimals))
 }
 
 #' @rdname perturb_transcription
 #' @export
 perturb_shift_cells <- function(R, k = 1, variables = NULL, direction = c("left", "right"),
-                                diag_values = NULL, digits = 2, seed = NULL) {
+                                diag_values = NULL, decimals = 2, seed = NULL) {
   check_perturb_R(R)
-  check_digits(digits)
+  check_decimals(decimals)
   direction <- match.arg(direction)
   if (!is.null(seed)) set.seed(seed)
   p <- ncol(R)
   if (p < 2) stop("`R` must have at least 2 variables.", call. = FALSE)
   rows <- pick_variables(p, k, variables, 2:p)
   if (direction == "left") {
-    if (is.null(diag_values)) diag_values <- round(stats::runif(p, 0.70, 0.95), digits)
+    if (is.null(diag_values)) diag_values <- round(stats::runif(p, 0.70, 0.95), decimals)
     if (!is.numeric(diag_values) || length(diag_values) != p) {
       stop("`diag_values` must be NULL or a numeric vector with one value per variable.",
            call. = FALSE)
@@ -275,7 +277,7 @@ perturb_fill_order <- function(R) {
 #'   their sign, to a value whose p-value is drawn uniformly from `p_range`,
 #'   so that the hacked results vary (by default between p = .01 and .04)
 #'   rather than all sitting just below .05. The new values are rounded to
-#'   `digits` decimals, and the p-value is recomputed from the rounded value:
+#'   `decimals` decimals, and the p-value is recomputed from the rounded value:
 #'   if rounding made it non-significant, the value is moved one rounding step
 #'   further. The other cells are left alone, including those correlated
 #'   with the hacked ones.
@@ -300,7 +302,7 @@ perturb_fill_order <- function(R) {
 #' range of p-values, and the distribution's parameters.
 #'
 #' @param R A correlation matrix (symmetric, unit diagonal), usually rounded
-#'   to `digits` as reported.
+#'   to `decimals` as reported.
 #' @param n Sample size behind the correlations.
 #' @param k Number of correlations (`perturb_p_hack()`; for
 #'   `perturb_fabricate()` with `scope = "cells"`) or variables
@@ -309,9 +311,10 @@ perturb_fill_order <- function(R) {
 #'   uniformly from it. Must lie within (0, `alpha`).
 #' @param alpha Significance level.
 #' @param cells Optional two-column matrix of `(row, column)` positions to
-#'   hack instead of random non-significant ones.
-#' @param x,m,y For `perturb_mediation()`: the indices of the predictor,
-#'   mediator and outcome. `NULL` picks a random ordered triple whose
+#'   change instead of `k` random ones (`perturb_p_hack()`, where they must be
+#'   non-significant; `perturb_fabricate(scope = "cells")`).
+#' @param predictor,mediator,outcome For `perturb_mediation()`: the indices
+#'   of X, M and Y. `NULL` picks a random ordered triple whose
 #'   indirect effect is not significant (and, with `full = TRUE`, whose
 #'   direct effect is significant or whose indirect effect is not).
 #' @param full For `perturb_mediation()`: also remove the direct effect of X
@@ -328,7 +331,7 @@ perturb_fill_order <- function(R) {
 #'   replaced cells.
 #' @param min,max Range of the `"uniform"` distribution. `NULL` uses that of
 #'   the replaced cells.
-#' @param digits Number of decimals of the printed table.
+#' @param decimals Number of decimals of the printed table.
 #' @param seed `NULL` (default) to use the current random number stream, or a
 #'   number passed to [set.seed()] first.
 #'
@@ -364,10 +367,10 @@ NULL
 #' @rdname perturb_qrp
 #' @export
 perturb_p_hack <- function(R, n, k = 1, p_range = c(0.01, 0.04), alpha = 0.05,
-                           digits = 2, cells = NULL, seed = NULL) {
+                           decimals = 2, cells = NULL, seed = NULL) {
   check_perturb_R(R)
   check_n(n, 4)
-  check_digits(digits)
+  check_decimals(decimals)
   check_p_range(p_range, alpha)
   if (!is.null(seed)) set.seed(seed)
   lt <- lower_cells(R)
@@ -377,16 +380,16 @@ perturb_p_hack <- function(R, n, k = 1, p_range = c(0.01, 0.04), alpha = 0.05,
   r0 <- R[lt[sel, , drop = FALSE]]
   p_target <- stats::runif(length(sel), p_range[1], p_range[2])
   sgn <- ifelse(r0 == 0, sample(c(-1, 1), length(sel), replace = TRUE), sign(r0))
-  new <- round(sgn * r_critical(p_target, n), digits)
-  step <- 10^-digits
+  new <- round(sgn * r_critical(p_target, n), decimals)
+  step <- 10^-decimals
   for (s in seq_along(new)) {
     while (r_pvalue(new[s], n) >= alpha && abs(new[s]) + step < 1) {
-      new[s] <- round(new[s] + sgn[s] * step, digits)
+      new[s] <- round(new[s] + sgn[s] * step, decimals)
     }
   }
   R1 <- set_cells(R, lt[sel, , drop = FALSE], new)
   out <- perturb_result(R, R1, lt[sel, , drop = FALSE], "p_hack",
-                        list(n = n, p_range = p_range, alpha = alpha, digits = digits))
+                        list(n = n, p_range = p_range, alpha = alpha, decimals = decimals))
   out$changes$p_before <- p0[sel]
   out$changes$p_target <- p_target
   out$changes$p_after <- r_pvalue(new, n)
@@ -395,12 +398,13 @@ perturb_p_hack <- function(R, n, k = 1, p_range = c(0.01, 0.04), alpha = 0.05,
 
 #' @rdname perturb_qrp
 #' @export
-perturb_mediation <- function(R, n, x = NULL, m = NULL, y = NULL, full = FALSE,
-                              p_range = c(0.01, 0.04), alpha = 0.05, digits = 2,
+perturb_mediation <- function(R, n, predictor = NULL, mediator = NULL, outcome = NULL,
+                              full = FALSE,
+                              p_range = c(0.01, 0.04), alpha = 0.05, decimals = 2,
                               seed = NULL) {
   check_perturb_R(R)
   check_n(n, 5)
-  check_digits(digits)
+  check_decimals(decimals)
   check_p_range(p_range, alpha)
   if (!is.null(seed)) set.seed(seed)
   p <- ncol(R)
@@ -413,7 +417,7 @@ perturb_mediation <- function(R, n, x = NULL, m = NULL, y = NULL, full = FALSE,
     if (!is.finite(st$z) || !is.finite(st$p_direct)) return(FALSE)
     if (full) st$p_indirect >= alpha || st$p_direct < alpha else st$p_indirect >= alpha
   }
-  if (is.null(x) && is.null(m) && is.null(y)) {
+  if (is.null(predictor) && is.null(mediator) && is.null(outcome)) {
     triples <- as.matrix(expand.grid(x = seq_len(p), m = seq_len(p), y = seq_len(p)))
     triples <- triples[apply(triples, 1, function(t) length(unique(t)) == 3L), , drop = FALSE]
     triples <- triples[sample.int(nrow(triples)), , drop = FALSE]
@@ -421,9 +425,10 @@ perturb_mediation <- function(R, n, x = NULL, m = NULL, y = NULL, full = FALSE,
     for (s in seq_len(nrow(triples))) if (hackable(triples[s, ])) { tr <- triples[s, ]; break }
     if (is.null(tr)) stop("No triple of variables has a mediation effect left to hack.", call. = FALSE)
   } else {
-    tr <- check_variables(c(x, m, y), p)
+    tr <- check_variables(c(predictor, mediator, outcome), p)
     if (length(tr) != 3L || length(unique(tr)) != 3L) {
-      stop("`x`, `m` and `y` must be three different variables.", call. = FALSE)
+      stop("`predictor`, `mediator` and `outcome` must be three different variables.",
+           call. = FALSE)
     }
     if (!hackable(tr)) {
       stop("This mediation effect is already significant (or cannot be computed).", call. = FALSE)
@@ -438,7 +443,7 @@ perturb_mediation <- function(R, n, x = NULL, m = NULL, y = NULL, full = FALSE,
   z_target <- sgn * stats::qnorm(1 - p_target / 2)
 
   r1 <- solve_mediation(r0, n, z_target, full)
-  r1r <- round(r1, digits)
+  r1r <- round(r1, decimals)
   # Enlarge the change slightly until the rounded values are significant.
   grow <- 1
   not_done <- function(r) {
@@ -447,8 +452,8 @@ perturb_mediation <- function(R, n, x = NULL, m = NULL, y = NULL, full = FALSE,
   }
   while (not_done(r1r) && grow < 3) {
     grow <- grow + 0.05
-    r1r <- round(pmin(pmax(r0 + grow * (r1 - r0), -0.99), 0.99), digits)
-    if (full) r1r["xy"] <- round(r1r["xm"] * r1r["my"], digits)
+    r1r <- round(pmin(pmax(r0 + grow * (r1 - r0), -0.99), 0.99), decimals)
+    if (full) r1r["xy"] <- round(r1r["xm"] * r1r["my"], decimals)
   }
   after <- mediation_stats(r1r, n)
 
@@ -457,9 +462,9 @@ perturb_mediation <- function(R, n, x = NULL, m = NULL, y = NULL, full = FALSE,
   R1 <- set_cells(R, cells, r1r)
   changed <- cells[!same_value(R1[cells], R[cells]), , drop = FALSE]
   out <- perturb_result(R, R1, changed, "mediation",
-                        list(n = n, x = tr[1], m = tr[2], y = tr[3], full = full,
+                        list(n = n, predictor = tr[1], mediator = tr[2], outcome = tr[3], full = full,
                              p_range = p_range, p_target = p_target, alpha = alpha,
-                             digits = digits))
+                             decimals = decimals))
   out$mediation <- data.frame(
     when = c("before", "after"),
     a = c(before$a, after$a), b = c(before$b, after$b), c_prime = c(before$c, after$c),
@@ -474,10 +479,10 @@ perturb_mediation <- function(R, n, x = NULL, m = NULL, y = NULL, full = FALSE,
 #' @rdname perturb_qrp
 #' @export
 perturb_fabricate <- function(R, scope = c("table", "variable", "cells"), k = 1,
-                              variables = NULL, dist = "normal", mean = NULL, sd = NULL,
-                              min = NULL, max = NULL, digits = 2, seed = NULL) {
+                              cells = NULL, variables = NULL, dist = "normal", mean = NULL, sd = NULL,
+                              min = NULL, max = NULL, decimals = 2, seed = NULL) {
   check_perturb_R(R)
-  check_digits(digits)
+  check_decimals(decimals)
   scope <- match.arg(scope)
   if (!is.function(dist)) {
     if (!is.character(dist) || length(dist) != 1L ||
@@ -494,7 +499,7 @@ perturb_fabricate <- function(R, scope = c("table", "variable", "cells"), k = 1,
       vars <- pick_variables(p, k, variables, seq_len(p))
       which(lt[, 1] %in% vars | lt[, 2] %in% vars)
     },
-    cells = pick_cells(lt, rep(TRUE, nrow(lt)), k, NULL, R)
+    cells = pick_cells(lt, rep(TRUE, nrow(lt)), k, cells, R)
   )
   old <- R[lt[sel, , drop = FALSE]]
   ref <- old[!is.na(old)]
@@ -514,13 +519,13 @@ perturb_fabricate <- function(R, scope = c("table", "variable", "cells"), k = 1,
     uniform = stats::runif(q, if (is.null(min)) base::min(ref) else min,
                            if (is.null(max)) base::max(ref) else max)
   )
-  new <- round(pmin(pmax(new, -0.99), 0.99), digits)
+  new <- round(pmin(pmax(new, -0.99), 0.99), decimals)
   R1 <- set_cells(R, lt[sel, , drop = FALSE], new)
   changed <- lt[sel, , drop = FALSE][!same_value(new, old), , drop = FALSE]
   perturb_result(R, R1, changed, "fabricate",
                  list(scope = scope, variables = if (scope == "variable") vars else NULL,
                       dist = if (is.function(dist)) "custom" else dist,
-                      mean = mean, sd = sd, min = min, max = max, digits = digits))
+                      mean = mean, sd = sd, min = min, max = max, decimals = decimals))
 }
 
 #' @export
@@ -550,10 +555,10 @@ check_perturb_R <- function(R) {
   invisible(TRUE)
 }
 
-check_digits <- function(digits) {
-  if (!is.numeric(digits) || length(digits) != 1L || !is.finite(digits) ||
-      digits != round(digits) || digits < 1) {
-    stop("`digits` must be a single whole number of at least 1.", call. = FALSE)
+check_decimals <- function(decimals) {
+  if (!is.numeric(decimals) || length(decimals) != 1L || !is.finite(decimals) ||
+      decimals != round(decimals) || decimals < 1) {
+    stop("`decimals` must be a single whole number of at least 1.", call. = FALSE)
   }
   invisible(TRUE)
 }
@@ -656,13 +661,13 @@ perturb_result <- function(R0, R1, cells, type, params) {
             class = "port_perturbation")
 }
 
-# Decimal digits of |x| rounded to `digits`, one row per value.
-digit_matrix <- function(x, digits) {
-  a <- round(abs(x) * 10^digits)
+# Decimal decimals of |x| rounded to `decimals`, one row per value.
+digit_matrix <- function(x, decimals) {
+  a <- round(abs(x) * 10^decimals)
   a[is.na(a)] <- 0
-  a <- pmin(a, 10^digits - 1)
-  t(vapply(a, function(v) as.integer(strsplit(formatC(v, width = digits, flag = "0"), "")[[1]]),
-           integer(digits)))
+  a <- pmin(a, 10^decimals - 1)
+  t(vapply(a, function(v) as.integer(strsplit(formatC(v, width = decimals, flag = "0"), "")[[1]]),
+           integer(decimals)))
 }
 
 sd_or_zero <- function(x) if (length(x) > 1) stats::sd(x) else 0

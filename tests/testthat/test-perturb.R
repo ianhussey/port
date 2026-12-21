@@ -51,7 +51,7 @@ test_that("decimal shifts drop or add a zero", {
   z <- perturb_decimal_shift(R, variables = 3, direction = "add_zero")
   expect_true(all(z$changes$row == 3 | z$changes$col == 3))
   R3 <- R; R3[3, 1] <- R3[1, 3] <- 0.073
-  w <- perturb_decimal_shift(R3, variables = 1, direction = "drop_zero", digits = 3)
+  w <- perturb_decimal_shift(R3, variables = 1, direction = "drop_zero", decimals = 3)
   expect_true(0.73 %in% w$changes$after)
 })
 
@@ -63,7 +63,7 @@ test_that("digit transposition swaps two adjacent digits", {
   swap <- function(v) { d <- sprintf("%02d", round(abs(v) * 100)); as.numeric(paste0(substr(d, 2, 2), substr(d, 1, 1))) / 100 }
   expect_equal(abs(x$changes$after), vapply(x$changes$before, swap, numeric(1)))
   expect_equal(sign(x$changes$after), sign(x$changes$before))
-  expect_error(perturb_digit_transpose(R, digits = 1), "at least 2")
+  expect_error(perturb_digit_transpose(R, decimals = 1), "at least 2")
 })
 
 test_that("shifted cells pull in the diagonal or leave a gap", {
@@ -136,9 +136,9 @@ test_that("mediation hacking reaches a significant indirect effect", {
   R <- R8(seed = 7, n = 150)
   st <- port:::mediation_stats(c(R[1, 2], R[2, 3], R[1, 3]), 150)
   if (st$p_indirect < 0.05) {
-    expect_error(perturb_mediation(R, n = 150, x = 1, m = 2, y = 3), "already")
+    expect_error(perturb_mediation(R, n = 150, predictor = 1, mediator = 2, outcome = 3), "already")
   }
-  expect_error(perturb_mediation(R, n = 150, x = 1, m = 1, y = 3), "different")
+  expect_error(perturb_mediation(R, n = 150, predictor = 1, mediator = 1, outcome = 3), "different")
 })
 
 test_that("mediation statistics match regression on data with that correlation matrix", {

@@ -25,12 +25,13 @@ perturb_decimal_shift(
   R,
   k = 1,
   direction = c("drop_zero", "add_zero"),
+  cells = NULL,
   variables = NULL,
-  digits = 2,
+  decimals = 2,
   seed = NULL
 )
 
-perturb_digit_transpose(R, k = 1, digits = 2, seed = NULL)
+perturb_digit_transpose(R, k = 1, cells = NULL, decimals = 2, seed = NULL)
 
 perturb_shift_cells(
   R,
@@ -38,7 +39,7 @@ perturb_shift_cells(
   variables = NULL,
   direction = c("left", "right"),
   diag_values = NULL,
-  digits = 2,
+  decimals = 2,
   seed = NULL
 )
 
@@ -59,7 +60,8 @@ change, chosen at random among those eligible.}
 \code{"add_zero"}. For \code{perturb_shift_cells()}: \code{"left"} or \code{"right"}.}
 
 \item{cells}{Optional two-column matrix of \verb{(row, column)} positions to
-change instead of random ones.}
+change instead of \code{k} random ones (\code{perturb_sign_flip()},
+\code{perturb_decimal_shift()}, \code{perturb_digit_transpose()}).}
 
 \item{seed}{\code{NULL} (default) to use the current random number stream, or a
 number passed to \code{\link[=set.seed]{set.seed()}} first.}
@@ -67,7 +69,7 @@ number passed to \code{\link[=set.seed]{set.seed()}} first.}
 \item{variables}{Optional indices of the variables to change instead of
 random ones.}
 
-\item{digits}{Number of decimals of the printed table; changed values are
+\item{decimals}{Number of decimals of the printed table; changed values are
 rounded to it.}
 
 \item{diag_values}{For \code{perturb_shift_cells(direction = "left")}: the
@@ -118,7 +120,7 @@ semidefiniteness can detect it: a negative control.
 (\code{"add_zero"}: .7 becomes .07). Either \code{k} random eligible cells, or
 all eligible cells of the given \code{variables} (an error repeated down a
 column).
-\item \code{perturb_digit_transpose()}: two adjacent decimal digits are swapped
+\item \code{perturb_digit_transpose()}: two adjacent decimal decimals are swapped
 (.38 becomes .83).
 \item \code{perturb_shift_cells()}: one row of the lower triangle is shifted by one
 column. Shifted \code{"left"}, its first value is lost and the diagonal entry
@@ -138,7 +140,7 @@ correlation table.) Tables of fewer than 4 variables are unchanged.
 }
 
 The severity knobs are in real units: the number of cells, variables or
-columns affected (\code{k}). Changed values are rounded to \code{digits} decimals,
+columns affected (\code{k}). Changed values are rounded to \code{decimals} decimals,
 as they would be printed.
 }
 \examples{
