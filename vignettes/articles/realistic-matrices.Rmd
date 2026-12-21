@@ -72,7 +72,7 @@ tab <- data.frame(
 knitr::kable(tab)
 ```
 
-The calibrated loadings are about twice as variable as simFA's default, a tenth of variables are reverse-keyed, and construct correlations range from negative to strong rather than being zero or tightly bounded. These are the features that give real tables their shape: a right tail of strong within-construct correlations, a substantial minority of negative correlations, and large differences between tables.
+The calibrated loadings are about twice as variable as simFA's default, about one variable in twelve is reverse-keyed, and construct correlations range from negative to strong rather than being zero or tightly bounded. These are the features that give real tables their shape: a right tail of strong within-construct correlations, a substantial minority of negative correlations, and large differences between tables.
 
 ## Comparison with real tables
 
