@@ -104,3 +104,37 @@ summarise_parts <- function(parts, idx = seq_along(parts$r)) {
        neg    = sapply(split(per$neg, per$bin), mean),
        kaiser = sapply(split(per$kaiser, per$bin), mean))
 }
+
+# ---- Held-out realism checks (never used as calibration targets) ---------------------------
+# Eigenvalue features of each matrix:
+#   first_share : largest eigenvalue / p, the share of variance on the first component
+#   second_share: second eigenvalue / p (structure beyond a general factor)
+#   ev_sd       : SD of the eigenvalues (spread of the spectrum)
+#   min_eigen   : smallest eigenvalue
+eigen_features <- function(mats) {
+  ev <- lapply(mats, function(R) eigen(R, symmetric = TRUE, only.values = TRUE)$values)
+  p  <- vapply(mats, ncol, integer(1))
+  data.frame(bin = p_bins(p), p = p,
+             first_share  = vapply(ev, `[`, 1, 1) / p,
+             second_share = vapply(ev, `[`, 1, 2) / p,
+             ev_sd        = vapply(ev, sd, 1),
+             min_eigen    = vapply(ev, min, 1))
+}
+feature_names <- c("first_share", "second_share", "ev_sd", "min_eigen")
+
+# 10th to 90th percentiles of each feature by p bin.
+feature_quantiles <- function(feat) {
+  lapply(setNames(feature_names, feature_names), function(f)
+    sapply(split(feat[[f]], feat$bin), quantile, q_mat))
+}
+
+# Distance between two sets of features: RMSE over p bins and percentiles, one number per feature.
+feature_loss <- function(sim, real) {
+  qs <- feature_quantiles(sim); qr <- feature_quantiles(real)
+  vapply(feature_names, function(f) sqrt(mean((qs[[f]] - qr[[f]])^2)), 1)
+}
+
+# Round each matrix to its table's number of decimals, as published tables are.
+round_to <- function(mats, decimals) {
+  Map(function(R, d) { R <- round(R, d); diag(R) <- 1; R }, mats, decimals)
+}

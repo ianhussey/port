@@ -20,6 +20,13 @@ not occur on the CRAN check farm.)
 
 ## Notes for the reviewer
 
+* `urlchecker::url_check()` reports five DOI links in README.md as
+  "403: Forbidden" (doi.org links to JSTOR, Oxford University Press, SIAM,
+  Taylor & Francis and SAGE). Those publishers block automated requests; all
+  five links resolve in a browser.
+* The package was also checked with its suggested packages ('Rcsdp',
+  'clusterGeneration') unavailable; examples, tests and the vignette pass.
+
 * The package uses domain terms and author names that a spell-checker does
   not recognise but are spelled correctly and intentional: PSD (positive
   semidefinite), semidefinite, disattenuation, metascience, and the cited
@@ -33,8 +40,10 @@ not occur on the CRAN check farm.)
   The optional solver (suggested package 'Rcsdp') is run in a per-process
   subdirectory of `tempdir()`, because it writes a parameter file to its
   working directory; the original working directory is restored on exit.
-* Suggested packages ('Rcsdp', 'clusterGeneration') are used conditionally,
-  and tests that need them are skipped when they are not installed.
+* Suggested packages ('Rcsdp', 'clusterGeneration', 'fungible') are used conditionally,
+  and tests that need them are skipped when they are not installed. The
+  example for gen_model_error() uses @examplesIf, because 'fungible' needs
+  R >= 4.5.
 * The simulation functions (`gen_*()`) call `set.seed()` only when the user
   passes a `seed` argument; by default they leave the random number stream
   alone.

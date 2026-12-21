@@ -47,6 +47,7 @@ reference:
   desc: Generators calibrated on published correlation tables, and stress-test variants.
   contents:
   - gen_clustered
+  - gen_model_error
   - gen_onion
 - title: Package
   contents:

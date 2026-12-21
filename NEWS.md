@@ -1,3 +1,24 @@
+# port (development version)
+
+* `gen_clustered()` has new defaults (`m = 4.5`, `mu = .57`, `phi = 2.8`, `pi_rev = .08`, `rho = .56`, `w = .73`, `s_rho = .54`, `s_mu = .28`; previously 5, .55, 2.6, .09, .56, .69, 1.01, .12). The calibration now uses a locked train/test split of the port-consistent MetaBUS tables by article (70/30, stratified by table size): all values are tuned on the training articles, and the held-out articles are used once, to test them. Draws with the default arguments differ from earlier versions; pass the old values explicitly to reproduce them. `gen_clustered_high_loadings()` and `gen_clustered_composite()` inherit the new defaults.
+
+# port 0.3.0
+
+* New `gen_model_error()`: adds model error, at a target RMSEA and/or CFI, to a `gen_clustered(details = TRUE)` draw. It builds the factor model from the draw's loadings and Φ with `fungible::simFA()` and adds minor-factor error with `fungible::noisemaker()` (Tucker–Koopman–Linn, Cudeck–Browne or Wu–Browne), optionally followed by sampling error. fungible is a new suggested package; examples and tests are skipped when it is not installed.
+* The "Generating realistic correlation matrices" article and the reference index describe the new function.
+* `TODO.md` notes a possible "distance to the PSD boundary" stress knob for the rounding and power papers.
+
+# port 0.2.2
+
+Further CRAN preparation, checked against the common reasons CRAN gives for rejecting new submissions. No changes to results.
+
+* DESCRIPTION: the author also has the copyright-holder role (`cph`), and the Description cites the methods behind the optional solver (Hladik 2018) and the onion generator (Lewandowski, Kurowicka & Joe 2009) and names the suggested package 'Rcsdp' in single quotes.
+* The vignette restores the user's `options()` when it finishes, and its closing note now mentions the optional 'Rcsdp' fallback.
+* `man/figures/logo.html` is excluded from the build.
+* The Description no longer puts single quotes around ordinary words (CRAN reserves them for software names), and 'parallel', used in one test, is listed in Suggests.
+* Checked without the suggested packages installed (CRAN's "noSuggests" check): examples, tests and the vignette pass.
+* `cran-comments.md` notes that five DOI links in the README return 403 to automated checkers but work in a browser.
+
 # port 0.2.1
 
 Preparation for CRAN submission. No changes to results.
