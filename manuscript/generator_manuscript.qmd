@@ -66,7 +66,7 @@ How far are these from published tables? Figure 1 and Table 1 compare each gener
 
 ![Distribution of off-diagonal correlations in tables from common generators, run with their package defaults (red), against the port-consistent MetaBUS tables (grey area). The dashed black line, the same in every panel, is the calibrated hierarchical generator, `port::gen_clustered()`. One generated table per published table (11,676 tables), with the same number of variables and sampling error at realistic N; correlations pooled over all tables.](figures/fig1_generators.png){#fig-generators}
 
-: Table 1. Per-table summaries of generated tables against the 11,676 eligible MetaBUS tables (one generated table per published table, same p, sampling error). Distance: mean KS statistic over four per-table distributions. {#tbl-comparison}
+: Table 1. Per-table summaries of generated tables against the 11,676 eligible MetaBUS tables (one generated table per published table, with sampling error; same p as the published table, except psych's simulators, which have a fixed p by default). Distance: mean KS statistic over four per-table distributions. {#tbl-comparison}
 
 | Generator | Mean r | SD of table means | Within-table SD | % negative | Median smallest eigenvalue | Distance |
 |---|---:|---:|---:|---:|---:|---:|
@@ -78,31 +78,18 @@ How far are these from published tables? Figure 1 and Table 1 compare each gener
 | `simFA()`, oblique | .07 | .07 | .15 | 37.3 | .54 | .38 |
 | `Ravgr()`, MetaBUS mean r | .11 | .03 | .15 | 20.6 | .37 | .37 |
 | `Ravgr()`, each table's own mean r | .13 | .15 | .15 | 25.6 | .34 | .22 |
+| `psych::sim.congeneric()` (p = 4) | .42 | .05 | .11 | 0.1 | .41 | .77 |
+| `psych::sim.hierarchical()` (p = 9) | .26 | .03 | .12 | 1.5 | .38 | .68 |
+| `psych::sim.general()` (p = 9) | .37 | .04 | .15 | 0.2 | .29 | .65 |
+| `psych::sim.minor()` (p = 12) | .00 | .03 | .27 | 50.0 | .26 | .46 |
 
-The psych package's simulators have a fixed number of variables by default, so we compared each with the published tables of the same size (Figure 2, Table 2). All four are far from those tables. `sim.congeneric()` (one factor, loadings .8, .7, .6 and .5), `sim.hierarchical()` (a general factor and three group factors) and `sim.general()` (a general correlation of .3 plus .3 within groups) produce only positive, moderate-to-large correlations, with almost no negatives and almost no differences between tables, whereas published tables of the same size have a quarter to a third negative correlations. `sim.minor()`, whose three factors have loadings of ±.6 or ±.8 with random signs, centres on zero with half of the correlations negative and a separate cluster of large negative ones. Other widely used tools have no default matrix to compare: `MASS::mvrnorm()`, `faux::rnorm_multi()`, `lavaan::simulateData()` and `simsem` simulate data from a correlation matrix or model that the user must supply, which is the choice this article aims to inform.
+The psych package's simulators have a fixed number of variables by default, so we drew each default once per published table and compared it with all eligible tables (Figure 2, bottom of Table 1). All four are far from published tables, further than any generator in Figure 1. `sim.congeneric()` (one factor, loadings .8, .7, .6 and .5), `sim.hierarchical()` (a general factor and three group factors) and `sim.general()` (a general correlation of .3 plus .3 within groups) produce only positive, moderate-to-large correlations, with almost no negatives and almost no differences between tables. Their distributions are lumpy because each is a fixed matrix with a handful of distinct population values (two, .3 and .6, for `sim.general()`), spread only by sampling error. `sim.minor()`, whose three factors have loadings of ±.6 or ±.8 with random signs, centres on zero with half of the correlations negative and separate clusters of large positive and negative ones. Other widely used tools have no default matrix to compare: `MASS::mvrnorm()`, `faux::rnorm_multi()`, `lavaan::simulateData()` and `simsem` simulate data from a correlation matrix or model that the user must supply, which is the choice this article aims to inform.
 
-![The default structures of psych's simulators (red) against the port-consistent MetaBUS tables with the same number of variables (grey area), with the calibrated generator `port::gen_clustered()` at that size (dashed). One simulated table per published table, with sampling error at realistic N. `sim.minor()` is redrawn for every table; the others are fixed matrices.](figures/fig2_psych_defaults.png){#fig-psych}
+![The default structures of psych's simulators (red) against the port-consistent MetaBUS tables (grey area), with the calibrated generator `port::gen_clustered()` (dashed), as in Figure 1. Each default was drawn once per published table (11,676 tables), at its default number of variables, with sampling error at realistic N. `sim.minor()` is redrawn for every table; the others are fixed matrices.](figures/fig2_psych_defaults.png){#fig-psych}
 
-: Table 2. psych's default structures against the port-consistent MetaBUS tables of the same size, and `port::gen_clustered()` twins of those tables. Distance: mean KS statistic over the distributions of per-table mean r, SD of r, proportion negative and smallest eigenvalue. {#tbl-psych}
+The defaults behind these results differ from the calibrated values in every respect (Table 2). Calibrated loadings are about twice as variable as `simFA()`'s, about one variable in twelve is reverse-keyed rather than none, and construct correlations range from negative to strong rather than being zero or bounded. These are the features that give published tables their shape.
 
-| Generator (p) | Source | Mean r | SD of table means | Within-table SD | % negative | Distance |
-|---|---|---:|---:|---:|---:|---:|
-| `sim.congeneric()` (4; 723 tables) | MetaBUS | .22 | .22 | .24 | 24.8 | |
-| | psych default | .41 | .04 | .11 | 0.0 | .53 |
-| | `gen_clustered()` | .17 | .19 | .23 | 26.4 | .09 |
-| `sim.hierarchical()` (9; 1,121 tables) | MetaBUS | .12 | .12 | .23 | 32.6 | |
-| | psych default | .26 | .03 | .12 | 1.5 | .73 |
-| | `gen_clustered()` | .12 | .11 | .24 | 32.6 | .07 |
-| `sim.general()` (9; 1,121 tables) | MetaBUS | .12 | .12 | .23 | 32.6 | |
-| | psych default | .37 | .04 | .15 | 0.3 | .69 |
-| | `gen_clustered()` | .13 | .11 | .24 | 30.9 | .08 |
-| `sim.minor()` (12; 727 tables) | MetaBUS | .10 | .11 | .22 | 33.8 | |
-| | psych default | .00 | .03 | .27 | 50.1 | .48 |
-| | `gen_clustered()` | .11 | .09 | .24 | 33.9 | .10 |
-
-The defaults behind these results differ from the calibrated values in every respect (Table 3). Calibrated loadings are about twice as variable as `simFA()`'s, about one variable in twelve is reverse-keyed rather than none, and construct correlations range from negative to strong rather than being zero or bounded. These are the features that give published tables their shape.
-
-: Table 3. Default settings of popular generators against the calibrated generator's values (2,000 draws of `gen_clustered()` with p sampled from MetaBUS). {#tbl-defaults}
+: Table 2. Default settings of popular generators against the calibrated generator's values (2,000 draws of `gen_clustered()` with p sampled from MetaBUS). {#tbl-defaults}
 
 | Feature | `fungible::simFA()` | `psych::sim.congeneric()` / `sim.hierarchical()` / `sim.general()` / `sim.minor()` | Onion / LKJ, clusterGeneration | Calibrated |
 |---|---|---|---|---|
@@ -238,7 +225,7 @@ Optionally, a table can be rounded to a given number of decimals.
 
 ## Comparison with existing generators
 
-The results of this comparison are reported in the Introduction (Figures 1 and 2, Tables 1 to 3). Each generator drew one matrix for each of the 11,676 eligible tables, with the same p, and every matrix received Wishart sampling error at a log-normal N, so differences come from the generators alone. We used defaults, as a typical simulation study would: the onion method with η = 1 (`clusterGeneration::genPositiveDefMat(covMethod = "onion")`, drawn with port's `gen_onion()`, which reproduces its draws exactly); the eigenvalue method of `clusterGeneration::genPositiveDefMat()`; `fungible::simFA()` (orthogonal and oblique, ⌈p/3⌉ factors); `fungible::Ravgr()` (Waller, 2025) given either the MetaBUS mean r or, as an upper bound, each table's own mean; and `port::gen_clustered()`. The defaults of psych's simulators (`sim.congeneric()`, `sim.hierarchical()`, `sim.general()`, `sim.minor()`; psych 2.4.1) have a fixed number of variables, so each was compared only with the eligible tables of that size, against `gen_clustered()` twins of the same tables (`manuscript/figures/psych_defaults_compute.R`). Performance was the Kolmogorov–Smirnov (KS) distance from MetaBUS, averaged over the distributions of per-table mean r, SD of r, proportion negative and smallest eigenvalue. For the calibrated generator this comparison is partly in-sample; the test-set evaluation is the out-of-sample check.
+The results of this comparison are reported in the Introduction (Figures 1 and 2, Tables 1 and 2). Each generator drew one matrix for each of the 11,676 eligible tables, with the same p, and every matrix received Wishart sampling error at a log-normal N, so differences come from the generators alone. We used defaults, as a typical simulation study would: the onion method with η = 1 (`clusterGeneration::genPositiveDefMat(covMethod = "onion")`, drawn with port's `gen_onion()`, which reproduces its draws exactly); the eigenvalue method of `clusterGeneration::genPositiveDefMat()`; `fungible::simFA()` (orthogonal and oblique, ⌈p/3⌉ factors); `fungible::Ravgr()` (Waller, 2025) given either the MetaBUS mean r or, as an upper bound, each table's own mean; and `port::gen_clustered()`. The defaults of psych's simulators (`sim.congeneric()`, `sim.hierarchical()`, `sim.general()`, `sim.minor()`; psych 2.4.1) have a fixed number of variables, so each was drawn once per eligible table at its default size and compared with all eligible tables (`manuscript/figures/psych_defaults_compute.R`). Performance was the Kolmogorov–Smirnov (KS) distance from MetaBUS, averaged over the distributions of per-table mean r, SD of r, proportion negative and smallest eigenvalue. For the calibrated generator this comparison is partly in-sample; the test-set evaluation is the out-of-sample check.
 
 We also evaluated `gen_clustered(mean_r = )`, which draws a table conditional on its population mean correlation, by matching it, and `Ravgr()`, to each test table's own mean (Supplement S4).
 
@@ -250,9 +237,9 @@ Analyses used R 4.3.3 and port 0.6.0 (https://github.com/ianhussey/port), which 
 
 ## Calibrated values
 
-Published tables have mostly small, positive correlations with a long right tail (median r .06 to .20 depending on table size, 99th percentile .77 to .86), about a third negative, and large differences between tables (Table S3). Table 4 gives the final values. Tables have on average 2.4 (p = 3) to 4.5 (p = 40) variables per construct, loadings with mean .57 and a wide spread (Beta(1.60, 1.20)), 8% reverse-keyed variables, and a mean construct correlation of .15; across tables, 90% of manifold levels lie between .34 and .76 and of mean loadings between .46 and .68. These differ from popular defaults in every respect (Table 3).
+Published tables have mostly small, positive correlations with a long right tail (median r .06 to .20 depending on table size, 99th percentile .77 to .86), about a third negative, and large differences between tables (Table S3). Table 3 gives the final values. Tables have on average 2.4 (p = 3) to 4.5 (p = 40) variables per construct, loadings with mean .57 and a wide spread (Beta(1.60, 1.20)), 8% reverse-keyed variables, and a mean construct correlation of .15; across tables, 90% of manifold levels lie between .34 and .76 and of mean loadings between .46 and .68. These differ from popular defaults in every respect (Table 2).
 
-: Table 4. Final generator, calibrated on the training set and rounded. {#tbl-final}
+: Table 3. Final generator, calibrated on the training set and rounded. {#tbl-final}
 
 | Step | Parameter | Value | Identified by the data? |
 |---|---|---|---|
@@ -270,9 +257,9 @@ Published tables have mostly small, positive correlations with a long right tail
 
 Losses on the calibration twins were 15% to 21% optimistic compared with fresh samples, so all comparisons used fresh samples. There the final generator had the lowest loss (.124, SD across replicates .004; fixed version .131) and beat the fixed version in five of six replicates. Target noise was small: across the article bootstrap, each candidate's loss varied with an SD of about .006.
 
-On the test set (Table 5), the final generator's target loss rose from .124 to .141, a small cost of generalising to new articles next to the remaining misfit: the training tables themselves fitted the test tables with a loss of .048, about a third of any generator's. The misfit is therefore structural, not overfitting. On the targets, the final and fixed versions were practically tied (fixed minus final .0024, 95% bootstrap interval −.0019 to .0070). On the held-out eigenvalue features the final version fitted better (.139 against .147), mainly through the spread of the eigenvalues. In the first scoring, with m = 5, the targets fitted worse (.145) but the features better (.124), which suggests that the targets under-weight the spectrum. We did not act on this, because that would be tuning on the test set.
+On the test set (Table 4), the final generator's target loss rose from .124 to .141, a small cost of generalising to new articles next to the remaining misfit: the training tables themselves fitted the test tables with a loss of .048, about a third of any generator's. The misfit is therefore structural, not overfitting. On the targets, the final and fixed versions were practically tied (fixed minus final .0024, 95% bootstrap interval −.0019 to .0070). On the held-out eigenvalue features the final version fitted better (.139 against .147), mainly through the spread of the eigenvalues. In the first scoring, with m = 5, the targets fitted worse (.145) but the features better (.124), which suggests that the targets under-weight the spectrum. We did not act on this, because that would be tuning on the test set.
 
-: Table 5. Held-out test set: loss on the five targets and the four held-out eigenvalue features (lower is better; means of six twin sets). Yardstick: training tables against test tables. Per-feature losses are in Table S5. {#tbl-test}
+: Table 4. Held-out test set: loss on the five targets and the four held-out eigenvalue features (lower is better; means of six twin sets). Yardstick: training tables against test tables. Per-feature losses are in Table S5. {#tbl-test}
 
 | | Final | Fixed | Yardstick |
 |---|---:|---:|---:|
@@ -354,7 +341,7 @@ Sauer et al. (2026) propose a seven-step workflow for real-data-based parametric
 | R1 | Report the database | MetaBUS version, counts by p, decimals | Method, "Data"; S1 |
 | R2 | Report eligibility criteria in full | Every criterion with counts excluded | Table S2 |
 | R3 | Report inference methods | Loss, targets, search ranges, starts, unrounded solutions | Method; S1 "Search details" |
-| R4 | Report the mapping of inferred values to DGMs | One hierarchical DGM; table-level parameters drawn from logit-normal distributions | Method, step 5; Table 4 |
+| R4 | Report the mapping of inferred values to DGMs | One hierarchical DGM; table-level parameters drawn from logit-normal distributions | Method, step 5; Table 3 |
 | R5 | Give an overview of the resulting DGMs | Final values with implied ranges of ρⱼ and μⱼ and variables per construct by p | Results, "Calibrated values"; Table 2 |
 | R6 | Report Monte Carlo error | Replicate SDs and Monte Carlo standard errors of loss differences | S3 "Monte Carlo error" |
 | R7 | List new researcher degrees of freedom and their influence | Targets, bins, weights, ranges, rounding, screen; sensitivity of the ranking to the loss weights | S1; S3 "Sensitivity to the loss weights" |
@@ -467,7 +454,7 @@ Method: `gen_clustered(mean_r = )` draws all structure from the generator and (�
 | (1 − w)ρ | .17 | .17 | .15 |
 
 <!--
-Figures: main text could carry two (Fig 1 (in the Introduction): pooled r, generators vs MetaBUS, manuscript/figures/fig1_generators.R; Fig 2 (Introduction): psych defaults at their fixed p, fig2_psych_defaults.R (data from psych_defaults_compute.R);
+Figures: main text could carry two (Fig 1 (in the Introduction): pooled r, generators vs MetaBUS, manuscript/figures/fig1_generators.R; Fig 2 (Introduction): psych defaults vs all eligible tables, fig2_psych_defaults.R (data from psych_defaults_compute.R);
 Fig 2: held-out eigenvalue features on the test set, 00 fig-test-features). Supplement: pooled-r densities
 (GC), loss profiles (00 fig-profiles), fit by p bin (00 Figures 10-11), mean-r bins (MR).
 Open items:
