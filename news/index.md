@@ -1,5 +1,15 @@
 # Changelog
 
+## port 0.6.1
+
+- New hex logo: a brass porthole in a ship’s white superstructure, above
+  a navy hull with a red waterline. It is drawn in code by
+  `man/figures/logo.R` (following Lukas Jung’s hex-logo conventions:
+  standard 21-unit border, `logo.png` at 240 px wide plus a print-size
+  `logo-large.png` kept out of the build). The old `logo.html` source is
+  removed, and the pkgdown site gets favicons made from the logo
+  (`pkgdown/favicon/`).
+
 ## port 0.6.0
 
 API consistency review. These are breaking changes, with no deprecated
