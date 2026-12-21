@@ -136,6 +136,14 @@ Searched for work that generates "realistic" correlation matrices or calibrates 
 
 # 4. Why existing generators fall short
 
+**Source to bring in: the website article `vignettes/articles/realistic-matrices.Rmd`** ("Realistic correlation matrices", on https://ianhussey.github.io/port/; cache from `vignettes/articles/generator-comparison/compute.R`). It already has most of this section:
+
+- **Defaults table** ("Popular defaults against the calibrated values"): `fungible::simFA()` (loadings U(.3, .7), mean .50, SD .12; no reverse keying; 3 per factor; orthogonal, oblique option |φ| ≤ .5), `psych::sim.congeneric()` / `sim.hierarchical()` (loadings .8 to .5 / .4 to .8; factor correlations .56 to .72), onion/LKJ and clusterGeneration (no factor structure, centred on 0), against the calibrated values (Beta loadings with SD about twice simFA's, 9% reverse keyed, about 2 to 4 variables per construct varying with p, construct correlations from negative to strong). Bring in as Table 1 or 2 of the paper. Add lavaan `simulateData()` examples if feasible.
+- **Head-to-head comparison against the port-consistent MetaBUS tables**: one matrix per MetaBUS table from each generator at the same p, with sampling error at MetaBUS-like N. Per-table summaries (mean r, SD of table means, within-table SD, % negative, median smallest eigenvalue, Kaiser share), with a KS distance from MetaBUS averaged over four per-table distributions; pooled-r density plots by p bin; per-table distribution plots.
+- **Ravgr given each table's own mean** as an upper bound on what a mean-matched generator can do: within-table spread about two thirds of the real one, too few negatives. This replaces the rough Python check in the Waller section with the proper version.
+- Its four take-home points ("uniform is not realistic", "factor-model defaults are too tidy", "a realistic mean is not enough", "the calibrated generator matches all four features, including the held-out smallest eigenvalue") are the skeleton of this section and of the Introduction's argument.
+- For the paper: report the numbers from the cache rather than re-deriving; consider making the KS-distance table the main results table; state the run settings (simFA with ⌈p/3⌉ factors; Ravgr targets) as researcher-specified components in Sauer et al.'s sense.
+
 - Figure: marginal distributions of r from onion/LKJ (η grid), eigen method, positive-mean factor generators, against MetaBUS, at p = 5, 10, 20 (01).
 - Key points: symmetry around zero; shrinking spread with p; no right tail; no between-table variation in mean r; too few or too many negatives.
 - Short, since the point is obvious once shown. Could be a single multi-panel figure.
@@ -325,11 +333,13 @@ Read 20 Dec 2026: fungible 2.4.8 source (GitHub CRAN mirror), `Ravgr()` (Waller,
 ## How they relate to this paper
 
 - **Same motivation, different answer.** Waller (2025) motivates `Ravgr()` by realism: researchers often know roughly the average correlation in their field. Our calibration supplies what that presupposes: an empirical distribution of mean r across tables. It also shows that the mean is not enough.
-- **Quick check** (rough Python port of `Ravgr()` and `gen_clustered()`, population matrices, p = 12, 2,000 tables, `Ravgr` matched to each clustered table's mean r): mean r .10 in both, but SD of r .08 for Ravgr vs .21 for clustered, 90th percentile .21 vs .37, skew 0.0 vs 0.6, Kaiser count / p .37 vs .21. A matrix with a realistic mean but Gaussian scatter around it lacks the right tail and the clustering. Worth redoing properly in R against MetaBUS for the paper (section 4), since it is the strongest form of the "benchmarks of single r are not enough" argument.
+- **Quick check, superseded by the website article's proper comparison** (rough Python port of `Ravgr()` and `gen_clustered()`, population matrices, p = 12, 2,000 tables, `Ravgr` matched to each clustered table's mean r): mean r .10 in both, but SD of r .08 for Ravgr vs .21 for clustered, 90th percentile .21 vs .37, skew 0.0 vs 0.6, Kaiser count / p .37 vs .21. A matrix with a realistic mean but Gaussian scatter around it lacks the right tail and the clustering. Worth redoing properly in R against MetaBUS for the paper (section 4), since it is the strongest form of the "benchmarks of single r are not enough" argument.
 - **Uniform is not realistic.** `Ravgr(rdist = "U")`, like LKJ, is uniform over a set of valid matrices. State this contrast once in the Introduction.
 - **Eigenvalue methods need the user to know a realistic spectrum.** Our generator implies one (via K, loadings and Φ); we could publish the implied spectrum distribution so users of `rMAP()` can draw realistic spectra.
 
-## What to borrow (proposals; none implemented yet)
+## What to borrow (status as of 21 Dec 2026)
+
+Items 1, 2 and 6 are done: port PR 15 moved the generators into the package (`R/generators.R`: `gen_clustered()`, `gen_clustered_high_loadings()`, `gen_clustered_composite()`, `gen_onion()`) with `details = TRUE` returning loadings, Φ, seed and table-level draws; `gen_model_error()` (R/model-error.R) wraps the simFA/noisemaker route (TKL, CB or WB model error at a target RMSEA); the website article and has the defaults table and a proper Ravgr comparison against MetaBUS. Items 3 to 5 and 7 are still open.
 
 1. **Return the structure, not only the matrix** (adopt; small). Waller's functions return the seed and every intermediate object. `gen_clustered()` should return (as attributes or a list) the seed, K, construct membership, loadings, Φ, the table-level ρⱼ and μⱼ, the population matrix and N. That makes runs reproducible and lets users see *why* a matrix looks as it does.
 2. **Interoperate with fungible for model error** (adopt; small). Our population matrix is a factor model, so the loadings and Φ can go straight into `fungible::simFA(Loadings = list(FacPattern = ...), Phi = list(PhiType = "user", UserPhi = ...))` and then `noisemaker()` to add TKL/CB/WB model error at a target RMSEA. Document this rather than reimplementing model error. Answers the "no model error" limitation for SEM users.
