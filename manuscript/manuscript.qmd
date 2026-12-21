@@ -91,6 +91,19 @@ Citation verified: Bergh, D. D., Sharp, B. M., Aguinis, H., & Li, M. (2017). Is 
 
 Brief points to develop into prose. Each bullet is a claim to make, with the source to cite.
 
+## Shared opening: Bergh et al. (2017) (use prominently in A–D)
+
+Ian (21 Dec): this study should feature prominently in the introductions of all the papers. Exact figures, from the full text (details under Paper C above):
+
+- **Non-PSD tables are common enough to matter.** Of 79 SMJ articles reporting OLS regression, 6 (7.6%) had a correlation table that was not positive semi-definite: 5 could not be reproduced at all for that reason and 1 only partly (by period: 5 of 50, 10%, in 2000–2004; 1 of 29, 3%, in 2010–2013). A non-PSD matrix cannot have come from any complete dataset exactly as printed, so the analyses built on it cannot be reproduced from the table.
+- **Results often don't survive re-analysis.** Only 26 of 88 articles reported enough to re-test. Among those, about a third (8 of 27 OLS and SEM studies) had a supported hypothesis that was no longer significant when re-run from the reported matrix (OLS: 14 of 144 hypothesis-linked coefficients, in 6 of 21 articles; SEM: 12 of 55, in 2 of 6). Losses outnumbered gains (3 OLS coefficients became significant; none in SEM).
+- **The open question they left: is it just rounding?** Their footnote names rounding, table errors and pairwise Ns as possible causes of non-PSD tables, but they did not test which applies. For the lost significance they argued rounding was unlikely because only one reproduced p was near .05 (.053), without propagating the rounding of the reported correlations, means and SDs. Our work answers both: port certifies whether a non-PSD table is still consistent with rounding (paper B), and the same rounding box gives the range of results a reported table can support (paper C).
+- **Per paper:**
+  - *A (generator):* motivates realistic tables, including realistic reporting artefacts (rounding), since real tables are analysed and re-analysed in this way.
+  - *B (rounding / port):* the lead example that non-PSD tables are common and that their cause was left open.
+  - *C (MetaBUS application):* the study being revisited; the main framing.
+  - *D (power / false positives):* errors in tables have consequences for substantive conclusions, so detecting them matters.
+
 ## Positioning relative to Hladík (2018)
 
 - The question port answers has a name in interval linear algebra: *weak positive semidefiniteness* of an interval matrix, i.e., whether *any* PSD matrix lies inside the box of intervals implied by the reported (rounded) values.
