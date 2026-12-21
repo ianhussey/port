@@ -3,7 +3,7 @@
 # (V8), from van Tilburg & van Tilburg (2023).
 #
 # Freeing one entry X_ij and requiring the matrix PSD, with the OTHER cells held
-# at their reported points and the complementary submatrix M_{-{i,j}} PD, gives a
+# at their reported points and the complementary submatrix M_{-{i,j}} PSD, gives a
 # closed-form interval. Taking the Schur complement onto the (i,j) block,
 #   X_ij must satisfy  (X_ij - g)^2 <= (1 - alpha)(1 - beta),
 # where, with A = M_{-{i,j}}^{-1} and c_i, c_j the two variables' correlations to
@@ -17,7 +17,7 @@
 
 # Point-conditioned implied interval for cell (i,j); others at their reported
 # values. Returns c(lo, hi), or NA endpoints when the complement is not usable
-# (M_{-{i,j}} not invertible, or i/j already over-determined by the rest alone).
+# (M_{-{i,j}} not PSD, or i/j already over-determined by the rest alone).
 .implied_interval_points <- function(R, i, j) {
   p <- nrow(R)
   others <- setdiff(seq_len(p), c(i, j))
@@ -28,18 +28,29 @@
   if (anyNA(M)) {
     return(c(lo = NA_real_, hi = NA_real_))
   } # another cell missing
-  Ainv <- tryCatch(solve(M), error = function(e) NULL)
-  if (is.null(Ainv)) {
-    return(c(lo = NA_real_, hi = NA_real_))
-  }
   ci <- R[others, i]
   cj <- R[others, j]
   if (anyNA(ci) || anyNA(cj)) {
     return(c(lo = NA_real_, hi = NA_real_))
   }
-  alpha <- sum(ci * (Ainv %*% ci))
-  beta <- sum(cj * (Ainv %*% cj))
-  g <- sum(ci * (Ainv %*% cj))
+  # The formula needs the complement M to be PSD: if it is not, no value of
+  # X_ij gives a PSD matrix. (An indefinite M can still be inverted, and would
+  # give a meaningless interval.) A singular PSD complement is handled with the
+  # pseudo-inverse, provided c_i and c_j have no component in its null space.
+  eg <- eigen(M, symmetric = TRUE)
+  tol <- 1e-10 * max(eg$values, 1)
+  if (min(eg$values) < -tol) {
+    return(c(lo = NA_real_, hi = NA_real_))
+  } # empty
+  pos <- eg$values > tol
+  zi <- as.numeric(crossprod(eg$vectors, ci))
+  zj <- as.numeric(crossprod(eg$vectors, cj))
+  if (any(abs(c(zi[!pos], zj[!pos])) > 1e-7)) {
+    return(c(lo = NA_real_, hi = NA_real_))
+  } # empty
+  alpha <- sum(zi[pos]^2 / eg$values[pos])
+  beta <- sum(zj[pos]^2 / eg$values[pos])
+  g <- sum(zi[pos] * zj[pos] / eg$values[pos])
   if (1 - alpha < 0 || 1 - beta < 0) {
     return(c(lo = NA_real_, hi = NA_real_))
   } # empty
@@ -137,8 +148,11 @@
 #'
 #' @return A [tibble][tibble::tibble] with columns `i`, `j`, `reported`, `lo`,
 #'   `hi`, `required_edit` (signed distance from the rounding box to `[lo, hi]`;
-#'   `NA` for missing cells), `hold`, and `status` (`"feasible"`, `"empty"`, or
-#'   `"na"`).
+#'   `NA` for missing cells), `hold`, and `status`: `"feasible"`, or `"empty"`
+#'   when no interval was found. With `hold = "points"`, `"empty"` means that no
+#'   value of the cell makes the matrix PSD while the other cells keep their
+#'   reported values (for example because the other cells are inconsistent among
+#'   themselves).
 #' @examples
 #' R <- matrix(c(1, 0.5, 0.5, 0.82,
 #'               0.5, 1, 0.5, 0.82,

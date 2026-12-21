@@ -21,7 +21,7 @@ read_table <- function(file) {
 
 `check_corr_psd()` tells you *whether* a reported table is possible. When it says `inconsistent`, the next questions are *where* the problem is, *how large* it is, and *what kind* of problem it is. This article works through four real tables, transcribed from published articles and checked against the PDFs. They were among the MetaBUS tables that port flagged. Each shows a different kind of result.
 
-A non-PSD matrix is a global property, so a single culprit is often not identifiable. `localize_psd_fault()` therefore reports a *localization class* (`cell`, `triad`, `variable`, `joint`, `diffuse`) and never names a single cell unless the evidence supports one. Every claim it makes allows for rounding: "inconsistent" sub-claims are certified, and "feasible" sub-claims come with a verified matrix.
+A non-PSD matrix is a global property, so a single culprit is often not identifiable. `localize_psd_fault()` therefore reports a *localization class* (`cell`, `triad`, `cell_ambiguous`, `variable`, `joint`, `diffuse`) and never names a single cell unless the evidence supports one. Every claim it makes allows for rounding: "inconsistent" sub-claims are certified, and "feasible" sub-claims come with a verified matrix.
 
 ## A single wrong cell: a sign typo
 

@@ -4,11 +4,11 @@
 # The spec's D1/D2/D3 are convex programs over box-excess; we realize their
 # INTENT with the feasibility oracle instead of an SDP solver:
 #   * sparse_support (D1, "minimal-cardinality correction"): the smallest set of
-#     cells whose freeing beyond their boxes restores feasibility. A greedy /
-#     bounded-exhaustive search over the POCS+witness oracle. Its cardinality-1
-#     pass is exactly component A's sole-culprit test, so A and D1 stay
-#     consistent. Minimality is heuristic; every feasibility fact in it is
-#     rigorously certified (Rump-verified restoring matrix).
+#     cells whose freeing beyond their boxes restores feasibility: a search over
+#     cell sets of growing size, screened by the witnesses of the sets already
+#     refuted. Its cardinality-1 pass is exactly component A's sole-culprit test,
+#     so A and D1 stay consistent. Every feasibility fact in it is rigorously
+#     certified (Rump-verified restoring matrix).
 #   * severity_max (D2, min-max box-excess): the smallest UNIFORM box-widening
 #     eps that makes the box feasible -- located exactly by bisection. This is
 #     "the largest single edit required, minimized over corrections".
@@ -148,8 +148,7 @@
   lo_m
 }
 
-# Does freeing the given set of cells (to [-1,1]) restore feasibility? Returns
-# the Rump-verified restoring matrix or NULL.
+# The box with the given cells freed to [-1, 1].
 .free_set_box <- function(bnd, cells) {
   lo <- bnd$lo
   hi <- bnd$hi
@@ -161,15 +160,32 @@
   }
   list(lo = lo, hi = hi, off = bnd$off)
 }
-.set_restores <- function(bnd, cells, verify) {
-  b <- .free_set_box(bnd, cells)
-  fo <- .box_feasible(b$lo, b$hi, b$off, verify = verify)
-  if (identical(fo$status, "feasible")) fo$X else NULL
+
+# Per-cell gains of a witness. If Z = W W' refutes the box (max <Z, X> = B < 0),
+# freeing cell c to [-1, 1] raises that maximum by gain_c >= 0. A set S can
+# therefore restore feasibility only if sum_{c in S} gain_c >= -B. Each
+# refutation thus rules out many candidate sets at once.
+.witness_gains <- function(bnd, allcells, witness) {
+  W <- as.matrix(witness)
+  Z <- W %*% t(W)
+  best <- pmax(bnd$lo * Z, bnd$hi * Z)
+  gain <- 2 * (abs(Z) - best)[allcells]
+  need <- -(sum(diag(Z)) + sum(best[bnd$off]))
+  list(gain = pmax(gain, 0), need = need)
 }
 
 # Sparse minimal-cardinality support. `sole_cells` is a matrix of the cells whose
 # singleton freeing already restores (from component A). Returns list(cells,
-# magnitudes, cardinality) or NULL if no set of size <= sparse_k restores.
+# magnitudes, cardinality, minimal) or NULL if no set of size <= sparse_k was
+# found to restore. `minimal` is TRUE when every smaller set of two
+# or more cells was refuted.
+#
+# Candidate sets of size 2, 3, ... are enumerated and screened against a growing
+# pool of witnesses (.witness_gains()); only sets that no witness rules out go to
+# the feasibility oracle, and each refuted one adds its own witness. For small
+# tables every restoring set is scored and the one with the least movement is
+# returned; for larger ones the search stops after `max_restoring` restoring sets
+# or `max_calls` oracle calls per size.
 .sparse_support <- function(
   R,
   delta,
@@ -177,118 +193,101 @@
   sole_edits,
   verify = TRUE,
   sparse_k = 3L,
-  max_cells_exhaustive = 15L
+  max_cells_exhaustive = 15L,
+  max_restoring = 5L,
+  max_calls = 200L,
+  max_sets = 2e5
 ) {
   bnd <- .box_bounds(R, delta)
   allcells <- which(upper.tri(R) & !is.na(R), arr.ind = TRUE) # NA cells are already free
   m <- nrow(allcells)
 
-  score_set <- function(cells, X) {
-    # total beyond-box movement of the restoring matrix on the freed cells
-    tot <- 0
-    for (r in seq_len(nrow(cells))) {
-      i <- cells[r, 1]
-      j <- cells[r, 2]
-      tot <- tot +
-        max(0, X[i, j] - (R[i, j] + delta), (R[i, j] - delta) - X[i, j])
-    }
-    tot
+  movement <- function(cells, X) {
+    x <- X[cells]
+    r <- R[cells]
+    pmax(0, x - (r + delta), (r - delta) - x)
   }
 
   # Cardinality 1: use the sole culprits found in A (avoid recomputation).
   if (nrow(sole_cells) > 0L) {
     best_r <- which.min(abs(sole_edits))
-    c1 <- sole_cells[best_r, , drop = FALSE]
     return(list(
-      cells = c1,
+      cells = sole_cells[best_r, , drop = FALSE],
       magnitudes = abs(sole_edits[best_r]),
-      cardinality = 1L
+      cardinality = 1L,
+      minimal = TRUE
     ))
   }
-
-  # Cardinality 2..sparse_k: bounded-exhaustive when the cell count is small,
-  # greedy otherwise.
-  if (m <= max_cells_exhaustive) {
-    for (kk in 2:max(2L, sparse_k)) {
-      if (kk > m) {
-        break
-      }
-      combs <- utils::combn(m, kk)
-      best <- NULL
-      best_score <- Inf
-      for (cc in seq_len(ncol(combs))) {
-        cells <- allcells[combs[, cc], , drop = FALSE]
-        X <- .set_restores(bnd, cells, verify)
-        if (!is.null(X)) {
-          sc <- score_set(cells, X)
-          if (sc < best_score) {
-            best_score <- sc
-            best <- list(cells = cells, X = X)
-          }
-        }
-      }
-      if (!is.null(best)) {
-        mags <- vapply(
-          seq_len(nrow(best$cells)),
-          function(r) {
-            i <- best$cells[r, 1]
-            j <- best$cells[r, 2]
-            max(
-              0,
-              best$X[i, j] - (R[i, j] + delta),
-              (R[i, j] - delta) - best$X[i, j]
-            )
-          },
-          numeric(1)
-        )
-        return(list(cells = best$cells, magnitudes = mags, cardinality = kk))
-      }
-    }
+  if (sparse_k < 2L) {
     return(NULL)
   }
 
-  # Greedy for larger matrices: add the cell that most reduces the best achievable
-  # margin deficit until feasible or sparse_k reached.
-  chosen <- matrix(integer(0), ncol = 2)
-  remaining <- allcells
-  for (kk in seq_len(sparse_k)) {
-    best_cell <- NULL
-    best_X <- NULL
-    best_score <- Inf
-    for (r in seq_len(nrow(remaining))) {
-      cand <- rbind(chosen, remaining[r, , drop = FALSE])
-      X <- .set_restores(bnd, cand, verify)
-      if (!is.null(X)) {
-        best_cell <- remaining[r, , drop = FALSE]
-        best_X <- X
-        best_score <- 0
+  if (m <= max_cells_exhaustive) {
+    max_restoring <- Inf
+    max_calls <- Inf
+  }
+  first <- .box_inconsistent(bnd$lo, bnd$hi, bnd$off)
+  pool <- list(.witness_gains(bnd, allcells, first$witness))
+  minimal <- TRUE
+
+  for (kk in 2:sparse_k) {
+    if (kk > m) {
+      break
+    }
+    # Cells to combine: all, or those with the largest gain if there would be
+    # too many sets.
+    use <- seq_len(m)
+    if (choose(m, kk) > max_sets) {
+      n_use <- m
+      while (choose(n_use, kk) > max_sets) n_use <- n_use - 1L
+      total <- Reduce(`+`, lapply(pool, function(w) w$gain / max(w$need, 1e-12)))
+      use <- sort(order(total, decreasing = TRUE)[seq_len(n_use)])
+      minimal <- FALSE
+    }
+    sets <- matrix(use[utils::combn(length(use), kk)], nrow = kk)
+    set_gain <- function(w, sets) colSums(matrix(w$gain[sets], nrow = kk))
+    # A small relative tolerance keeps borderline sets in the running.
+    viable <- function(w, sets) set_gain(w, sets) >= w$need * (1 - 1e-6)
+    for (w in pool) {
+      sets <- sets[, viable(w, sets), drop = FALSE]
+    }
+    # Most promising first: gain relative to what the first witness needs.
+    sets <- sets[, order(set_gain(pool[[1L]], sets), decreasing = TRUE), drop = FALSE]
+
+    best <- NULL
+    n_restoring <- 0L
+    n_calls <- 0L
+    while (ncol(sets) > 0L) {
+      if (n_calls >= max_calls) {
+        minimal <- FALSE
         break
       }
+      cells <- allcells[sets[, 1L], , drop = FALSE]
+      sets <- sets[, -1L, drop = FALSE]
+      b <- .free_set_box(bnd, cells)
+      fo <- .box_feasible(b$lo, b$hi, b$off, verify = verify)
+      n_calls <- n_calls + 1L
+      if (identical(fo$status, "feasible")) {
+        mv <- movement(cells, fo$X)
+        if (is.null(best) || sum(mv) < sum(best$magnitudes)) {
+          best <- list(cells = cells, magnitudes = mv, cardinality = as.integer(kk))
+        }
+        n_restoring <- n_restoring + 1L
+        if (n_restoring >= max_restoring) break
+      } else if (identical(fo$status, "infeasible")) {
+        wit <- fo$witness
+        if (is.null(wit)) wit <- fo$witness_matrix
+        w <- .witness_gains(bnd, allcells, wit)
+        pool[[length(pool) + 1L]] <- w
+        sets <- sets[, viable(w, sets), drop = FALSE]
+      } else {
+        minimal <- FALSE
+      }
     }
-    if (!is.null(best_X)) {
-      cells <- rbind(chosen, best_cell)
-      mags <- vapply(
-        seq_len(nrow(cells)),
-        function(r) {
-          i <- cells[r, 1]
-          j <- cells[r, 2]
-          max(
-            0,
-            best_X[i, j] - (R[i, j] + delta),
-            (R[i, j] - delta) - best_X[i, j]
-          )
-        },
-        numeric(1)
-      )
-      return(list(cells = cells, magnitudes = mags, cardinality = nrow(cells)))
+    if (!is.null(best)) {
+      best$minimal <- minimal
+      return(best)
     }
-    # Otherwise commit a cell and continue. This is a simple heuristic (the first
-    # remaining cell, in column order), not a scored greedy choice, so for
-    # large p the returned support is an upper bound on the sparsest correction,
-    # not necessarily the sparsest.
-    chosen <- rbind(chosen, remaining[1, , drop = FALSE])
-    remaining <- remaining[-1, , drop = FALSE]
-    if (nrow(remaining) == 0L) break
   }
   NULL
 }

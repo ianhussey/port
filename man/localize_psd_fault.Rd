@@ -66,7 +66,9 @@ per-variable reported-point \code{R^2} and its closest approach to the 100\% cei
 
 \code{cell} (a single cell, methods converge), \code{cell_tentative} (single cell,
 partial corroboration), \code{triad} (three cells of one inconsistent triangle; any
-one edit resolves it -- not separable), \code{variable} (one variable's removal
+one edit resolves it -- not separable), \code{cell_ambiguous} (two or more cells,
+not one triangle, could each resolve it alone; all are listed, smallest
+required edit first), \code{variable} (one variable's removal
 restores feasibility), \code{joint} (>= 2 cells needed, no single cell suffices),
 \code{diffuse} (no small explanation), or \code{none} (matrix was consistent given
 rounding).

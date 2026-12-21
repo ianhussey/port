@@ -34,8 +34,11 @@ box feasibility oracle).}
 \value{
 A \link[tibble:tibble]{tibble} with columns \code{i}, \code{j}, \code{reported}, \code{lo},
 \code{hi}, \code{required_edit} (signed distance from the rounding box to \verb{[lo, hi]};
-\code{NA} for missing cells), \code{hold}, and \code{status} (\code{"feasible"}, \code{"empty"}, or
-\code{"na"}).
+\code{NA} for missing cells), \code{hold}, and \code{status}: \code{"feasible"}, or \code{"empty"}
+when no interval was found. With \code{hold = "points"}, \code{"empty"} means that no
+value of the cell makes the matrix PSD while the other cells keep their
+reported values (for example because the other cells are inconsistent among
+themselves).
 }
 \description{
 Compute the interval a correlation cell could occupy for the matrix to be a

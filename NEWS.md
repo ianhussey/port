@@ -1,3 +1,9 @@
+# port 0.7.0
+
+* `implied_interval(hold = "points")` could report a `feasible` interval for a cell when no value of that cell makes the matrix valid, because it did not check that the other cells are consistent among themselves. Such cells now have status `empty`. Exactly singular complements (for example a composite with its parts) are handled instead of being called `empty`. `hold = "box"` was not affected.
+* `localize_psd_fault()` has a new verdict, `cell_ambiguous`: two or more cells (other than the three of one triangle) could each resolve the violation alone. All are listed, smallest required edit first. These tables were previously reported as `diffuse`, "no small explanation", which was wrong.
+* `localize_psd_fault()` now finds the smallest set of cells to correct in tables of seven or more variables. The search used to commit to cell (1, 2) when no single cell sufficed, so it could miss a two-cell repair or report a needlessly large one. It now tries sets of growing size, ruling out most of them with the certificates of the sets already refuted. `sparse_support$minimal` says whether every smaller set was refuted.
+
 # port 0.6.1
 
 * New hex logo: a brass porthole in a ship's white superstructure, above a navy hull with a red waterline. It is drawn in code by `man/figures/logo.R` (following Lukas Jung's hex-logo conventions: standard 21-unit border, `logo.png` at 240 px wide plus a print-size `logo-large.png` kept out of the build). The old `logo.html` source is removed, and the pkgdown site gets favicons made from the logo (`pkgdown/favicon/`).

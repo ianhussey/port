@@ -171,7 +171,7 @@ Everything is box-aware: every feasibility/interval computation respects the rou
 - **D. sparse correction / severity**: the smallest set of cells whose joint correction restores feasibility, plus severity measures.
 - **R² localizer**: per-variable squared multiple correlation (van Tilburg & van Tilburg 2023): variables that are over-determined by the others (`R² > 100%`). Implemented as the regression-residual **witness direction** `v = (M₋ᵢ⁻¹cᵢ ; −1)`, for which `vᵀMv = 1 − R²ᵢ`, so it reuses the box-witness bound exactly:  no interval determinant, no verified inversion. A variable-level voter, not an arbiter; clean blame requires a PD complement.
 
-The verdict is one of `cell`, `cell_tentative`, `triad`, `variable`, `joint`, `diffuse`, or `none`.
+The verdict is one of `cell`, `cell_tentative`, `triad`, `cell_ambiguous`, `variable`, `joint`, `diffuse`, or `none`.
 
 ### Causes: benign structural vs substantive violation
 
@@ -180,7 +180,7 @@ Non-PSDness is *often benign*:  a composite plus its subscores, or a full set of
 ```r
 # A composite ~ its subscores, nudged just past the rounding boundary:
 localize_psd_fault(Cn, decimals = 2)
-#>   Verdict: DIFFUSE - Diffuse: no small explanation
+#>   Verdict: CELL_AMBIGUOUS - Attributable to a single cell, but several cells qualify
 #>   Structural: The matrix sits within rounding of a singular (boundary)
 #>     correlation matrix. The near-dependency has one variable opposite a cluster
 #>     of {1, 2, 3, 4}, consistent with a composite built from its subscores.
@@ -194,7 +194,7 @@ When a matrix is consistent, the result reports a `plausibility` gradient, the p
 
 ### Implied intervals and single-cell imputation
 
-`implied_interval()` gives the interval a cell could occupy for the matrix to be valid, holding the others at their reported points (a fast closed form, van Tilburg & van Tilburg 2023) or letting them roam their boxes. Pointed at a genuinely missing (`NA`) entry, it imputes the interval that entry must have occupied.
+`implied_interval()` gives the interval a cell could occupy for the matrix to be valid, holding the others at their reported points (a fast closed form, van Tilburg & van Tilburg 2023; `empty` when the other cells are themselves inconsistent) or letting them roam their boxes. Pointed at a genuinely missing (`NA`) entry, it imputes the interval that entry must have occupied.
 
 **Same engine, no solver.** The localizer reuses the base package's primitives throughout:  POCS as a *search* (finding feasible points, bisecting for intervals and severities) and the witness bound + Rump verification as the *certificates*. Inconsistency sub-claims (an empty per-cell interval; "removal still inconsistent"; an inconsistent triple; an over-determined variable) are sound; feasibility sub-claims exhibit a Rump-verified witnessing matrix. Pass `verify = FALSE` to skip the certification and run search-based only. No CVXR or other optimizer is required.
 

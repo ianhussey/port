@@ -1,6 +1,6 @@
 Package: port
 Title: Positive-Semi-Definiteness of Rounded Correlation Tables
-Version: 0.6.1
+Version: 0.7.0
 Authors@R:
     person("Ian", "Hussey", email = "ian.hussey@unibe.ch", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-8906-7559"))

@@ -145,3 +145,36 @@ test_that("fault_evidence returns the A-D evidence", {
   )
   expect_error(fault_evidence(42), "corr_psd_fault")
 })
+
+test_that("several sole-culprit cells yield 'cell_ambiguous', not 'diffuse'", {
+  # A composite with its three subscores, just past the rounding boundary.
+  R <- matrix(0.5, 4, 4)
+  R[1:3, 4] <- R[4, 1:3] <- 0.84
+  diag(R) <- 1
+  lf <- localize_psd_fault(R, decimals = 2)
+  expect_equal(lf$verdict, "cell_ambiguous")
+  cells <- lf$implicated$cells
+  expect_gte(nrow(cells), 2L)
+  # ranked by the size of the edit needed
+  sole <- lf$evidence$sole_culprit_cells
+  keys <- vapply(sole, function(x) paste(x$i, x$j), "")
+  edits <- vapply(sole, function(x) x$required_edit, numeric(1))
+  edits <- edits[match(paste(cells[, 1], cells[, 2]), keys)]
+  expect_false(is.unsorted(abs(edits)))
+  expect_output(print(lf), "several cells qualify")
+})
+
+test_that("a two-cell fault is found in a table of eight variables", {
+  # Two sign errors. The search used to commit to cell (1, 2) for p >= 7.
+  for (s in c(10, 11, 18)) {
+    set.seed(s)
+    R <- round(gen_clustered(8, n = 400, mu = .8, phi = 9, pi_rev = 0), 2)
+    R[5, 6] <- R[6, 5] <- -R[5, 6]
+    R[7, 8] <- R[8, 7] <- -R[7, 8]
+    lf <- localize_psd_fault(R, decimals = 2)
+    expect_equal(lf$verdict, "joint")
+    cells <- lf$implicated$cells
+    expect_equal(unname(cells[order(cells[, 1]), ]), rbind(c(5L, 6L), c(7L, 8L)))
+    expect_true(lf$evidence$sparse_support$minimal)
+  }
+})
