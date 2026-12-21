@@ -49,7 +49,8 @@
 #' columns affected (`k`). Changed values are rounded to `decimals` decimals,
 #' as they would be printed.
 #'
-#' @param R A correlation matrix (symmetric, unit diagonal).
+#' @param R A correlation matrix (symmetric, unit diagonal; a data frame is
+#'   converted, and unreported cells may be `NA`).
 #' @param k Number of cells (`perturb_sign_flip()`, `perturb_decimal_shift()`,
 #'   `perturb_digit_transpose()`), variables (`perturb_reverse_variable()`,
 #'   `perturb_shift_cells()`) or column pairs (`perturb_swap_columns()`) to
@@ -104,7 +105,7 @@ NULL
 #' @export
 perturb_sign_flip <- function(R, k = 1, direction = c("any", "drop_minus", "add_minus"),
                               cells = NULL, seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   direction <- match.arg(direction)
   if (!is.null(seed)) set.seed(seed)
   lt <- lower_cells(R)
@@ -119,7 +120,7 @@ perturb_sign_flip <- function(R, k = 1, direction = c("any", "drop_minus", "add_
 #' @rdname perturb_transcription
 #' @export
 perturb_reverse_variable <- function(R, k = 1, variables = NULL, seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   if (!is.null(seed)) set.seed(seed)
   p <- ncol(R)
   vars <- pick_variables(p, k, variables, seq_len(p))
@@ -135,7 +136,7 @@ perturb_reverse_variable <- function(R, k = 1, variables = NULL, seed = NULL) {
 perturb_decimal_shift <- function(R, k = 1, direction = c("drop_zero", "add_zero"),
                                   cells = NULL, variables = NULL, decimals = 2,
                                   seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   check_decimals(decimals)
   direction <- match.arg(direction)
   if (!is.null(seed)) set.seed(seed)
@@ -159,7 +160,7 @@ perturb_decimal_shift <- function(R, k = 1, direction = c("drop_zero", "add_zero
 #' @rdname perturb_transcription
 #' @export
 perturb_digit_transpose <- function(R, k = 1, cells = NULL, decimals = 2, seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   check_decimals(decimals)
   if (decimals < 2) stop("`decimals` must be at least 2 to swap two decimals.", call. = FALSE)
   if (!is.null(seed)) set.seed(seed)
@@ -183,7 +184,7 @@ perturb_digit_transpose <- function(R, k = 1, cells = NULL, decimals = 2, seed =
 #' @export
 perturb_shift_cells <- function(R, k = 1, variables = NULL, direction = c("left", "right"),
                                 diag_values = NULL, decimals = 2, seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   check_decimals(decimals)
   direction <- match.arg(direction)
   if (!is.null(seed)) set.seed(seed)
@@ -215,7 +216,7 @@ perturb_shift_cells <- function(R, k = 1, variables = NULL, direction = c("left"
 #' @rdname perturb_transcription
 #' @export
 perturb_swap_columns <- function(R, k = 1, columns = NULL, seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   if (!is.null(seed)) set.seed(seed)
   p <- ncol(R)
   if (p < 3) stop("`R` must have at least 3 variables to swap two columns.", call. = FALSE)
@@ -249,7 +250,7 @@ perturb_swap_columns <- function(R, k = 1, columns = NULL, seed = NULL) {
 #' @rdname perturb_transcription
 #' @export
 perturb_fill_order <- function(R) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   p <- ncol(R)
   by_row <- lower_cells(R, by = "row")
   by_col <- lower_cells(R, by = "col")
@@ -369,7 +370,7 @@ NULL
 #' @export
 perturb_p_hack <- function(R, n, k = 1, p_range = c(0.01, 0.04), alpha = 0.05,
                            decimals = 2, cells = NULL, seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   check_n(n, 4)
   check_decimals(decimals)
   check_p_range(p_range, alpha)
@@ -406,7 +407,7 @@ perturb_mediation <- function(R, n, predictor = NULL, mediator = NULL, outcome =
                               full = FALSE,
                               p_range = c(0.01, 0.04), alpha = 0.05, decimals = 2,
                               seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   check_n(n, 5)
   check_decimals(decimals)
   check_p_range(p_range, alpha)
@@ -485,7 +486,7 @@ perturb_mediation <- function(R, n, predictor = NULL, mediator = NULL, outcome =
 perturb_fabricate <- function(R, scope = c("table", "variable", "cells"), k = 1,
                               cells = NULL, variables = NULL, dist = "normal", mean = NULL, sd = NULL,
                               min = NULL, max = NULL, decimals = 2, seed = NULL) {
-  check_perturb_R(R)
+  R <- check_perturb_R(R)
   check_decimals(decimals)
   scope <- match.arg(scope)
   if (!is.function(dist)) {
@@ -547,16 +548,9 @@ print.corr_perturbation <- function(x, ...) {
 
 # Internal helpers ---------------------------------------------------------
 
-check_perturb_R <- function(R) {
-  if (!is.matrix(R) || !is.numeric(R) || nrow(R) != ncol(R) || nrow(R) < 2) {
-    stop("`R` must be a square numeric matrix with at least 2 variables.", call. = FALSE)
-  }
-  if (!isSymmetric(unname(R), tol = 1e-8)) stop("`R` must be symmetric.", call. = FALSE)
-  if (anyNA(diag(R)) || any(abs(diag(R) - 1) > 1e-8)) {
-    stop("`R` must have a unit diagonal.", call. = FALSE)
-  }
-  invisible(TRUE)
-}
+# Same validation as check_corr_psd() (data frames accepted, NA cells
+# allowed if mirrored, tiny asymmetries symmetrized).
+check_perturb_R <- function(R) .validate_corr_na(R)
 
 check_decimals <- function(decimals) {
   if (!is.numeric(decimals) || length(decimals) != 1L || !is.finite(decimals) ||

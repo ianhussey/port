@@ -176,7 +176,8 @@ test_that("fabrication replaces the table, a variable or cells", {
 })
 
 test_that("input checks", {
-  expect_error(perturb_sign_flip(matrix(1:4, 2)), "symmetric|unit")
+  expect_error(perturb_sign_flip(matrix(1:4, 2)), "symmetric|Diagonal")
+  expect_s3_class(perturb_sign_flip(as.data.frame(R8()), seed = 1), "corr_perturbation")
   expect_error(perturb_sign_flip(diag(3), k = 0), "k")
   expect_error(perturb_p_hack(R8(), n = 2), "n")
   expect_output(print(perturb_sign_flip(R8(), seed = 1)), "sign_flip")

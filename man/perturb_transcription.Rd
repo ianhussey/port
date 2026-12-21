@@ -48,7 +48,8 @@ perturb_swap_columns(R, k = 1, columns = NULL, seed = NULL)
 perturb_fill_order(R)
 }
 \arguments{
-\item{R}{A correlation matrix (symmetric, unit diagonal).}
+\item{R}{A correlation matrix (symmetric, unit diagonal; a data frame is
+converted, and unreported cells may be \code{NA}).}
 
 \item{k}{Number of cells (\code{perturb_sign_flip()}, \code{perturb_decimal_shift()},
 \code{perturb_digit_transpose()}), variables (\code{perturb_reverse_variable()},
