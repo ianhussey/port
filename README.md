@@ -1,6 +1,4 @@
-<img src="man/figures/logo.png" width="30%" alt="port logo" />
-
-# port: Positive-semi-definiteness Of Rounded correlation Tables
+# port: Positive-semi-definiteness Of Rounded correlation Tables <a href="https://ianhussey.github.io/port/"><img src="man/figures/logo.png" align="right" height="139" alt="port website" /></a>
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/ianhussey/port/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ianhussey/port/actions/workflows/R-CMD-check.yaml)
