@@ -1,5 +1,23 @@
 # Changelog
 
+## port 0.3.0
+
+- New
+  [`gen_model_error()`](https://ianhussey.github.io/port/reference/gen_model_error.md):
+  adds model error, at a target RMSEA and/or CFI, to a
+  `gen_clustered(details = TRUE)` draw. It builds the factor model from
+  the draw’s loadings and Φ with
+  [`fungible::simFA()`](https://rdrr.io/pkg/fungible/man/simFA.html) and
+  adds minor-factor error with
+  [`fungible::noisemaker()`](https://rdrr.io/pkg/fungible/man/noisemaker.html)
+  (Tucker–Koopman–Linn, Cudeck–Browne or Wu–Browne), optionally followed
+  by sampling error. fungible is a new suggested package; examples and
+  tests are skipped when it is not installed.
+- The “Generating realistic correlation matrices” article and the
+  reference index describe the new function.
+- `TODO.md` notes a possible “distance to the PSD boundary” stress knob
+  for the rounding and power papers.
+
 ## port 0.2.2
 
 Further CRAN preparation, checked against the common reasons CRAN gives

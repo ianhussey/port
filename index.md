@@ -414,6 +414,7 @@ worked examples.
 | `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model); `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
 | `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
 | `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |
+| `gen_model_error(x, target_rmsea = 0.05, ...)` | add model error at a target RMSEA/CFI to a `gen_clustered(details = TRUE)` draw (needs the suggested package fungible) |
 
 ## Simulating realistic correlation matrices
 

@@ -50,6 +50,8 @@ variants.
   [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
   : Simulate realistic published correlation matrices (clustered
   constructs)
+- [`gen_model_error()`](https://ianhussey.github.io/port/reference/gen_model_error.md)
+  : Add model error to a generated correlation matrix
 - [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
   : Random correlation matrices by the onion method
 

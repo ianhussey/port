@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -361,6 +361,10 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <tr>
 <td><code>gen_onion(p, eta = 1)</code></td>
 <td>LKJ correlation matrix by the onion method</td>
+</tr>
+<tr>
+<td><code>gen_model_error(x, target_rmsea = 0.05, ...)</code></td>
+<td>add model error at a target RMSEA/CFI to a <code>gen_clustered(details = TRUE)</code> draw (needs the suggested package fungible)</td>
 </tr>
 </tbody>
 </table>

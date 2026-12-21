@@ -118,9 +118,11 @@ the same sample size (drawn like the MetaBUS sample sizes). So
 differences come from the generators alone. The generators were run with
 their defaults, as a simulation study typically would. For simFA, a
 p-variable table had ⌈p / 3⌉ factors (its default is three items per
-factor). `fungible::Ravgr()` (Waller, 2025) needs a target mean
-correlation: it was given either the overall MetaBUS mean (0.11) or, as
-an upper bound on what it can achieve, each table’s own mean.
+factor).
+[`fungible::Ravgr()`](https://rdrr.io/pkg/fungible/man/Ravgr.html)
+(Waller, 2025) needs a target mean correlation: it was given either the
+overall MetaBUS mean (0.11) or, as an upper bound on what it can
+achieve, each table’s own mean.
 
 | Generator | Mean r | SD of table means | Within-table SD | % negative | Median λmin | Eigenvalues \> 1 (share) | Distance from MetaBUS (KS, mean of 4) |
 |:---|---:|---:|---:|---:|---:|---:|---:|
@@ -187,10 +189,15 @@ of negative correlations, and smallest eigenvalue. Grey area: MetaBUS.
   [`gen_clustered_high_loadings()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
   and
   [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md).
-- For structural equation modeling with model error, take `d$L` and
-  `d$Phi` from `details = TRUE` and pass them to `fungible::simFA()` as
-  a user-specified pattern and Φ, then add model error with
-  `fungible::noisemaker()`.
+- Real data never fit a factor model exactly. For studies of factor
+  analysis or structural equation models,
+  [`gen_model_error()`](https://ianhussey.github.io/port/reference/gen_model_error.md)
+  adds model error at a chosen RMSEA and/or CFI to a `details = TRUE`
+  draw. It passes the loadings and Φ to fungible’s `simFA()` and adds
+  minor-factor error with `noisemaker()` (Tucker–Koopman–Linn,
+  Cudeck–Browne or Wu–Browne). For example,
+  `gen_model_error(gen_clustered(12, details = TRUE), target_rmsea = 0.05, n = "metabus")`.
+  It needs the suggested package fungible.
 
 ## Reproducing this article
 

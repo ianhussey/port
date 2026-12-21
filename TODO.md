@@ -40,3 +40,23 @@ Notes:
 - Possible backends: closed-form OLS from the matrix for regression;
   `lavaan` with `sample.cov` and `sample.nobs` for path and SEM models
   (as a Suggests dependency).
+
+## Possible: a “distance to the PSD boundary” stress knob for the generators
+
+An idea for papers B (rounding) and D (power/false positives), not
+decided. Step a generated matrix part of the way towards the PSD
+boundary (smallest eigenvalue 0), with a step size from 0 (unchanged) to
+1 (on the boundary), in the style of the line search to the boundary in
+fungible’s `Ravgr()` (Waller, 2025). The direction could be generic or
+error-shaped (for example a sign flip or a transposed cell).
+
+- **B:** show strict-PSD failure rates under rounding as a function of
+  nearness to the boundary while p and structure stay fixed, and that
+  port raises no false alarms all the way up to the boundary. This would
+  be a cleaner stress test than the current high-loadings and composite
+  variants.
+- **D:** separate error severity from matrix fragility when estimating
+  detection power.
+- To check first: how exactly `Ravgr()` steps to the boundary
+  (direction, scaling, how it keeps the unit diagonal and the mean r),
+  and whether its approach carries over.

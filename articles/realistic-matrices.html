@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -220,7 +220,7 @@ at the same sample size (drawn like the MetaBUS sample sizes). So
 differences come from the generators alone. The generators were run with
 their defaults, as a simulation study typically would. For simFA, a
 p-variable table had ⌈p / 3⌉ factors (its default is three items per
-factor). <code>fungible::Ravgr()</code> (Waller, 2025) needs a target
+factor). <code><a href="https://rdrr.io/pkg/fungible/man/Ravgr.html" class="external-link">fungible::Ravgr()</a></code> (Waller, 2025) needs a target
 mean correlation: it was given either the overall MetaBUS mean (0.11)
 or, as an upper bound on what it can achieve, each table’s own mean.</p>
 <table class="table">
@@ -389,11 +389,15 @@ say that you left the calibrated region.</li>
 <li>For near-boundary stress tests, use
 <code><a href="../reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and
 <code><a href="../reference/gen_clustered.html">gen_clustered_composite()</a></code>.</li>
-<li>For structural equation modeling with model error, take
-<code>d$L</code> and <code>d$Phi</code> from <code>details = TRUE</code>
-and pass them to <code>fungible::simFA()</code> as a user-specified
-pattern and Φ, then add model error with
-<code>fungible::noisemaker()</code>.</li>
+<li>Real data never fit a factor model exactly. For studies of factor
+analysis or structural equation models, <code><a href="../reference/gen_model_error.html">gen_model_error()</a></code>
+adds model error at a chosen RMSEA and/or CFI to a
+<code>details = TRUE</code> draw. It passes the loadings and Φ to
+fungible’s <code>simFA()</code> and adds minor-factor error with
+<code>noisemaker()</code> (Tucker–Koopman–Linn, Cudeck–Browne or
+Wu–Browne). For example,
+<code>gen_model_error(gen_clustered(12, details = TRUE), target_rmsea = 0.05, n = "metabus")</code>.
+It needs the suggested package fungible.</li>
 </ul>
 </div>
 <div class="section level2">

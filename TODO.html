@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,9 +59,19 @@
 <li>The extreme values of betas and SEs over the box are not closed form. Options to compare: sampling or optimising over the box restricted to PSD matrices, or interval/linearisation bounds. Decide whether the intervals should be rigorous or approximate, and label them accordingly.</li>
 <li>Possible backends: closed-form OLS from the matrix for regression; <code>lavaan</code> with <code>sample.cov</code> and <code>sample.nobs</code> for path and SEM models (as a Suggests dependency).</li>
 </ul></div>
+<div class="section level2">
+<h2 id="possible-a-distance-to-the-psd-boundary-stress-knob-for-the-generators">Possible: a “distance to the PSD boundary” stress knob for the generators<a class="anchor" aria-label="anchor" href="#possible-a-distance-to-the-psd-boundary-stress-knob-for-the-generators"></a></h2>
+<p>An idea for papers B (rounding) and D (power/false positives), not decided. Step a generated matrix part of the way towards the PSD boundary (smallest eigenvalue 0), with a step size from 0 (unchanged) to 1 (on the boundary), in the style of the line search to the boundary in fungible’s <code>Ravgr()</code> (Waller, 2025). The direction could be generic or error-shaped (for example a sign flip or a transposed cell).</p>
+<ul><li>
+<strong>B:</strong> show strict-PSD failure rates under rounding as a function of nearness to the boundary while p and structure stay fixed, and that port raises no false alarms all the way up to the boundary. This would be a cleaner stress test than the current high-loadings and composite variants.</li>
+<li>
+<strong>D:</strong> separate error severity from matrix fragility when estimating detection power.</li>
+<li>To check first: how exactly <code>Ravgr()</code> steps to the boundary (direction, scaling, how it keeps the unit diagonal and the mean r), and whether its approach carries over.</li>
+</ul></div>
 </div>
 
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,13 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.0" id="port-030">port 0.3.0<a class="anchor" aria-label="anchor" href="#port-030"></a></h2>
+<ul><li>New <code><a href="../reference/gen_model_error.html">gen_model_error()</a></code>: adds model error, at a target RMSEA and/or CFI, to a <code>gen_clustered(details = TRUE)</code> draw. It builds the factor model from the draw’s loadings and Φ with <code><a href="https://rdrr.io/pkg/fungible/man/simFA.html" class="external-link">fungible::simFA()</a></code> and adds minor-factor error with <code><a href="https://rdrr.io/pkg/fungible/man/noisemaker.html" class="external-link">fungible::noisemaker()</a></code> (Tucker–Koopman–Linn, Cudeck–Browne or Wu–Browne), optionally followed by sampling error. fungible is a new suggested package; examples and tests are skipped when it is not installed.</li>
+<li>The “Generating realistic correlation matrices” article and the reference index describe the new function.</li>
+<li>
+<code>TODO.md</code> notes a possible “distance to the PSD boundary” stress knob for the rounding and power papers.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.2" id="port-022">port 0.2.2<a class="anchor" aria-label="anchor" href="#port-022"></a></h2>
 <p>Further CRAN preparation, checked against the common reasons CRAN gives for rejecting new submissions. No changes to results.</p>
