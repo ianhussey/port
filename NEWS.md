@@ -1,3 +1,9 @@
+# port 0.3.0
+
+* New `gen_model_error()`: adds model error, at a target RMSEA and/or CFI, to a `gen_clustered(details = TRUE)` draw. It builds the factor model from the draw's loadings and Φ with `fungible::simFA()` and adds minor-factor error with `fungible::noisemaker()` (Tucker–Koopman–Linn, Cudeck–Browne or Wu–Browne), optionally followed by sampling error. fungible is a new suggested package; examples and tests are skipped when it is not installed.
+* The "Generating realistic correlation matrices" article and the reference index describe the new function.
+* `TODO.md` notes a possible "distance to the PSD boundary" stress knob for the rounding and power papers.
+
 # port 0.2.2
 
 Further CRAN preparation, checked against the common reasons CRAN gives for rejecting new submissions. No changes to results.
