@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -365,6 +365,11 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <tr>
 <td><code>gen_model_error(x, target_rmsea = 0.05, ...)</code></td>
 <td>add model error at a target RMSEA/CFI to a <code>gen_clustered(details = TRUE)</code> draw (needs the suggested package fungible)</td>
+</tr>
+<tr>
+<td>
+<code><a href="reference/perturb_transcription.html">perturb_sign_flip()</a></code>, <code><a href="reference/perturb_transcription.html">perturb_decimal_shift()</a></code>, <code><a href="reference/perturb_qrp.html">perturb_p_hack()</a></code>, <code><a href="reference/perturb_qrp.html">perturb_mediation()</a></code>, <code><a href="reference/perturb_qrp.html">perturb_fabricate()</a></code>, …</td>
+<td>perturb a matrix with transcription errors, p-hacking or fabrication, with a record of every change (for power simulations)</td>
 </tr>
 </tbody>
 </table>

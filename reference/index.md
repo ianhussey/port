@@ -55,6 +55,24 @@ variants.
 - [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
   : Random correlation matrices by the onion method
 
+## Perturbing correlation matrices
+
+Transcription errors, p-hacking and fabrication, for simulations of
+detection power.
+
+- [`perturb_sign_flip()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+  [`perturb_reverse_variable()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+  [`perturb_decimal_shift()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+  [`perturb_digit_transpose()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+  [`perturb_shift_cells()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+  [`perturb_swap_columns()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+  [`perturb_fill_order()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+  : Perturb a correlation matrix: transcription errors
+- [`perturb_p_hack()`](https://ianhussey.github.io/port/reference/perturb_qrp.md)
+  [`perturb_mediation()`](https://ianhussey.github.io/port/reference/perturb_qrp.md)
+  [`perturb_fabricate()`](https://ianhussey.github.io/port/reference/perturb_qrp.md)
+  : Perturb a correlation matrix: p-hacking and fabrication
+
 ## Package
 
 - [`port`](https://ianhussey.github.io/port/reference/port-package.md)

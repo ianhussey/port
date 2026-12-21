@@ -1,5 +1,39 @@
 # Changelog
 
+## port 0.5.0
+
+- New perturbation functions for simulations of detection power. Each
+  takes a (rounded) correlation matrix and returns the changed matrix
+  with a record of every changed cell and the smallest eigenvalue before
+  and after.
+  - Transcription errors:
+    [`perturb_sign_flip()`](https://ianhussey.github.io/port/reference/perturb_transcription.md),
+    [`perturb_reverse_variable()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+    (a negative control: it stays positive semidefinite),
+    [`perturb_decimal_shift()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+    (.07 to .7 and back, for single cells or a whole column),
+    [`perturb_digit_transpose()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+    (.38 to .83),
+    [`perturb_shift_cells()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+    (a row shifted so the diagonal moves in, or a gap opens),
+    [`perturb_swap_columns()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+    and
+    [`perturb_fill_order()`](https://ianhussey.github.io/port/reference/perturb_transcription.md)
+    (the lower triangle read by rows but filled by columns).
+  - Questionable research practices:
+    [`perturb_p_hack()`](https://ianhussey.github.io/port/reference/perturb_qrp.md)
+    makes `k` non-significant correlations significant, with p-values
+    spread over a range (default .01 to .04) after rounding.
+    [`perturb_mediation()`](https://ianhussey.github.io/port/reference/perturb_qrp.md)
+    makes a mediation model’s indirect effect significant (Sobel test),
+    optionally with full mediation, by the smallest change to its three
+    correlations.
+  - Fabrication:
+    [`perturb_fabricate()`](https://ianhussey.github.io/port/reference/perturb_qrp.md)
+    invents values from a normal, Fisher-z normal, uniform or
+    user-supplied distribution, without regard to positive
+    semidefiniteness, for the whole table, `k` variables or `k` cells.
+
 ## port 0.4.0
 
 - [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)

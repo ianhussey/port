@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,14 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.0" id="port-050">port 0.5.0<a class="anchor" aria-label="anchor" href="#port-050"></a></h2>
+<ul><li>New perturbation functions for simulations of detection power. Each takes a (rounded) correlation matrix and returns the changed matrix with a record of every changed cell and the smallest eigenvalue before and after.
+<ul><li>Transcription errors: <code><a href="../reference/perturb_transcription.html">perturb_sign_flip()</a></code>, <code><a href="../reference/perturb_transcription.html">perturb_reverse_variable()</a></code> (a negative control: it stays positive semidefinite), <code><a href="../reference/perturb_transcription.html">perturb_decimal_shift()</a></code> (.07 to .7 and back, for single cells or a whole column), <code><a href="../reference/perturb_transcription.html">perturb_digit_transpose()</a></code> (.38 to .83), <code><a href="../reference/perturb_transcription.html">perturb_shift_cells()</a></code> (a row shifted so the diagonal moves in, or a gap opens), <code><a href="../reference/perturb_transcription.html">perturb_swap_columns()</a></code> and <code><a href="../reference/perturb_transcription.html">perturb_fill_order()</a></code> (the lower triangle read by rows but filled by columns).</li>
+<li>Questionable research practices: <code><a href="../reference/perturb_qrp.html">perturb_p_hack()</a></code> makes <code>k</code> non-significant correlations significant, with p-values spread over a range (default .01 to .04) after rounding. <code><a href="../reference/perturb_qrp.html">perturb_mediation()</a></code> makes a mediation model’s indirect effect significant (Sobel test), optionally with full mediation, by the smallest change to its three correlations.</li>
+<li>Fabrication: <code><a href="../reference/perturb_qrp.html">perturb_fabricate()</a></code> invents values from a normal, Fisher-z normal, uniform or user-supplied distribution, without regard to positive semidefiniteness, for the whole table, <code>k</code> variables or <code>k</code> cells.</li>
+</ul></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="port-040">port 0.4.0<a class="anchor" aria-label="anchor" href="#port-040"></a></h2>
 <ul><li>

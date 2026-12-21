@@ -415,6 +415,7 @@ worked examples.
 | `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
 | `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |
 | `gen_model_error(x, target_rmsea = 0.05, ...)` | add model error at a target RMSEA/CFI to a `gen_clustered(details = TRUE)` draw (needs the suggested package fungible) |
+| [`perturb_sign_flip()`](https://ianhussey.github.io/port/reference/perturb_transcription.md), [`perturb_decimal_shift()`](https://ianhussey.github.io/port/reference/perturb_transcription.md), [`perturb_p_hack()`](https://ianhussey.github.io/port/reference/perturb_qrp.md), [`perturb_mediation()`](https://ianhussey.github.io/port/reference/perturb_qrp.md), [`perturb_fabricate()`](https://ianhussey.github.io/port/reference/perturb_qrp.md), … | perturb a matrix with transcription errors, p-hacking or fabrication, with a record of every change (for power simulations) |
 
 ## Simulating realistic correlation matrices
 
