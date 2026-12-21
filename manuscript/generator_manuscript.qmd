@@ -37,7 +37,7 @@ Notes marked "(check)" need a citation or number confirmed before they go into p
 
 - Problem: simulation studies, power analyses and teaching examples need correlation matrices, and their conclusions are only as general as the matrices used. Existing tools make it easy to generate a valid matrix but say nothing about which matrices are realistic.
 - What realism requires: knowledge of what published matrices look like, which can only come from large-scale analysis of reported tables.
-- What we do: use MetaBUS (about 12,500 tables after screening) to define targets; build a generator from a plausible DGP; calibrate it while guarding against overfitting (screening of impossible tables, robust targets, held-out checks, an article bootstrap, held-out summaries).
+- What we do: use MetaBUS (about 12,500 tables after screening) to define targets; build a generator from a plausible DGP; calibrate it while guarding against overfitting (screening of impossible tables, robust targets, a locked train/test split of MetaBUS by article, fresh-sample checks, an article bootstrap, and held-out eigenvalue summaries that were never targets).
 - Result: fits the pooled distribution of r, between-table variation, negative correlations and dimensionality; common generators (onion/LKJ, eigenvalue methods) do not. One remaining misfit (large tables with high mean r).
 - Offer: a function with calibrated defaults and interpretable parameters, so users can also make deliberately *unrealistic* or field-specific matrices on purpose.
 
@@ -102,7 +102,7 @@ Searched for work that generates "realistic" correlation matrices or calibrates 
 
 - Options for using the data: (a) resample real matrices; (b) resample real summaries and generate around them; (c) a parametric DGP calibrated to summaries. Compare briefly (01, "Alternatives that model the nesting").
 - Why (c): interpretable parameters, extrapolation beyond observed p, the ability to vary one feature at a time (e.g. for sensitivity analyses or other fields), no copying of errors and selection, a compact description of "what realistic means".
-- The risk of (c) is overfitting: with enough free parameters a generator can match any set of summaries, including the noise and artefacts in them. Our safeguards: a mechanism for every parameter, few parameters, screening out impossible tables, robust summary targets, fresh-sample and article-bootstrap checks, and a held-out summary (the smallest eigenvalue) that was never a target.
+- The risk of (c) is overfitting: with enough free parameters a generator can match any set of summaries, including the noise and artefacts in them. Our safeguards: a mechanism for every parameter, few parameters, screening out impossible tables, robust summary targets, a locked train/test split of MetaBUS by article (all tuning on the training articles, the test articles scored once), fresh-sample and article-bootstrap checks, and held-out summaries of the spectrum (first and second eigenvalue share, eigenvalue SD, smallest eigenvalue) that were never targets.
 
 ## 1.6 Contributions
 
@@ -128,6 +128,8 @@ Searched for work that generates "realistic" correlation matrices or calibrates 
 - Source, version, extraction date, licence/access (check). Number of tables, articles, journals, years.
 - Inclusion: tables with p ≥ 3, N reported, (other rules from 00, check).
 - **Screening with port.** Tables that are certified inconsistent with rounding (no valid matrix rounds to the printed values) cannot have come from any DGP, so they are excluded from calibration and testing: 871 of 12,547 (1.1% at p 3 to 5, rising to 21% at p 16+). Table of PSD / weakly PSD / excluded by p (00, `tbl-screen`). Note the screen is conservative (only certified-impossible tables removed), so remaining errors still contaminate the targets; that's what the robust targets and bootstrap are for.
+- **Locked train/test split (00, section "A locked train/test split", `tbl-split`).** After screening, the 11,676 retained tables are split **by article** (tables from one article share authors, samples and coding, so a split by table would leak), about 70/30, stratified by the p bin of each article's largest table: 8,212 training tables and 3,464 test tables. The split is drawn once with a fixed seed and saved (`simulations/data/metabus_split.csv`); later runs read it and never redraw it, and the test matrices are not loaded until the test section. Everything tuned (N model, all parameters, the choice between candidates) uses the training set only.
+- Be explicit that the generator's *form* (clustered constructs, Beta loadings, hierarchical version, constant m) was chosen in earlier versions that saw all of MetaBUS. The split protects the parameter values and the final choice between candidates, not those design decisions.
 - Decimals: most tables 2 dp, some 3; used when rounding simulated twins.
 - Sample size: distribution of N; log-normal fit (median 200, sdlog .88), compared with alternatives by AIC and percentile QQ (00 Step 0). N constrained to ≥ p + 10. N is modelled, not resampled, so users can change it.
 - Target summaries by p bin (00 `tbl-targets`).
@@ -146,32 +148,32 @@ General framing: each step stands for a process in how correlation tables come a
 
 - Mechanism: authors report several measures of a few constructs.
 - Form: K = 1 + Binomial(p − 1, 1/m); variables assigned at random. Why random K (smooth in p, realistic between-table variation).
-- Value: m calibrated (mainly via Kaiser count). Final m = 5. Implied constructs per table by p (00 `tbl-vars-per-construct`).
+- Value: m calibrated (mainly via Kaiser count). Final m = 4.5 (reported to one decimal; integer rounding cost fit). Implied constructs per table by p (00 `tbl-vars-per-construct`).
 - Tested: m depending on p (m(p) = m·(p/10)^β); not supported.
 
 ## 5.2 Loadings (measurement quality)
 
 - Mechanism: each variable measures its construct with error; λ² ≈ reliability.
-- Form: λ ~ Beta(μφ, (1 − μ)φ). Final μ = .55, φ = 2.6.
+- Form: λ ~ Beta(μφ, (1 − μ)φ). Final μ = .57, φ = 2.8.
 - Link to reliability literature as a plausibility check: implied reliabilities vs typical reported alphas (check; could be a nice external validation that is *not* from MetaBUS).
 
 ## 5.3 Reverse-keyed variables
 
 - Mechanism: some variables are scored so that higher = less of the construct (e.g. burnout vs engagement, turnover intention).
-- Form: sign flip with probability π. Final π = .09.
+- Form: sign flip with probability π. Final π = .08.
 - Drives proportion negative and the left tail.
 
 ## 5.4 Relations between constructs
 
 - Mechanism: constructs in a table were chosen because they are expected to relate, mostly in the same direction.
-- Form: Φ = (1 − w)·J(ρ) + w·R_onion(K, η = 1). Onion used only for construct-level variation around a positive manifold, where symmetry around the manifold is a reasonable default (contrast with section 4). Final ρ = .56, w = .69.
+- Form: Φ = (1 − w)·J(ρ) + w·R_onion(K, η = 1). Onion used only for construct-level variation around a positive manifold, where symmetry around the manifold is a reasonable default (contrast with section 4). Final ρ = .56, w = .73.
 - Alternatives: second-order factor model, Wishart around J(ρ).
 
 ## 5.5 Tables differ (hierarchical version)
 
 - Mechanism: some tables are about closely related constructs, some about distant ones; some use more reliable measures.
-- Form: logit(ρⱼ) = logit(ρ) + N(0, s_ρ), logit(μⱼ) = logit(μ) + N(0, s_μ). Final s_ρ = 1.01, s_μ = .12.
-- Fixed version is the special case s = 0. Hierarchical wins on fresh samples (6/6); about tied on the article bootstrap. Prefer it on face validity and fresh-sample fit; say honestly that the evidence over the fixed version is modest.
+- Form: logit(ρⱼ) = logit(ρ) + N(0, s_ρ), logit(μⱼ) = logit(μ) + N(0, s_μ). Final s_ρ = .54, s_μ = .28 (training-set calibration, 21 Dec; the all-consistent-tables calibration had 1.01 and .12, the all-tables one .55 and .32: these two SDs trade off and are weakly identified).
+- Fixed version is the special case s = 0. Hierarchical (rounded final) beats fixed on fresh training samples 5/6; final better in 97% of training-article bootstraps but by a tiny margin; tied with fixed on the held-out test targets (.141 vs .142) and better on the held-out spectrum features (.139 vs .147). Prefer it on face validity and fresh-sample fit; say honestly that the evidence over the fixed version is modest.
 
 ## 5.6 Sampling error
 
@@ -199,14 +201,16 @@ General framing: each step stands for a process in how correlation tables come a
 
 Probably the section reviewers will read most closely. Separate the kinds of overfitting:
 
-1. **To simulation noise** (the optimiser exploits the particular random draws): fresh samples, 6 × 4,000 new twins. In-sample loss 15 to 20% optimistic (check after recalibration).
-2. **To the particular MetaBUS sample** (a different sample of articles would give different targets): article bootstrap (200 resamples). Report target SD and whether candidates keep their order.
-3. **To artefacts in MetaBUS** (errors, selection): screening with port; robust percentile targets; the smallest eigenvalue held out; the generator deliberately not pushed to match the last misfit.
+1. **To simulation noise** (the optimiser exploits the particular random draws): fresh samples, 6 × 4,000 new twins. In-sample loss 15 to 21% optimistic (training-set calibration, 21 Dec).
+2. **To the particular MetaBUS sample** (a different sample of articles would give different targets): the **held-out test articles** are the direct check; the article bootstrap (200 resamples of the training articles) measures target noise beforehand. Results (00, `tbl-test`, `tbl-test-parts`): on the five targets the final generator's loss rises from .124 (twins of training tables) to .141 (test tables), a gap of .016; the fixed version goes from .126 to .142. Final and fixed are practically tied on the test targets (final better in 4/6 twin sets, 84% of test-article bootstraps, fixed − final .0024, 95% interval −.0019 to .0070). **Yardstick**: the training tables themselves, compared with the test tables, have a target loss of .048, about a third of any generator's, so the remaining misfit is structural (the form of the DGP), not overfitting to the training articles.
+   - **The test set was scored twice; report it.** First scoring used m rounded to an integer (5, from 4.52). Training fresh samples already showed that rounding cost fit (lost to fixed in 5/6), so m is now reported to one decimal (4.5) and the test was rescored; the first scoring is kept (`simulation_0_test_first.rds`). Notably the integer-m version fitted the held-out spectrum *better* (feature loss .124 vs .139) but the targets worse (.145 vs .141): a hint that the targets under-weight the spectrum. Not acted on (would be tuning on the test set). The test set is now spent; further changes need new held-out data (journal or period split).
+3. **To artefacts in MetaBUS** (errors, selection): screening with port; robust percentile targets; the generator deliberately not pushed to match the last misfit.
+5. **Held-out realism checks (features never tuned on).** Four eigenvalue features, scored on rounded twins (each twin rounded to its table's decimals) against the test tables: first-eigenvalue share λ1/p, second-eigenvalue share λ2/p, SD of eigenvalues, smallest eigenvalue. Loss = RMSE of 10th–90th percentiles over p bins. Final .139, fixed .147, calibrated hierarchical .141; yardstick .037 (00 `fig-test-features`). The hierarchical version's advantage over fixed is clearer here than on the targets.
 4. **Model complexity**: few parameters, each with a mechanism; extra flexibility (m(p), more hierarchical parameters) added only when it improves fit on fresh samples. m(p) not supported.
 
 - Possible additions to strengthen this (to do, decide whether worth it):
   - Hold-out by **journal or subfield**, or by **publication period**: calibrate on some, test on others. This is the closest thing to a true external test within MetaBUS.
-  - Hold-out **summaries** beyond the smallest eigenvalue, e.g. distribution of the largest eigenvalue share, or partial correlations.
+  - ~~Hold-out summaries beyond the smallest eigenvalue~~: done (first and second eigenvalue share, eigenvalue SD; see 5 above). Partial correlations remain a possible extra.
   - External plausibility check of the implied reliabilities (section 5.2).
 
 # 8. Results: how realistic is the generator?
@@ -215,8 +219,8 @@ Probably the section reviewers will read most closely. Separate the kinds of ove
   - pooled r distribution vs MetaBUS by p bin, with onion and positive-mean generators for contrast;
   - per-table mean and SD of r;
   - proportion negative, Kaiser/p by p;
-  - smallest eigenvalue (out-of-target): population, with sampling error, with rounding, vs MetaBUS. Generator almost never gives non-PSD matrices (0.7% at 21+ vars after sampling error and rounding) while 12% of MetaBUS is non-PSD (41% at 21+): the gap is errors and reporting artefacts, which motivates papers B to D.
-- Fit numbers: fresh-sample loss per block; bootstrap comparison.
+  - smallest eigenvalue (out-of-target): population, with sampling error, with rounding, vs MetaBUS. Generator almost never gives non-PSD matrices (none in 01's rounded twins after the 21 Dec recalibration; earlier 0.7% at 21+ vars) while 12% of MetaBUS is non-PSD (41% at 21+): the gap is errors and reporting artefacts, which motivates papers B to D.
+- Fit numbers: fresh-sample loss per block; bootstrap comparison; **held-out test-set loss per block and per eigenvalue feature, against the train-vs-test yardstick** (00 `tbl-test-parts`).
 - **Remaining misfit**: too few large tables with high mean r (p ≥ 11 to 13). Likely causes: item-level or multi-informant tables, composites next to components. A mixture of table types would address it; deliberately not done here (more assumptions, risk of fitting artefacts). Stress variants (high loadings; composite) offered as separate options.
 
 # 9. Using the generator
@@ -273,7 +277,7 @@ Notes from the full arXiv v3 PDF (read 20 Dec 2026). Their section numbers (v3):
 | 1.2 | Known or unknown in the true DGM | All structure and parameters are unknown; N and p are observed per table (known up to reporting). The structure is unknown and may have no closed form: say so. | to do |
 | 1.3 | Vary components of interest? | For the generator paper itself, no; we offer knobs for users. Stress variants (high loadings, composite) are alternative structures. | to do: state |
 | 2.1 | Constraints on real-data-based components | Loadings in (0, .99); ρⱼ, μⱼ on logit scale; N ≥ p + 10; Φ PSD by construction. | partly: list |
-| 3.1 | Inference method accounting for misalignment and sampling variability | Simulation-based summary matching with sampling error and (optionally) rounding built into the simulated twins; robust percentile targets; fresh-sample and article-bootstrap checks. | aligned: describe in their terms |
+| 3.1 | Inference method accounting for misalignment and sampling variability | Simulation-based summary matching with sampling error and (optionally) rounding built into the simulated twins; robust percentile targets; fresh-sample and article-bootstrap checks; calibration data (training articles) separated from evaluation data (locked test articles, 30%, split by article and stratified by p). | aligned: describe in their terms |
 | 3.2 | Direct vs aggregated; mapping to parameter vectors | Aggregated (fitted distribution of table-level parameters); the generator draws parameter vectors jointly, not factorially. | aligned |
 | 4.1 / 4.2 | Eligibility criteria for D2 and D3; how fulfilment is assessed | D2: scale-level correlation tables in MetaBUS journals; D3: p ≥ 3, N reported, decimals; port screen = assessed by certified test. | to do: eligibility table |
 | 4.3 | Min and max number of datasets | All eligible tables; no maximum needed. Say why. | to do: state |
@@ -281,7 +285,7 @@ Notes from the full arXiv v3 PDF (read 20 Dec 2026). Their section numbers (v3):
 | 5.1 | Apply criteria, refining as needed; report refinements | Port screen added late (20 Dec). | to do: report honestly |
 | 6.1 | Check the number of datasets | ~11,700 tables. | aligned |
 | 7.1 | Structure first, then parameters | Step-by-step structure choice, then joint calibration. | aligned |
-| 7.2 | **Check resulting DGMs for plausibility** | Held-out smallest eigenvalue; implied reliabilities; implied spectrum (Waller borrow 5); visual checks of random draws. | partly: make it a named section |
+| 7.2 | **Check resulting DGMs for plausibility** | On held-out articles: the five targets plus four eigenvalue features never tuned on (λ1/p, λ2/p, SD of λ, smallest λ), each judged against a train-vs-test yardstick. Still to add: implied reliabilities; visual checks of random draws. | **mostly aligned**: make it a named section |
 | Report | Database, criteria, inference methods, mapping, overview of DGMs | | to do: a reporting checklist in the supplement mirroring Table 7 |
 
 ## Tracker
@@ -296,13 +300,13 @@ Notes from the full arXiv v3 PDF (read 20 Dec 2026). Their section numbers (v3):
 | 6 | Known parameters can use tidy values | N is modelled; downstream simulations also use tidy N grids alongside MetaBUS-like N. | **aligned**: say so in Usage. |
 | 7 | Model structure inference before parameters; compare structures | Structure chosen step by step with alternatives; N distribution chosen by AIC and QQ; fixed vs hierarchical and m(p) compared on fresh-sample loss. | **aligned**: present it in this order and in their terms. Stress variants are alternative structures with their own parameters, as they recommend when several structures are plausible. |
 | 8 | Structure mismatch: robust estimation, or revise model / select datasets | Percentile-based (robust) targets; certified-inconsistent tables excluded; remaining misfit reported rather than fitted. | **aligned**: describe the port screen as dataset selection for model–data mismatch. |
-| 9 | Target-related circularity | Smallest eigenvalue (the target of papers B to D) is held out of calibration. But port screens the calibration data and is later evaluated on generator output. | **partly**: state the held-out target in their terms. Address the port circularity explicitly: the screen removes only certified-impossible tables (no tuning parameter, no threshold chosen from the data), so the generator is not tuned towards port's verdicts. |
+| 9 | Target-related circularity | Smallest eigenvalue (the target of papers B to D) is held out of calibration, and scored on held-out articles with three other spectrum features. But port screens the calibration data and is later evaluated on generator output. | **partly**: state the held-out target in their terms. Address the port circularity explicitly: the screen removes only certified-impossible tables (no tuning parameter, no threshold chosen from the data), so the generator is not tuned towards port's verdicts. |
 | 10 | D1: accessible, transparent, reproducible selection | MetaBUS version and extraction; exclusion rules in 00. | **to do**: write a full selection description (version, date, access route, every rule in order with counts; a flow chart). Check MetaBUS terms on sharing derived summaries. |
 | 11 | D2: representative of domain | MetaBUS selection (journals, years) and its known biases. | **to do**: describe MetaBUS coverage; discuss publication and extraction biases as their "database limitations". |
 | 12 | D3: enough information | p ≥ 3, N reported, decimals known or assumed. | **partly**: label these criteria as D3 when reported. |
 | 13 | Report final eligibility criteria, label D2/D3, say how unknown components are assessed | The port screen assesses an unknown component (whether the printed table could have come from any valid matrix) with a certified test. | **to do**: an eligibility table with each criterion, its label (D1/D2/D3), counts excluded, and for the port screen how it is assessed. This is a neat fit to their recommendation and worth highlighting. |
-| 14 | Pre-specify criteria where feasible | Criteria were developed during the work (e.g. the port screen was added 20 Dec). | **to do**: be honest about the order; freeze criteria now and list any later changes. Possibly preregister the remaining analyses (journal/field hold-out). |
-| 15 | Number of datasets; dependence | ~11,700 tables from many articles; all used. Article bootstrap handles clustering of tables in articles. | **aligned**: report counts by p bin; note no maximum needed. |
+| 14 | Pre-specify criteria where feasible | Criteria were developed during the work (e.g. the port screen was added 20 Dec). The train/test split was added 21 Dec and locked to a file; the test set was scored twice (integer m, then m to one decimal, the change justified on training data) and both scorings are reported. | **partly**: be honest about the order; freeze criteria now and list any later changes. Possibly preregister a second hold-out (journal/period) for any future recalibration, since the current test set is spent. |
+| 15 | Number of datasets; dependence | ~11,700 tables from many articles: 8,212 for calibration, 3,464 held out. Train/test split and article bootstrap are both by article, which handles clustering of tables in articles. | **aligned**: report counts by p bin and set; note no maximum needed. |
 | 16 | New researcher degrees of freedom | Choice of summaries, loss weights, p bins, search ranges, rounding of final values, exclusion rule. | **to do**: list them in one place; give sensitivity results for the most consequential (loss weights, target set) in the supplement. |
 | 17 | Real-data-based vs researcher-specified parameters can change conclusions | Their Sec. 4 finding. | **to do**: cite as motivation for the demonstration in section 9 (and for paper B: onion vs calibrated). |
 | 18 | Monte Carlo error and unstable DGMs | Replicate SD across six fresh samples; Wishart needs N ≥ p + 10. | **partly**: report MCSE of loss differences; state the N ≥ p + 10 rule as an exclusion of unstable DGMs. |
@@ -331,8 +335,8 @@ Read 20 Dec 2026: fungible 2.4.8 source (GitHub CRAN mirror), `Ravgr()` (Waller,
 2. **Interoperate with fungible for model error** (adopt; small). Our population matrix is a factor model, so the loadings and Φ can go straight into `fungible::simFA(Loadings = list(FacPattern = ...), Phi = list(PhiType = "user", UserPhi = ...))` and then `noisemaker()` to add TKL/CB/WB model error at a target RMSEA. Document this rather than reimplementing model error. Answers the "no model error" limitation for SEM users.
 3. **Optional conditioning on a table's mean r** (consider; moderate). For users who, as in Waller (2025), know their field's mean r: draw K, loadings and Φ as usual, then solve for the table's ρⱼ (or rescale μⱼ) to hit a requested mean. Keeps the realistic shape while fixing the level. Must document that this leaves the calibrated region.
 4. **Boundary line search as a stress knob** (consider, mainly for papers B and D). Ravgr's step to the PSD boundary along a direction gives exact control of the smallest eigenvalue. Moving a realistic matrix a chosen fraction of the way to the boundary along an error-shaped direction (e.g. a sign flip, a transposed cell) is a cleaner stress variant than the current high-loadings and composite variants, and gives detection power as a function of distance to the boundary.
-5. **Held-out spectrum check** (consider; small). Add the share of variance in the first eigenvalue (or the whole scree shape) as a second held-out summary next to the smallest eigenvalue, in the spirit of `eigGen()`'s major/minor split. Strengthens the overfitting section and the Sauer et al. "target" separation.
-6. **Show how far popular defaults are from calibrated values** (adopt for the Introduction or a supplement table). E.g. `simFA()` loadings U(.3, .7) (mean .5, SD .12) vs our Beta(mean .55, φ = 2.6) (SD .26); factor correlations ≤ .5 vs our construct-level ρ and w. Same for lavaan/psych examples. A concrete way to show that realism has not been calibrated before.
+5. **Held-out spectrum check** (DONE 21 Dec: λ1/p, λ2/p and eigenvalue SD added next to the smallest eigenvalue, scored on held-out articles). Add the share of variance in the first eigenvalue (or the whole scree shape) as a second held-out summary next to the smallest eigenvalue, in the spirit of `eigGen()`'s major/minor split. Strengthens the overfitting section and the Sauer et al. "target" separation.
+6. **Show how far popular defaults are from calibrated values** (adopt for the Introduction or a supplement table). E.g. `simFA()` loadings U(.3, .7) (mean .5, SD .12) vs our Beta(mean .57, φ = 2.8) (SD .25); factor correlations ≤ .5 vs our construct-level ρ and w. Same for lavaan/psych examples. A concrete way to show that realism has not been calibrated before.
 7. **Cite `corSample()`** (Browne, 1968; Kshirsagar, 1959) as precedent for Wishart sampling of correlation matrices.
 
 # 11. Open materials

@@ -4,10 +4,12 @@
 #' published research: variables that measure a few correlated constructs,
 #' with moderate and varying loadings, some reverse-keyed variables, and
 #' optionally sampling error. The defaults were calibrated against the
-#' MetaBUS corpus of published correlation tables (only the tables that
-#' [check_corr_psd()] finds consistent with rounding were used); the
-#' calibration is documented in `simulations/00_dgp_justification.qmd` in
-#' the package's source repository.
+#' MetaBUS corpus of published correlation tables: only the tables that
+#' [check_corr_psd()] finds consistent with rounding were used, and only a
+#' training set of 70% of the articles; the other 30% were held out and used
+#' once, to test the final values. The calibration is documented in
+#' `simulations/00_dgp_justification.qmd` in the package's source
+#' repository.
 #'
 #' @details
 #' The data-generating process for one table, with \eqn{p} variables:
@@ -131,8 +133,8 @@
 #' R_comp <- gen_clustered_composite(8)
 #' min(eigen(R_comp, only.values = TRUE)$values)
 #' @export
-gen_clustered <- function(p, m = 5, mu = 0.55, phi = 2.6, pi_rev = 0.09,
-                          rho = 0.56, w = 0.69, s_rho = 1.01, s_mu = 0.12,
+gen_clustered <- function(p, m = 4.5, mu = 0.57, phi = 2.8, pi_rev = 0.08,
+                          rho = 0.56, w = 0.73, s_rho = 0.54, s_mu = 0.28,
                           n = NULL, seed = NULL, details = FALSE) {
   check_gen_p(p, 1L)
   if (!is.null(seed)) set.seed(seed)
