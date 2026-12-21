@@ -49,6 +49,11 @@ reference:
   - gen_clustered
   - gen_model_error
   - gen_onion
+- title: Perturbing correlation matrices
+  desc: Transcription errors, p-hacking and fabrication, for simulations of detection power.
+  contents:
+  - perturb_transcription
+  - perturb_qrp
 - title: Package
   contents:
   - port-package

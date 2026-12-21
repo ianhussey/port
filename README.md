@@ -225,6 +225,7 @@ Correlations corrected for measurement (un)reliability, `D_ij = R_ij / sqrt(rho_
 | `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
 | `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |
 | `gen_model_error(x, target_rmsea = 0.05, ...)` | add model error at a target RMSEA/CFI to a `gen_clustered(details = TRUE)` draw (needs the suggested package fungible) |
+| `perturb_sign_flip()`, `perturb_decimal_shift()`, `perturb_p_hack()`, `perturb_mediation()`, `perturb_fabricate()`, ... | perturb a matrix with transcription errors, p-hacking or fabrication, with a record of every change (for power simulations) |
 
 ## Simulating realistic correlation matrices
 

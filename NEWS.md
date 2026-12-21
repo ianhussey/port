@@ -1,3 +1,10 @@
+# port 0.5.0
+
+* New perturbation functions for simulations of detection power. Each takes a (rounded) correlation matrix and returns the changed matrix with a record of every changed cell and the smallest eigenvalue before and after.
+  * Transcription errors: `perturb_sign_flip()`, `perturb_reverse_variable()` (a negative control: it stays positive semidefinite), `perturb_decimal_shift()` (.07 to .7 and back, for single cells or a whole column), `perturb_digit_transpose()` (.38 to .83), `perturb_shift_cells()` (a row shifted so the diagonal moves in, or a gap opens), `perturb_swap_columns()` and `perturb_fill_order()` (the lower triangle read by rows but filled by columns).
+  * Questionable research practices: `perturb_p_hack()` makes `k` non-significant correlations significant, with p-values spread over a range (default .01 to .04) after rounding. `perturb_mediation()` makes a mediation model's indirect effect significant (Sobel test), optionally with full mediation, by the smallest change to its three correlations.
+  * Fabrication: `perturb_fabricate()` invents values from a normal, Fisher-z normal, uniform or user-supplied distribution, without regard to positive semidefiniteness, for the whole table, `k` variables or `k` cells.
+
 # port 0.4.0
 
 * `gen_clustered()` has a new `mean_r` argument: it draws a table conditional on its population mean correlation, which it hits exactly, as `fungible::Ravgr()` does, while the spread, negatives, clustering and eigenvalues follow the calibrated generator's own relationship with the mean. Targets outside the central 98% of the generator's tables of that size give a warning (outside the calibrated region). `details = TRUE` also returns the achieved mean, the table-level levels' distance from their calibrated centers and the target's percentile. The "Generating realistic correlation matrices" article compares it with `Ravgr()` on held-out MetaBUS tables at the same means. Draws without `mean_r` are unchanged.
