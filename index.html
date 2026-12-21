@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -262,7 +262,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <li>
 <strong>R² localizer</strong>: per-variable squared multiple correlation (van Tilburg &amp; van Tilburg 2023): variables that are over-determined by the others (<code>R² &gt; 100%</code>). Implemented as the regression-residual <strong>witness direction</strong> <code>v = (M₋ᵢ⁻¹cᵢ ; −1)</code>, for which <code>vᵀMv = 1 − R²ᵢ</code>, so it reuses the box-witness bound exactly: no interval determinant, no verified inversion. A variable-level voter, not an arbiter; clean blame requires a PD complement.</li>
 </ul>
-<p>The verdict is one of <code>cell</code>, <code>cell_tentative</code>, <code>triad</code>, <code>variable</code>, <code>joint</code>, <code>diffuse</code>, or <code>none</code>.</p>
+<p>The verdict is one of <code>cell</code>, <code>cell_tentative</code>, <code>triad</code>, <code>cell_ambiguous</code>, <code>variable</code>, <code>joint</code>, <code>diffuse</code>, or <code>none</code>.</p>
 <div class="section level3">
 <h3 id="causes-benign-structural-vs-substantive-violation">Causes: benign structural vs substantive violation<a class="anchor" aria-label="anchor" href="#causes-benign-structural-vs-substantive-violation"></a>
 </h3>
@@ -270,7 +270,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># A composite ~ its subscores, nudged just past the rounding boundary:</span></span>
 <span><span class="fu"><a href="reference/localize_psd_fault.html">localize_psd_fault</a></span><span class="op">(</span><span class="va">Cn</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   Verdict: DIFFUSE - Diffuse: no small explanation</span></span>
+<span><span class="co">#&gt;   Verdict: CELL_AMBIGUOUS - Attributable to a single cell, but several cells qualify</span></span>
 <span><span class="co">#&gt;   Structural: The matrix sits within rounding of a singular (boundary)</span></span>
 <span><span class="co">#&gt;     correlation matrix. The near-dependency has one variable opposite a cluster</span></span>
 <span><span class="co">#&gt;     of {1, 2, 3, 4}, consistent with a composite built from its subscores.</span></span>
@@ -283,7 +283,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level3">
 <h3 id="implied-intervals-and-single-cell-imputation">Implied intervals and single-cell imputation<a class="anchor" aria-label="anchor" href="#implied-intervals-and-single-cell-imputation"></a>
 </h3>
-<p><code><a href="reference/implied_interval.html">implied_interval()</a></code> gives the interval a cell could occupy for the matrix to be valid, holding the others at their reported points (a fast closed form, van Tilburg &amp; van Tilburg 2023) or letting them roam their boxes. Pointed at a genuinely missing (<code>NA</code>) entry, it imputes the interval that entry must have occupied.</p>
+<p><code><a href="reference/implied_interval.html">implied_interval()</a></code> gives the interval a cell could occupy for the matrix to be valid, holding the others at their reported points (a fast closed form, van Tilburg &amp; van Tilburg 2023; <code>empty</code> when the other cells are themselves inconsistent) or letting them roam their boxes. Pointed at a genuinely missing (<code>NA</code>) entry, it imputes the interval that entry must have occupied.</p>
 <p><strong>Same engine, no solver.</strong> The localizer reuses the base package’s primitives throughout: POCS as a <em>search</em> (finding feasible points, bisecting for intervals and severities) and the witness bound + Rump verification as the <em>certificates</em>. Inconsistency sub-claims (an empty per-cell interval; “removal still inconsistent”; an inconsistent triple; an over-determined variable) are sound; feasibility sub-claims exhibit a Rump-verified witnessing matrix. Pass <code>verify = FALSE</code> to skip the certification and run search-based only. No CVXR or other optimizer is required.</p>
 <p><strong>Scope.</strong> This is a <em>forensic, post-hoc, rounding-aware</em> tool: it interrogates only the cells actually present in a given reported matrix. It deliberately does not import van Tilburg &amp; van Tilburg’s design-time arguments, that a correlation structure is inconsistent because of <em>unmeasured population</em> variables, or the “add a variable and it becomes inconsistent” construction, which concern populations and hypotheses rather than a specific reported matrix.</p>
 </div>

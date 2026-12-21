@@ -307,8 +307,8 @@ box-aware components feed a deterministic ruleset:
   verified inversion. A variable-level voter, not an arbiter; clean
   blame requires a PD complement.
 
-The verdict is one of `cell`, `cell_tentative`, `triad`, `variable`,
-`joint`, `diffuse`, or `none`.
+The verdict is one of `cell`, `cell_tentative`, `triad`,
+`cell_ambiguous`, `variable`, `joint`, `diffuse`, or `none`.
 
 ### Causes: benign structural vs substantive violation
 
@@ -327,7 +327,7 @@ direction.
 
 # A composite ~ its subscores, nudged just past the rounding boundary:
 localize_psd_fault(Cn, decimals = 2)
-#>   Verdict: DIFFUSE - Diffuse: no small explanation
+#>   Verdict: CELL_AMBIGUOUS - Attributable to a single cell, but several cells qualify
 #>   Structural: The matrix sits within rounding of a singular (boundary)
 #>     correlation matrix. The near-dependency has one variable opposite a cluster
 #>     of {1, 2, 3, 4}, consistent with a composite built from its subscores.
@@ -348,9 +348,10 @@ verdict.
 [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
 gives the interval a cell could occupy for the matrix to be valid,
 holding the others at their reported points (a fast closed form, van
-Tilburg & van Tilburg 2023) or letting them roam their boxes. Pointed at
-a genuinely missing (`NA`) entry, it imputes the interval that entry
-must have occupied.
+Tilburg & van Tilburg 2023; `empty` when the other cells are themselves
+inconsistent) or letting them roam their boxes. Pointed at a genuinely
+missing (`NA`) entry, it imputes the interval that entry must have
+occupied.
 
 **Same engine, no solver.** The localizer reuses the base package’s
 primitives throughout: POCS as a *search* (finding feasible points,

@@ -182,6 +182,9 @@ fault_evidence(localize_psd_fault(R, decimals = 2))
 #> $sparse_support$cardinality
 #> [1] 1
 #> 
+#> $sparse_support$minimal
+#> [1] TRUE
+#> 
 #> 
 #> $rsquared
 #> $rsquared[[1]]

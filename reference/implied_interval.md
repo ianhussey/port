@@ -54,7 +54,10 @@ implied_interval(
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
 columns `i`, `j`, `reported`, `lo`, `hi`, `required_edit` (signed
 distance from the rounding box to `[lo, hi]`; `NA` for missing cells),
-`hold`, and `status` (`"feasible"`, `"empty"`, or `"na"`).
+`hold`, and `status`: `"feasible"`, or `"empty"` when no interval was
+found. With `hold = "points"`, `"empty"` means that no value of the cell
+makes the matrix PSD while the other cells keep their reported values
+(for example because the other cells are inconsistent among themselves).
 
 ## See also
 

@@ -24,11 +24,11 @@ flagged. Each shows a different kind of result.
 A non-PSD matrix is a global property, so a single culprit is often not
 identifiable.
 [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
-therefore reports a *localization class* (`cell`, `triad`, `variable`,
-`joint`, `diffuse`) and never names a single cell unless the evidence
-supports one. Every claim it makes allows for rounding: “inconsistent”
-sub-claims are certified, and “feasible” sub-claims come with a verified
-matrix.
+therefore reports a *localization class* (`cell`, `triad`,
+`cell_ambiguous`, `variable`, `joint`, `diffuse`) and never names a
+single cell unless the evidence supports one. Every claim it makes
+allows for rounding: “inconsistent” sub-claims are certified, and
+“feasible” sub-claims come with a verified matrix.
 
 ## A single wrong cell: a sign typo
 
@@ -148,8 +148,8 @@ loc <- localize_psd_fault(hyun, decimals = 2)
 loc
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
-#>   Verdict: DIFFUSE - Diffuse: no small explanation 
-#>     4 inconsistent triple(s); leave-one-out restoring vars: {}.
+#>   Verdict: JOINT - Attributable to a joint set of cells (no single cell suffices) 
+#>     cells: (9,12), (13,15), (14,15) 
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~14x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.0693 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.25; best achievable lambda_min -0.297.
@@ -159,7 +159,7 @@ loc
 #>   estimation, meta-analytically assembled cells, upstream disattenuation.
 #>   (The required correction here is ~14x the rounding step, which those
 #>   rarely produce.)
-#>   - No small explanation: ranked evidence only (see fault_evidence()).
+#>   - Requires simultaneous correction of >= 2 cells; no single cell suffices.
 ```
 
 The verdict is `diffuse`: no single cell, triad or variable explains the

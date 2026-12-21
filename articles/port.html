@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -247,8 +247,8 @@ where the problem is and how severe it is. Non-PSDness is a global
 property, so a unique culprit is often under-identified; the tool
 reports an honest localization class rather than inventing one. The
 verdict is one of <code>cell</code>, <code>cell_tentative</code>,
-<code>triad</code>, <code>variable</code>, <code>joint</code>,
-<code>diffuse</code>, or <code>none</code>.</p>
+<code>triad</code>, <code>cell_ambiguous</code>, <code>variable</code>,
+<code>joint</code>, <code>diffuse</code>, or <code>none</code>.</p>
 <div class="section level3">
 <h3 id="a-frustrated-triangle-is-a-triad">A frustrated triangle is a <code>triad</code><a class="anchor" aria-label="anchor" href="#a-frustrated-triangle-is-a-triad"></a>
 </h3>
@@ -353,9 +353,10 @@ that separates a benign near-boundary rank-deficiency from a substantive
 over-the-boundary violation, and the print lists the generators to rule
 out before inferring a reporting error.</p>
 <p>Here a composite equal to the sum of three subscores is nudged just
-past the rounding boundary. The cellular verdict is <code>diffuse</code>
-(there is no single cell to blame), but the structural read names the
-likely cause:</p>
+past the rounding boundary. The cellular verdict is
+<code>cell_ambiguous</code> (a small change to any of several cells
+would repair it, so none can be singled out), but the structural read
+names the likely cause:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">Sig</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">Sig</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
 <span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>; <span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">Sig</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">a</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">a</span> <span class="op">*</span> <span class="op">(</span><span class="va">Sig</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">a</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>

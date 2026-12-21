@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -95,10 +95,11 @@ different kind of result.</p>
 <p>A non-PSD matrix is a global property, so a single culprit is often
 not identifiable. <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> therefore reports a
 <em>localization class</em> (<code>cell</code>, <code>triad</code>,
-<code>variable</code>, <code>joint</code>, <code>diffuse</code>) and
-never names a single cell unless the evidence supports one. Every claim
-it makes allows for rounding: “inconsistent” sub-claims are certified,
-and “feasible” sub-claims come with a verified matrix.</p>
+<code>cell_ambiguous</code>, <code>variable</code>, <code>joint</code>,
+<code>diffuse</code>) and never names a single cell unless the evidence
+supports one. Every claim it makes allows for rounding: “inconsistent”
+sub-claims are certified, and “feasible” sub-claims come with a verified
+matrix.</p>
 <div class="section level2">
 <h2 id="a-single-wrong-cell-a-sign-typo">A single wrong cell: a sign typo<a class="anchor" aria-label="anchor" href="#a-single-wrong-cell-a-sign-typo"></a>
 </h2>
@@ -205,8 +206,8 @@ the text says correlations were computed with pairwise deletion.</p>
 <span><span class="va">loc</span></span>
 <span><span class="co">#&gt; &lt;corr_psd_fault&gt;</span></span>
 <span><span class="co">#&gt;   Inconsistent given rounding (delta = 0.005).</span></span>
-<span><span class="co">#&gt;   Verdict: DIFFUSE - Diffuse: no small explanation </span></span>
-<span><span class="co">#&gt;     4 inconsistent triple(s); leave-one-out restoring vars: {}.</span></span>
+<span><span class="co">#&gt;   Verdict: JOINT - Attributable to a joint set of cells (no single cell suffices) </span></span>
+<span><span class="co">#&gt;     cells: (9,12), (13,15), (14,15) </span></span>
 <span><span class="co">#&gt;   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~14x the rounding step), so it is not explained by rounding of a structural dependency. </span></span>
 <span><span class="co">#&gt;   Severity: largest single edit needed 0.0693 (egregious, rounding cannot excuse it; delta = 0.005);</span></span>
 <span><span class="co">#&gt;             total mass (Frobenius) 0.25; best achievable lambda_min -0.297.</span></span>
@@ -216,7 +217,7 @@ the text says correlations were computed with pairwise deletion.</p>
 <span><span class="co">#&gt;   estimation, meta-analytically assembled cells, upstream disattenuation.</span></span>
 <span><span class="co">#&gt;   (The required correction here is ~14x the rounding step, which those</span></span>
 <span><span class="co">#&gt;   rarely produce.)</span></span>
-<span><span class="co">#&gt;   - No small explanation: ranked evidence only (see fault_evidence()).</span></span></code></pre></div>
+<span><span class="co">#&gt;   - Requires simultaneous correction of &gt;= 2 cells; no single cell suffices.</span></span></code></pre></div>
 <p>The verdict is <code>diffuse</code>: no single cell, triad or
 variable explains the problem, and leaving out any one variable does not
 fix it. The inconsistent triples all involve the country-level

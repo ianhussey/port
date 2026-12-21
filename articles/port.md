@@ -181,8 +181,8 @@ When a matrix is inconsistent,
 asks where the problem is and how severe it is. Non-PSDness is a global
 property, so a unique culprit is often under-identified; the tool
 reports an honest localization class rather than inventing one. The
-verdict is one of `cell`, `cell_tentative`, `triad`, `variable`,
-`joint`, `diffuse`, or `none`.
+verdict is one of `cell`, `cell_tentative`, `triad`, `cell_ambiguous`,
+`variable`, `joint`, `diffuse`, or `none`.
 
 ### A frustrated triangle is a `triad`
 
@@ -299,8 +299,9 @@ print lists the generators to rule out before inferring a reporting
 error.
 
 Here a composite equal to the sum of three subscores is nudged just past
-the rounding boundary. The cellular verdict is `diffuse` (there is no
-single cell to blame), but the structural read names the likely cause:
+the rounding boundary. The cellular verdict is `cell_ambiguous` (a small
+change to any of several cells would repair it, so none can be singled
+out), but the structural read names the likely cause:
 
 ``` r
 

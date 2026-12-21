@@ -91,10 +91,12 @@ reported-point `R^2` and its closest approach to the 100% ceiling.
 
 `cell` (a single cell, methods converge), `cell_tentative` (single cell,
 partial corroboration), `triad` (three cells of one inconsistent
-triangle; any one edit resolves it – not separable), `variable` (one
-variable's removal restores feasibility), `joint` (\>= 2 cells needed,
-no single cell suffices), `diffuse` (no small explanation), or `none`
-(matrix was consistent given rounding).
+triangle; any one edit resolves it – not separable), `cell_ambiguous`
+(two or more cells, not one triangle, could each resolve it alone; all
+are listed, smallest required edit first), `variable` (one variable's
+removal restores feasibility), `joint` (\>= 2 cells needed, no single
+cell suffices), `diffuse` (no small explanation), or `none` (matrix was
+consistent given rounding).
 
 ## Rigor
 
