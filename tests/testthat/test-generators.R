@@ -99,3 +99,77 @@ test_that("generators reject bad input", {
   expect_error(gen_clustered_composite(2), "`p`")
   expect_error(gen_clustered_composite(5, n = NULL), "`n`")
 })
+
+test_that("gen_clustered(mean_r = ) hits the population mean exactly", {
+  set.seed(11)
+  for (p in c(2, 3, 8, 20)) for (t in c(0.05, 0.15, 0.3)) {
+    d <- suppressWarnings(gen_clustered(p, mean_r = t, details = TRUE))
+    expect_true(is_corr(d$R_pop))
+    expect_gt(min_eig(d$R_pop), 0)
+    expect_equal(mean(d$R_pop[upper.tri(d$R_pop)]), t, tolerance = 1e-8)
+    expect_equal(d$mean_r_pop, t, tolerance = 1e-8)
+    expect_identical(d$params$mean_r, t)
+    expect_gte(d$candidates, 20)
+    # structure is internally consistent
+    L <- d$L
+    R2 <- L %*% d$Phi %*% t(L); diag(R2) <- 1
+    expect_equal(R2, d$R_pop)
+  }
+})
+
+test_that("gen_clustered(mean_r = ) is reproducible and adds sampling error", {
+  a <- gen_clustered(10, mean_r = 0.2, n = 150, seed = 5, details = TRUE)
+  b <- gen_clustered(10, mean_r = 0.2, n = 150, seed = 5, details = TRUE)
+  expect_identical(a$R, b$R)
+  expect_identical(a$n, 150)
+  expect_false(isTRUE(all.equal(a$R, a$R_pop)))
+  assign(".Random.seed", a$rng_state, envir = globalenv())
+  expect_identical(gen_clustered(10, mean_r = 0.2, n = 150), a$R)
+  # default draws are unchanged by the new arguments
+  set.seed(3); x <- gen_clustered(7, n = 80)
+  set.seed(3); y <- gen_clustered(7, n = 80, mean_r = NULL)
+  expect_identical(x, y)
+})
+
+test_that("gen_clustered(mean_r = ) matches rejection sampling", {
+  skip_on_cran()
+  # Brute force: unconditional draws whose mean is near the target.
+  set.seed(21)
+  p <- 6; t <- 0.15
+  rej <- numeric(0)
+  while (length(rej) < 400) {
+    d <- gen_clustered(p, details = TRUE)
+    r <- d$R_pop[upper.tri(d$R_pop)]
+    if (abs(mean(r) - t) < 0.005) rej <- c(rej, stats::sd(r))
+  }
+  sir <- replicate(400, {
+    R <- gen_clustered(p, mean_r = t)
+    stats::sd(R[upper.tri(R)])
+  })
+  expect_lt(abs(mean(sir) - mean(rej)), 0.02)
+  expect_gt(stats::ks.test(sir, rej)$p.value, 0.001)
+})
+
+test_that("gen_clustered(mean_r = ) warns or stops outside the calibrated region", {
+  set.seed(2)
+  expect_warning(d <- gen_clustered(40, mean_r = 0.35, details = TRUE), "calibrated")
+  expect_gt(d$percentile, 99)
+  set.seed(3); a <- runif(1); set.seed(3); port:::mean_r_reference(9, list(m = 4, mu = .5, phi = 3, pi_rev = .1, rho = .5, w = .7, s_rho = .5, s_mu = .3)); expect_identical(runif(1), a)
+  expect_error(gen_clustered(30, mean_r = -0.3, max_tries = 40), "far outside")
+  expect_error(gen_clustered(1, mean_r = 0.1), "at least 2")
+  expect_error(gen_clustered(5, mean_r = 1), "between -1 and 1")
+  expect_error(gen_clustered(5, mean_r = c(.1, .2)), "between -1 and 1")
+  expect_error(gen_clustered(5, mean_r = .1, max_tries = 0), "max_tries")
+})
+
+test_that("mean_r works with fixed table-level levels and the high-loading variant", {
+  set.seed(4)
+  d <- gen_clustered(8, mean_r = 0.2, s_rho = 0, details = TRUE)
+  expect_equal(d$mean_r_pop, 0.2, tolerance = 1e-8)
+  expect_true(is.na(d$z_rho))
+  d <- gen_clustered(8, mean_r = 0.2, s_mu = 0, details = TRUE)
+  expect_equal(d$mean_r_pop, 0.2, tolerance = 1e-8)
+  expect_true(is.na(d$z_mu))
+  R <- suppressWarnings(gen_clustered_high_loadings(8, n = NULL, mean_r = 0.4))
+  expect_equal(mean(R[upper.tri(R)]), 0.4, tolerance = 1e-8)
+})
