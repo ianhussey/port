@@ -752,7 +752,7 @@ set.seed(11)
 
 stress <- metabus |>
   select(matrix_id, p) |>
-  mutate(high_loadings = map(p, \(p) gen_clustered_high_loadings(p)),
+  mutate(high_loadings = map(p, \(p) gen_clustered_high_loadings(p, n = "metabus")),
          composite     = map(p, \(p) gen_clustered_composite(p)))
 
 lev_stress <- c("MetaBUS", "Clustered constructs (with sampling error)",

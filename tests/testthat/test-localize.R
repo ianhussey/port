@@ -60,35 +60,35 @@ joint_R <- local({
 
 test_that("inconsistent triangle yields verdict 'triad'", {
   lf <- localize_psd_fault(triad_R, decimals = 2)
-  expect_s3_class(lf, "psd_fault")
-  expect_equal(lf$localization_verdict, "triad")
+  expect_s3_class(lf, "corr_psd_fault")
+  expect_equal(lf$verdict, "triad")
   expect_equal(nrow(lf$implicated$cells), 3L)
   expect_match(lf$notes[1], "any one")
 })
 
 test_that("single bad cell yields verdict 'cell'", {
   lf <- localize_psd_fault(cell_R, decimals = 2)
-  expect_equal(lf$localization_verdict, "cell")
+  expect_equal(lf$verdict, "cell")
   expect_equal(as.integer(lf$implicated$cells[1, ]), c(1L, 2L))
   expect_equal(lf$convergence, "all")
 })
 
 test_that("bad variable column yields verdict 'variable'", {
   lf <- localize_psd_fault(variable_R, decimals = 2)
-  expect_equal(lf$localization_verdict, "variable")
+  expect_equal(lf$verdict, "variable")
   expect_equal(lf$implicated$variable, 4L)
 })
 
 test_that("two-cell joint fault yields verdict 'joint'", {
   lf <- localize_psd_fault(joint_R, decimals = 2)
-  expect_equal(lf$localization_verdict, "joint")
+  expect_equal(lf$verdict, "joint")
   expect_gte(nrow(lf$implicated$cells), 2L)
   expect_true(is.null(lf$implicated$variable))
 })
 
 test_that("a genuinely PSD rounded matrix yields verdict 'none'", {
   expect_equal(
-    localize_psd_fault(diag(4), decimals = 2)$localization_verdict,
+    localize_psd_fault(diag(4), decimals = 2)$verdict,
     "none"
   )
   set.seed(7)
@@ -98,14 +98,14 @@ test_that("a genuinely PSD rounded matrix yields verdict 'none'", {
   S <- S / outer(d, d)
   diag(S) <- 1
   lf <- localize_psd_fault(round(S, 2), decimals = 2)
-  expect_equal(lf$localization_verdict, "none")
+  expect_equal(lf$verdict, "none")
 })
 
 test_that("localize accepts a corr_psd_check object (carrying its matrix)", {
   chk <- check_corr_psd(triad_R, decimals = 2)
   expect_false(is.null(attr(chk, "R")))
   lf <- localize_psd_fault(chk)
-  expect_equal(lf$localization_verdict, "triad")
+  expect_equal(lf$verdict, "triad")
 })
 
 test_that("severity is always reported and flags egregious violations", {
@@ -119,7 +119,7 @@ test_that("severity is always reported and flags egregious violations", {
   )
 })
 
-test_that("print.psd_fault narrates the inference", {
+test_that("print.corr_psd_fault narrates the inference", {
   expect_output(
     print(localize_psd_fault(cell_R, decimals = 2)),
     "Attributable to a single cell"
@@ -143,5 +143,5 @@ test_that("fault_evidence returns the A-D evidence", {
       "rsquared"
     )
   )
-  expect_error(fault_evidence(42), "psd_fault")
+  expect_error(fault_evidence(42), "corr_psd_fault")
 })

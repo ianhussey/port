@@ -60,8 +60,8 @@ test_that("implied_interval rejects a malformed cells argument clearly", {
 test_that("localize_psd_fault handles p = 2", {
   R <- matrix(c(1, 1.2, 1.2, 1), 2, 2)
   f <- localize_psd_fault(R, decimals = 2)
-  expect_s3_class(f, "psd_fault")
-  expect_false(identical(f$localization_verdict, "none"))
+  expect_s3_class(f, "corr_psd_fault")
+  expect_false(identical(f$verdict, "none"))
 })
 
 test_that("NaN and Inf are rejected in matrices with missing cells", {

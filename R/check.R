@@ -287,6 +287,12 @@ check_corr_psd <- function(
     res[c("r_min", "r_max", "r_mean", "r_sd")] <- .offdiag_stats(R)
     attr(res, "R") <- R
     attr(res, "uniform_box") <- FALSE
+    # A uniform nearest-rounding box apart from free NA cells: the localizer
+    # can work with it.
+    if (has_na && identical(rounding, "nearest") && !is.matrix(decimals) &&
+        !is.matrix(delta)) {
+      attr(res, "na_box_delta") <- if (is.null(delta)) 0.5 * 10^(-decimals) else delta
+    }
     return(res)
   }
 

@@ -44,7 +44,9 @@ test_that("details = TRUE returns the same draw with everything behind it", {
   expect_identical(d$R, x)
   expect_identical(r2, r1)
   expect_named(d, c("R", "R_pop", "n", "seed", "rng_state", "K", "cluster",
-                    "loadings", "L", "Phi", "rho_j", "mu_j", "params"))
+                    "loadings", "L", "Phi", "rho_j", "mu_j", "params", "generator"))
+  expect_s3_class(d, "corr_draw")
+  expect_output(print(d), "gen_clustered")
   expect_equal(d$n, 150)
   expect_null(d$seed)
   expect_equal(dim(d$L), c(12, d$K))
@@ -172,4 +174,14 @@ test_that("mean_r works with fixed table-level levels and the high-loading varia
   expect_true(is.na(d$z_mu))
   R <- suppressWarnings(gen_clustered_high_loadings(8, n = NULL, mean_r = 0.4))
   expect_equal(mean(R[upper.tri(R)]), 0.4, tolerance = 1e-8)
+})
+
+test_that("API consistency: n defaults, seed in gen_onion, ... in the composite", {
+  expect_null(gen_clustered_high_loadings(6, details = TRUE)$n)
+  expect_identical(gen_onion(5, seed = 3), gen_onion(5, seed = 3))
+  set.seed(1); a <- gen_onion(5); set.seed(1); b <- gen_onion(5, seed = NULL)
+  expect_identical(a, b)
+  d <- gen_clustered_composite(6, n = 300, seed = 1, details = TRUE, mu = 0.8, s_mu = 0)
+  expect_equal(d$items$mu_j, 0.8)
+  expect_s3_class(d, "corr_draw")
 })

@@ -49,6 +49,7 @@ reference:
   - gen_clustered
   - gen_model_error
   - gen_onion
+  - print.corr_draw
 - title: Perturbing correlation matrices
   desc: Transcription errors, p-hacking and fabrication, for simulations of detection power.
   contents:

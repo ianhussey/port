@@ -95,7 +95,7 @@ test_that("localize batch summarizes verdict classes into a tibble", {
     quiet = TRUE
   ))
   expect_s3_class(out, "tbl_df")
-  expect_equal(out$localization_verdict, c("triad", "none"))
+  expect_equal(out$verdict, c("triad", "none"))
   expect_true(all(
     c("implicated", "severity_max", "severity_frob") %in% names(out)
   ))

@@ -25,7 +25,8 @@
 #' Apply Spearman's correction for attenuation:
 #' `D_ij = R_ij / sqrt(rho_i * rho_j)` with the diagonal held at 1.
 #'
-#' @param R A symmetric correlation matrix with unit diagonal.
+#' @param R A symmetric correlation matrix with unit diagonal. Missing (`NA`)
+#'   cells stay missing.
 #' @param reliability A single reliability applied to all variables, or a
 #'   length-`p` vector of per-variable reliabilities. Each must be in `(0, 1]`.
 #' @return The disattenuated matrix (unit diagonal). Off-diagonals may exceed 1
@@ -36,7 +37,7 @@
 #' @seealso [check_disattenuated_psd()]
 #' @export
 disattenuate <- function(R, reliability) {
-  R <- .validate_corr(R)
+  R <- .validate_corr_maybe_na(R)
   p <- nrow(R)
   rel <- .check_reliability(reliability, p)
   s <- 1 / sqrt(rel)
@@ -87,6 +88,12 @@ disattenuate <- function(R, reliability) {
     for (j in (i + 1L):p) {
       ss_lo <- s_lo[i] * s_lo[j]
       ss_hi <- s_hi[i] * s_hi[j] # positive
+      if (is.na(R[i, j])) {
+        # unreported cell: free in [-1, 1] after correction too
+        loD[i, j] <- loD[j, i] <- -1
+        hiD[i, j] <- hiD[j, i] <- 1
+        next
+      }
       rlo <- R[i, j] - delta_R
       rhi <- R[i, j] + delta_R
       prods <- c(ss_lo * rlo, ss_lo * rhi, ss_hi * rlo, ss_hi * rhi)
@@ -146,14 +153,16 @@ disattenuate <- function(R, reliability) {
 }
 
 .new_disattenuation_check <- function(...) {
-  structure(list(...), class = "disattenuation_check")
+  structure(list(...), class = "corr_disattenuation_check")
 }
 
 # Common-rho point thresholds (the interpretable narrative numbers, computed at
 # the exact reported values; the box-sound counterpart is .rho_inconsistent_box).
 .rho_thresholds <- function(R, cutoff) {
-  lam_min <- min(eigen(R, symmetric = TRUE, only.values = TRUE)$values)
-  max_r <- max(abs(R[upper.tri(R)]))
+  # NA cells: the point thresholds use a PSD-seeking completion of them.
+  R_pt <- if (anyNA(R)) .complete_na(R) else R
+  lam_min <- min(eigen(R_pt, symmetric = TRUE, only.values = TRUE)$values)
+  max_r <- max(abs(R[upper.tri(R)]), na.rm = TRUE)
   rho_inconsistent <- max(1 - lam_min, max_r) # below -> inconsistent
   rho_plausible <- if (cutoff < 1) {
     max(1 - lam_min, max_r / cutoff)
@@ -233,6 +242,8 @@ disattenuate <- function(R, reliability) {
 #' inconsistent / consistent but implausible) -- useful when reliabilities were not reported.
 #'
 #' @param R A reported correlation matrix (rounded), symmetric, unit diagonal.
+#'   Missing (`NA`) cells are free in `[-1, 1]`, as in [check_corr_psd()]; the
+#'   point (closed-form) thresholds then use a completion of them.
 #' @param reliability A single common reliability, a length-`p` vector of
 #'   per-variable reliabilities, or `NULL` to report only the critical thresholds.
 #'   Per-variable thresholds are a later addition; with a vector, the forward
@@ -249,7 +260,7 @@ disattenuate <- function(R, reliability) {
 #'   plausibly attain, used only for the narrative when `reliability = NULL`
 #'   (a reachability note, never a filter; no default).
 #'
-#' @return An S3 `disattenuation_check` object; see the print method.
+#' @return An S3 `corr_disattenuation_check` object; see the print method.
 #' @examples
 #' R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 #' # reported reliabilities:
@@ -266,7 +277,7 @@ check_disattenuated_psd <- function(
   max_plausible_r = 1,
   plausible_floor = NULL
 ) {
-  R <- .validate_corr(R)
+  R <- .validate_corr_maybe_na(R)
   p <- nrow(R)
   if (
     !is.numeric(max_plausible_r) ||
@@ -335,7 +346,7 @@ check_disattenuated_psd <- function(
     thr$rho_inconsistent
   }
   headroom <- if (!is.na(reported_rho)) reported_rho - rho_anchor else NA_real_
-  max_disattenuated <- max(abs(iv$center[upper.tri(iv$center)]))
+  max_disattenuated <- max(abs(iv$center[upper.tri(iv$center)]), na.rm = TRUE)
 
   do.call(
     .new_disattenuation_check,

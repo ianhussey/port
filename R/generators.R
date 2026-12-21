@@ -108,9 +108,10 @@
 #' @param w Weight of the onion component in \eqn{\Phi}.
 #' @param s_rho,s_mu Between-table standard deviations, on the logit scale,
 #'   of \eqn{\rho_j} and \eqn{\mu_j}.
-#' @param n Sample size. `NULL` returns the population matrix (not for
-#'   `gen_clustered_composite()`, whose composite is built from a sample
-#'   covariance matrix); `"metabus"` draws \eqn{n} from a log-normal with
+#' @param n Sample size. `NULL` (the default, except for
+#'   `gen_clustered_composite()`) returns the population matrix;
+#'   `gen_clustered_composite()` needs a sample, because its composite is
+#'   built from a sample covariance matrix, and defaults to `"metabus"`; `"metabus"` draws \eqn{n} from a log-normal with
 #'   median 200 and SD of \eqn{\log n} = .88, matching the MetaBUS
 #'   quartiles; a number uses that \eqn{n}. \eqn{n} is raised to \eqn{p + 10}
 #'   if smaller.
@@ -124,12 +125,15 @@
 #' @param details `FALSE` (default) returns the correlation matrix only.
 #'   `TRUE` returns a list with the matrix and everything needed to describe
 #'   or reproduce it (see Value).
-#' @param ... For `gen_clustered_high_loadings()`, further arguments passed
-#'   to `gen_clustered()` (for example `seed` or `details`).
+#' @param ... For `gen_clustered_high_loadings()` and
+#'   `gen_clustered_composite()`, further arguments passed to
+#'   `gen_clustered()`: its parameters (such as `mu` or `mean_r`), and for
+#'   `gen_clustered_high_loadings()` also `seed` and `details`.
 #'
 #' @return With `details = FALSE`, a \eqn{p \times p} correlation matrix.
-#'   With `details = TRUE`, a list (as Waller's generators in the fungible
-#'   package return) with elements
+#'   With `details = TRUE`, a list of class `corr_draw` (see
+#'   [print.corr_draw()]; as Waller's generators in the fungible package
+#'   return the structure) with elements, besides `generator`,
 #'   \describe{
 #'     \item{`R`}{The returned correlation matrix (sampled if `n` was given).}
 #'     \item{`R_pop`}{The population matrix \eqn{\Lambda\Phi\Lambda'} with
@@ -228,18 +232,18 @@ gen_clustered <- function(p, m = 4.5, mu = 0.57, phi = 2.8, pi_rev = 0.08,
     out$percentile <- d$percentile
     out$params <- c(pars, list(mean_r = mean_r))
   }
-  out
+  new_corr_draw(out, "gen_clustered")
 }
 
 #' @rdname gen_clustered
 #' @export
-gen_clustered_high_loadings <- function(p, n = "metabus", ...) {
+gen_clustered_high_loadings <- function(p, n = NULL, ...) {
   gen_clustered(p, mu = 0.83, phi = 7.2, n = n, ...)
 }
 
 #' @rdname gen_clustered
 #' @export
-gen_clustered_composite <- function(p, n = "metabus", seed = NULL, details = FALSE) {
+gen_clustered_composite <- function(p, n = "metabus", seed = NULL, details = FALSE, ...) {
   check_gen_p(p, 3L)
   if (is.null(n)) {
     stop("`n` must not be NULL: the composite is built from a sample covariance matrix.",
@@ -250,7 +254,7 @@ gen_clustered_composite <- function(p, n = "metabus", seed = NULL, details = FAL
 
   q <- p - 1
   n <- resolve_gen_n(n, q)
-  items <- gen_clustered(q, details = details)
+  items <- gen_clustered(q, details = details, ...)
   S <- matrix(stats::rWishart(1, n - 1, if (details) items$R else items)[, , 1], q, q)
   k <- if (q <= 2) 2 else sample(2:min(5, q), 1)
   wt <- numeric(q); wt[sample.int(q, k)] <- 1
@@ -258,8 +262,9 @@ gen_clustered_composite <- function(p, n = "metabus", seed = NULL, details = FAL
   R <- stats::cov2cor(S_full)
 
   if (!details) return(R)
-  list(R = R, n = n, seed = seed, rng_state = rng_state,
-       composite_of = which(wt == 1), items = items)
+  new_corr_draw(list(R = R, n = n, seed = seed, rng_state = rng_state,
+                     composite_of = which(wt == 1), items = items),
+                "gen_clustered_composite")
 }
 
 #' Random correlation matrices by the onion method
@@ -277,6 +282,8 @@ gen_clustered_composite <- function(p, n = "metabus", seed = NULL, details = FAL
 #'
 #' @param p Number of variables.
 #' @param eta Positive shape parameter of the LKJ distribution.
+#' @param seed `NULL` (default) to use the current random number stream, or
+#'   a number passed to [set.seed()] before drawing.
 #'
 #' @return A \eqn{p \times p} correlation matrix.
 #'
@@ -297,8 +304,9 @@ gen_clustered_composite <- function(p, n = "metabus", seed = NULL, details = FAL
 #' set.seed(1)
 #' round(gen_onion(4, eta = 1), 2)
 #' @export
-gen_onion <- function(p, eta = 1) {
+gen_onion <- function(p, eta = 1, seed = NULL) {
   check_gen_p(p, 1L)
+  if (!is.null(seed)) set.seed(seed)
   if (!is.numeric(eta) || length(eta) != 1L || !is.finite(eta) || eta <= 0) {
     stop("`eta` must be a single positive number.", call. = FALSE)
   }
@@ -327,7 +335,47 @@ gen_onion <- function(p, eta = 1) {
   stats::cov2cor(dd %*% rr %*% dd)
 }
 
+#' Print a simulated correlation matrix and its details
+#'
+#' `details = TRUE` in [gen_clustered()], its variants and
+#' [gen_model_error()] returns a list of class `corr_draw`: the matrix and
+#' everything behind it. Its print method gives a one-screen summary; the
+#' elements are accessed as in any list.
+#'
+#' @param x A `corr_draw` object.
+#' @param digits Number of significant digits printed.
+#' @param ... Ignored.
+#' @return `x`, invisibly.
+#' @examples
+#' gen_clustered(8, n = 200, seed = 1, details = TRUE)
+#' @export
+print.corr_draw <- function(x, digits = 3, ...) {
+  R <- x$R
+  r <- R[upper.tri(R)]
+  ev <- eigen(R, symmetric = TRUE, only.values = TRUE)$values
+  cat(sprintf("<corr_draw: %s>\n", x$generator))
+  cat(sprintf("%d variables; %s.\n", ncol(R),
+              if (is.null(x$n)) "population matrix" else sprintf("sampled with n = %d", as.integer(x$n))))
+  if (!is.null(x$K)) cat(sprintf("Constructs: %d.\n", as.integer(x$K)))
+  if (!is.null(x$rmsea)) {
+    cat(sprintf("Model error (%s): RMSEA %s, CFI %s.\n", x$method,
+                format(signif(x$rmsea, digits)), format(signif(x$cfi, digits))))
+  }
+  if (length(r)) {
+    cat(sprintf("Mean r %s (SD %s); smallest eigenvalue %s.\n",
+                format(signif(mean(r), digits)),
+                if (length(r) > 1) format(signif(stats::sd(r), digits)) else "NA",
+                format(signif(min(ev), digits))))
+  }
+  cat("Elements:", paste(setdiff(names(x), "generator"), collapse = ", "), "\n")
+  invisible(x)
+}
+
 # Internal helpers ---------------------------------------------------------
+
+new_corr_draw <- function(x, generator) {
+  structure(c(x, list(generator = generator)), class = "corr_draw")
+}
 
 check_gen_p <- function(p, min_p) {
   if (!is.numeric(p) || length(p) != 1L || !is.finite(p) || p != round(p) || p < min_p) {

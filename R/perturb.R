@@ -534,13 +534,13 @@ perturb_fabricate <- function(R, scope = c("table", "variable", "cells"), k = 1,
 }
 
 #' @export
-print.corr_perturbation <- function(x, ...) {
+print.corr_perturbation <- function(x, digits = 3, ...) {
   cat(sprintf("<corr_perturbation: %s>\n", x$type))
   cat(sprintf("%d cell(s) changed in a %d x %d matrix.\n",
               nrow(x$changes), ncol(x$R), ncol(x$R)))
   if (all(is.finite(x$min_eigen))) {
-    cat(sprintf("Smallest eigenvalue: %.4f before, %.4f after.\n",
-                x$min_eigen[1], x$min_eigen[2]))
+    cat(sprintf("Smallest eigenvalue: %s before, %s after.\n",
+                format(signif(x$min_eigen[1], digits)), format(signif(x$min_eigen[2], digits))))
   }
   if (nrow(x$changes)) print(x$changes, n = 10)
   invisible(x)

@@ -43,7 +43,8 @@ a number passed to \code{\link[=set.seed]{set.seed()}} first.}
 }
 \value{
 With \code{details = FALSE}, a correlation matrix. With
-\code{details = TRUE}, a list with elements
+\code{details = TRUE}, a list of class \code{corr_draw} (see \code{\link[=print.corr_draw]{print.corr_draw()}})
+with elements, besides \code{generator},
 \describe{
 \item{\code{R}}{The returned correlation matrix (sampled if \code{n} was given).}
 \item{\code{R_pop_me}}{The population matrix with model error.}

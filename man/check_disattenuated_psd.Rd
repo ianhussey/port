@@ -14,7 +14,9 @@ check_disattenuated_psd(
 )
 }
 \arguments{
-\item{R}{A reported correlation matrix (rounded), symmetric, unit diagonal.}
+\item{R}{A reported correlation matrix (rounded), symmetric, unit diagonal.
+Missing (\code{NA}) cells are free in \verb{[-1, 1]}, as in \code{\link[=check_corr_psd]{check_corr_psd()}}; the
+point (closed-form) thresholds then use a completion of them.}
 
 \item{reliability}{A single common reliability, a length-\code{p} vector of
 per-variable reliabilities, or \code{NULL} to report only the critical thresholds.
@@ -37,7 +39,7 @@ plausibly attain, used only for the narrative when \code{reliability = NULL}
 (a reachability note, never a filter; no default).}
 }
 \value{
-An S3 \code{disattenuation_check} object; see the print method.
+An S3 \code{corr_disattenuation_check} object; see the print method.
 }
 \description{
 Given a reported (rounded) correlation matrix and measurement reliabilities,

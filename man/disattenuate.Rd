@@ -7,7 +7,8 @@
 disattenuate(R, reliability)
 }
 \arguments{
-\item{R}{A symmetric correlation matrix with unit diagonal.}
+\item{R}{A symmetric correlation matrix with unit diagonal. Missing (\code{NA})
+cells stay missing.}
 
 \item{reliability}{A single reliability applied to all variables, or a
 length-\code{p} vector of per-variable reliabilities. Each must be in \verb{(0, 1]}.}

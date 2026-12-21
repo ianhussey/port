@@ -80,7 +80,7 @@ test_that("R^2 blame requires a PD complement (V6 under-identification)", {
 
 test_that("R^2 attribution and convergence surface in the verdict", {
   lf <- localize_psd_fault(variable_R, decimals = 2)
-  expect_equal(lf$localization_verdict, "variable")
+  expect_equal(lf$verdict, "variable")
   expect_equal(lf$convergence, "all") # LOVO + R^2 agree
   expect_true(any(grepl("R\\^2 localizer", lf$notes)))
   expect_true(any(grepl("conditional on the other cells", lf$notes))) # V6 caveat
@@ -138,7 +138,7 @@ test_that("a consistent matrix at the ceiling reports a plausibility gradient", 
   r <- as.numeric(Sig %*% a) / sqrt(sum(a * (Sig %*% a)))
   C <- rbind(cbind(Sig, r), c(r, 1)) # exactly singular -> consistent when rounded
   lf <- localize_psd_fault(round(C, 2), decimals = 2)
-  expect_equal(lf$localization_verdict, "none")
+  expect_equal(lf$verdict, "none")
   expect_false(is.null(lf$plausibility))
   expect_true(lf$plausibility$near_ceiling)
   expect_true(any(grepl("Plausibility", lf$notes)))
@@ -148,7 +148,7 @@ test_that("a comfortably-PSD matrix reports no ceiling concern", {
   R <- diag(4)
   R[1, 2] <- R[2, 1] <- 0.3
   lf <- localize_psd_fault(R, decimals = 2)
-  expect_equal(lf$localization_verdict, "none")
+  expect_equal(lf$verdict, "none")
   expect_false(isTRUE(lf$plausibility$near_ceiling))
 })
 

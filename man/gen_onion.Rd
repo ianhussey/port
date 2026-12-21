@@ -4,12 +4,15 @@
 \alias{gen_onion}
 \title{Random correlation matrices by the onion method}
 \usage{
-gen_onion(p, eta = 1)
+gen_onion(p, eta = 1, seed = NULL)
 }
 \arguments{
 \item{p}{Number of variables.}
 
 \item{eta}{Positive shape parameter of the LKJ distribution.}
+
+\item{seed}{\code{NULL} (default) to use the current random number stream, or
+a number passed to \code{\link[=set.seed]{set.seed()}} before drawing.}
 }
 \value{
 A \eqn{p \times p} correlation matrix.

@@ -15,12 +15,12 @@ test_that("disattenuation print covers common, per-variable and critical modes",
     observed_bad = check_disattenuated_psd(bad, 0.8)
   )
   for (nm in names(cases)) {
-    expect_output(print(cases[[nm]]), "disattenuation_check", info = nm)
+    expect_output(print(cases[[nm]]), "corr_disattenuation_check", info = nm)
   }
   expect_true(any(vapply(cases, function(x) identical(x$verdict, "inconsistent"), logical(1))))
 })
 
-test_that("psd_fault print covers each localization verdict we can reach", {
+test_that("corr_psd_fault print covers each localization verdict we can reach", {
   bad3 <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
   set.seed(1)
   L <- matrix(rnorm(20), 10, 2)
@@ -33,7 +33,7 @@ test_that("psd_fault print covers each localization verdict we can reach", {
     localize_psd_fault(diag(3)),
     localize_psd_fault(matrix(c(1, 1.2, 1.2, 1), 2, 2))
   )) {
-    expect_output(print(f), "psd_fault")
+    expect_output(print(f), "corr_psd_fault")
     expect_type(fault_evidence(f), "list")
   }
 })

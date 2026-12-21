@@ -86,7 +86,7 @@
 .cell_intervals <- function(R, delta, verify = TRUE) {
   p <- nrow(R)
   bnd <- .box_bounds(R, delta)
-  cells <- which(upper.tri(R), arr.ind = TRUE)
+  cells <- which(upper.tri(R) & !is.na(R), arr.ind = TRUE) # NA cells are already free
   out <- vector("list", nrow(cells))
   for (r in seq_len(nrow(cells))) {
     i <- cells[r, 1]
