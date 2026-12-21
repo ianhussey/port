@@ -10,6 +10,7 @@ localize_psd_fault_batch(
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L,
+  on_error = c("row", "stop"),
   quiet = FALSE
 )
 }
@@ -18,10 +19,14 @@ localize_psd_fault_batch(
 
 \item{decimals, delta, verify, sparse_k}{Passed to \code{\link[=localize_psd_fault]{localize_psd_fault()}}.}
 
+\item{on_error}{How to handle a matrix that fails: \code{"row"} (default)
+records a verdict of \code{"error"} with the message; \code{"stop"} re-raises the
+error. As in \code{\link[=check_corr_psd_batch]{check_corr_psd_batch()}}.}
+
 \item{quiet}{If \code{TRUE}, suppress the verdict-class summary message.}
 }
 \value{
-A \link[tibble:tibble]{tibble} with columns \code{id}, \code{localization_verdict},
+A \link[tibble:tibble]{tibble} with columns \code{id}, \code{verdict},
 \code{implicated}, \code{severity_max}, \code{severity_frob}, and \code{message}.
 }
 \description{

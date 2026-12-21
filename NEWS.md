@@ -1,3 +1,96 @@
+# port 0.6.0
+
+API consistency review. These are breaking changes, with no deprecated aliases.
+
+* Class names now share the `corr_` prefix: `localize_psd_fault()` returns a `corr_psd_fault` (was `psd_fault`) and `check_disattenuated_psd()` returns a `corr_disattenuation_check` (was `disattenuation_check`).
+* `localize_psd_fault()`: the field `localization_verdict` is now `verdict`, as in `check_corr_psd()`. The unused `tol` argument is removed. `localize_psd_fault_batch()` names its column `verdict` and gains `on_error = c("row", "stop")`.
+* `localize_psd_fault()`, `disattenuate()` and `check_disattenuated_psd()` now accept matrices with missing (`NA`) cells, as `check_corr_psd()` does: a missing cell is free in [-1, 1]. Previously the localizer refused any check object with missing cells.
+* `fault_evidence()` is now an S3 generic and gives a clear error for anything other than a `corr_psd_fault`.
+* Generators: `gen_clustered_high_loadings()` now defaults to `n = NULL` (the population matrix), like `gen_clustered()`; pass `n = "metabus"` for the old behavior. `gen_clustered_composite()` passes `...` on to `gen_clustered()`. `gen_onion()` gains `seed`.
+* With `details = TRUE`, `gen_clustered()`, `gen_clustered_composite()` and `gen_model_error()` return a `corr_draw` object that records which generator made it, with a compact `print()` method.
+* All print methods take `digits` (default 3).
+
+# port 0.5.0
+
+* New perturbation functions for simulations of detection power. Each takes a (rounded) correlation matrix and returns the changed matrix with a record of every changed cell and the smallest eigenvalue before and after.
+  * Transcription errors: `perturb_sign_flip()`, `perturb_reverse_variable()` (a negative control: it stays positive semidefinite), `perturb_decimal_shift()` (.07 to .7 and back, for single cells or a whole column), `perturb_digit_transpose()` (.38 to .83), `perturb_shift_cells()` (a row shifted so the diagonal moves in, or a gap opens), `perturb_swap_columns()` and `perturb_fill_order()` (the lower triangle read by rows but filled by columns).
+  * Questionable research practices: `perturb_p_hack()` makes `k` non-significant correlations significant, with p-values spread over a range (default .01 to .04) after rounding. `perturb_mediation()` makes a mediation model's indirect effect significant (Sobel test), optionally with full mediation, by the smallest change to its three correlations.
+  * Fabrication: `perturb_fabricate()` invents values from a normal, Fisher-z normal, uniform or user-supplied distribution, without regard to positive semidefiniteness, for the whole table, `k` variables or `k` cells.
+
+# port 0.4.0
+
+* `gen_clustered()` has a new `mean_r` argument: it draws a table conditional on its population mean correlation, which it hits exactly, as `fungible::Ravgr()` does, while the spread, negatives, clustering and eigenvalues follow the calibrated generator's own relationship with the mean. Targets outside the central 98% of the generator's tables of that size give a warning (outside the calibrated region). `details = TRUE` also returns the achieved mean, the table-level levels' distance from their calibrated centers and the target's percentile. The "Generating realistic correlation matrices" article compares it with `Ravgr()` on held-out MetaBUS tables at the same means. Draws without `mean_r` are unchanged.
+* `gen_clustered()` has new defaults (`m = 4.5`, `mu = .57`, `phi = 2.8`, `pi_rev = .08`, `rho = .56`, `w = .73`, `s_rho = .54`, `s_mu = .28`; previously 5, .55, 2.6, .09, .56, .69, 1.01, .12). The calibration now uses a locked train/test split of the port-consistent MetaBUS tables by article (70/30, stratified by table size): all values are tuned on the training articles, and the held-out articles are used once, to test them. Draws with the default arguments differ from earlier versions; pass the old values explicitly to reproduce them. `gen_clustered_high_loadings()` and `gen_clustered_composite()` inherit the new defaults.
+
+# port 0.3.0
+
+* New `gen_model_error()`: adds model error, at a target RMSEA and/or CFI, to a `gen_clustered(details = TRUE)` draw. It builds the factor model from the draw's loadings and Φ with `fungible::simFA()` and adds minor-factor error with `fungible::noisemaker()` (Tucker–Koopman–Linn, Cudeck–Browne or Wu–Browne), optionally followed by sampling error. fungible is a new suggested package; examples and tests are skipped when it is not installed.
+* The "Generating realistic correlation matrices" article and the reference index describe the new function.
+* `TODO.md` notes a possible "distance to the PSD boundary" stress knob for the rounding and power papers.
+
+# port 0.2.2
+
+Further CRAN preparation, checked against the common reasons CRAN gives for rejecting new submissions. No changes to results.
+
+* DESCRIPTION: the author also has the copyright-holder role (`cph`), and the Description cites the methods behind the optional solver (Hladik 2018) and the onion generator (Lewandowski, Kurowicka & Joe 2009) and names the suggested package 'Rcsdp' in single quotes.
+* The vignette restores the user's `options()` when it finishes, and its closing note now mentions the optional 'Rcsdp' fallback.
+* `man/figures/logo.html` is excluded from the build.
+* The Description no longer puts single quotes around ordinary words (CRAN reserves them for software names), and 'parallel', used in one test, is listed in Suggests.
+* Checked without the suggested packages installed (CRAN's "noSuggests" check): examples, tests and the vignette pass.
+* `cran-comments.md` notes that five DOI links in the README return 403 to automated checkers but work in a browser.
+
+# port 0.2.1
+
+Preparation for CRAN submission. No changes to results.
+
+* `R CMD check --as-cran` passes with no errors, warnings or notes apart from those caused by the check machine. `CITATION.cff` is now excluded from the build (it caused a note), and `citation("port")` comes from a new `inst/CITATION`.
+* DESCRIPTION: the author's ORCID is added, and the description mentions the generators.
+* The package help page (`?port`) points to the main functions for each task and to the website.
+* Articles use US spelling, matching `Language: en-US`, and new technical words and names are in `inst/WORDLIST`.
+* `cran-comments.md` updated for this version.
+
+# port 0.2.0
+
+This release adds an optional SDP fallback that resolves matrices the solver-free tiers left undecided, a `boundary` verdict for tables that fit only a singular matrix, support for missing cells in `excusable_delta()`, generators of realistic correlation matrices, and a documentation website.
+
+## Documentation website
+
+* New pkgdown site at <https://ianhussey.github.io/port/>, with articles:
+  * "Getting started: testing correlation matrices" (the package vignette, retitled).
+  * "Why rounded tables need a weak-PSD test": rounding moves the smallest eigenvalue by about ±1δ, and a strict PSD check raises false alarms on near-singular tables that port never flags.
+  * "Generating realistic correlation matrices": `gen_clustered()` and the defaults of popular generators (onion/LKJ, clusterGeneration, fungible's `simFA()` and `Ravgr()`) compared with the port-consistent MetaBUS tables.
+  * "Diagnosing an inconsistent table": `localize_psd_fault()` and its helpers on four real published tables.
+
+## Generators for realistic correlation matrices
+
+* New `gen_clustered()`: simulates published-style correlation matrices from a hierarchical clustered-constructs model (correlated constructs, Beta loadings, reverse-keyed variables, table-level construct-correlation and loading levels, optional Wishart sampling error), with defaults calibrated on the port-consistent MetaBUS tables. Previously in the simulation scripts.
+* New stress-test variants `gen_clustered_high_loadings()` and `gen_clustered_composite()` (a total score next to its subscales, so the matrix is singular).
+* New `gen_onion()`: LKJ correlation matrices by the onion method, with draws identical to `clusterGeneration::genPositiveDefMat(covMethod = "onion")` without depending on that package.
+* The generators take `seed` and `details`. `details = TRUE` returns, along with the matrix, the population matrix, n, the seed and random number state, K, construct membership, loadings, Φ and the table-level ρⱼ and μⱼ, as Waller's generators in fungible do. With the defaults, the draws and the random number stream are unchanged, so existing seeded simulations reproduce exactly.
+
+## Robustness fixes from an input and edge-case audit
+
+* `localize_psd_fault()` no longer errors on 2 x 2 matrices (leave-one-out of a 2 x 2 left a 1 x 1 matrix).
+* Matrices with missing cells: `NaN` and `Inf` are now rejected instead of being treated as missing, and small asymmetries are symmetrized with a warning (as for complete matrices) instead of being passed on unsymmetrized.
+* `implied_interval()` rejects cell indices outside `1..p`; `excusable_delta()` rejects a non-positive `tol`.
+* The sparse-correction search comment now describes what the greedy step actually does.
+* New tests for print methods, the path without Rcsdp, and the heterogeneous precheck; line coverage is about 90%.
+
+## Fixes for missing cells and near-boundary severity
+
+* `excusable_delta()` now accepts missing (`NA`) cells, treated as free in `[-1, 1]` as in `check_corr_psd()`.
+* `excusable_delta()` and the severity in `localize_psd_fault()` no longer count a widening as too small when the cheap tiers merely failed to decide it. Only a certified inconsistency counts, and the box feasibility oracle now uses the SDP fallback when Rcsdp is installed. Previously a consistent matrix could get `excusable_delta(R) > delta` (MetaBUS JVB-50-2-291: 1.004 delta, now 0.998 delta). `excusable_delta(R) > delta` now agrees with `check_corr_psd(R, delta = delta)` returning `inconsistent`.
+* The SDP fallback in internal oracles can be switched off with `options(port.sdp = "never")`.
+* `inconsistent_triples()` accepts `NA` cells (triples containing one are never flagged).
+* `check_corr_psd_batch()` gains `rounding`, passed through to `check_corr_psd()`.
+* `implied_interval()` gives a clear error for a malformed `cells` argument.
+
+## SDP fallback tier and boundary verdict
+
+* `check_corr_psd()` and `check_corr_psd_batch()` gain `sdp = c("fallback", "never", "always")`. When port's own tiers leave a matrix `undecided` (or consistent but uncertified) and the suggested package Rcsdp is installed, a semidefinite program for the attainable minimum eigenvalue `t*` (Jaulin & Henrion 2005; Hladík 2018) is solved. The solver only proposes: its dual eigenvector or matrix `Z = WW'` must pass port's floating-point-safe witness bound to give `inconsistent`, and its primal matrix must pass box clipping and Rump verification to give `consistent`. Results keep the guarantees of 0.1.0; the new tier only makes the method more complete. On the 9 MetaBUS matrices that 0.1.0 left undecided it returns 8 certified inconsistent and 1 certified consistent.
+* New matrix witnesses (`Z = WW'`, rank > 1) with a rigorous floating-point bound, used when the solver's dual is not rank one.
+* New `boundary` flag: when the SDP tier shows rigorously that `t*` lies within `boundary_tol` (default `1e-8`) of zero but neither side can be certified, the verdict is `consistent` with `boundary = TRUE` and a note that consistency relies on a singular or near-singular fit. Results also carry `bracket`, `t_hat`, and `witness_matrix`; `certificate()` returns them, the print method shows them, and the batch tibble gains `boundary` and `t_hat` columns.
+
 # port 0.1.0
 
 First release.

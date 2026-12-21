@@ -1,0 +1,379 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Working hours h.,Working hours w.,Working hours h.,Working hours w.,-0.06,-0.06,0.0
+Withdrawal w.,Working hours w.,Withdrawal w.,Working hours w.,-0.03,-0.03,0.0
+Withdrawal w.,Working hours h.,Withdrawal w.,Working hours h.,-0.03,-0.03,0.0
+Withdrawal w. (perc. by h.),Working hours w.,Withdrawal w. (perc. by h.),Working hours w.,-0.12,-0.12,0.0
+Withdrawal w. (perc. by h.),Working hours h.,Withdrawal w. (perc. by h.),Working hours h.,-0.12,-0.12,0.0
+Withdrawal w. (perc. by h.),Withdrawal w.,Withdrawal w. (perc. by h.),Withdrawal w.,0.38,0.38,0.0
+Withdrawal h.,Working hours w.,Withdrawal h.,Working hours w.,-0.04,-0.04,0.0
+Withdrawal h.,Working hours h.,Withdrawal h.,Working hours h.,-0.04,-0.04,0.0
+Withdrawal h.,Withdrawal w.,Withdrawal h.,Withdrawal w.,0.22,0.22,0.0
+Withdrawal h.,Withdrawal w. (perc. by h.),Withdrawal h.,Withdrawal w. (perc. by h.),0.43,0.43,0.0
+Withdrawal h. (perc. by w.),Working hours w.,Withdrawal h. (perc. by w.),Working hours w.,-0.03,-0.03,0.0
+Withdrawal h. (perc. by w.),Working hours h.,Withdrawal h. (perc. by w.),Working hours h.,-0.03,-0.03,0.0
+Withdrawal h. (perc. by w.),Withdrawal w.,Withdrawal h. (perc. by w.),Withdrawal w.,0.39,0.39,0.0
+Withdrawal h. (perc. by w.),Withdrawal w. (perc. by h.),Withdrawal h. (perc. by w.),Withdrawal w. (perc. by h.),0.27,0.27,0.0
+Withdrawal h. (perc. by w.),Withdrawal h.,Withdrawal h. (perc. by w.),Withdrawal h.,0.5,0.5,0.0
+Time WF facilitation h.,Working hours w.,Time WF facilitation h.,Working hours w.,0.08,0.08,0.0
+Time WF facilitation h.,Working hours h.,Time WF facilitation h.,Working hours h.,0.15,0.15,0.0
+Time WF facilitation h.,Withdrawal w.,Time WF facilitation h.,Withdrawal w.,-0.08,-0.08,0.0
+Time WF facilitation h.,Withdrawal w. (perc. by h.),Time WF facilitation h.,Withdrawal w. (perc. by h.),-0.18,-0.18,0.0
+Time WF facilitation h.,Withdrawal h.,Time WF facilitation h.,Withdrawal h.,-0.2,-0.2,0.0
+Time WF facilitation h.,Withdrawal h. (perc. by w.),Time WF facilitation h.,Withdrawal h. (perc. by w.),-0.29,-0.29,0.0
+Time WF conflict w.,Working hours w.,Time WF conflict w.,Working hours w.,0.27,0.27,0.0
+Time WF conflict w.,Working hours h.,Time WF conflict w.,Working hours h.,-0.03,-0.03,0.0
+Time WF conflict w.,Withdrawal w.,Time WF conflict w.,Withdrawal w.,0.25,0.25,0.0
+Time WF conflict w.,Withdrawal w. (perc. by h.),Time WF conflict w.,Withdrawal w. (perc. by h.),0.09,0.09,0.0
+Time WF conflict w.,Withdrawal h.,Time WF conflict w.,Withdrawal h.,0.1,0.1,0.0
+Time WF conflict w.,Withdrawal h. (perc. by w.),Time WF conflict w.,Withdrawal h. (perc. by w.),0.2,0.2,0.0
+Time WF conflict w.,Time WF facilitation h.,Time WF conflict w.,Time WF facilitation h.,-0.03,-0.03,0.0
+Time WF conflict h.,Working hours w.,Time WF conflict h.,Working hours w.,0.01,0.01,0.0
+Time WF conflict h.,Working hours h.,Time WF conflict h.,Working hours h.,0.08,0.08,0.0
+Time WF conflict h.,Withdrawal w.,Time WF conflict h.,Withdrawal w.,0.03,0.03,0.0
+Time WF conflict h.,Withdrawal w. (perc. by h.),Time WF conflict h.,Withdrawal w. (perc. by h.),0.17,0.17,0.0
+Time WF conflict h.,Withdrawal h.,Time WF conflict h.,Withdrawal h.,0.27,0.27,0.0
+Time WF conflict h.,Withdrawal h. (perc. by w.),Time WF conflict h.,Withdrawal h. (perc. by w.),0.19,0.19,0.0
+Time WF conflict h.,Time WF facilitation h.,Time WF conflict h.,Time WF facilitation h.,-0.1,-0.1,0.0
+Time WF conflict h.,Time WF conflict w.,Time WF conflict h.,Time WF conflict w.,0.14,0.14,0.0
+Time WE facilitation w.,Working hours w.,Time WF facilitation w.,Working hours w.,0.06,0.06,0.0
+Time WE facilitation w.,Working hours h.,Time WF facilitation w.,Working hours h.,0.09,0.09,0.0
+Time WE facilitation w.,Withdrawal w.,Time WF facilitation w.,Withdrawal w.,0.04,0.04,0.0
+Time WE facilitation w.,Withdrawal w. (perc. by h.),Time WF facilitation w.,Withdrawal w. (perc. by h.),0.07,0.07,0.0
+Time WE facilitation w.,Withdrawal h.,Time WF facilitation w.,Withdrawal h.,0.04,0.04,0.0
+Time WE facilitation w.,Withdrawal h. (perc. by w.),Time WF facilitation w.,Withdrawal h. (perc. by w.),-0.05,-0.05,0.0
+Time WE facilitation w.,Time WF facilitation h.,Time WF facilitation w.,Time WF facilitation h.,0.02,0.02,0.0
+Time WE facilitation w.,Time WF conflict w.,Time WF facilitation w.,Time WF conflict w.,-0.16,-0.16,0.0
+Time WE facilitation w.,Time WF conflict h.,Time WF facilitation w.,Time WF conflict h.,-0.06,-0.06,0.0
+Strain WF conflict w.,Working hours w.,Strain WF conflict w.,Working hours w.,0.01,0.01,0.0
+Strain WF conflict w.,Working hours h.,Strain WF conflict w.,Working hours h.,0.01,0.01,0.0
+Strain WF conflict w.,Withdrawal w.,Strain WF conflict w.,Withdrawal w.,0.34,0.34,0.0
+Strain WF conflict w.,Withdrawal w. (perc. by h.),Strain WF conflict w.,Withdrawal w. (perc. by h.),0.19,0.19,0.0
+Strain WF conflict w.,Withdrawal h.,Strain WF conflict w.,Withdrawal h.,0.16,0.16,0.0
+Strain WF conflict w.,Withdrawal h. (perc. by w.),Strain WF conflict w.,Withdrawal h. (perc. by w.),0.21,0.21,0.0
+Strain WF conflict w.,Time WF facilitation h.,Strain WF conflict w.,Time WF facilitation h.,-0.04,-0.04,0.0
+Strain WF conflict w.,Time WF conflict w.,Strain WF conflict w.,Time WF conflict w.,0.46,0.46,0.0
+Strain WF conflict w.,Time WF conflict h.,Strain WF conflict w.,Time WF conflict h.,0.06,0.06,0.0
+Strain WF conflict w.,Time WE facilitation w.,Strain WF conflict w.,Time WF facilitation w.,-0.31,-0.31,0.0
+Strain WF conflict h.,Working hours w.,Strain WF conflict h.,Working hours w.,0.05,0.05,0.0
+Strain WF conflict h.,Working hours h.,Strain WF conflict h.,Working hours h.,-0.03,-0.03,0.0
+Strain WF conflict h.,Withdrawal w.,Strain WF conflict h.,Withdrawal w.,0.17,0.17,0.0
+Strain WF conflict h.,Withdrawal w. (perc. by h.),Strain WF conflict h.,Withdrawal w. (perc. by h.),0.32,0.32,0.0
+Strain WF conflict h.,Withdrawal h.,Strain WF conflict h.,Withdrawal h.,0.49,0.49,0.0
+Strain WF conflict h.,Withdrawal h. (perc. by w.),Strain WF conflict h.,Withdrawal h. (perc. by w.),0.28,0.28,0.0
+Strain WF conflict h.,Time WF facilitation h.,Strain WF conflict h.,Time WF facilitation h.,0.32,0.32,0.0
+Strain WF conflict h.,Time WF conflict w.,Strain WF conflict h.,Time WF conflict w.,0.1,0.1,0.0
+Strain WF conflict h.,Time WF conflict h.,Strain WF conflict h.,Time WF conflict h.,0.49,0.49,0.0
+Strain WF conflict h.,Time WE facilitation w.,Strain WF conflict h.,Time WF facilitation w.,0.01,0.01,0.0
+Strain WF conflict h.,Strain WF conflict w.,Strain WF conflict h.,Strain WF conflict w.,0.06,0.06,0.0
+Relationship length,Working hours w.,Relationship length,Working hours w.,-0.13,-0.13,0.0
+Relationship length,Working hours h.,Relationship length,Working hours h.,0.08,0.08,0.0
+Relationship length,Withdrawal w.,Relationship length,Withdrawal w.,0.02,0.02,0.0
+Relationship length,Withdrawal w. (perc. by h.),Relationship length,Withdrawal w. (perc. by h.),0.12,0.12,0.0
+Relationship length,Withdrawal h.,Relationship length,Withdrawal h.,0.03,0.03,0.0
+Relationship length,Withdrawal h. (perc. by w.),Relationship length,Withdrawal h. (perc. by w.),0.1,0.1,0.0
+Relationship length,Time WF facilitation h.,Relationship length,Time WF facilitation h.,0.01,0.01,0.0
+Relationship length,Time WF conflict w.,Relationship length,Time WF conflict w.,-0.02,-0.02,0.0
+Relationship length,Time WF conflict h.,Relationship length,Time WF conflict h.,-0.03,-0.03,0.0
+Relationship length,Time WE facilitation w.,Relationship length,Time WF facilitation w.,0.02,0.02,0.0
+Relationship length,Strain WF conflict w.,Relationship length,Strain WF conflict w.,-0.01,-0.01,0.0
+Relationship length,Strain WF conflict h.,Relationship length,Strain WF conflict h.,0.01,0.01,0.0
+Positivity w.,Working hours w.,Positivity w.,Working hours w.,-0.03,-0.03,0.0
+Positivity w.,Working hours h.,Positivity w.,Working hours h.,-0.03,-0.03,0.0
+Positivity w.,Withdrawal w.,Positivity w.,Withdrawal w.,-0.3,-0.3,0.0
+Positivity w.,Withdrawal w. (perc. by h.),Positivity w.,Withdrawal w. (perc. by h.),-0.2,-0.2,0.0
+Positivity w.,Withdrawal h.,Positivity w.,Withdrawal h.,-0.13,-0.13,0.0
+Positivity w.,Withdrawal h. (perc. by w.),Positivity w.,Withdrawal h. (perc. by w.),-0.26,-0.26,0.0
+Positivity w.,Time WF facilitation h.,Positivity w.,Time WF facilitation h.,0.14,0.14,0.0
+Positivity w.,Time WF conflict w.,Positivity w.,Time WF conflict w.,-0.07,-0.07,0.0
+Positivity w.,Time WF conflict h.,Positivity w.,Time WF conflict h.,-0.09,-0.09,0.0
+Positivity w.,Time WE facilitation w.,Positivity w.,Time WF facilitation w.,0.1,0.1,0.0
+Positivity w.,Strain WF conflict w.,Positivity w.,Strain WF conflict w.,-0.14,-0.14,0.0
+Positivity w.,Strain WF conflict h.,Positivity w.,Strain WF conflict h.,-0.17,-0.17,0.0
+Positivity w.,Relationship length,Positivity w.,Relationship length,-0.17,-0.17,0.0
+Positivity w. (perceived by h.),Working hours w.,Positivity w. (perc. by h.),Working hours w.,0.01,0.01,0.0
+Positivity w. (perceived by h.),Working hours h.,Positivity w. (perc. by h.),Working hours h.,0.01,0.01,0.0
+Positivity w. (perceived by h.),Withdrawal w.,Positivity w. (perc. by h.),Withdrawal w.,-0.24,-0.24,0.0
+Positivity w. (perceived by h.),Withdrawal w. (perc. by h.),Positivity w. (perc. by h.),Withdrawal w. (perc. by h.),-0.48,-0.48,0.0
+Positivity w. (perceived by h.),Withdrawal h.,Positivity w. (perc. by h.),Withdrawal h.,-0.31,-0.31,0.0
+Positivity w. (perceived by h.),Withdrawal h. (perc. by w.),Positivity w. (perc. by h.),Withdrawal h. (perc. by w.),-0.24,-0.24,0.0
+Positivity w. (perceived by h.),Time WF facilitation h.,Positivity w. (perc. by h.),Time WF facilitation h.,0.24,0.24,0.0
+Positivity w. (perceived by h.),Time WF conflict w.,Positivity w. (perc. by h.),Time WF conflict w.,-0.04,-0.04,0.0
+Positivity w. (perceived by h.),Time WF conflict h.,Positivity w. (perc. by h.),Time WF conflict h.,-0.03,-0.03,0.0
+Positivity w. (perceived by h.),Time WE facilitation w.,Positivity w. (perc. by h.),Time WF facilitation w.,-0.03,-0.03,0.0
+Positivity w. (perceived by h.),Strain WF conflict w.,Positivity w. (perc. by h.),Strain WF conflict w.,-0.13,-0.13,0.0
+Positivity w. (perceived by h.),Strain WF conflict h.,Positivity w. (perc. by h.),Strain WF conflict h.,-0.22,-0.22,0.0
+Positivity w. (perceived by h.),Relationship length,Positivity w. (perc. by h.),Relationship length,-0.09,-0.09,0.0
+Positivity w. (perceived by h.),Positivity w.,Positivity w. (perc. by h.),Positivity w.,0.39,0.39,0.0
+Positivity h.,Working hours w.,Positivity h.,Working hours w.,0.12,0.12,0.0
+Positivity h.,Working hours h.,Positivity h.,Working hours h.,0.01,0.01,0.0
+Positivity h.,Withdrawal w.,Positivity h.,Withdrawal w.,-0.12,-0.12,0.0
+Positivity h.,Withdrawal w. (perc. by h.),Positivity h.,Withdrawal w. (perc. by h.),-0.21,-0.21,0.0
+Positivity h.,Withdrawal h.,Positivity h.,Withdrawal h.,-0.37,-0.37,0.0
+Positivity h.,Withdrawal h. (perc. by w.),Positivity h.,Withdrawal h. (perc. by w.),-0.32,-0.32,0.0
+Positivity h.,Time WF facilitation h.,Positivity h.,Time WF facilitation h.,0.29,0.29,0.0
+Positivity h.,Time WF conflict w.,Positivity h.,Time WF conflict w.,-0.04,-0.04,0.0
+Positivity h.,Time WF conflict h.,Positivity h.,Time WF conflict h.,-0.01,-0.01,0.0
+Positivity h.,Time WE facilitation w.,Positivity h.,Time WF facilitation w.,0.08,0.08,0.0
+Positivity h.,Strain WF conflict w.,Positivity h.,Strain WF conflict w.,-0.08,-0.08,0.0
+Positivity h.,Strain WF conflict h.,Positivity h.,Strain WF conflict h.,-0.24,-0.24,0.0
+Positivity h.,Relationship length,Positivity h.,Relationship length,-0.13,-0.13,0.0
+Positivity h.,Positivity w.,Positivity h.,Positivity w.,0.27,0.27,0.0
+Positivity h.,Positivity w. (perceived by h.),Positivity h.,Positivity w. (perc. by h.),0.53,0.53,0.0
+Positivity h. (perc. By w),Working hours w.,Positivity h. (perc. by w.),Working hours w.,0.01,0.01,0.0
+Positivity h. (perc. By w),Working hours h.,Positivity h. (perc. by w.),Working hours h.,0.01,0.01,0.0
+Positivity h. (perc. By w),Withdrawal w.,Positivity h. (perc. by w.),Withdrawal w.,-0.25,-0.25,0.0
+Positivity h. (perc. By w),Withdrawal w. (perc. by h.),Positivity h. (perc. by w.),Withdrawal w. (perc. by h.),-0.13,-0.13,0.0
+Positivity h. (perc. By w),Withdrawal h.,Positivity h. (perc. by w.),Withdrawal h.,-0.23,-0.23,0.0
+Positivity h. (perc. By w),Withdrawal h. (perc. by w.),Positivity h. (perc. by w.),Withdrawal h. (perc. by w.),-0.52,-0.52,0.0
+Positivity h. (perc. By w),Time WF facilitation h.,Positivity h. (perc. by w.),Time WF facilitation h.,0.2,0.2,0.0
+Positivity h. (perc. By w),Time WF conflict w.,Positivity h. (perc. by w.),Time WF conflict w.,-0.09,-0.09,0.0
+Positivity h. (perc. By w),Time WF conflict h.,Positivity h. (perc. by w.),Time WF conflict h.,-0.03,-0.03,0.0
+Positivity h. (perc. By w),Time WE facilitation w.,Positivity h. (perc. by w.),Time WF facilitation w.,0.12,0.12,0.0
+Positivity h. (perc. By w),Strain WF conflict w.,Positivity h. (perc. by w.),Strain WF conflict w.,-0.1,-0.1,0.0
+Positivity h. (perc. By w),Strain WF conflict h.,Positivity h. (perc. by w.),Strain WF conflict h.,-0.17,-0.17,0.0
+Positivity h. (perc. By w),Relationship length,Positivity h. (perc. by w.),Relationship length,-0.15,-0.15,0.0
+Positivity h. (perc. By w),Positivity w.,Positivity h. (perc. by w.),Positivity w.,0.47,0.47,0.0
+Positivity h. (perc. By w),Positivity w. (perceived by h.),Positivity h. (perc. by w.),Positivity w. (perc. by h.),0.29,0.29,0.0
+Positivity h. (perc. By w),Positivity h.,Positivity h. (perc. by w.),Positivity h.,0.41,0.41,0.0
+Number of children,Working hours w.,Number of children,Working hours w.,-0.07,-0.07,0.0
+Number of children,Working hours h.,Number of children,Working hours h.,0.11,0.11,0.0
+Number of children,Withdrawal w.,Number of children,Withdrawal w.,-0.2,-0.2,0.0
+Number of children,Withdrawal w. (perc. by h.),Number of children,Withdrawal w. (perc. by h.),-0.07,-0.07,0.0
+Number of children,Withdrawal h.,Number of children,Withdrawal h.,-0.12,-0.12,0.0
+Number of children,Withdrawal h. (perc. by w.),Number of children,Withdrawal h. (perc. by w.),-0.08,-0.08,0.0
+Number of children,Time WF facilitation h.,Number of children,Time WF facilitation h.,0.08,0.08,0.0
+Number of children,Time WF conflict w.,Number of children,Time WF conflict w.,0.01,0.01,0.0
+Number of children,Time WF conflict h.,Number of children,Time WF conflict h.,-0.02,-0.02,0.0
+Number of children,Time WE facilitation w.,Number of children,Time WF facilitation w.,0.01,0.01,0.0
+Number of children,Strain WF conflict w.,Number of children,Strain WF conflict w.,-0.08,-0.08,0.0
+Number of children,Strain WF conflict h.,Number of children,Strain WF conflict h.,-0.09,-0.09,0.0
+Number of children,Relationship length,Number of children,Relationship length,0.22,0.22,0.0
+Number of children,Positivity w.,Number of children,Positivity w.,-0.02,-0.02,0.0
+Number of children,Positivity w. (perceived by h.),Number of children,Positivity w. (perc. by h.),-0.01,-0.01,0.0
+Number of children,Positivity h.,Number of children,Positivity h.,-0.03,-0.03,0.0
+Number of children,Positivity h. (perc. By w),Number of children,Positivity h. (perc. by w.),-0.06,-0.06,0.0
+Marital status,Working hours w.,Marital status,Working hours w.,-0.08,-0.08,0.0
+Marital status,Working hours h.,Marital status,Working hours h.,0.1,0.1,0.0
+Marital status,Withdrawal w.,Marital status,Withdrawal w.,0.04,0.04,0.0
+Marital status,Withdrawal w. (perc. by h.),Marital status,Withdrawal w. (perc. by h.),0.01,0.01,0.0
+Marital status,Withdrawal h.,Marital status,Withdrawal h.,-0.12,-0.12,0.0
+Marital status,Withdrawal h. (perc. by w.),Marital status,Withdrawal h. (perc. by w.),-0.02,-0.02,0.0
+Marital status,Time WF facilitation h.,Marital status,Time WF facilitation h.,0.03,0.03,0.0
+Marital status,Time WF conflict w.,Marital status,Time WF conflict w.,-0.04,-0.04,0.0
+Marital status,Time WF conflict h.,Marital status,Time WF conflict h.,-0.04,-0.04,0.0
+Marital status,Time WE facilitation w.,Marital status,Time WF facilitation w.,0.04,0.04,0.0
+Marital status,Strain WF conflict w.,Marital status,Strain WF conflict w.,0.08,0.08,0.0
+Marital status,Strain WF conflict h.,Marital status,Strain WF conflict h.,0.06,0.06,0.0
+Marital status,Relationship length,Marital status,Relationship length,0.28,0.28,0.0
+Marital status,Positivity w.,Marital status,Positivity w.,-0.07,-0.07,0.0
+Marital status,Positivity w. (perceived by h.),Marital status,Positivity w. (perc. by h.),-0.08,-0.08,0.0
+Marital status,Positivity h.,Marital status,Positivity h.,-0.04,-0.04,0.0
+Marital status,Positivity h. (perc. By w),Marital status,Positivity h. (perc. by w.),-0.12,-0.12,0.0
+Marital status,Number of children,Marital status,Number of children,0.26,0.26,0.0
+Marital satisfaction h.,Working hours w.,Marital satisfaction h.,Working hours w.,0.02,0.02,0.0
+Marital satisfaction h.,Working hours h.,Marital satisfaction h.,Working hours h.,0.02,0.02,0.0
+Marital satisfaction h.,Withdrawal w.,Marital satisfaction h.,Withdrawal w.,-0.22,-0.22,0.0
+Marital satisfaction h.,Withdrawal w. (perc. by h.),Marital satisfaction h.,Withdrawal w. (perc. by h.),-0.35,-0.35,0.0
+Marital satisfaction h.,Withdrawal h.,Marital satisfaction h.,Withdrawal h.,-0.36,-0.36,0.0
+Marital satisfaction h.,Withdrawal h. (perc. by w.),Marital satisfaction h.,Withdrawal h. (perc. by w.),-0.33,-0.33,0.0
+Marital satisfaction h.,Time WF facilitation h.,Marital satisfaction h.,Time WF facilitation h.,0.17,0.17,0.0
+Marital satisfaction h.,Time WF conflict w.,Marital satisfaction h.,Time WF conflict w.,-0.03,-0.03,0.0
+Marital satisfaction h.,Time WF conflict h.,Marital satisfaction h.,Time WF conflict h.,-0.08,-0.08,0.0
+Marital satisfaction h.,Time WE facilitation w.,Marital satisfaction h.,Time WF facilitation w.,0.14,0.14,0.0
+Marital satisfaction h.,Strain WF conflict w.,Marital satisfaction h.,Strain WF conflict w.,-0.21,-0.21,0.0
+Marital satisfaction h.,Strain WF conflict h.,Marital satisfaction h.,Strain WF conflict h.,-0.33,-0.33,0.0
+Marital satisfaction h.,Relationship length,Marital satisfaction h.,Relationship length,-0.06,-0.06,0.0
+Marital satisfaction h.,Positivity w.,Marital satisfaction h.,Positivity w.,0.35,0.35,0.0
+Marital satisfaction h.,Positivity w. (perceived by h.),Marital satisfaction h.,Positivity w. (perc. by h.),0.65,0.65,0.0
+Marital satisfaction h.,Positivity h.,Marital satisfaction h.,Positivity h.,0.53,0.53,0.0
+Marital satisfaction h.,Positivity h. (perc. By w),Marital satisfaction h.,Positivity h. (perc. by w.),0.36,0.36,0.0
+Marital satisfaction h.,Number of children,Marital satisfaction h.,Number of children,0.09,0.09,0.0
+Marital satisfaction h.,Marital status,Marital satisfaction h.,Marital status,-0.02,-0.02,0.0
+Energy WF facilitation w.,Working hours w.,Energy WF facilitation w.,Working hours w.,0.12,0.12,0.0
+Energy WF facilitation w.,Working hours h.,Energy WF facilitation w.,Working hours h.,0.09,0.09,0.0
+Energy WF facilitation w.,Withdrawal w.,Energy WF facilitation w.,Withdrawal w.,-0.11,-0.11,0.0
+Energy WF facilitation w.,Withdrawal w. (perc. by h.),Energy WF facilitation w.,Withdrawal w. (perc. by h.),-0.03,-0.03,0.0
+Energy WF facilitation w.,Withdrawal h.,Energy WF facilitation w.,Withdrawal h.,0.03,0.03,0.0
+Energy WF facilitation w.,Withdrawal h. (perc. by w.),Energy WF facilitation w.,Withdrawal h. (perc. by w.),-0.1,-0.1,0.0
+Energy WF facilitation w.,Time WF facilitation h.,Energy WF facilitation w.,Time WF facilitation h.,0.05,0.05,0.0
+Energy WF facilitation w.,Time WF conflict w.,Energy WF facilitation w.,Time WF conflict w.,-0.1,-0.1,0.0
+Energy WF facilitation w.,Time WF conflict h.,Energy WF facilitation w.,Time WF conflict h.,-0.03,-0.03,0.0
+Energy WF facilitation w.,Time WE facilitation w.,Energy WF facilitation w.,Time WF facilitation w.,0.44,0.44,0.0
+Energy WF facilitation w.,Strain WF conflict w.,Energy WF facilitation w.,Strain WF conflict w.,-0.49,-0.49,0.0
+Energy WF facilitation w.,Strain WF conflict h.,Energy WF facilitation w.,Strain WF conflict h.,-0.05,-0.05,0.0
+Energy WF facilitation w.,Relationship length,Energy WF facilitation w.,Relationship length,-0.1,-0.1,0.0
+Energy WF facilitation w.,Positivity w.,Energy WF facilitation w.,Positivity w.,0.22,0.22,0.0
+Energy WF facilitation w.,Positivity w. (perceived by h.),Energy WF facilitation w.,Positivity w. (perc. by h.),0.04,0.04,0.0
+Energy WF facilitation w.,Positivity h.,Energy WF facilitation w.,Positivity h.,0.02,0.02,0.0
+Energy WF facilitation w.,Positivity h. (perc. By w),Energy WF facilitation w.,Positivity h. (perc. by w.),0.06,0.06,0.0
+Energy WF facilitation w.,Number of children,Energy WF facilitation w.,Number of children,-0.01,-0.01,0.0
+Energy WF facilitation w.,Marital status,Energy WF facilitation w.,Marital status,-0.13,-0.13,0.0
+Energy WF facilitation w.,Marital satisfaction h.,Energy WF facilitation w.,Marital satisfaction h.,0.15,0.15,0.0
+Energy WF facilitation h.,Working hours w.,Energy WF facilitation h.,Working hours w.,0.07,0.07,0.0
+Energy WF facilitation h.,Working hours h.,Energy WF facilitation h.,Working hours h.,-0.17,-0.17,0.0
+Energy WF facilitation h.,Withdrawal w.,Energy WF facilitation h.,Withdrawal w.,-0.15,-0.15,0.0
+Energy WF facilitation h.,Withdrawal w. (perc. by h.),Energy WF facilitation h.,Withdrawal w. (perc. by h.),-0.1,-0.1,0.0
+Energy WF facilitation h.,Withdrawal h.,Energy WF facilitation h.,Withdrawal h.,-0.23,-0.23,0.0
+Energy WF facilitation h.,Withdrawal h. (perc. by w.),Energy WF facilitation h.,Withdrawal h. (perc. by w.),-0.26,-0.26,0.0
+Energy WF facilitation h.,Time WF facilitation h.,Energy WF facilitation h.,Time WF facilitation h.,0.46,0.46,0.0
+Energy WF facilitation h.,Time WF conflict w.,Energy WF facilitation h.,Time WF conflict w.,-0.01,-0.01,0.0
+Energy WF facilitation h.,Time WF conflict h.,Energy WF facilitation h.,Time WF conflict h.,0.12,0.12,0.0
+Energy WF facilitation h.,Time WE facilitation w.,Energy WF facilitation h.,Time WF facilitation w.,0.05,0.05,0.0
+Energy WF facilitation h.,Strain WF conflict w.,Energy WF facilitation h.,Strain WF conflict w.,0.03,0.03,0.0
+Energy WF facilitation h.,Strain WF conflict h.,Energy WF facilitation h.,Strain WF conflict h.,-0.34,-0.34,0.0
+Energy WF facilitation h.,Relationship length,Energy WF facilitation h.,Relationship length,-0.06,-0.06,0.0
+Energy WF facilitation h.,Positivity w.,Energy WF facilitation h.,Positivity w.,0.14,0.14,0.0
+Energy WF facilitation h.,Positivity w. (perceived by h.),Energy WF facilitation h.,Positivity w. (perc. by h.),0.26,0.26,0.0
+Energy WF facilitation h.,Positivity h.,Energy WF facilitation h.,Positivity h.,0.32,0.32,0.0
+Energy WF facilitation h.,Positivity h. (perc. By w),Energy WF facilitation h.,Positivity h. (perc. by w.),0.15,0.15,0.0
+Energy WF facilitation h.,Number of children,Energy WF facilitation h.,Number of children,0.05,0.05,0.0
+Energy WF facilitation h.,Marital status,Energy WF facilitation h.,Marital status,-0.04,-0.04,0.0
+Energy WF facilitation h.,Marital satisfaction h.,Energy WF facilitation h.,Marital satisfaction h.,0.34,0.34,0.0
+Energy WF facilitation h.,Energy WF facilitation w.,Energy WF facilitation h.,Energy WF facilitation w.,0.1,0.1,0.0
+Anger w.,Working hours w.,Anger w.,Working hours w.,-0.01,-0.01,0.0
+Anger w.,Working hours h.,Anger w.,Working hours h.,-0.01,-0.01,0.0
+Anger w.,Withdrawal w.,Anger w.,Withdrawal w.,0.44,0.44,0.0
+Anger w.,Withdrawal w. (perc. by h.),Anger w.,Withdrawal w. (perc. by h.),0.27,0.27,0.0
+Anger w.,Withdrawal h.,Anger w.,Withdrawal h.,0.2,0.2,0.0
+Anger w.,Withdrawal h. (perc. by w.),Anger w.,Withdrawal h. (perc. by w.),0.35,0.35,0.0
+Anger w.,Time WF facilitation h.,Anger w.,Time WF facilitation h.,-0.1,-0.1,0.0
+Anger w.,Time WF conflict w.,Anger w.,Time WF conflict w.,0.13,0.13,0.0
+Anger w.,Time WF conflict h.,Anger w.,Time WF conflict h.,0.07,0.07,0.0
+Anger w.,Time WE facilitation w.,Anger w.,Time WF facilitation w.,-0.04,-0.04,0.0
+Anger w.,Strain WF conflict w.,Anger w.,Strain WF conflict w.,0.2,0.2,0.0
+Anger w.,Strain WF conflict h.,Anger w.,Strain WF conflict h.,0.17,0.17,0.0
+Anger w.,Relationship length,Anger w.,Relationship length,-0.08,-0.08,0.0
+Anger w.,Positivity w.,Anger w.,Positivity w.,-0.54,-0.54,0.0
+Anger w.,Positivity w. (perceived by h.),Anger w.,Positivity w. (perc. by h.),-0.32,-0.32,0.0
+Anger w.,Positivity h.,Anger w.,Positivity h.,-0.14,-0.14,0.0
+Anger w.,Positivity h. (perc. By w),Anger w.,Positivity h. (perc. by w.),-0.27,-0.27,0.0
+Anger w.,Number of children,Anger w.,Number of children,-0.1,-0.1,0.0
+Anger w.,Marital status,Anger w.,Marital status,-0.02,-0.02,0.0
+Anger w.,Marital satisfaction h.,Anger w.,Marital satisfaction h.,-0.28,-0.28,0.0
+Anger w.,Energy WF facilitation w.,Anger w.,Energy WF facilitation w.,0.08,0.08,0.0
+Anger w.,Energy WF facilitation h.,Anger w.,Energy WF facilitation h.,0.05,0.05,0.0
+Anger IN. (perc. by h.),Working hours w.,Anger w. (perc. by h.),Working hours w.,-0.11,-0.11,0.0
+Anger IN. (perc. by h.),Working hours h.,Anger w. (perc. by h.),Working hours h.,-0.11,-0.11,0.0
+Anger IN. (perc. by h.),Withdrawal w.,Anger w. (perc. by h.),Withdrawal w.,0.23,0.23,0.0
+Anger IN. (perc. by h.),Withdrawal w. (perc. by h.),Anger w. (perc. by h.),Withdrawal w. (perc. by h.),0.54,0.54,0.0
+Anger IN. (perc. by h.),Withdrawal h.,Anger w. (perc. by h.),Withdrawal h.,0.45,0.45,0.0
+Anger IN. (perc. by h.),Withdrawal h. (perc. by w.),Anger w. (perc. by h.),Withdrawal h. (perc. by w.),0.3,0.3,0.0
+Anger IN. (perc. by h.),Time WF facilitation h.,Anger w. (perc. by h.),Time WF facilitation h.,-0.12,-0.12,0.0
+Anger IN. (perc. by h.),Time WF conflict w.,Anger w. (perc. by h.),Time WF conflict w.,-0.03,-0.03,0.0
+Anger IN. (perc. by h.),Time WF conflict h.,Anger w. (perc. by h.),Time WF conflict h.,0.13,0.13,0.0
+Anger IN. (perc. by h.),Time WE facilitation w.,Anger w. (perc. by h.),Time WF facilitation w.,0.07,0.07,0.0
+Anger IN. (perc. by h.),Strain WF conflict w.,Anger w. (perc. by h.),Strain WF conflict w.,0.13,0.13,0.0
+Anger IN. (perc. by h.),Strain WF conflict h.,Anger w. (perc. by h.),Strain WF conflict h.,0.26,0.26,0.0
+Anger IN. (perc. by h.),Relationship length,Anger w. (perc. by h.),Relationship length,-0.08,-0.08,0.0
+Anger IN. (perc. by h.),Positivity w.,Anger w. (perc. by h.),Positivity w.,-0.31,-0.31,0.0
+Anger IN. (perc. by h.),Positivity w. (perceived by h.),Anger w. (perc. by h.),Positivity w. (perc. by h.),-0.59,-0.59,0.0
+Anger IN. (perc. by h.),Positivity h.,Anger w. (perc. by h.),Positivity h.,-0.33,-0.33,0.0
+Anger IN. (perc. by h.),Positivity h. (perc. By w),Anger w. (perc. by h.),Positivity h. (perc. by w.),-0.21,-0.21,0.0
+Anger IN. (perc. by h.),Number of children,Anger w. (perc. by h.),Number of children,-0.17,-0.17,0.0
+Anger IN. (perc. by h.),Marital status,Anger w. (perc. by h.),Marital status,-0.08,-0.08,0.0
+Anger IN. (perc. by h.),Marital satisfaction h.,Anger w. (perc. by h.),Marital satisfaction h.,-0.45,-0.45,0.0
+Anger IN. (perc. by h.),Energy WF facilitation w.,Anger w. (perc. by h.),Energy WF facilitation w.,-0.04,-0.04,0.0
+Anger IN. (perc. by h.),Energy WF facilitation h.,Anger w. (perc. by h.),Energy WF facilitation h.,-0.11,-0.11,0.0
+Anger IN. (perc. by h.),Anger w.,Anger w. (perc. by h.),Anger w.,0.43,0.43,0.0
+Anger h.,Working hours w.,Anger h.,Working hours w.,-0.11,-0.11,0.0
+Anger h.,Working hours h.,Anger h.,Working hours h.,-0.11,-0.11,0.0
+Anger h.,Withdrawal w.,Anger h.,Withdrawal w.,0.27,0.27,0.0
+Anger h.,Withdrawal w. (perc. by h.),Anger h.,Withdrawal w. (perc. by h.),0.33,0.33,0.0
+Anger h.,Withdrawal h.,Anger h.,Withdrawal h.,0.44,0.44,0.0
+Anger h.,Withdrawal h. (perc. by w.),Anger h.,Withdrawal h. (perc. by w.),0.27,0.27,0.0
+Anger h.,Time WF facilitation h.,Anger h.,Time WF facilitation h.,-0.14,-0.14,0.0
+Anger h.,Time WF conflict w.,Anger h.,Time WF conflict w.,0.02,0.02,0.0
+Anger h.,Time WF conflict h.,Anger h.,Time WF conflict h.,0.14,0.14,0.0
+Anger h.,Time WE facilitation w.,Anger h.,Time WF facilitation w.,0.01,0.01,0.0
+Anger h.,Strain WF conflict w.,Anger h.,Strain WF conflict w.,0.06,0.06,0.0
+Anger h.,Strain WF conflict h.,Anger h.,Strain WF conflict h.,0.22,0.22,0.0
+Anger h.,Relationship length,Anger h.,Relationship length,-0.02,-0.02,0.0
+Anger h.,Positivity w.,Anger h.,Positivity w.,-0.18,-0.18,0.0
+Anger h.,Positivity w. (perceived by h.),Anger h.,Positivity w. (perc. by h.),-0.26,-0.26,0.0
+Anger h.,Positivity h.,Anger h.,Positivity h.,-0.44,-0.44,0.0
+Anger h.,Positivity h. (perc. By w),Anger h.,Positivity h. (perc. by w.),-0.29,-0.29,0.0
+Anger h.,Number of children,Anger h.,Number of children,-0.1,-0.1,0.0
+Anger h.,Marital status,Anger h.,Marital status,-0.05,-0.05,0.0
+Anger h.,Marital satisfaction h.,Anger h.,Marital satisfaction h.,-0.29,-0.29,0.0
+Anger h.,Energy WF facilitation w.,Anger h.,Energy WF facilitation w.,0.05,0.05,0.0
+Anger h.,Energy WF facilitation h.,Anger h.,Energy WF facilitation h.,-0.03,-0.03,0.0
+Anger h.,Anger w.,Anger h.,Anger w.,0.23,0.23,0.0
+Anger h.,Anger IN. (perc. by h.),Anger h.,Anger w. (perc. by h.),0.51,0.51,0.0
+Anger h. (perc. by w),Working hours w.,Anger h. (perc. by w.),Working hours w.,-0.05,-0.05,0.0
+Anger h. (perc. by w),Working hours h.,Anger h. (perc. by w.),Working hours h.,-0.05,-0.05,0.0
+Anger h. (perc. by w),Withdrawal w.,Anger h. (perc. by w.),Withdrawal w.,0.38,0.38,0.0
+Anger h. (perc. by w),Withdrawal w. (perc. by h.),Anger h. (perc. by w.),Withdrawal w. (perc. by h.),0.16,0.16,0.0
+Anger h. (perc. by w),Withdrawal h.,Anger h. (perc. by w.),Withdrawal h.,0.23,0.23,0.0
+Anger h. (perc. by w),Withdrawal h. (perc. by w.),Anger h. (perc. by w.),Withdrawal h. (perc. by w.),0.44,0.44,0.0
+Anger h. (perc. by w),Time WF facilitation h.,Anger h. (perc. by w.),Time WF facilitation h.,-0.07,-0.07,0.0
+Anger h. (perc. by w),Time WF conflict w.,Anger h. (perc. by w.),Time WF conflict w.,0.17,0.17,0.0
+Anger h. (perc. by w),Time WF conflict h.,Anger h. (perc. by w.),Time WF conflict h.,0.03,0.03,0.0
+Anger h. (perc. by w),Time WE facilitation w.,Anger h. (perc. by w.),Time WF facilitation w.,-0.09,-0.09,0.0
+Anger h. (perc. by w),Strain WF conflict w.,Anger h. (perc. by w.),Strain WF conflict w.,0.16,0.16,0.0
+Anger h. (perc. by w),Strain WF conflict h.,Anger h. (perc. by w.),Strain WF conflict h.,0.14,0.14,0.0
+Anger h. (perc. by w),Relationship length,Anger h. (perc. by w.),Relationship length,-0.06,-0.06,0.0
+Anger h. (perc. by w),Positivity w.,Anger h. (perc. by w.),Positivity w.,-0.19,-0.19,0.0
+Anger h. (perc. by w),Positivity w. (perceived by h.),Anger h. (perc. by w.),Positivity w. (perc. by h.),-0.19,-0.19,0.0
+Anger h. (perc. by w),Positivity h.,Anger h. (perc. by w.),Positivity h.,-0.27,-0.27,0.0
+Anger h. (perc. by w),Positivity h. (perc. By w),Anger h. (perc. by w.),Positivity h. (perc. by w.),-0.54,-0.54,0.0
+Anger h. (perc. by w),Number of children,Anger h. (perc. by w.),Number of children,-0.04,-0.04,0.0
+Anger h. (perc. by w),Marital status,Anger h. (perc. by w.),Marital status,0.04,0.04,0.0
+Anger h. (perc. by w),Marital satisfaction h.,Anger h. (perc. by w.),Marital satisfaction h.,-0.26,-0.26,0.0
+Anger h. (perc. by w),Energy WF facilitation w.,Anger h. (perc. by w.),Energy WF facilitation w.,0.1,0.1,0.0
+Anger h. (perc. by w),Energy WF facilitation h.,Anger h. (perc. by w.),Energy WF facilitation h.,0.02,0.02,0.0
+Anger h. (perc. by w),Anger w.,Anger h. (perc. by w.),Anger w.,0.43,0.43,0.0
+Anger h. (perc. by w),Anger IN. (perc. by h.),Anger h. (perc. by w.),Anger w. (perc. by h.),0.2,0.2,0.0
+Anger h. (perc. by w),Anger h.,Anger h. (perc. by w.),Anger h.,0.44,0.44,0.0
+Age youngest child,Working hours w.,Age youngest child,Working hours w.,-0.07,-0.07,0.0
+Age youngest child,Working hours h.,Age youngest child,Working hours h.,0.05,0.05,0.0
+Age youngest child,Withdrawal w.,Age youngest child,Withdrawal w.,0.09,0.09,0.0
+Age youngest child,Withdrawal w. (perc. by h.),Age youngest child,Withdrawal w. (perc. by h.),0.12,0.12,0.0
+Age youngest child,Withdrawal h.,Age youngest child,Withdrawal h.,0.03,0.03,0.0
+Age youngest child,Withdrawal h. (perc. by w.),Age youngest child,Withdrawal h. (perc. by w.),0.13,0.13,0.0
+Age youngest child,Time WF facilitation h.,Age youngest child,Time WF facilitation h.,-0.05,-0.05,0.0
+Age youngest child,Time WF conflict w.,Age youngest child,Time WF conflict w.,0.01,0.01,0.0
+Age youngest child,Time WF conflict h.,Age youngest child,Time WF conflict h.,-0.02,-0.02,0.0
+Age youngest child,Time WE facilitation w.,Age youngest child,Time WF facilitation w.,0.07,0.07,0.0
+Age youngest child,Strain WF conflict w.,Age youngest child,Strain WF conflict w.,-0.08,-0.08,0.0
+Age youngest child,Strain WF conflict h.,Age youngest child,Strain WF conflict h.,-0.09,-0.09,0.0
+Age youngest child,Relationship length,Age youngest child,Relationship length,0.7,0.7,0.0
+Age youngest child,Positivity w.,Age youngest child,Positivity w.,-0.15,-0.15,0.0
+Age youngest child,Positivity w. (perceived by h.),Age youngest child,Positivity w. (perc. by h.),-0.07,-0.07,0.0
+Age youngest child,Positivity h.,Age youngest child,Positivity h.,-0.03,-0.03,0.0
+Age youngest child,Positivity h. (perc. By w),Age youngest child,Positivity h. (perc. by w.),-0.09,-0.09,0.0
+Age youngest child,Number of children,Age youngest child,Number of children,-0.03,-0.03,0.0
+Age youngest child,Marital status,Age youngest child,Marital status,0.19,0.19,0.0
+Age youngest child,Marital satisfaction h.,Age youngest child,Marital satisfaction h.,-0.05,-0.05,0.0
+Age youngest child,Energy WF facilitation w.,Age youngest child,Energy WF facilitation w.,-0.06,-0.06,0.0
+Age youngest child,Energy WF facilitation h.,Age youngest child,Energy WF facilitation h.,-0.11,-0.11,0.0
+Age youngest child,Anger w.,Age youngest child,Anger w.,-0.09,-0.09,0.0
+Age youngest child,Anger IN. (perc. by h.),Age youngest child,Anger w. (perc. by h.),-0.05,-0.05,0.0
+Age youngest child,Anger h.,Age youngest child,Anger h.,-0.05,-0.05,0.0
+Age youngest child,Anger h. (perc. by w),Age youngest child,Anger h. (perc. by w.),-0.08,-0.08,0.0
+Marital satisfaction w.,Working hours w.,Marital satisfaction w.,Working hours w.,-0.01,-0.01,0.0
+Marital satisfaction w.,Working hours h.,Marital satisfaction w.,Working hours h.,-0.01,-0.01,0.0
+Marital satisfaction w.,Withdrawal w.,Marital satisfaction w.,Withdrawal w.,-0.32,-0.32,0.0
+Marital satisfaction w.,Withdrawal w. (perc. by h.),Marital satisfaction w.,Withdrawal w. (perc. by h.),-0.24,-0.24,0.0
+Marital satisfaction w.,Withdrawal h.,Marital satisfaction w.,Withdrawal h.,-0.22,-0.22,0.0
+Marital satisfaction w.,Withdrawal h. (perc. by w.),Marital satisfaction w.,Withdrawal h. (perc. by w.),-0.41,-0.41,0.0
+Marital satisfaction w.,Time WF facilitation h.,Marital satisfaction w.,Time WF facilitation h.,0.16,0.16,0.0
+Marital satisfaction w.,Time WF conflict w.,Marital satisfaction w.,Time WF conflict w.,-0.06,-0.06,0.0
+Marital satisfaction w.,Time WF conflict h.,Marital satisfaction w.,Time WF conflict h.,-0.09,-0.09,0.0
+Marital satisfaction w.,Time WE facilitation w.,Marital satisfaction w.,Time WF facilitation w.,0.16,0.16,0.0
+Marital satisfaction w.,Strain WF conflict w.,Marital satisfaction w.,Strain WF conflict w.,-0.18,-0.18,0.0
+Marital satisfaction w.,Strain WF conflict h.,Marital satisfaction w.,Strain WF conflict h.,-0.24,-0.24,0.0
+Marital satisfaction w.,Relationship length,Marital satisfaction w.,Relationship length,-0.1,-0.1,0.0
+Marital satisfaction w.,Positivity w.,Marital satisfaction w.,Positivity w.,0.45,0.45,0.0
+Marital satisfaction w.,Positivity w. (perceived by h.),Marital satisfaction w.,Positivity w. (perc. by h.),0.42,0.42,0.0
+Marital satisfaction w.,Positivity h.,Marital satisfaction w.,Positivity h.,0.35,0.35,0.0
+Marital satisfaction w.,Positivity h. (perc. By w),Marital satisfaction w.,Positivity h. (perc. by w.),0.61,0.61,0.0
+Marital satisfaction w.,Number of children,Marital satisfaction w.,Number of children,0.11,0.11,0.0
+Marital satisfaction w.,Marital status,Marital satisfaction w.,Marital status,-0.06,-0.06,0.0
+Marital satisfaction w.,Marital satisfaction h.,Marital satisfaction w.,Marital satisfaction h.,0.68,0.68,0.0
+Marital satisfaction w.,Energy WF facilitation w.,Marital satisfaction w.,Energy WF facilitation w.,0.1,0.1,0.0
+Marital satisfaction w.,Energy WF facilitation h.,Marital satisfaction w.,Energy WF facilitation h.,0.24,0.24,0.0
+Marital satisfaction w.,Anger w.,Marital satisfaction w.,Anger w.,-0.34,-0.34,0.0
+Marital satisfaction w.,Anger IN. (perc. by h.),Marital satisfaction w.,Anger w. (perc. by h.),-0.39,-0.39,0.0
+Marital satisfaction w.,Anger h.,Marital satisfaction w.,Anger h.,-0.27,-0.27,0.0
+Marital satisfaction w.,Anger h. (perc. by w),Marital satisfaction w.,Anger h. (perc. by w.),-0.39,-0.39,0.0
+Marital satisfaction w.,Age youngest child,Marital satisfaction w.,Age youngest child,-0.07,-0.07,0.0

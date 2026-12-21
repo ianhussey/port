@@ -1,0 +1,172 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Yielding T1,Yielding T2,Yielding T1,Yielding T2,0.63,0.63,0.0
+Problem solving T2,Yielding T2,Problem solving T2,Yielding T2,0.08,0.08,0.0
+Problem solving T2,Yielding T1,Problem solving T2,Yielding T1,0.03,0.03,0.0
+Problem solving T1,Yielding T2,Problem solving T1,Yielding T2,0.01,0.01,0.0
+Problem solving T1,Yielding T1,Problem solving T1,Yielding T1,0.02,0.02,0.0
+Problem solving T1,Problem solving T2,Problem solving T1,Problem solving T2,0.69,0.69,0.0
+Participant was Target T2,Yielding T2,Participant was Target T2,Yielding T2,0.06,-0.06,-0.12
+Participant was Target T2,Yielding T1,Participant was Target T2,Yielding T1,-0.08,-0.07,0.009999999999999995
+Participant was Target T2,Problem solving T2,Participant was Target T2,Problem solving T2,-0.22,-0.21,0.010000000000000009
+Participant was Target T2,Problem solving T1,Participant was Target T2,Problem solving T1,-0.22,0.22,0.44
+Participant was Target T1,Yielding T2,Participant was Target T1,Yielding T2,-0.03,-0.04,-0.010000000000000002
+Participant was Target T1,Yielding T1,Participant was Target T1,Yielding T1,-0.12,-0.11,0.009999999999999995
+Participant was Target T1,Problem solving T2,Participant was Target T1,Problem solving T2,-0.21,-0.21,0.0
+Participant was Target T1,Problem solving T1,Participant was Target T1,Problem solving T1,-0.26,-0.26,0.0
+Participant was Target T1,Participant was Target T2,Participant was Target T1,Participant was Target T2,0.69,0.69,0.0
+Participant was Perpetrator T1,Yielding T2,Participant was Perpetrator T1,Yielding T2,-0.08,-0.09,-0.009999999999999995
+Participant was Perpetrator T1,Yielding T1,Participant was Perpetrator T1,Yielding T1,-0.11,-0.1,0.009999999999999995
+Participant was Perpetrator T1,Problem solving T2,Participant was Perpetrator T1,Problem solving T2,-0.15,-0.15,0.0
+Participant was Perpetrator T1,Problem solving T1,Participant was Perpetrator T1,Problem solving T1,-0.2,-0.2,0.0
+Participant was Perpetrator T1,Participant was Target T2,Participant was Perpetrator T1,Participant was Target T2,0.36,0.36,0.0
+Participant was Perpetrator T1,Participant was Target T1,Participant was Perpetrator T1,Participant was Target T1,0.46,0.46,0.0
+Organization,Yielding T2,Organization,Yielding T2,-0.02,0.02,0.04
+Organization,Yielding T1,Organization,Yielding T1,0.02,-0.02,-0.04
+Organization,Problem solving T2,Organization,Problem solving T2,-0.11,-0.11,0.0
+Organization,Problem solving T1,Organization,Problem solving T1,-0.19,-0.19,0.0
+Organization,Participant was Target T2,Organization,Participant was Target T2,0.09,0.09,0.0
+Organization,Participant was Target T1,Organization,Participant was Target T1,0.03,0.03,0.0
+Organization,Participant was Perpetrator T1,Organization,Participant was Perpetrator T1,-0.07,-0.04,0.030000000000000006
+Management,Yielding T2,Management,Yielding T2,-0.27,-0.12,0.15000000000000002
+Management,Yielding T1,Management,Yielding T1,-0.18,-0.16,0.01999999999999999
+Management,Problem solving T2,Management,Problem solving T2,0.3,0.3,0.0
+Management,Problem solving T1,Management,Problem solving T1,0.32,0.32,0.0
+Management,Participant was Target T2,Management,Participant was Target T2,-0.04,0.04,0.08
+Management,Participant was Target T1,Management,Participant was Target T1,-0.06,-0.06,0.0
+Management,Participant was Perpetrator T1,Management,Participant was Perpetrator T1,-0.06,-0.06,0.0
+Management,Organization,Management,Organization,-0.17,-0.17,0.0
+Male,Yielding T2,Male,Yielding T2,0.04,0.04,0.0
+Male,Yielding T1,Male,Yielding T1,-0.04,-0.04,0.0
+Male,Problem solving T2,Male,Problem solving T2,0.12,0.12,0.0
+Male,Problem solving T1,Male,Problem solving T1,0.12,0.12,0.0
+Male,Participant was Target T2,Male,Participant was Target T2,0.01,0.01,0.0
+Male,Participant was Target T1,Male,Participant was Target T1,0.06,0.06,0.0
+Male,Participant was Perpetrator T1,Male,Participant was Perpetrator T1,0.14,0.14,0.0
+Male,Organization,Male,Organization,0.07,0.07,0.0
+Male,Management,Male,Management,0.16,0.16,0.0
+Forcing T2,Yielding T2,Forcing T2,Yielding T2,-0.18,-0.18,0.0
+Forcing T2,Yielding T1,Forcing T2,Yielding T1,-0.16,-0.16,0.0
+Forcing T2,Problem solving T2,Forcing T2,Problem solving T2,0.17,0.17,0.0
+Forcing T2,Problem solving T1,Forcing T2,Problem solving T1,0.11,0.13,0.020000000000000004
+Forcing T2,Participant was Target T2,Forcing T2,Participant was Target T2,0.03,0.03,0.0
+Forcing T2,Participant was Target T1,Forcing T2,Participant was Target T1,0.06,0.06,0.0
+Forcing T2,Participant was Perpetrator T1,Forcing T2,Participant was Perpetrator T1,0.2,0.2,0.0
+Forcing T2,Organization,Forcing T2,Organization,-0.05,-0.05,0.0
+Forcing T2,Management,Forcing T2,Management,0.04,0.04,0.0
+Forcing T2,Male,Forcing T2,Male,0.13,0.13,0.0
+Forcing T1,Yielding T2,Forcing T1,Yielding T2,-0.16,-0.16,0.0
+Forcing T1,Yielding T1,Forcing T1,Yielding T1,-0.08,-0.08,0.0
+Forcing T1,Problem solving T2,Forcing T1,Problem solving T2,0.13,0.13,0.0
+Forcing T1,Problem solving T1,Forcing T1,Problem solving T1,0.19,0.19,0.0
+Forcing T1,Participant was Target T2,Forcing T1,Participant was Target T2,0.1,0.09,-0.010000000000000009
+Forcing T1,Participant was Target T1,Forcing T1,Participant was Target T1,0.1,0.1,0.0
+Forcing T1,Participant was Perpetrator T1,Forcing T1,Participant was Perpetrator T1,0.19,0.2,0.010000000000000009
+Forcing T1,Organization,Forcing T1,Organization,-0.11,-0.11,0.0
+Forcing T1,Management,Forcing T1,Management,0.13,0.13,0.0
+Forcing T1,Male,Forcing T1,Male,0.13,0.13,0.0
+Forcing T1,Forcing T2,Forcing T1,Forcing T2,0.61,0.61,0.0
+Conflict T2,Yielding T2,Conflict T2,Yielding T2,-0.01,-0.01,0.0
+Conflict T2,Yielding T1,Conflict T2,Yielding T1,-0.18,-0.18,0.0
+Conflict T2,Problem solving T2,Conflict T2,Problem solving T2,-0.1,-0.1,0.0
+Conflict T2,Problem solving T1,Conflict T2,Problem solving T1,-0.1,-0.1,0.0
+Conflict T2,Participant was Target T2,Conflict T2,Participant was Target T2,0.37,0.37,0.0
+Conflict T2,Participant was Target T1,Conflict T2,Participant was Target T1,0.27,0.27,0.0
+Conflict T2,Participant was Perpetrator T1,Conflict T2,Participant was Perpetrator T1,0.18,0.18,0.0
+Conflict T2,Organization,Conflict T2,Organization,0.02,0.02,0.0
+Conflict T2,Management,Conflict T2,Management,-0.02,-0.02,0.0
+Conflict T2,Male,Conflict T2,Male,0.1,0.1,0.0
+Conflict T2,Forcing T2,Conflict T2,Forcing T2,0.06,0.06,0.0
+Conflict T2,Forcing T1,Conflict T2,Forcing T1,0.03,0.03,0.0
+Conflict T1,Yielding T2,Conflict T1,Yielding T2,-0.05,-0.05,0.0
+Conflict T1,Yielding T1,Conflict T1,Yielding T1,-0.14,-0.14,0.0
+Conflict T1,Problem solving T2,Conflict T1,Problem solving T2,-0.03,-0.03,0.0
+Conflict T1,Problem solving T1,Conflict T1,Problem solving T1,-0.06,-0.06,0.0
+Conflict T1,Participant was Target T2,Conflict T1,Participant was Target T2,0.3,0.3,0.0
+Conflict T1,Participant was Target T1,Conflict T1,Participant was Target T1,0.42,0.42,0.0
+Conflict T1,Participant was Perpetrator T1,Conflict T1,Participant was Perpetrator T1,0.3,0.3,0.0
+Conflict T1,Organization,Conflict T1,Organization,0.03,0.03,0.0
+Conflict T1,Management,Conflict T1,Management,-0.03,-0.03,0.0
+Conflict T1,Male,Conflict T1,Male,0.01,0.01,0.0
+Conflict T1,Forcing T2,Conflict T1,Forcing T2,0.08,0.08,0.0
+Conflict T1,Forcing T1,Conflict T1,Forcing T1,0.1,0.1,0.0
+Conflict T1,Conflict T2,Conflict T1,Conflict T2,0.46,0.46,0.0
+Blue-collar,Yielding T2,Blue-collar,Yielding T2,-0.07,-0.07,0.0
+Blue-collar,Yielding T1,Blue-collar,Yielding T1,-0.1,0.13,0.23
+Blue-collar,Problem solving T2,Blue-collar,Problem solving T2,0.28,0.21,-0.07000000000000003
+Blue-collar,Problem solving T1,Blue-collar,Problem solving T1,0.27,0.26,-0.010000000000000009
+Blue-collar,Participant was Target T2,Blue-collar,Participant was Target T2,-0.09,0.19,0.28
+Blue-collar,Participant was Target T1,Blue-collar,Participant was Target T1,-0.08,0.14,0.22000000000000003
+Blue-collar,Participant was Perpetrator T1,Blue-collar,Participant was Perpetrator T1,-0.01,0.14,0.15000000000000002
+Blue-collar,Organization,Blue-collar,Organization,0.62,0.62,0.0
+Blue-collar,Management,Blue-collar,Management,-0.27,-0.27,0.0
+Blue-collar,Male,Blue-collar,Male,0.23,0.2,-0.03
+Blue-collar,Forcing T2,Blue-collar,Forcing T2,0.07,-0.03,-0.1
+Blue-collar,Forcing T1,Blue-collar,Forcing T1,0.1,-0.09,-0.19
+Blue-collar,Conflict T2,Blue-collar,Conflict T2,-0.04,0.04,0.08
+Blue-collar,Conflict T1,Blue-collar,Conflict T1,-0.05,0.05,0.1
+Avoiding T2,Yielding T2,Avoiding T2,Yielding T2,0.4,0.4,0.0
+Avoiding T2,Yielding T1,Avoiding T2,Yielding T1,0.28,0.28,0.0
+Avoiding T2,Problem solving T2,Avoiding T2,Problem solving T2,-0.31,-0.31,0.0
+Avoiding T2,Problem solving T1,Avoiding T2,Problem solving T1,-0.26,-0.26,0.0
+Avoiding T2,Participant was Target T2,Avoiding T2,Participant was Target T2,0.09,0.09,0.0
+Avoiding T2,Participant was Target T1,Avoiding T2,Participant was Target T1,0.05,0.05,0.0
+Avoiding T2,Participant was Perpetrator T1,Avoiding T2,Participant was Perpetrator T1,0.01,0.01,0.0
+Avoiding T2,Organization,Avoiding T2,Organization,0.12,0.12,0.0
+Avoiding T2,Management,Avoiding T2,Management,-0.12,-0.27,-0.15000000000000002
+Avoiding T2,Male,Avoiding T2,Male,-0.02,-0.02,0.0
+Avoiding T2,Forcing T2,Avoiding T2,Forcing T2,-0.11,-0.11,0.0
+Avoiding T2,Forcing T1,Avoiding T2,Forcing T1,-0.14,-0.14,0.0
+Avoiding T2,Conflict T2,Avoiding T2,Conflict T2,0.06,0.06,0.0
+Avoiding T2,Conflict T1,Avoiding T2,Conflict T1,-0.01,-0.01,0.0
+Avoiding T2,Blue-collar,Avoiding T2,Blue-collar,-0.15,0.06,0.21
+Avoiding T1,Yielding T2,Avoiding T1,Yielding T2,0.29,0.29,0.0
+Avoiding T1,Yielding T1,Avoiding T1,Yielding T1,0.3,0.3,0.0
+Avoiding T1,Problem solving T2,Avoiding T1,Problem solving T2,-0.31,-0.31,0.0
+Avoiding T1,Problem solving T1,Avoiding T1,Problem solving T1,-0.27,-0.27,0.0
+Avoiding T1,Participant was Target T2,Avoiding T1,Participant was Target T2,0.02,0.01,-0.01
+Avoiding T1,Participant was Target T1,Avoiding T1,Participant was Target T1,0.05,0.05,0.0
+Avoiding T1,Participant was Perpetrator T1,Avoiding T1,Participant was Perpetrator T1,0.01,0.01,0.0
+Avoiding T1,Organization,Avoiding T1,Organization,0.04,0.04,0.0
+Avoiding T1,Management,Avoiding T1,Management,-0.16,-0.18,-0.01999999999999999
+Avoiding T1,Male,Avoiding T1,Male,-0.07,-0.07,0.0
+Avoiding T1,Forcing T2,Avoiding T1,Forcing T2,-0.18,-0.18,0.0
+Avoiding T1,Forcing T1,Avoiding T1,Forcing T1,-0.09,-0.09,0.0
+Avoiding T1,Conflict T2,Avoiding T1,Conflict T2,-0.06,-0.06,0.0
+Avoiding T1,Conflict T1,Avoiding T1,Conflict T1,-0.06,-0.06,0.0
+Avoiding T1,Blue-collar,Avoiding T1,Blue-collar,-0.21,0.06,0.27
+Avoiding T1,Avoiding T2,Avoiding T1,Avoiding T2,0.63,0.63,0.0
+Age,Yielding T2,Age,Yielding T2,0.14,0.14,0.0
+Age,Yielding T1,Age,Yielding T1,0.14,0.14,0.0
+Age,Problem solving T2,Age,Problem solving T2,0.01,0.01,0.0
+Age,Problem solving T1,Age,Problem solving T1,0.03,0.03,0.0
+Age,Participant was Target T2,Age,Participant was Target T2,-0.12,0.12,0.24
+Age,Participant was Target T1,Age,Participant was Target T1,-0.06,-0.06,0.0
+Age,Participant was Perpetrator T1,Age,Participant was Perpetrator T1,-0.13,-0.13,0.0
+Age,Organization,Age,Organization,0.04,0.04,0.0
+Age,Management,Age,Management,0.19,0.01,-0.18
+Age,Male,Age,Male,0.14,0.14,0.0
+Age,Forcing T2,Age,Forcing T2,-0.11,-0.11,0.0
+Age,Forcing T1,Age,Forcing T1,-0.14,-0.14,0.0
+Age,Conflict T2,Age,Conflict T2,-0.09,0.09,0.18
+Age,Conflict T1,Age,Conflict T1,-0.1,-0.1,0.0
+Age,Blue-collar,Age,Blue-collar,0.18,-0.01,-0.19
+Age,Avoiding T2,Age,Avoiding T2,0.08,0.08,0.0
+Age,Avoiding T1,Age,Avoiding T1,0.06,0.06,0.0
+Participant was Perpetrator T2,Yielding T2,Participant was Perpetrator T2,Yielding T2,-0.04,-0.05,-0.010000000000000002
+Participant was Perpetrator T2,Yielding T1,Participant was Perpetrator T2,Yielding T1,-0.07,-0.06,0.010000000000000009
+Participant was Perpetrator T2,Problem solving T2,Participant was Perpetrator T2,Problem solving T2,-0.17,-0.17,0.0
+Participant was Perpetrator T2,Problem solving T1,Participant was Perpetrator T2,Problem solving T1,-0.22,-0.21,0.010000000000000009
+Participant was Perpetrator T2,Participant was Target T2,Participant was Perpetrator T2,Participant was Target T2,0.58,0.58,0.0
+Participant was Perpetrator T2,Participant was Target T1,Participant was Perpetrator T2,Participant was Target T1,0.45,0.45,0.0
+Participant was Perpetrator T2,Participant was Perpetrator T1,Participant was Perpetrator T2,Participant was Perpetrator T1,0.65,0.65,0.0
+Participant was Perpetrator T2,Organization,Participant was Perpetrator T2,Organization,-0.01,-0.09,-0.08
+Participant was Perpetrator T2,Management,Participant was Perpetrator T2,Management,-0.01,-0.01,0.0
+Participant was Perpetrator T2,Male,Participant was Perpetrator T2,Male,0.16,0.16,0.0
+Participant was Perpetrator T2,Forcing T2,Participant was Perpetrator T2,Forcing T2,0.25,0.25,0.0
+Participant was Perpetrator T2,Forcing T1,Participant was Perpetrator T2,Forcing T1,0.21,0.21,0.0
+Participant was Perpetrator T2,Conflict T2,Participant was Perpetrator T2,Conflict T2,0.24,0.24,0.0
+Participant was Perpetrator T2,Conflict T1,Participant was Perpetrator T2,Conflict T1,0.21,0.21,0.0
+Participant was Perpetrator T2,Blue-collar,Participant was Perpetrator T2,Blue-collar,-0.17,0.04,0.21000000000000002
+Participant was Perpetrator T2,Avoiding T2,Participant was Perpetrator T2,Avoiding T2,0.02,0.02,0.0
+Participant was Perpetrator T2,Avoiding T1,Participant was Perpetrator T2,Avoiding T1,0.04,0.04,0.0
+Participant was Perpetrator T2,Age,Participant was Perpetrator T2,Age,-0.16,-0.16,0.0

@@ -12,16 +12,18 @@
 #'
 #' @param mats A list of matrices (each a candidate correlation matrix). May be
 #'   named; names become the `id` column (otherwise a positional index is used).
-#' @param decimals,delta,tau Passed through to [check_corr_psd()].
+#' @param decimals,delta,tau,rounding,sdp,boundary_tol Passed through to
+#'   [check_corr_psd()].
 #' @param on_error How to handle a matrix that fails validation: `"row"`
 #'   (default) records a verdict of `"error"` with the message; `"stop"`
 #'   re-raises the error.
 #' @param quiet If `TRUE`, suppress the escalation-frequency message.
 #'
 #' @return A [tibble][tibble::tibble] with one row per input matrix and columns
-#'   `id`, `verdict`, `tier`, `certified`, `margin`, `b_upper`, `delta`, `p`,
+#'   `id`, `verdict`, `tier`, `certified`, `boundary`, `margin`, `b_upper`, `delta`, `p`,
 #'   the off-diagonal correlation summary `r_min`, `r_max`, `r_mean`, `r_sd`
-#'   (excluding the diagonal and any `NA` cells), and `message`.
+#'   (excluding the diagonal and any `NA` cells), `t_hat` (the SDP estimate of
+#'   the attainable minimum eigenvalue, when the SDP tier ran), and `message`.
 #'
 #' @examples
 #' good <- diag(3)
@@ -35,10 +37,15 @@ check_corr_psd_batch <- function(
   decimals = 2,
   delta = NULL,
   tau = NULL,
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
+  sdp = c("fallback", "never", "always"),
+  boundary_tol = 1e-8,
   on_error = c("row", "stop"),
   quiet = FALSE
 ) {
   on_error <- match.arg(on_error)
+  sdp <- match.arg(sdp)
+  rounding <- match.arg(rounding)
   if (!is.list(mats)) {
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
@@ -52,6 +59,8 @@ check_corr_psd_batch <- function(
   verdict <- character(n)
   tier <- character(n)
   certified <- rep(NA, n)
+  boundary <- rep(NA, n)
+  t_hat <- rep(NA_real_, n)
   margin <- rep(NA_real_, n)
   b_upper <- rep(NA_real_, n)
   del <- rep(NA_real_, n)
@@ -64,7 +73,15 @@ check_corr_psd_batch <- function(
 
   for (i in seq_len(n)) {
     res <- tryCatch(
-      check_corr_psd(mats[[i]], decimals = decimals, delta = delta, tau = tau),
+      check_corr_psd(
+        mats[[i]],
+        decimals = decimals,
+        delta = delta,
+        tau = tau,
+        rounding = rounding,
+        sdp = sdp,
+        boundary_tol = boundary_tol
+      ),
       error = function(e) e
     )
     if (inherits(res, "error")) {
@@ -79,6 +96,8 @@ check_corr_psd_batch <- function(
     verdict[i] <- res$verdict
     tier[i] <- res$tier
     certified[i] <- res$certified
+    boundary[i] <- isTRUE(res$boundary)
+    t_hat[i] <- res$t_hat %||% NA_real_
     margin[i] <- res$margin
     b_upper[i] <- res$b_upper
     del[i] <- res$delta
@@ -91,12 +110,14 @@ check_corr_psd_batch <- function(
   }
 
   n_pocs <- sum(tier == "pocs", na.rm = TRUE)
+  n_sdp <- sum(tier == "sdp", na.rm = TRUE)
   if (!quiet && n > 0L) {
     message(sprintf(
-      "POCS escalation tier fired on %d of %d matrices (%.1f%%).",
+      "POCS escalation tier fired on %d of %d matrices (%.1f%%); SDP tier on %d.",
       n_pocs,
       n,
-      100 * n_pocs / n
+      100 * n_pocs / n,
+      n_sdp
     ))
   }
 
@@ -105,6 +126,7 @@ check_corr_psd_batch <- function(
     verdict = verdict,
     tier = tier,
     certified = certified,
+    boundary = boundary,
     margin = margin,
     b_upper = b_upper,
     delta = del,
@@ -113,6 +135,7 @@ check_corr_psd_batch <- function(
     r_max = r_max,
     r_mean = r_mean,
     r_sd = r_sd,
+    t_hat = t_hat,
     message = msg
   )
 }

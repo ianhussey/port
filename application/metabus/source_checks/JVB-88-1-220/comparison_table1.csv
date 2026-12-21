@@ -1,0 +1,29 @@
+var1,var2,article_r,metabus_r,diff
+Concern,Control,0.31,0.31,0.0
+Concern,Curiosity,0.3,0.3,0.0
+Concern,Confidence,0.4,0.4,0.0
+Concern,Career planning,0.55,0.55,0.0
+Concern,Career decision-making difficulties,-0.4,-0.4,0.0
+Concern,Career exploration,0.38,0.38,0.0
+Concern,Occupational self-efficacy,0.36,0.36,0.0
+Control,Curiosity,0.44,0.44,0.0
+Control,Confidence,0.55,0.55,0.0
+Control,Career planning,0.27,0.27,0.0
+Control,Career decision-making difficulties,-0.31,-0.31,0.0
+Control,Career exploration,0.11,0.11,0.0
+Control,Occupational self-efficacy,0.5,0.5,0.0
+Curiosity,Confidence,0.5,0.5,0.0
+Curiosity,Career planning,0.07,0.07,0.0
+Curiosity,Career decision-making difficulties,-0.07,-0.07,0.0
+Curiosity,Career exploration,0.17,0.17,0.0
+Curiosity,Occupational self-efficacy,0.32,0.32,0.0
+Confidence,Career planning,0.21,0.21,0.0
+Confidence,Career decision-making difficulties,-0.21,-0.21,0.0
+Confidence,Career exploration,0.23,0.23,0.0
+Confidence,Occupational self-efficacy,0.47,0.47,0.0
+Career planning,Career decision-making difficulties,-0.7,-0.7,0.0
+Career planning,Career exploration,0.2,0.2,0.0
+Career planning,Occupational self-efficacy,0.37,0.37,0.0
+Career decision-making difficulties,Career exploration,-0.07,-0.07,0.0
+Career decision-making difficulties,Occupational self-efficacy,-0.38,0.38,0.76
+Career exploration,Occupational self-efficacy,0.17,0.17,0.0

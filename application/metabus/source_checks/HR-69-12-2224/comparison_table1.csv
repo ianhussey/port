@@ -1,0 +1,61 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Prevention focus,Promotion focus,Prevention focus,Promotion focus,0.13,0.13,0.0
+Organizational identification,Promotion focus,Organizational identification,Promotion focus,0.39,0.39,0.0
+Organizational identification,Prevention focus,Organizational identification,Prevention focus,0.1,0.1,0.0
+"OCB toward the
+organization",Promotion focus,OCB toward the organization,Promotion focus,0.49,0.49,0.0
+"OCB toward the
+organization",Prevention focus,OCB toward the organization,Prevention focus,0.01,0.01,0.0
+"OCB toward the
+organization",Organizational identification,OCB toward the organization,Organizational identification,0.44,0.44,0.0
+Gender,Promotion focus,Gender,Promotion focus,0.01,0.01,0.0
+Gender,Prevention focus,Gender,Prevention focus,0.1,0.1,0.0
+Gender,Organizational identification,Gender,Organizational identification,-0.01,-1.0,-0.99
+Gender,"OCB toward the
+organization",Gender,OCB toward the organization,0.0,0.0,0.0
+"Ambivalent identification
+-indirect measure",Promotion focus,Ambivalent identification -indirect measure,Promotion focus,-0.11,-0.11,0.0
+"Ambivalent identification
+-indirect measure",Prevention focus,Ambivalent identification -indirect measure,Prevention focus,0.25,0.25,0.0
+"Ambivalent identification
+-indirect measure",Organizational identification,Ambivalent identification -indirect measure,Organizational identification,-0.29,-0.29,0.0
+"Ambivalent identification
+-indirect measure","OCB toward the
+organization",Ambivalent identification -indirect measure,OCB toward the organization,-0.12,-0.12,0.0
+"Ambivalent identification
+-indirect measure",Gender,Ambivalent identification -indirect measure,Gender,-0.02,-0.02,0.0
+"Ambivalent identification
+-direct measure",Promotion focus,Ambivalent identification -direct measure,Promotion focus,0.01,0.01,0.0
+"Ambivalent identification
+-direct measure",Prevention focus,Ambivalent identification -direct measure,Prevention focus,0.32,0.32,0.0
+"Ambivalent identification
+-direct measure",Organizational identification,Ambivalent identification -direct measure,Organizational identification,-0.12,-0.12,0.0
+"Ambivalent identification
+-direct measure","OCB toward the
+organization",Ambivalent identification -direct measure,OCB toward the organization,-0.03,-0.03,0.0
+"Ambivalent identification
+-direct measure",Gender,Ambivalent identification -direct measure,Gender,0.04,0.04,0.0
+"Ambivalent identification
+-direct measure","Ambivalent identification
+-indirect measure",Ambivalent identification -direct measure,Ambivalent identification -indirect measure,0.75,0.75,0.0
+Age,Promotion focus,Age,Promotion focus,-0.07,-0.07,0.0
+Age,Prevention focus,Age,Prevention focus,-0.13,-0.13,0.0
+Age,Organizational identification,Age,Organizational identification,0.02,0.02,0.0
+Age,"OCB toward the
+organization",Age,OCB toward the organization,0.01,0.01,0.0
+Age,Gender,Age,Gender,-0.06,-0.06,0.0
+Age,"Ambivalent identification
+-indirect measure",Age,Ambivalent identification -indirect measure,-0.03,-0.03,0.0
+Age,"Ambivalent identification
+-direct measure",Age,Ambivalent identification -direct measure,-0.04,-0.04,0.0
+OCB toward individuals,Promotion focus,OCB toward individuals,Promotion focus,0.29,0.29,0.0
+OCB toward individuals,Prevention focus,OCB toward individuals,Prevention focus,0.01,0.01,0.0
+OCB toward individuals,Organizational identification,OCB toward individuals,Organizational identification,0.28,0.28,0.0
+OCB toward individuals,"OCB toward the
+organization",OCB toward individuals,OCB toward the organization,0.53,0.53,0.0
+OCB toward individuals,Gender,OCB toward individuals,Gender,-0.03,-0.03,0.0
+OCB toward individuals,"Ambivalent identification
+-indirect measure",OCB toward individuals,Ambivalent identification -indirect measure,-0.23,-0.23,0.0
+OCB toward individuals,"Ambivalent identification
+-direct measure",OCB toward individuals,Ambivalent identification -direct measure,-0.11,-0.11,0.0
+OCB toward individuals,Age,OCB toward individuals,Age,0.09,0.09,0.0

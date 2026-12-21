@@ -228,11 +228,41 @@ test_that("an NA cell does not weaken an independent violation", {
   expect_true(res$certified) # ...whatever the NA was
 })
 
-test_that("localize_psd_fault refuses non-uniform boxes politely", {
+test_that("localize_psd_fault accepts NA cells but refuses other non-uniform boxes", {
   Rna <- triad_R
   Rna[1, 2] <- Rna[2, 1] <- NA
   chk <- check_corr_psd(Rna, decimals = 2)
-  expect_error(localize_psd_fault(chk), "uniform")
+  expect_s3_class(localize_psd_fault(chk), "corr_psd_fault")
+  expect_s3_class(localize_psd_fault(Rna), "corr_psd_fault")
+  chk2 <- check_corr_psd(triad_R, decimals = 2, rounding = "truncate")
+  expect_error(localize_psd_fault(chk2), "uniform")
+})
+
+test_that("localize_psd_fault localizes around NA cells and never blames them", {
+  blk <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
+  J <- diag(6)
+  J[1:3, 1:3] <- blk
+  J[5, 4] <- J[4, 5] <- NA
+  J[6, 4] <- J[4, 6] <- 0.3
+  f <- localize_psd_fault(J, decimals = 2)
+  expect_false(f$verdict %in% c("none", "error"))
+  cells <- f$implicated$cells
+  if (!is.null(cells)) expect_false(any(cells[, 1] == 4 & cells[, 2] == 5))
+  b <- localize_psd_fault_batch(list(a = J), quiet = TRUE)
+  expect_identical(b$verdict, f$verdict)
+  expect_error(localize_psd_fault_batch(list(a = "x"), on_error = "stop"))
+  expect_identical(localize_psd_fault_batch(list(a = "x"), quiet = TRUE)$verdict, "error")
+})
+
+test_that("disattenuation accepts NA cells", {
+  R3 <- matrix(c(1, 0.60, NA, 0.60, 1, 0.50, NA, 0.50, 1), 3, 3)
+  D <- disattenuate(R3, 0.8)
+  expect_true(is.na(D[1, 3]))
+  res <- check_disattenuated_psd(R3, reliability = 0.8)
+  expect_s3_class(res, "corr_disattenuation_check")
+  expect_true(res$verdict %in% c("consistent", "consistent but implausible", "undecided"))
+  expect_true(is.finite(check_disattenuated_psd(R3)$thresholds$rho_inconsistent_box))
+  expect_error(fault_evidence(res), "corr_psd_fault")
 })
 
 # ---- box-sound rho* (item 3) ----------------------------------------------------

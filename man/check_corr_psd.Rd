@@ -9,7 +9,9 @@ check_corr_psd(
   decimals = 2,
   delta = NULL,
   tau = NULL,
-  rounding = c("nearest", "truncate", "floor", "ceiling")
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
+  sdp = c("fallback", "never", "always"),
+  boundary_tol = 1e-08
 )
 }
 \arguments{
@@ -39,12 +41,33 @@ if that too fails. Defaults to \verb{10 *} the (maximum) box half-width.}
 width \code{10^(-decimals)}). Using the rule that actually generated the values
 is a soundness requirement: a mismatched symmetric box can exclude the true
 value and mislabel a valid matrix.}
+
+\item{sdp}{When to call the semidefinite-programming fallback (needs the
+suggested package Rcsdp). \code{"fallback"} (default) runs it only when port's
+own tiers leave the result \code{undecided} or consistent but uncertified;
+\code{"never"} reproduces the solver-free behaviour; \code{"always"} also attaches
+the solver's estimate \code{t_hat} to results the cheap tiers already decided.
+The solver only proposes: a vector or matrix witness it suggests is
+accepted as \code{inconsistent} only if port's own floating-point-safe bound
+certifies it, and a PSD matrix it suggests is accepted as \code{consistent}
+only after clipping to the box and Rump verification. Without Rcsdp the
+fallback is skipped and a note says so.}
+
+\item{boundary_tol}{Non-negative tolerance for the \code{boundary} flag. When the
+SDP tier can rigorously show that the attainable minimum eigenvalue \verb{t*}
+lies in \verb{[-boundary_tol, boundary_tol]} but neither side can be
+certified, the matrix is reported \code{consistent} with \code{boundary = TRUE}
+(generous to the authors) and a note explaining that consistency relies
+on a singular or near-singular fit. Default \code{1e-8}.}
 }
 \value{
 An object of class \code{corr_psd_check} (a list) with elements
 \code{verdict}, \code{tier}, \code{certified}, \code{witness}, \code{margin}, \code{b_upper}, \code{delta}
 (maximum half-width), \code{p}, \code{rounding}, \code{certified_matrix}, \code{detail},
-\code{note}, and a summary of the reported off-diagonal correlations \code{r_min},
+\code{note}, \code{boundary} (\code{TRUE} for the boundary case above), \code{bracket}
+(rigorous lower and upper bounds on \verb{t*} from the SDP tier, else \code{NA}),
+\code{t_hat} (solver estimate of \verb{t*}, else \code{NA}), \code{witness_matrix} (factor \code{W}
+of a certified matrix witness \verb{Z = WW'}, else \code{NULL}), and a summary of the reported off-diagonal correlations \code{r_min},
 \code{r_max}, \code{r_mean}, \code{r_sd} (over the unique off-diagonal entries, excluding
 the unit diagonal and any \code{NA} cells; \code{r_sd} is the sample SD, \code{NA} when
 fewer than two correlations are present). See \code{\link[=certificate]{certificate()}} and the print

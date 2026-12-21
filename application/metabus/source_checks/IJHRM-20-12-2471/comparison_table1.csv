@@ -1,0 +1,232 @@
+var1,var2,article_r,metabus_r,diff
+Males preferred,Nationals preferred,0.33,0.33,0.0
+Males preferred,Global measure: performance orientation,0.02,0.02,0.0
+Males preferred,Global measure: future orientation,-0.1,-0.1,0.0
+Males preferred,Global measure: gender egalitarian,-0.21,-0.21,0.0
+Males preferred,Global measure: assertive,-0.02,-0.02,0.0
+Males preferred,Global measure: institutional collectivism,-0.03,-0.03,0.0
+Males preferred,Global measure: in-group collectivism,0.35,0.35,0.0
+Males preferred,Global measure: power distance,0.3,0.3,0.0
+Males preferred,Global measure: humane orientation,0.01,0.01,0.0
+Males preferred,Global measure: uncertainty avoidance,-0.24,-0.24,0.0
+Males preferred,Hofstede measure: power distance,0.32,0.32,0.0
+Males preferred,Hofstede measure: uncertainty avoidance,0.12,0.12,0.0
+Males preferred,Hofstede measure: individualism,-0.33,-0.33,0.0
+Males preferred,Hofstede measure: masculinity,0.04,0.04,0.0
+Males preferred,Buddhist,0.08,0.08,0.0
+Males preferred,Christian,-0.23,-0.23,0.0
+Males preferred,Hindu,0.11,0.11,0.0
+Males preferred,Muslim,0.22,0.22,0.0
+Males preferred,Age,0.09,0.09,0.0
+Males preferred,Sex,-0.17,-0.17,0.0
+Males preferred,Education,-0.09,-0.09,0.0
+Nationals preferred,Global measure: performance orientation,-0.07,-0.07,0.0
+Nationals preferred,Global measure: future orientation,-0.15,-0.15,0.0
+Nationals preferred,Global measure: gender egalitarian,-0.14,-0.14,0.0
+Nationals preferred,Global measure: assertive,0.04,0.04,0.0
+Nationals preferred,Global measure: institutional collectivism,-0.06,-0.06,0.0
+Nationals preferred,Global measure: in-group collectivism,0.34,0.34,0.0
+Nationals preferred,Global measure: power distance,0.34,0.34,0.0
+Nationals preferred,Global measure: humane orientation,-0.09,-0.09,0.0
+Nationals preferred,Global measure: uncertainty avoidance,-0.23,-0.23,0.0
+Nationals preferred,Hofstede measure: power distance,0.27,0.27,0.0
+Nationals preferred,Hofstede measure: uncertainty avoidance,0.15,0.15,0.0
+Nationals preferred,Hofstede measure: individualism,-0.32,-0.32,0.0
+Nationals preferred,Hofstede measure: masculinity,0.18,0.18,0.0
+Nationals preferred,Buddhist,0.03,0.03,0.0
+Nationals preferred,Christian,-0.11,-0.11,0.0
+Nationals preferred,Hindu,-0.07,-0.07,0.0
+Nationals preferred,Muslim,0.13,0.13,0.0
+Nationals preferred,Age,0.03,0.03,0.0
+Nationals preferred,Sex,-0.04,-0.04,0.0
+Nationals preferred,Education,-0.11,-0.11,0.0
+Global measure: performance orientation,Global measure: future orientation,0.67,0.67,0.0
+Global measure: performance orientation,Global measure: gender egalitarian,-0.3,0.3,0.6
+Global measure: performance orientation,Global measure: assertive,-0.03,0.03,0.06
+Global measure: performance orientation,Global measure: institutional collectivism,0.4,0.4,0.0
+Global measure: performance orientation,Global measure: in-group collectivism,-0.25,-0.25,0.0
+Global measure: performance orientation,Global measure: power distance,-0.37,0.37,0.74
+Global measure: performance orientation,Global measure: humane orientation,0.25,0.25,0.0
+Global measure: performance orientation,Global measure: uncertainty avoidance,0.66,0.66,0.0
+Global measure: performance orientation,Hofstede measure: power distance,-0.35,0.35,0.7
+Global measure: performance orientation,Hofstede measure: uncertainty avoidance,-0.61,0.61,1.22
+Global measure: performance orientation,Hofstede measure: individualism,0.19,0.19,0.0
+Global measure: performance orientation,Hofstede measure: masculinity,0.07,0.07,0.0
+Global measure: performance orientation,Buddhist,0.13,0.13,0.0
+Global measure: performance orientation,Christian,-0.2,-0.2,0.0
+Global measure: performance orientation,Hindu,0.01,0.01,0.0
+Global measure: performance orientation,Muslim,0.06,0.06,0.0
+Global measure: performance orientation,Age,0.05,0.05,0.0
+Global measure: performance orientation,Sex,0.04,0.04,0.0
+Global measure: performance orientation,Education,0.03,0.03,0.0
+Global measure: future orientation,Global measure: gender egalitarian,-0.08,-0.08,0.0
+Global measure: future orientation,Global measure: assertive,0.18,0.18,0.0
+Global measure: future orientation,Global measure: institutional collectivism,0.42,0.42,0.0
+Global measure: future orientation,Global measure: in-group collectivism,-0.39,-0.39,0.0
+Global measure: future orientation,Global measure: power distance,-0.57,-0.57,0.0
+Global measure: future orientation,Global measure: humane orientation,0.09,0.09,0.0
+Global measure: future orientation,Global measure: uncertainty avoidance,0.79,0.79,0.0
+Global measure: future orientation,Hofstede measure: power distance,-0.41,-0.41,0.0
+Global measure: future orientation,Hofstede measure: uncertainty avoidance,-0.65,-0.65,0.0
+Global measure: future orientation,Hofstede measure: individualism,0.2,0.2,0.0
+Global measure: future orientation,Hofstede measure: masculinity,-0.03,-0.03,0.0
+Global measure: future orientation,Buddhist,0.17,0.17,0.0
+Global measure: future orientation,Christian,-0.08,-0.08,0.0
+Global measure: future orientation,Hindu,0.08,0.08,0.0
+Global measure: future orientation,Muslim,-0.16,-0.16,0.0
+Global measure: future orientation,Age,0.02,0.02,0.0
+Global measure: future orientation,Sex,0.01,0.01,0.0
+Global measure: future orientation,Education,0.03,0.03,0.0
+Global measure: gender egalitarian,Global measure: assertive,-0.23,-0.23,0.0
+Global measure: gender egalitarian,Global measure: institutional collectivism,0.19,0.19,0.0
+Global measure: gender egalitarian,Global measure: in-group collectivism,-0.23,-0.23,0.0
+Global measure: gender egalitarian,Global measure: power distance,-0.39,-0.39,0.0
+Global measure: gender egalitarian,Global measure: humane orientation,0.04,0.04,0.0
+Global measure: gender egalitarian,Global measure: uncertainty avoidance,-0.01,-0.01,0.0
+Global measure: gender egalitarian,Hofstede measure: power distance,0.07,0.07,0.0
+Global measure: gender egalitarian,Hofstede measure: uncertainty avoidance,-0.07,-0.07,0.0
+Global measure: gender egalitarian,Hofstede measure: individualism,0.14,0.14,0.0
+Global measure: gender egalitarian,Hofstede measure: masculinity,-0.3,-0.3,0.0
+Global measure: gender egalitarian,Buddhist,-0.01,-0.01,0.0
+Global measure: gender egalitarian,Christian,0.34,0.34,0.0
+Global measure: gender egalitarian,Hindu,-0.23,-0.23,0.0
+Global measure: gender egalitarian,Muslim,-0.35,-0.35,0.0
+Global measure: gender egalitarian,Age,0.05,0.05,0.0
+Global measure: gender egalitarian,Sex,0.09,0.09,0.0
+Global measure: gender egalitarian,Education,-0.07,-0.07,0.0
+Global measure: assertive,Global measure: institutional collectivism,-0.44,-0.44,0.0
+Global measure: assertive,Global measure: in-group collectivism,-0.02,-0.02,0.0
+Global measure: assertive,Global measure: power distance,0.1,0.1,0.0
+Global measure: assertive,Global measure: humane orientation,-0.54,-0.54,0.0
+Global measure: assertive,Global measure: uncertainty avoidance,-0.02,-0.02,0.0
+Global measure: assertive,Hofstede measure: power distance,-0.12,-0.12,0.0
+Global measure: assertive,Hofstede measure: uncertainty avoidance,0.16,0.16,0.0
+Global measure: assertive,Hofstede measure: individualism,0.11,0.11,0.0
+Global measure: assertive,Hofstede measure: masculinity,0.34,0.34,0.0
+Global measure: assertive,Buddhist,-0.09,-0.09,0.0
+Global measure: assertive,Christian,0.09,0.09,0.0
+Global measure: assertive,Hindu,-0.17,-0.17,0.0
+Global measure: assertive,Muslim,0.03,0.03,0.0
+Global measure: assertive,Age,-0.1,-0.1,0.0
+Global measure: assertive,Sex,-0.01,-0.01,0.0
+Global measure: assertive,Education,-0.02,-0.02,0.0
+Global measure: institutional collectivism,Global measure: in-group collectivism,-0.26,-0.26,0.0
+Global measure: institutional collectivism,Global measure: power distance,-0.44,-0.44,0.0
+Global measure: institutional collectivism,Global measure: humane orientation,0.34,0.34,0.0
+Global measure: institutional collectivism,Global measure: uncertainty avoidance,0.42,0.42,0.0
+Global measure: institutional collectivism,Hofstede measure: power distance,-0.16,-0.16,0.0
+Global measure: institutional collectivism,Hofstede measure: uncertainty avoidance,-0.53,-0.53,0.0
+Global measure: institutional collectivism,Hofstede measure: individualism,0.04,0.04,0.0
+Global measure: institutional collectivism,Hofstede measure: masculinity,-0.12,-0.12,0.0
+Global measure: institutional collectivism,Buddhist,0.25,0.25,0.0
+Global measure: institutional collectivism,Christian,-0.1,-0.1,0.0
+Global measure: institutional collectivism,Hindu,0.05,0.05,0.0
+Global measure: institutional collectivism,Muslim,-0.19,-0.19,0.0
+Global measure: institutional collectivism,Age,0.06,0.06,0.0
+Global measure: institutional collectivism,Sex,0.02,0.02,0.0
+Global measure: institutional collectivism,Education,-0.05,-0.05,0.0
+Global measure: in-group collectivism,Global measure: power distance,0.79,0.79,0.0
+Global measure: in-group collectivism,Global measure: humane orientation,0.05,0.05,0.0
+Global measure: in-group collectivism,Global measure: uncertainty avoidance,-0.6,-0.6,0.0
+Global measure: in-group collectivism,Hofstede measure: power distance,0.78,0.78,0.0
+Global measure: in-group collectivism,Hofstede measure: uncertainty avoidance,0.33,0.33,0.0
+Global measure: in-group collectivism,Hofstede measure: individualism,-0.79,-0.79,0.0
+Global measure: in-group collectivism,Hofstede measure: masculinity,0.11,0.11,0.0
+Global measure: in-group collectivism,Buddhist,0.07,0.07,0.0
+Global measure: in-group collectivism,Christian,-0.39,-0.39,0.0
+Global measure: in-group collectivism,Hindu,0.2,0.2,0.0
+Global measure: in-group collectivism,Muslim,0.44,0.44,0.0
+Global measure: in-group collectivism,Age,-0.15,-0.15,0.0
+Global measure: in-group collectivism,Sex,-0.11,-0.11,0.0
+Global measure: in-group collectivism,Education,0.1,0.1,0.0
+Global measure: power distance,Global measure: humane orientation,-0.19,-0.19,0.0
+Global measure: power distance,Global measure: uncertainty avoidance,-0.7,-0.7,0.0
+Global measure: power distance,Hofstede measure: power distance,0.66,0.66,0.0
+Global measure: power distance,Hofstede measure: uncertainty avoidance,0.54,0.54,0.0
+Global measure: power distance,Hofstede measure: individualism,-0.54,-0.54,0.0
+Global measure: power distance,Hofstede measure: masculinity,0.35,0.35,0.0
+Global measure: power distance,Buddhist,0.01,0.01,0.0
+Global measure: power distance,Christian,-0.24,-0.24,0.0
+Global measure: power distance,Hindu,0.16,0.16,0.0
+Global measure: power distance,Muslim,0.32,0.32,0.0
+Global measure: power distance,Age,-0.11,-0.11,0.0
+Global measure: power distance,Sex,-0.09,-0.09,0.0
+Global measure: power distance,Education,0.03,0.03,0.0
+Global measure: humane orientation,Global measure: uncertainty avoidance,0.03,0.03,0.0
+Global measure: humane orientation,Hofstede measure: power distance,-0.02,-0.02,0.0
+Global measure: humane orientation,Hofstede measure: uncertainty avoidance,-0.41,-0.41,0.0
+Global measure: humane orientation,Hofstede measure: individualism,0.06,0.06,0.0
+Global measure: humane orientation,Hofstede measure: masculinity,-0.09,-0.09,0.0
+Global measure: humane orientation,Buddhist,-0.05,-0.05,0.0
+Global measure: humane orientation,Christian,-0.17,-0.17,0.0
+Global measure: humane orientation,Hindu,0.16,0.16,0.0
+Global measure: humane orientation,Muslim,0.12,0.12,0.0
+Global measure: humane orientation,Age,0.05,0.05,0.0
+Global measure: humane orientation,Sex,-0.02,-0.02,0.0
+Global measure: humane orientation,Education,0.13,0.13,0.0
+Global measure: uncertainty avoidance,Hofstede measure: power distance,-0.65,-0.65,0.0
+Global measure: uncertainty avoidance,Hofstede measure: uncertainty avoidance,-0.61,-0.61,0.0
+Global measure: uncertainty avoidance,Hofstede measure: individualism,0.33,0.33,0.0
+Global measure: uncertainty avoidance,Hofstede measure: masculinity,-0.08,-0.08,0.0
+Global measure: uncertainty avoidance,Buddhist,0.08,0.08,0.0
+Global measure: uncertainty avoidance,Christian,0.14,0.14,0.0
+Global measure: uncertainty avoidance,Hindu,-0.04,-0.04,0.0
+Global measure: uncertainty avoidance,Muslim,-0.27,-0.27,0.0
+Global measure: uncertainty avoidance,Age,0.05,0.05,0.0
+Global measure: uncertainty avoidance,Sex,0.07,0.07,0.0
+Global measure: uncertainty avoidance,Education,-0.05,-0.05,0.0
+Hofstede measure: power distance,Hofstede measure: uncertainty avoidance,0.31,0.31,0.0
+Hofstede measure: power distance,Hofstede measure: individualism,-0.69,-0.69,0.0
+Hofstede measure: power distance,Hofstede measure: masculinity,-0.04,-0.04,0.0
+Hofstede measure: power distance,Buddhist,0.09,0.09,0.0
+Hofstede measure: power distance,Christian,-0.33,-0.33,0.0
+Hofstede measure: power distance,Hindu,0.21,0.21,0.0
+Hofstede measure: power distance,Muslim,0.27,0.27,0.0
+Hofstede measure: power distance,Age,-0.09,-0.09,0.0
+Hofstede measure: power distance,Sex,-0.07,-0.07,0.0
+Hofstede measure: power distance,Education,0.1,0.1,0.0
+Hofstede measure: uncertainty avoidance,Hofstede measure: individualism,-0.3,-0.3,0.0
+Hofstede measure: uncertainty avoidance,Hofstede measure: masculinity,0.2,0.2,0.0
+Hofstede measure: uncertainty avoidance,Buddhist,-0.04,-0.04,0.0
+Hofstede measure: uncertainty avoidance,Christian,0.1,0.1,0.0
+Hofstede measure: uncertainty avoidance,Hindu,-0.16,-0.16,0.0
+Hofstede measure: uncertainty avoidance,Muslim,0.04,0.04,0.0
+Hofstede measure: uncertainty avoidance,Age,-0.01,-0.01,0.0
+Hofstede measure: uncertainty avoidance,Sex,-0.05,-0.05,0.0
+Hofstede measure: uncertainty avoidance,Education,0.05,0.05,0.0
+Hofstede measure: individualism,Hofstede measure: masculinity,0.07,0.07,0.0
+Hofstede measure: individualism,Buddhist,-0.18,-0.18,0.0
+Hofstede measure: individualism,Christian,0.35,0.35,0.0
+Hofstede measure: individualism,Hindu,-0.06,-0.06,0.0
+Hofstede measure: individualism,Muslim,-0.35,-0.35,0.0
+Hofstede measure: individualism,Age,0.13,0.13,0.0
+Hofstede measure: individualism,Sex,0.09,0.09,0.0
+Hofstede measure: individualism,Education,-0.1,-0.1,0.0
+Hofstede measure: masculinity,Buddhist,0.07,0.07,0.0
+Hofstede measure: masculinity,Christian,0.05,0.05,0.0
+Hofstede measure: masculinity,Hindu,0.02,0.02,0.0
+Hofstede measure: masculinity,Muslim,-0.19,-0.19,0.0
+Hofstede measure: masculinity,Age,0.03,0.03,0.0
+Hofstede measure: masculinity,Sex,-0.01,-0.01,0.0
+Hofstede measure: masculinity,Education,0.01,0.01,0.0
+Buddhist,Christian,-0.23,-0.23,0.0
+Buddhist,Hindu,-0.03,-0.03,0.0
+Buddhist,Muslim,-0.06,-0.06,0.0
+Buddhist,Age,0.02,0.02,0.0
+Buddhist,Sex,0.03,0.03,0.0
+Buddhist,Education,0.04,0.04,0.0
+Christian,Hindu,-0.27,-0.27,0.0
+Christian,Muslim,-0.51,-0.51,0.0
+Christian,Age,0.07,0.07,0.0
+Christian,Sex,0.14,0.14,0.0
+Christian,Education,-0.1,-0.1,0.0
+Hindu,Muslim,-0.07,-0.07,0.0
+Hindu,Age,-0.01,-0.01,0.0
+Hindu,Sex,-0.11,-0.11,0.0
+Hindu,Education,0.06,0.06,0.0
+Muslim,Age,-0.1,-0.1,0.0
+Muslim,Sex,-0.12,-0.12,0.0
+Muslim,Education,0.01,0.01,0.0
+Age,Sex,-0.09,-0.09,0.0
+Age,Education,-0.25,-0.25,0.0
+Sex,Education,0.06,0.06,0.0

@@ -1,0 +1,580 @@
+---
+title: "Simulation 2: How much does rounding change the smallest eigenvalue of a correlation matrix?"
+subtitle: "Run after 01_correlation_generators.qmd"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    number-sections: true
+    code-fold: show
+execute:
+  warning: false
+  message: false
+---
+
+# Introduction
+
+This simulation follows the ADEMP structure (Aims, Data-generating mechanisms, Estimands, Methods, Performance measures; Siepe et al., 2024). It asks whether, and by how much, rounding makes valid correlation matrices invalid. Its main features:
+
+- **Realistic and stress-test generators.** The main generator is the clustered-constructs generator from `01_correlation_generators.qmd`, with sampling error. Two stress tests, also from 01, put matrices close to or on the PD boundary in ways that happen in real tables. Onion and other generators that 01 shows to be unrealistic are not used.
+- **Realistic rounding only.** Rounding half away from zero and half up (the two usual reporting conventions, e.g. `roundwork::round_up()`), and truncation (what some software and hand-copying do). Floor and ceiling are not used, because correlations are not reported that way. The two half-rounding rules differ only when a value lies exactly halfway, and only for negative values: −.125 becomes −.13 half away from zero and −.12 half up. Correlations computed from data are continuous, so exact halves do not occur here and the two rules give identical results. They would differ under double rounding, for example a value stored at 3 decimals and later rounded to 2. R's `round()` (halves to even) likewise matches both here.
+- **The lower tail, not the mean.** The smallest eigenvalue is bounded below by its value before rounding plus a small shift. So the quantity of interest is the *shift* in the smallest eigenvalue caused by rounding, and its lower tail. This is summarised with quantiles and 95% prediction intervals rather than means.
+- **A cutoff.** From the lower tail of the shift, the simulation derives a cutoff below zero. A reported matrix whose smallest eigenvalue is above the cutoff is consistent with rounding a valid matrix. A matrix below it needs another explanation.
+- **Matched to real tables.** p goes up to 40, as in MetaBUS (3 to 46 variables), and decimals 2 and 3 cover 99% of MetaBUS matrices.
+
+```{r}
+#| label: setup
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggplot2)
+library(knitr)
+
+library(port)                            # gen_clustered(), gen_clustered_high_loadings(), gen_clustered_composite()
+
+source("functions/helpers.R")            # offdiag()
+
+options(scipen = 999)
+set.seed(20261219)
+```
+
+# Background: the problem and existing solutions
+
+A reported correlation matrix that is not positive semidefinite (PSD) cannot be the complete-data Pearson correlation matrix of any dataset. Such matrices are common in published tables. Bergh et al. (2017) found that 6 of 79 correlation tables from *Strategic Management Journal* articles were not PSD, and in MetaBUS about 12% of matrices are non-PSD (01). Known causes include pairwise deletion, correlations from different samples or estimators, composites reported next to their components, and plain typos (Wothke, 1993; Lorenzo-Seva & Ferrando, 2021; van Tilburg & van Tilburg, 2023). Matrices pooled across studies, as in meta-analytic structural equation modelling, need not be PSD either (Jak & Cheung, 2018).
+
+Rounding is the cause that every reported matrix shares. A valid matrix that is singular or nearly so can become non-PSD after rounding alone, so a non-PSD table is not by itself evidence of an error. Two kinds of answer exist:
+
+- **Repair.** Replace the matrix by the nearest valid correlation matrix (Knol & ten Berge, 1989; Higham, 2002). This is useful for analysis but says nothing about whether the reported table could have been correct.
+- **Check against the rounding box.** Each reported value stands for an interval of true values, so the question is whether *any* PSD matrix lies inside the box of intervals. In interval linear algebra this is called *weak* positive semidefiniteness of an interval matrix. It is a convex problem, decidable by semidefinite programming (Jaulin & Henrion, 2005; Hladík, 2018). The opposite question, whether *every* matrix in the box is PSD (strong positive definiteness), is NP-hard (Rohn, 1994). Rump (2006) gives a rigorous floating-point test of positive definiteness. The R package BKVerify (Kumar, 2026) uses a loose sufficient bound (Frobenius norm of the rounding error). `port`, the package in this repository, implements the weak-PSD check with rigorous certificates in both directions, in the same spirit as deductive consistency checks such as GRIM (Brown & Heathers, 2017).
+
+This simulation asks a complementary question: how far does rounding *typically* move the smallest eigenvalue of realistic correlation matrices, and so which non-PSD tables are not only possible under rounding but plausible?
+
+# Aims
+
+1. Estimate how often rounding a valid correlation matrix produces a non-positive-definite matrix ("violation"), by number of variables p, decimals and rounding method, under several data-generating mechanisms.
+2. Estimate the distribution of the smallest eigenvalue after rounding, and of the shift in the smallest eigenvalue caused by rounding, with 95% prediction intervals.
+3. Derive a data-driven cutoff below zero for the smallest eigenvalue of a rounded matrix: the value that rounding of a valid matrix almost never goes below. Compare it with the analytic worst case.
+4. Check how much the answers to 1 to 3 depend on the data-generating mechanism.
+
+# Data-generating mechanisms
+
+Every condition starts from a valid ("true") correlation matrix, which is then rounded. The generator is derived and calibrated in `00_dgp_justification.qmd`; it and the two stress tests are compared with MetaBUS in `01_correlation_generators.qmd` (sections "A mechanism-based generator" and "Stress-test variants"); their code is in the port package (`?gen_clustered`). Three generators:
+
+| Generator | What it represents |
+|---|---|
+| `clustered` | Hierarchical clustered-constructs generator with sampling error: derived and calibrated against MetaBUS in `00_dgp_justification.qmd`, compared with MetaBUS in 01. Each table has its own construct-correlation level and mean loading. The realistic reference. |
+| `clustered_high_loadings` | Same, with a mean loading of .83 instead of .55 and less spread in loadings (loadings around Beta(6, 1.2)). Tables of highly reliable, closely related measures. Sits closer to the boundary. |
+| `clustered_composite` | Same as `clustered`, with one extra variable that is the sum of 2 to 5 of the others (a total score reported next to its subscales). The true matrix is exactly singular: smallest eigenvalue 0. The worst realistic case. |
+
+Factors:
+
+- `p` ∈ {3, 5, 8, 12, 20, 30, 40}
+- `decimals` ∈ {1, 2, 3}. Two decimals is the primary condition (89% of MetaBUS matrices), three is the main secondary one (10%), one is included only to show the trend.
+- `method` ∈ {half away from zero, half up, truncation}. Half away from zero is the primary condition.
+- `n` (sample size behind the matrix) ∈ {p + 10, 50, 100, 200, 500, 1000, MetaBUS-like}, for `clustered` and `clustered_high_loadings`. MetaBUS-like draws n per matrix from a log-normal with median 200 (as in 01). Every n is floored at p + 10, so the smallest level is always the closest to the boundary. The composite generator is singular at any n, so it is run at MetaBUS-like n only.
+- K = 5000 true matrices per cell: 2 generators × 7 n × 7 p plus 1 × 7 p for the composite, so 525,000 true matrices and 4.7 million rounded ones.
+
+Sample size matters because sampling error pulls the smallest eigenvalue of a sample correlation matrix towards zero as p/n grows. For an identity population matrix it is close to (1 − √(p/n))², the lower edge of the Marchenko–Pastur distribution. Smaller samples therefore give matrices closer to the boundary, which rounding can break more easily. The first-order argument under Estimands predicts that the *shift* caused by rounding does not depend on n. Crossing n with rounding tests both.
+
+The design is two-stage. Each true matrix is rounded under all nine rounding conditions, so the rounding conditions are compared on identical matrices (a paired design).
+
+```{r}
+#| label: generators
+n_levels <- c("p + 10", "50", "100", "200", "500", "1000", "MetaBUS-like")
+
+draw_n <- function(p, n_level) {
+  n <- switch(n_level,
+              "p + 10"       = p + 10,
+              "MetaBUS-like" = round(exp(rnorm(1, log(200), 0.88))),
+              as.numeric(n_level))
+  max(n, p + 10)
+}
+
+generate_data <- function(generator, p, n) {
+  switch(generator,
+    clustered               = gen_clustered(p, n = n),
+    clustered_high_loadings = gen_clustered_high_loadings(p, n = n),
+    clustered_composite     = gen_clustered_composite(p, n = n))
+}
+
+generators <- c("clustered", "clustered_high_loadings", "clustered_composite")
+```
+
+# Estimands
+
+For each condition (generator × p × decimals × method):
+
+- **Violation rate**: Pr(λ_min(rounded) < −10⁻¹⁰), the proportion of rounded matrices that are not positive semidefinite (the tolerance is explained under the negative control below). Also Pr(newly non-PD) = Pr(λ_min(true) > 10⁻¹⁰ and λ_min(rounded) < −10⁻¹⁰), which leaves out the exactly singular composite matrices.
+- **Smallest eigenvalue after rounding**: median and 95% prediction interval (2.5th and 97.5th percentiles) of λ_min(rounded), next to the same for λ_min(true).
+- **Shift**: Δ = λ_min(rounded) − λ_min(true). Median, 95% prediction interval, and lower-tail quantiles (1st, 0.5th, 0.1th percentile).
+- **Cutoff**: c(p, d) = the 0.5th percentile of Δ, taking the lowest value across generators. If the true matrix is valid (λ_min(true) ≥ 0), then λ_min(rounded) < c happens with probability below .005 under every generator studied. The 0.1th percentile is reported as a stricter alternative.
+
+The analytic **worst case** for comparison: rounding to d decimals changes each off-diagonal entry by at most δ = 0.5 × 10^−d, so Δ ≥ −(p − 1)·δ (Weyl's inequality and the bound of the spectral norm by the maximum row sum). A first-order perturbation argument gives a much smaller *typical* shift: Δ ≈ v′Ev, where v is the eigenvector of λ_min and E the rounding error matrix. If rounding errors are independent and uniform on (−δ, δ), its SD is at most √(2/3)·δ ≈ 0.82·δ, whatever p is. The simulation shows which of the two describes real rounding better.
+
+# Methods
+
+The "methods" here are the two rounding methods applied to each true matrix. The diagonal stays 1, and the rounded matrix stays symmetric.
+
+```{r}
+#| label: rounding
+round_half_away <- function(x, d) sign(x) * floor(abs(x) * 10^d + 0.5) / 10^d
+round_half_up   <- function(x, d) floor(x * 10^d + 0.5) / 10^d
+round_truncate  <- function(x, d) trunc(x * 10^d) / 10^d
+
+round_matrix <- function(R, d, method) {
+  f <- switch(method, half_away = round_half_away, half_up = round_half_up,
+              truncate = round_truncate)
+  out <- R
+  out[upper.tri(out)] <- f(R[upper.tri(R)], d)
+  out[lower.tri(out)] <- t(out)[lower.tri(out)]
+  diag(out) <- 1
+  out
+}
+
+min_eig <- function(R) min(eigen(R, symmetric = TRUE, only.values = TRUE)$values)
+```
+
+# Performance measures and Monte Carlo uncertainty
+
+- Proportions are reported with Wilson 95% confidence intervals. The Wald MCSE is 0 when a proportion is 0, so it is not used on its own.
+- Quantiles (and so prediction-interval limits and cutoffs) are reported with distribution-free 95% confidence intervals from order statistics. For the q-th quantile of K values, the interval runs between the order statistics at ranks Kq ± 1.96·√(Kq(1 − q)).
+- With K = 5000, the 0.5th percentile rests on about 25 values below it and the 0.1th on about 5, so their CIs are wide, especially the latter. They are reported rather than hidden.
+
+```{r}
+#| label: mc-helpers
+wilson <- function(x, n, z = 1.96) {
+  ph <- x / n
+  centre <- (ph + z^2 / (2 * n)) / (1 + z^2 / n)
+  half   <- z * sqrt(ph * (1 - ph) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+  tibble(est = ph, lo = pmax(0, centre - half), hi = pmin(1, centre + half))
+}
+
+quantile_ci <- function(x, q, z = 1.96) {
+  x <- sort(x); K <- length(x)
+  lo_rank <- max(1, floor(K * q - z * sqrt(K * q * (1 - q))))
+  hi_rank <- min(K, ceiling(K * q + z * sqrt(K * q * (1 - q))))
+  tibble(est = unname(quantile(x, q)), lo = x[lo_rank], hi = x[hi_rank])
+}
+```
+
+# Run the simulation
+
+Results are saved to `data/simulation_2_results.rds` the first time this runs (about 5 minutes on 3 cores). Later renders load that file instead of re-running, so plots and tables can be changed quickly. Set `rerun_simulation <- TRUE`, or delete the file, after changing anything above this chunk. Only the smallest eigenvalues are stored, one row per true matrix with one column per rounding condition, rounded to 7 significant digits to keep the file small. The simulation runs in parallel on all but one core (not on Windows), with one seed per true matrix so that results do not depend on the number of cores.
+
+```{r}
+#| label: run
+K <- 5000
+ps <- c(3, 5, 8, 12, 20, 30, 40)
+rerun_simulation <- FALSE
+results_path <- "data/simulation_2_results.rds"
+
+rounding_conditions <- expand_grid(decimals = 1:3, method = c("half_away", "half_up", "truncate")) |>
+  mutate(col = paste0(method, "_", decimals))
+
+# each true matrix has its own seed, so results are identical however many cores are used
+simulate_one <- function(generator, p, n_level, seed) {
+  set.seed(seed)
+  n <- draw_n(p, n_level)
+  R <- generate_data(generator, p, n)
+  rounded <- map2_dbl(rounding_conditions$decimals, rounding_conditions$method,
+                      \(d, m) min_eig(round_matrix(R, d, m)))
+  c(n = n, min_eigen_true = min_eig(R), setNames(rounded, rounding_conditions$col))
+}
+
+if (!rerun_simulation && file.exists(results_path)) {
+  saved <- readRDS(results_path)
+  stopifnot(saved$K == K)
+  sims <- saved$sims
+} else {
+  design <- bind_rows(
+    expand_grid(generator = c("clustered", "clustered_high_loadings"),
+                n_level = n_levels, p = ps, iteration = seq_len(K)),
+    expand_grid(generator = "clustered_composite",
+                n_level = "MetaBUS-like", p = ps, iteration = seq_len(K))
+  )
+  design <- design |> mutate(seed = 20261219L + row_number())
+  cores <- if (.Platform$OS.type == "windows") 1 else max(1, parallel::detectCores() - 1)
+  out <- parallel::mclapply(seq_len(nrow(design)), \(i)
+    simulate_one(design$generator[i], design$p[i], design$n_level[i], design$seed[i]),
+    mc.cores = cores)
+  sims <- bind_cols(design, as_tibble(do.call(rbind, out))) |>
+    mutate(across(c(min_eigen_true, all_of(rounding_conditions$col)), \(x) signif(x, 7)))
+  saveRDS(list(K = K, sims = sims, created = Sys.time()), results_path, compress = "xz")
+}
+
+truth <- sims |> select(generator, n_level, p, iteration, n, min_eigen_true)
+
+results <- sims |>
+  pivot_longer(all_of(rounding_conditions$col), names_to = "col", values_to = "min_eigen_rounded") |>
+  left_join(rounding_conditions, by = "col") |>
+  select(-col) |>
+  mutate(shift = min_eigen_rounded - min_eigen_true)
+```
+
+## Negative control: no rounding
+
+As a negative control, every true matrix is also passed through unchanged. It cannot change the smallest eigenvalue, so it must give no violations. This checks the violation criterion itself. A violation is counted when the smallest eigenvalue is below −10⁻¹⁰ rather than below 0, so that exactly singular matrices (the composite generator), whose computed smallest eigenvalue is 0 up to floating-point error of about ±10⁻¹⁵, are not miscounted. Rounding moves the smallest eigenvalue by about 10⁻³ or more, so the tolerance makes no difference to the rounded conditions.
+
+The unrounded condition is added here from the true matrices, so it needs no extra simulation run. It is repeated in each decimals panel for comparison.
+
+```{r}
+#| label: negative-control
+tol <- 1e-10
+
+results <- bind_rows(
+  results,
+  truth |>
+    expand_grid(decimals = 1:3) |>
+    mutate(method = "none", min_eigen_rounded = min_eigen_true, shift = 0)
+)
+```
+
+## Checks
+
+```{r}
+#| label: checks
+# 1. every true matrix is valid (composite matrices are singular: λ_min ≈ 0)
+truth |>
+  group_by(generator) |>
+  summarise(min_of_min_eigen = min(min_eigen_true),
+            prop_below_minus_1e8 = mean(min_eigen_true < -1e-8)) |>
+  kable(digits = 10, caption = "Smallest eigenvalue of the true matrices.")
+
+# 2. no shift exceeds the analytic worst case (p - 1) * delta
+results |>
+  mutate(worst_case = -(p - 1) * 0.5 * 10^-decimals,
+         ratio = shift / worst_case) |>
+  summarise(any_beyond_worst_case = any(shift < worst_case - 1e-12),
+            max_share_of_worst_case = max(ratio)) |>
+  kable(digits = 3)
+```
+
+# Results
+
+```{r}
+#| label: labels
+lab_gen <- c(clustered = "Clustered (reference)",
+             clustered_high_loadings = "Clustered, high loadings",
+             clustered_composite = "Clustered + composite (singular)")
+lab_method <- c(none = "Unrounded (negative control)", half_away = "Half away from zero",
+                half_up = "Half up", truncate = "Truncation")
+pal_method <- c("Unrounded (negative control)" = "grey55", "Half away from zero" = "#c0392b",
+                "Half up" = "#e67e22", "Truncation" = "#2980b9")
+lty_method <- c("Unrounded (negative control)" = "solid", "Half away from zero" = "solid",
+                "Half up" = "dashed", "Truncation" = "solid")
+pal_gen <- c("Clustered (reference)" = "#c0392b", "Clustered, high loadings" = "#8e44ad",
+             "Clustered + composite (singular)" = "#e67e22")
+
+res <- results |>
+  mutate(gen_lab = factor(lab_gen[generator], levels = lab_gen),
+         n_lab = factor(ifelse(n_level %in% c("p + 10", "MetaBUS-like"), n_level, paste("n =", n_level)),
+                        levels = c("p + 10", paste("n =", c(50, 100, 200, 500, 1000)), "MetaBUS-like")),
+         method_lab = factor(lab_method[method], levels = lab_method),
+         dec_lab = factor(paste(decimals, ifelse(decimals == 1, "decimal", "decimals"))),
+         delta = 0.5 * 10^-decimals)
+
+theme_sim <- theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
+## Violation rates
+
+```{r}
+#| label: violations
+viol <- res |>
+  group_by(gen_lab, n_lab, p, dec_lab, decimals, method_lab) |>
+  summarise(n = n(),
+            x_viol = sum(min_eigen_rounded < -tol),
+            x_new  = sum(min_eigen_true > tol & min_eigen_rounded < -tol),
+            .groups = "drop") |>
+  mutate(viol = map2(x_viol, n, wilson), new = map2(x_new, n, wilson)) |>
+  unnest_wider(c(viol, new), names_sep = "_")
+```
+
+The violation figures are split by data-generating mechanism. Rows are the sample size behind the matrix, columns the number of decimals, and colours the rounding method. Half up (dashed) lies exactly on half away from zero throughout. The unrounded negative control is zero in every panel.
+
+```{r}
+#| label: plot-violations-fn
+plot_violations <- function(gen) {
+  viol |>
+    filter(gen_lab == gen) |>
+    ggplot(aes(p, viol_est, colour = method_lab, fill = method_lab, linetype = method_lab)) +
+    geom_ribbon(aes(ymin = viol_lo, ymax = viol_hi), colour = NA, alpha = 0.15) +
+    geom_line() + geom_point(size = 1.2) +
+    facet_grid(n_lab ~ dec_lab) +
+    scale_colour_manual(values = pal_method, name = NULL) +
+    scale_fill_manual(values = pal_method, name = NULL) +
+    scale_linetype_manual(values = lty_method, name = NULL) +
+    scale_x_continuous(breaks = c(3, 5, 8, 12, 20, 30, 40)) +
+    scale_y_continuous(breaks = c(0, 0.5, 1)) +
+    labs(x = "Number of variables p", y = "Proportion not PD", title = gen) +
+    theme_sim
+}
+```
+
+```{r}
+#| label: fig-violations-clustered
+#| fig-width: 11
+#| fig-height: 11
+#| fig-cap: "Clustered (reference): proportion of matrices that are not positive definite, with Wilson 95% CIs, by sample size (rows), decimals (columns) and rounding method (colours)."
+plot_violations("Clustered (reference)")
+```
+
+```{r}
+#| label: fig-violations-high
+#| fig-width: 11
+#| fig-height: 11
+#| fig-cap: "Clustered, high loadings: proportion of matrices that are not positive definite, with Wilson 95% CIs."
+plot_violations("Clustered, high loadings")
+```
+
+```{r}
+#| label: fig-violations-composite
+#| fig-width: 11
+#| fig-height: 3.8
+#| fig-cap: "Clustered + composite: proportion of matrices that are not positive definite, with Wilson 95% CIs (MetaBUS-like n only). The true matrix is exactly singular, so about half of the matrices end up just below zero after rounding to the nearest value."
+plot_violations("Clustered + composite (singular)")
+```
+
+```{r}
+#| label: tab-violations
+viol |>
+  filter(method_lab %in% lab_method[c("none", "half_away")], decimals %in% 2:3,
+         n_lab == "MetaBUS-like") |>
+  transmute(method = method_lab, generator = gen_lab, decimals, p,
+            `violation rate [95% CI]` = sprintf("%.3f [%.3f, %.3f]", viol_est, viol_lo, viol_hi),
+            `newly non-PD [95% CI]`   = sprintf("%.3f [%.3f, %.3f]", new_est, new_lo, new_hi)) |>
+  arrange(decimals, method, generator, p) |>
+  kable(caption = "Violation rates at MetaBUS-like n, unrounded negative control and rounding half away from zero, 2 and 3 decimals.")
+```
+
+## Smallest eigenvalue before and after rounding
+
+```{r}
+#| label: fig-pi
+#| fig-width: 11
+#| fig-height: 5
+#| fig-cap: "Median and 95% prediction interval of the smallest eigenvalue, before rounding (true) and after rounding to 2 decimals (half away from zero), at MetaBUS-like n. The intervals barely move: the variation between matrices is far larger than the change caused by rounding."
+pi_dat <- res |>
+  filter(decimals == 2, method == "half_away", n_level == "MetaBUS-like") |>
+  select(gen_lab, p, iteration, `True` = min_eigen_true, `Rounded (2 decimals)` = min_eigen_rounded) |>
+  pivot_longer(c(`True`, `Rounded (2 decimals)`), names_to = "stage", values_to = "min_eigen") |>
+  group_by(gen_lab, p, stage) |>
+  summarise(med = median(min_eigen), lo = quantile(min_eigen, .025), hi = quantile(min_eigen, .975),
+            .groups = "drop")
+
+ggplot(pi_dat, aes(factor(p), med, colour = stage)) +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  geom_pointrange(aes(ymin = lo, ymax = hi), position = position_dodge(width = 0.5), size = 0.3) +
+  facet_wrap(~ gen_lab, nrow = 1) +
+  scale_colour_manual(values = c(`True` = "grey40", `Rounded (2 decimals)` = "#c0392b"), name = NULL) +
+  labs(x = "Number of variables p", y = "Smallest eigenvalue") +
+  theme_sim
+```
+
+## The shift caused by rounding
+
+```{r}
+#| label: shift-summary
+shift_q <- res |>
+  filter(method != "none") |>
+  group_by(gen_lab, generator, n_level, n_lab, p, decimals, dec_lab, method, method_lab, delta) |>
+  summarise(median = median(shift),
+            pi_lo = quantile(shift, .025), pi_hi = quantile(shift, .975),
+            q010 = quantile(shift, .010), q005 = quantile(shift, .005), q001 = quantile(shift, .001),
+            q005_ci = list(quantile_ci(shift, .005)),
+            .groups = "drop") |>
+  unnest_wider(q005_ci, names_sep = "_")
+```
+
+```{r}
+#| label: fig-shift
+#| fig-width: 11
+#| fig-height: 8.5
+#| fig-cap: "Shift in the smallest eigenvalue caused by rounding, at MetaBUS-like n, in units of δ (the largest possible rounding error of one entry: .05, .005 and .0005 for 1, 2 and 3 decimals). Points: median. Bars: 95% prediction interval. Crosses: 0.5th percentile. Dashed line: −√(2/3)·δ × 2.58, the 0.5th percentile the first-order approximation predicts."
+shift_q |>
+  filter(n_level == "MetaBUS-like") |>
+  ggplot(aes(factor(p), median / delta, colour = gen_lab)) +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  geom_hline(yintercept = -qnorm(.995) * sqrt(2 / 3), linetype = "dashed", colour = "grey40") +
+  geom_pointrange(aes(ymin = pi_lo / delta, ymax = pi_hi / delta),
+                  position = position_dodge(width = 0.6), size = 0.25) +
+  geom_point(aes(y = q005 / delta), shape = 4, position = position_dodge(width = 0.6)) +
+  facet_grid(method_lab ~ dec_lab) +
+  scale_colour_manual(values = pal_gen, name = NULL) +
+  labs(x = "Number of variables p", y = "Shift in smallest eigenvalue / δ") +
+  theme_sim
+```
+
+The analytic worst case, −(p − 1)·δ, runs from −2δ at p = 3 to −39δ at p = 40, so it is off the bottom of this plot for most p.
+
+### Does the shift depend on sample size?
+
+```{r}
+#| label: fig-shift-n
+#| fig-width: 11
+#| fig-height: 6.5
+#| fig-cap: "0.5th percentile (points) and 2.5th percentile (lines) of the shift, in units of δ, against p/n, for the two generators crossed with n. Rounding half away from zero (top) and truncation (bottom), 2 and 3 decimals. If the shift did not depend on n, each line would be flat."
+shift_q |>
+  filter(n_level != "MetaBUS-like", method %in% c("half_away", "truncate"), decimals %in% 2:3) |>
+  mutate(n_num = pmax(ifelse(n_level == "p + 10", p + 10, as.numeric(n_level)), p + 10),
+         ratio = p / n_num) |>
+  ggplot(aes(ratio, q005 / delta, colour = factor(p))) +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  geom_line(aes(y = pi_lo / delta), alpha = 0.5) +
+  geom_point(size = 1.3) +
+  facet_grid(method_lab ~ gen_lab + dec_lab) +
+  scale_x_log10(breaks = c(0.003, 0.01, 0.03, 0.1, 0.3, 0.8), labels = \(x) format(x, drop0trailing = TRUE)) +
+  scale_colour_viridis_d(name = "p", end = 0.9) +
+  labs(x = "p / n (log scale)", y = "Shift / δ") +
+  theme_sim
+```
+
+
+## A cutoff for "non-PD by rounding alone"
+
+The cutoff for each p and number of decimals is the lowest 0.5th percentile of the shift across the three generators and all sample sizes, for rounding half away from zero. The same with truncation is shown separately, because truncation biases every correlation towards zero and so gives a different shift.
+
+```{r}
+#| label: cutoffs
+cutoffs <- shift_q |>
+  group_by(method, method_lab, decimals, p, delta) |>
+  summarise(cutoff_0.5pct   = min(q005),
+            cutoff_0.5pct_ci_lo = min(q005_ci_lo),
+            cutoff_0.1pct   = min(q001),
+            worst_generator = paste0(gen_lab[which.min(q005)], ", ", n_lab[which.min(q005)]),
+            .groups = "drop") |>
+  mutate(worst_case = -(p - 1) * delta,
+         cutoff_in_delta = cutoff_0.5pct / delta)
+
+cutoffs |>
+  filter(decimals %in% 2:3) |>
+  transmute(method = method_lab, decimals, p,
+            `cutoff (0.5%)` = round(cutoff_0.5pct, 4),
+            `CI lower limit` = round(cutoff_0.5pct_ci_lo, 4),
+            `stricter (0.1%)` = round(cutoff_0.1pct, 4),
+            `in units of δ` = round(cutoff_in_delta, 2),
+            `worst case −(p−1)δ` = round(worst_case, 4),
+            `set by` = worst_generator) |>
+  arrange(method, decimals, p) |>
+  kable(caption = "Data-driven cutoffs for the smallest eigenvalue of a rounded matrix, against the analytic worst case.")
+```
+
+```{r}
+#| label: fig-cutoffs
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Cutoff (0.5th percentile of the shift, lowest across generators and sample sizes) in units of δ, against the analytic worst case. Shaded: 95% CI lower limit of the cutoff. Half up lies exactly on top of half away from zero."
+cutoffs |>
+  filter(decimals %in% 2:3) |>
+  ggplot(aes(p, cutoff_in_delta, colour = method_lab)) +
+  geom_line(aes(y = worst_case / delta), colour = "grey60", linetype = "dashed") +
+  geom_ribbon(aes(ymin = cutoff_0.5pct_ci_lo / delta, ymax = cutoff_in_delta, fill = method_lab),
+              colour = NA, alpha = 0.2) +
+  geom_line() + geom_point() +
+  facet_wrap(~ paste(decimals, "decimals")) +
+  coord_cartesian(ylim = c(-12, 0)) +
+  scale_x_continuous(breaks = c(3, 5, 8, 12, 20, 30, 40)) +
+  labs(x = "Number of variables p", y = "Cutoff / δ", colour = NULL, fill = NULL,
+       caption = "Grey dashed: analytic worst case −(p − 1)·δ (leaves the plot above p ≈ 13).") +
+  theme_sim
+```
+
+## Applying the cutoff to MetaBUS
+
+`01_correlation_generators.qmd` writes the smallest eigenvalue, p and number of decimals of every MetaBUS matrix to `data/metabus_min_eigen.csv`. Here each non-PD MetaBUS matrix is classified by whether its smallest eigenvalue is above the rounding cutoff for its p and decimals (rounding half away from zero). For p between the simulated values, the cutoff of the next larger simulated p is used, which is the more lenient choice.
+
+This classification assumes that the matrix as originally computed was valid. A matrix above the cutoff is *consistent with* rounding alone. It is not proof that nothing else went wrong.
+
+```{r}
+#| label: metabus
+metabus <- read.csv("data/metabus_min_eigen.csv")
+
+cut_lookup <- cutoffs |>
+  filter(method == "half_away") |>
+  select(decimals, p_grid = p, cutoff_0.5pct, cutoff_0.1pct)
+
+p_grid <- sort(unique(cut_lookup$p_grid))
+
+metabus_class <- metabus |>
+  filter(!is.na(decimals), decimals %in% 1:3) |>
+  mutate(p_grid = map_dbl(p, \(x) p_grid[which(p_grid >= x)[1]] %||% max(p_grid))) |>
+  left_join(cut_lookup, by = c("decimals", "p_grid")) |>
+  mutate(status = case_when(
+    min_eigen >= 0             ~ "PD",
+    min_eigen >= cutoff_0.5pct ~ "Non-PD, consistent with rounding",
+    TRUE                       ~ "Non-PD, beyond rounding"),
+    status = factor(status, levels = c("PD", "Non-PD, consistent with rounding", "Non-PD, beyond rounding")),
+    p_bin = cut(p, c(2, 5, 8, 12, 20, Inf),
+                labels = c("p = 3–5", "p = 6–8", "p = 9–12", "p = 13–20", "p = 21+")))
+
+metabus_class |>
+  count(p_bin, status) |>
+  group_by(p_bin) |>
+  mutate(prop = round(n / sum(n), 3)) |>
+  pivot_wider(names_from = status, values_from = c(n, prop), values_fill = 0) |>
+  kable(caption = "MetaBUS matrices by status, using the 0.5% rounding cutoff.")
+```
+
+```{r}
+#| label: metabus-overall
+metabus_class |>
+  filter(status != "PD") |>
+  count(status) |>
+  mutate(share_of_non_pd = round(n / sum(n), 3)) |>
+  kable(caption = "Non-PD MetaBUS matrices: how many can rounding explain?")
+```
+
+# Conclusions
+
+Numbers below are from the run rendered here (K = 5000 per cell, saved in `data/simulation_2_results.rds`). δ = 0.5 × 10^−d is the largest rounding error of one entry (.005 at 2 decimals).
+
+1. **Rounding to 2 or 3 decimals moves the smallest eigenvalue by about ±1δ, not (p − 1)·δ.** At MetaBUS-like n and 2 decimals, the 95% prediction interval of the shift runs from about −1.6δ to +1.1δ for the reference generator across p (down to −2.1δ for high loadings at large p), and the median shift stays within ±0.7δ of zero. This matches the first-order approximation (SD ≤ 0.82·δ, independent of p). The analytic worst case is far too pessimistic beyond p ≈ 5: at p = 40 it is −39δ. With 1 decimal the shift drifts negative as p grows, so the first-order picture holds only for 2 and 3 decimals.
+2. **Sample size matters, mainly for violation rates.** Smaller samples put matrices closer to the boundary. At 2 decimals, half away from zero:
+   - clustered reference: no violations at any p once n ≥ 200 (0.06% at p = 40 with n = 100), 1.2% at p = 40 with MetaBUS-like n, but 5.3% at p = 30 and 21% at p = 40 when n = p + 10;
+   - high loadings: almost none up to p = 40 with n ≥ 200 (0.14% at p = 40 with n = 200, 3.4% with n = 100), 7.7% at p = 40 with MetaBUS-like n, but 12% at p = 20, 46% at p = 30 and 80% at p = 40 when n = p + 10;
+   - total score next to its components (MetaBUS-like n): 51 to 62% at every p, because the true matrix is exactly singular.
+
+   At 3 decimals, violations stay at or below 0.4% for both non-singular generators even at n = p + 10. A single "violation rate due to rounding" therefore says more about how many tables sit near the boundary, which depends on p/n and on the measures, than about rounding.
+3. **The shift itself depends on p/n only when p/n is large.** For p/n below about 0.1 the lower tail of the shift is close to flat, as the first-order argument predicts. As p/n approaches 1, several small eigenvalues bunch together and the lower tail grows: at p = 40 with 2 decimals, the 0.5th percentile goes from −1.6δ (reference) and −2.2δ (high loadings) at n = 1000 to −2.6δ and −3.2δ at n = 50.
+4. **Cutoff.** Taking the lowest 0.5th percentile across generators and sample sizes, the cutoff is −1.5δ at p = 3 rising to −3.2δ at p = 40 for 2 decimals (−.0074 to −.0161), and −1.5δ to −2.2δ for 3 decimals (−.00074 to −.00108). The stricter 0.1th percentiles reach −3.6δ (2 decimals) and −2.5δ (3 decimals). A simple rule of thumb: treat a smallest eigenvalue above **−3.5δ** (−.0175 at 2 decimals, −.00175 at 3) as consistent with rounding alone. That covers every 0.5th percentile in this study, for p up to 40 and n down to p + 10, and every 0.1th percentile but one: high loadings at p = 40 with n = p + 10 (p/n = 0.8) and 2 decimals, where the 0.1th percentile is −3.59δ. For large samples (p/n < 0.1), −2.5δ covers every 0.5th percentile (lowest −2.2δ); the 0.1th percentiles reach −2.7δ.
+5. **Half up and half away from zero give identical results.** The smallest eigenvalues are equal in every matrix, because correlations computed from data never sit exactly halfway. The distinction would matter only under double rounding.
+6. **Truncation is not like rounding to the nearest value.** It moves every correlation towards zero, which pulls the matrix towards the identity and usually *raises* the smallest eigenvalue. Its lower tail is shorter (0.5th percentile no lower than −2.2δ at 2 decimals, and that only at p/n near 1), so truncation causes fewer violations. Results for truncation should not be pooled with rounding to the nearest value.
+7. **In MetaBUS**, using the 0.5% cutoff for each p and number of decimals, 487 non-PD matrices (34%) are consistent with rounding and 952 (66%) are not. The cutoff assumes the worst sample size studied, so this errs towards calling a matrix consistent with rounding.
+
+# Limitations
+
+- The cutoffs are calibrated on three generators. A real table could hold structures not covered here, such as several composites, or two variables that are the same measure under different names. Those would sit on or near the boundary like the composite generator, whose shift is already included in the cutoff.
+- The cutoff assumes the only change after computing the matrix is rounding of every entry to the same number of decimals. Mixed precision within a table, pairwise deletion and typos are not covered. Detecting them is the purpose of the cutoff.
+- The 0.5th-percentile cutoff has a noticeable Monte Carlo CI even at K = 5000. The CI lower limit is reported and is the safer value to use.
+
+# References
+
+Bergh, D. D., Sharp, B. M., Aguinis, H., & Li, M. (2017). Is there a credibility crisis in strategic management research? Evidence on the reproducibility of study findings. *Strategic Organization*, 15(3), 423–436.
+
+Brown, N. J. L., & Heathers, J. A. J. (2017). The GRIM test: A simple technique detects numerous anomalies in the reporting of results in psychology. *Social Psychological and Personality Science*, 8(4), 363–369. https://doi.org/10.1177/1948550616673876
+
+Higham, N. J. (2002). Computing the nearest correlation matrix: A problem from finance. *IMA Journal of Numerical Analysis*, 22(3), 329–343. https://doi.org/10.1093/imanum/22.3.329
+
+Hladík, M. (2018). Positive semidefiniteness and positive definiteness of a linear parametric interval matrix. In M. Ceberio & V. Kreinovich (Eds.), *Constraint programming and decision making: Theory and applications*. Springer. https://doi.org/10.1007/978-3-319-61753-4_11
+
+Jak, S., & Cheung, M. W.-L. (2018). Accounting for missing correlation coefficients in fixed-effects MASEM. *Multivariate Behavioral Research*, 53(1), 1–14.
+
+Jaulin, L., & Henrion, D. (2005). Contracting optimally an interval matrix without loosing any positive semi-definite matrix is a tractable problem. *Reliable Computing*, 11(1), 1–17. https://doi.org/10.1007/s11155-005-5939-3
+
+Knol, D. L., & ten Berge, J. M. F. (1989). Least-squares approximation of an improper correlation matrix by a proper one. *Psychometrika*, 54(1), 53–61.
+
+Kumar, P. (2026). *BKVerify* (version 0.1.1) [R package]. CRAN.
+
+Lorenzo-Seva, U., & Ferrando, P. J. (2021). Not positive definite correlation matrices in exploratory item factor analysis: Causes, consequences and a proposed solution. *Structural Equation Modeling*, 28(1), 138–147. https://doi.org/10.1080/10705511.2020.1735393
+
+Rohn, J. (1994). Checking positive definiteness or stability of symmetric interval matrices is NP-hard. *Commentationes Mathematicae Universitatis Carolinae*, 35(4), 795–797.
+
+Rump, S. M. (2006). Verification of positive definiteness. *BIT Numerical Mathematics*, 46(2), 433–452. https://doi.org/10.1007/s10543-006-0056-1
+
+Siepe, B. S., Bartoš, F., Morris, T. P., Boulesteix, A.-L., Heck, D. W., & Pawel, S. (2024). Simulation studies for methodological research in psychology: A standardized template for planning, preregistration, and reporting. *Psychological Methods*. https://doi.org/10.1037/met0000695
+
+van Tilburg, W. A. P., & van Tilburg, L. J. A. (2023). Inconsistent hypotheses and effect-size limits. *Advances in Methods and Practices in Psychological Science*, 6(4). https://doi.org/10.1177/25152459231197605
+
+Wothke, W. (1993). Nonpositive definite matrices in structural modeling. In K. A. Bollen & J. S. Long (Eds.), *Testing structural equation models* (pp. 256–293). Sage.

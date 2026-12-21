@@ -1,0 +1,92 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Work-family conflict,Work-family enrichment,WFC T1,WFE T1,-0.28,-0.28,0.0
+Teamwork performance,Work-family enrichment,Teamwork performance T2,WFE T1,0.004,0.004,0.0
+Teamwork performance,Work-family conflict,Teamwork performance T2,WFC T1,-0.02,-0.02,0.0
+Task performance,Work-family enrichment,Task performance T2,WFE T1,0.04,0.04,0.0
+Task performance,Work-family conflict,Task performance T2,WFC T1,0.02,0.02,0.0
+Task performance,Teamwork performance,Task performance T2,Teamwork performance T2,0.71,0.71,0.0
+Organizational support performance,Work-family enrichment,Organizational support performance T2,WFE T1,0.05,0.05,0.0
+Organizational support performance,Work-family conflict,Organizational support performance T2,WFC T1,-0.13,-0.13,0.0
+Organizational support performance,Teamwork performance,Organizational support performance T2,Teamwork performance T2,0.92,0.92,0.0
+Organizational support performance,Task performance,Organizational support performance T2,Task performance T2,0.62,0.62,0.0
+Organizational commitment,Work-family enrichment,Organizational commitment T2,WFE T1,0.5,0.5,0.0
+Organizational commitment,Work-family conflict,Organizational commitment T2,WFC T1,-0.22,-0.221,-0.0010000000000000009
+Organizational commitment,Teamwork performance,Organizational commitment T2,Teamwork performance T2,0.2,0.2,0.0
+Organizational commitment,Task performance,Organizational commitment T2,Task performance T2,0.12,0.12,0.0
+Organizational commitment,Organizational support performance,Organizational commitment T2,Organizational support performance T2,0.29,0.29,0.0
+Job satisfaction,Work-family enrichment,Job satisfaction T2,WFE T1,0.59,0.59,0.0
+Job satisfaction,Work-family conflict,Job satisfaction T2,WFC T1,-0.17,-0.17,0.0
+Job satisfaction,Teamwork performance,Job satisfaction T2,Teamwork performance T2,0.2,0.2,0.0
+Job satisfaction,Task performance,Job satisfaction T2,Task performance T2,0.16,0.16,0.0
+Job satisfaction,Organizational support performance,Job satisfaction T2,Organizational support performance T2,0.28,0.28,0.0
+Job satisfaction,Organizational commitment,Job satisfaction T2,Organizational commitment T2,0.79,0.79,0.0
+Intention to leave,Work-family enrichment,Intention to leave T2,WFE T1,-0.53,-0.53,0.0
+Intention to leave,Work-family conflict,Intention to leave T2,WFC T1,0.15,0.15,0.0
+Intention to leave,Teamwork performance,Intention to leave T2,Teamwork performance T2,-0.21,-0.21,0.0
+Intention to leave,Task performance,Intention to leave T2,Task performance T2,0.21,0.21,0.0
+Intention to leave,Organizational support performance,Intention to leave T2,Organizational support performance T2,-0.3,-0.3,0.0
+Intention to leave,Organizational commitment,Intention to leave T2,Organizational commitment T2,-0.87,-0.87,0.0
+Intention to leave,Job satisfaction,Intention to leave T2,Job satisfaction T2,-0.84,-0.841,-0.0010000000000000009
+Family-work conflict,Work-family enrichment,FWC T1,WFE T1,-0.13,-0.13,0.0
+Family-work conflict,Work-family conflict,FWC T1,WFC T1,0.31,0.31,0.0
+Family-work conflict,Teamwork performance,FWC T1,Teamwork performance T2,0.05,0.05,0.0
+Family-work conflict,Task performance,FWC T1,Task performance T2,-0.06,-0.06,0.0
+Family-work conflict,Organizational support performance,FWC T1,Organizational support performance T2,-0.13,-0.13,0.0
+Family-work conflict,Organizational commitment,FWC T1,Organizational commitment T2,-0.22,-0.22,0.0
+Family-work conflict,Job satisfaction,FWC T1,Job satisfaction T2,-0.22,-0.22,0.0
+Family-work conflict,Intention to leave,FWC T1,Intention to leave T2,0.15,0.15,0.0
+Family-supportive organizational perceptions,Work-family enrichment,FSOP T1,WFE T1,-0.01,-0.01,0.0
+Family-supportive organizational perceptions,Work-family conflict,FSOP T1,WFC T1,-0.34,-0.34,0.0
+Family-supportive organizational perceptions,Teamwork performance,FSOP T1,Teamwork performance T2,0.01,0.01,0.0
+Family-supportive organizational perceptions,Task performance,FSOP T1,Task performance T2,-0.01,-0.01,0.0
+Family-supportive organizational perceptions,Organizational support performance,FSOP T1,Organizational support performance T2,0.01,0.01,0.0
+Family-supportive organizational perceptions,Organizational commitment,FSOP T1,Organizational commitment T2,0.14,0.14,0.0
+Family-supportive organizational perceptions,Job satisfaction,FSOP T1,Job satisfaction T2,0.16,0.16,0.0
+Family-supportive organizational perceptions,Intention to leave,FSOP T1,Intention to leave T2,-0.12,-0.12,0.0
+Family-supportive organizational perceptions,Family-work conflict,FSOP T1,FWC T1,-0.09,-0.09,0.0
+Family work enrichment,Work-family enrichment,FWE T1,WFE T1,0.55,0.55,0.0
+Family work enrichment,Work-family conflict,FWE T1,WFC T1,-0.13,-0.13,0.0
+Family work enrichment,Teamwork performance,FWE T1,Teamwork performance T2,0.07,0.07,0.0
+Family work enrichment,Task performance,FWE T1,Task performance T2,0.12,0.12,0.0
+Family work enrichment,Organizational support performance,FWE T1,Organizational support performance T2,0.13,0.13,0.0
+Family work enrichment,Organizational commitment,FWE T1,Organizational commitment T2,0.27,0.27,0.0
+Family work enrichment,Job satisfaction,FWE T1,Job satisfaction T2,0.31,0.31,0.0
+Family work enrichment,Intention to leave,FWE T1,Intention to leave T2,-0.29,-0.29,0.0
+Family work enrichment,Family-work conflict,FWE T1,FWC T1,-0.01,-0.01,0.0
+Family work enrichment,Family-supportive organizational perceptions,FWE T1,FSOP T1,0.1,0.1,0.0
+Family supportive supervisor behaviors,Work-family enrichment,FSSB T1,WFE T1,0.55,0.55,0.0
+Family supportive supervisor behaviors,Work-family conflict,FSSB T1,WFC T1,-0.15,-0.15,0.0
+Family supportive supervisor behaviors,Teamwork performance,FSSB T1,Teamwork performance T2,0.12,0.12,0.0
+Family supportive supervisor behaviors,Task performance,FSSB T1,Task performance T2,0.18,0.18,0.0
+Family supportive supervisor behaviors,Organizational support performance,FSSB T1,Organizational support performance T2,0.22,0.22,0.0
+Family supportive supervisor behaviors,Organizational commitment,FSSB T1,Organizational commitment T2,0.42,0.42,0.0
+Family supportive supervisor behaviors,Job satisfaction,FSSB T1,Job satisfaction T2,0.35,0.35,0.0
+Family supportive supervisor behaviors,Intention to leave,FSSB T1,Intention to leave T2,-0.44,-0.44,0.0
+Family supportive supervisor behaviors,Family-work conflict,FSSB T1,FWC T1,-0.18,-0.18,0.0
+Family supportive supervisor behaviors,Family-supportive organizational perceptions,FSSB T1,FSOP T1,0.21,0.21,0.0
+Family supportive supervisor behaviors,Family work enrichment,FSSB T1,FWE T1,0.25,0.25,0.0
+Benefits available,Work-family enrichment,Benefits available T1,WFE T1,0.19,0.19,0.0
+Benefits available,Work-family conflict,Benefits available T1,WFC T1,-0.12,-0.12,0.0
+Benefits available,Teamwork performance,Benefits available T1,Teamwork performance T2,0.03,0.03,0.0
+Benefits available,Task performance,Benefits available T1,Task performance T2,0.06,0.06,0.0
+Benefits available,Organizational support performance,Benefits available T1,Organizational support performance T2,0.05,0.05,0.0
+Benefits available,Organizational commitment,Benefits available T1,Organizational commitment T2,0.17,0.17,0.0
+Benefits available,Job satisfaction,Benefits available T1,Job satisfaction T2,0.13,0.13,0.0
+Benefits available,Intention to leave,Benefits available T1,Intention to leave T2,-0.15,-0.15,0.0
+Benefits available,Family-work conflict,Benefits available T1,FWC T1,-0.09,-0.09,0.0
+Benefits available,Family-supportive organizational perceptions,Benefits available T1,FSOP T1,0.08,0.08,0.0
+Benefits available,Family work enrichment,Benefits available T1,FWE T1,0.13,0.13,0.0
+Benefits available,Family supportive supervisor behaviors,Benefits available T1,FSSB T1,0.21,0.21,0.0
+Conscientious performance,Work-family enrichment,Conscientious performance T2,WFE T1,0.04,0.04,0.0
+Conscientious performance,Work-family conflict,Conscientious performance T2,WFC T1,-0.06,-0.06,0.0
+Conscientious performance,Teamwork performance,Conscientious performance T2,Teamwork performance T2,0.79,0.79,0.0
+Conscientious performance,Task performance,Conscientious performance T2,Task performance T2,0.86,0.86,0.0
+Conscientious performance,Organizational support performance,Conscientious performance T2,Organizational support performance T2,0.73,0.73,0.0
+Conscientious performance,Organizational commitment,Conscientious performance T2,Organizational commitment T2,0.22,0.22,0.0
+Conscientious performance,Job satisfaction,Conscientious performance T2,Job satisfaction T2,0.21,0.21,0.0
+Conscientious performance,Intention to leave,Conscientious performance T2,Intention to leave T2,-0.21,-0.21,0.0
+Conscientious performance,Family-work conflict,Conscientious performance T2,FWC T1,-0.07,-0.07,0.0
+Conscientious performance,Family-supportive organizational perceptions,Conscientious performance T2,FSOP T1,0.11,0.11,0.0
+Conscientious performance,Family work enrichment,Conscientious performance T2,FWE T1,0.15,0.15,0.0
+Conscientious performance,Family supportive supervisor behaviors,Conscientious performance T2,FSSB T1,0.2,0.2,0.0
+Conscientious performance,Benefits available,Conscientious performance T2,Benefits available T1,-0.03,-0.03,0.0

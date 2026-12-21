@@ -276,7 +276,7 @@ analyse_one <- function(id, M) {
     severity_max = sev$severity_max,
     severity_frob = sev$severity_frob,
     best_lambda_min = sev$best_lambda_min,
-    localization_verdict = lf$localization_verdict,
+    localization_verdict = lf$verdict,
     severity_class = if (is.null(st$severity_class)) NA_character_ else st$severity_class,
     severity_ratio = if (is.null(st$severity_ratio)) NA_real_ else st$severity_ratio,
     n_sole = nrow(sole_cells),

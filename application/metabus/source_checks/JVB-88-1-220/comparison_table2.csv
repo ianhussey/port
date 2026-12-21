@@ -1,0 +1,46 @@
+var1,var2,article_r,metabus_r,diff
+Concern,Control,0.39,0.39,0.0
+Concern,Curiosity,0.41,0.41,0.0
+Concern,Confidence,0.48,0.48,0.0
+Concern,Career planning,0.54,0.34,-0.2
+Concern,Career decision-making difficulties,-0.45,-0.45,0.0
+Concern,Career exploration,0.42,0.42,0.0
+Concern,Occupational self-efficacy,0.43,0.43,0.0
+Concern,Core self-evaluations,0.34,0.34,0.0
+Concern,Proactivity,0.48,0.48,0.0
+Control,Curiosity,0.48,0.48,0.0
+Control,Confidence,0.59,0.59,0.0
+Control,Career planning,0.25,0.25,0.0
+Control,Career decision-making difficulties,-0.38,-0.38,0.0
+Control,Career exploration,0.15,0.15,0.0
+Control,Occupational self-efficacy,0.54,0.34,-0.2
+Control,Core self-evaluations,0.62,0.62,0.0
+Control,Proactivity,0.47,0.47,0.0
+Curiosity,Confidence,0.48,0.48,0.0
+Curiosity,Career planning,0.11,0.11,0.0
+Curiosity,Career decision-making difficulties,-0.2,-0.2,0.0
+Curiosity,Career exploration,0.25,0.25,0.0
+Curiosity,Occupational self-efficacy,0.41,0.41,0.0
+Curiosity,Core self-evaluations,0.29,0.29,0.0
+Curiosity,Proactivity,0.46,0.46,0.0
+Confidence,Career planning,0.23,0.23,0.0
+Confidence,Career decision-making difficulties,-0.31,-0.31,0.0
+Confidence,Career exploration,0.21,0.21,0.0
+Confidence,Occupational self-efficacy,0.5,0.5,0.0
+Confidence,Core self-evaluations,-0.48,-0.48,0.0
+Confidence,Proactivity,0.55,0.35,-0.2
+Career planning,Career decision-making difficulties,-0.73,-0.73,0.0
+Career planning,Career exploration,0.25,0.25,0.0
+Career planning,Occupational self-efficacy,0.37,0.37,0.0
+Career planning,Core self-evaluations,0.32,0.32,0.0
+Career planning,Proactivity,0.29,0.29,0.0
+Career decision-making difficulties,Career exploration,-0.18,-0.18,0.0
+Career decision-making difficulties,Occupational self-efficacy,-0.45,-0.45,0.0
+Career decision-making difficulties,Core self-evaluations,-0.47,-0.47,0.0
+Career decision-making difficulties,Proactivity,-0.32,-0.32,0.0
+Career exploration,Occupational self-efficacy,0.23,0.23,0.0
+Career exploration,Core self-evaluations,0.1,0.1,0.0
+Career exploration,Proactivity,0.33,0.33,0.0
+Occupational self-efficacy,Core self-evaluations,0.57,0.57,0.0
+Occupational self-efficacy,Proactivity,0.51,0.51,0.0
+Core self-evaluations,Proactivity,0.41,0.41,0.0

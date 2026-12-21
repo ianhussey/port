@@ -15,19 +15,25 @@ box), which is evidence that a reported matrix cannot be a genuine
 correlation matrix.
 }
 \details{
-See \code{\link[=check_corr_psd]{check_corr_psd()}} for the main entry point and the package README for
-the mathematics and the rigor guarantee.
+See \code{\link[=check_corr_psd]{check_corr_psd()}} for the main entry point, \code{\link[=localize_psd_fault]{localize_psd_fault()}} for
+locating the source of an inconsistency, \code{\link[=check_disattenuated_psd]{check_disattenuated_psd()}} for
+disattenuated correlations, and \code{\link[=gen_clustered]{gen_clustered()}} for simulating realistic
+correlation matrices. The package README and website
+(\url{https://ianhussey.github.io/port/}) describe the mathematics and the rigor
+guarantee.
 }
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://ianhussey.github.io/port/}
   \item \url{https://github.com/ianhussey/port}
+  \item \doi{10.5281/zenodo.21434236}
   \item Report bugs at \url{https://github.com/ianhussey/port/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Ian Hussey \email{ian.hussey@unibe.ch}
+\strong{Maintainer}: Ian Hussey \email{ian.hussey@unibe.ch} (\href{https://orcid.org/0000-0001-8906-7559}{ORCID}) [copyright holder]
 
 }
 \keyword{internal}

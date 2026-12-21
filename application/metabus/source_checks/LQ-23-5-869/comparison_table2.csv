@@ -1,0 +1,46 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Supervisor psychological contract violation,Supervisor self-control,Supervisor psychological contract violation,Supervisor self-control,-0.07,-0.07,0.0
+Supervisor procedural justice,Supervisor self-control,Supervisor procedural justice,Supervisor self-control,0.37,0.37,0.0
+Supervisor procedural justice,Supervisor psychological contract violation,Supervisor procedural justice,Supervisor psychological contract violation,-0.1,-0.1,0.0
+Supervisor interactional justice,Supervisor self-control,Supervisor interactional justice,Supervisor self-control,-0.4,-0.4,0.0
+Supervisor interactional justice,Supervisor psychological contract violation,Supervisor interactional justice,Supervisor psychological contract violation,-0.24,-0.24,0.0
+Supervisor interactional justice,Supervisor procedural justice,Supervisor interactional justice,Supervisor procedural justice,0.65,0.65,0.0
+Supervisor gender,Supervisor self-control,Supervisor gender,Supervisor self-control,-0.17,-0.17,0.0
+Supervisor gender,Supervisor psychological contract violation,Supervisor gender,Supervisor psychological contract violation,-0.15,-0.15,0.0
+Supervisor gender,Supervisor procedural justice,Supervisor gender,Supervisor procedural justice,-0.05,-0.05,0.0
+Supervisor gender,Supervisor interactional justice,Supervisor gender,Supervisor interactional justice,0.06,0.06,0.0
+Subordinate power distance beliefs,Supervisor self-control,Subordinate power distance beliefs,Supervisor self-control,0.06,0.06,0.0
+Subordinate power distance beliefs,Supervisor psychological contract violation,Subordinate power distance beliefs,Supervisor psychological contract violation,-0.11,-0.11,0.0
+Subordinate power distance beliefs,Supervisor procedural justice,Subordinate power distance beliefs,Supervisor procedural justice,0.31,0.31,0.0
+Subordinate power distance beliefs,Supervisor interactional justice,Subordinate power distance beliefs,Supervisor interactional justice,0.31,0.31,0.0
+Subordinate power distance beliefs,Supervisor gender,Subordinate power distance beliefs,Supervisor gender,-0.01,-0.01,0.0
+Subordinate neuroticism,Supervisor self-control,Subordinate neuroticism,Supervisor self-control,-0.23,-0.23,0.0
+Subordinate neuroticism,Supervisor psychological contract violation,Subordinate neuroticism,Supervisor psychological contract violation,0.24,0.24,0.0
+Subordinate neuroticism,Supervisor procedural justice,Subordinate neuroticism,Supervisor procedural justice,-0.15,-0.15,0.0
+Subordinate neuroticism,Supervisor interactional justice,Subordinate neuroticism,Supervisor interactional justice,-0.2,-0.2,0.0
+Subordinate neuroticism,Supervisor gender,Subordinate neuroticism,Supervisor gender,0.1,0.1,0.0
+Subordinate neuroticism,Subordinate power distance beliefs,Subordinate neuroticism,Subordinate power distance beliefs,-0.08,-0.08,0.0
+Siblings' ratings of supervisors' previous experience of undermining,Supervisor self-control,Siblings' ratings of supervisors' previous experience of family undermining,Supervisor self-control,0.09,0.09,0.0
+Siblings' ratings of supervisors' previous experience of undermining,Supervisor psychological contract violation,Siblings' ratings of supervisors' previous experience of family undermining,Supervisor psychological contract violation,0.13,0.13,0.0
+Siblings' ratings of supervisors' previous experience of undermining,Supervisor procedural justice,Siblings' ratings of supervisors' previous experience of family undermining,Supervisor procedural justice,-0.25,-0.25,0.0
+Siblings' ratings of supervisors' previous experience of undermining,Supervisor interactional justice,Siblings' ratings of supervisors' previous experience of family undermining,Supervisor interactional justice,0.08,0.08,0.0
+Siblings' ratings of supervisors' previous experience of undermining,Supervisor gender,Siblings' ratings of supervisors' previous experience of family undermining,Supervisor gender,-0.17,-0.17,0.0
+Siblings' ratings of supervisors' previous experience of undermining,Subordinate power distance beliefs,Siblings' ratings of supervisors' previous experience of family undermining,Subordinate power distance beliefs,-0.16,-0.16,0.0
+Siblings' ratings of supervisors' previous experience of undermining,Subordinate neuroticism,Siblings' ratings of supervisors' previous experience of family undermining,Subordinate neuroticism,0.22,0.22,0.0
+Length of working relationship,Supervisor self-control,Length of working relationship,Supervisor self-control,-0.16,-0.16,0.0
+Length of working relationship,Supervisor psychological contract violation,Length of working relationship,Supervisor psychological contract violation,-0.07,-0.07,0.0
+Length of working relationship,Supervisor procedural justice,Length of working relationship,Supervisor procedural justice,0.01,0.01,0.0
+Length of working relationship,Supervisor interactional justice,Length of working relationship,Supervisor interactional justice,0.02,0.02,0.0
+Length of working relationship,Supervisor gender,Length of working relationship,Supervisor gender,0.1,0.1,0.0
+Length of working relationship,Subordinate power distance beliefs,Length of working relationship,Subordinate power distance beliefs,0.22,0.22,0.0
+Length of working relationship,Subordinate neuroticism,Length of working relationship,Subordinate neuroticism,-0.2,-0.2,0.0
+Length of working relationship,Siblings' ratings of supervisors' previous experience of undermining,Length of working relationship,Siblings' ratings of supervisors' previous experience of family undermining,-0.19,-0.19,0.0
+Subordinate perceptions of abusive supervision,Supervisor self-control,Subordinate perceptions of abusive supervision,Supervisor self-control,-0.19,-0.19,0.0
+Subordinate perceptions of abusive supervision,Supervisor psychological contract violation,Subordinate perceptions of abusive supervision,Supervisor psychological contract violation,0.3,0.3,0.0
+Subordinate perceptions of abusive supervision,Supervisor procedural justice,Subordinate perceptions of abusive supervision,Supervisor procedural justice,-0.26,-0.26,0.0
+Subordinate perceptions of abusive supervision,Supervisor interactional justice,Subordinate perceptions of abusive supervision,Supervisor interactional justice,-0.44,-0.44,0.0
+Subordinate perceptions of abusive supervision,Supervisor gender,Subordinate perceptions of abusive supervision,Supervisor gender,-0.26,-0.26,0.0
+Subordinate perceptions of abusive supervision,Subordinate power distance beliefs,Subordinate perceptions of abusive supervision,Subordinate power distance beliefs,0.31,0.31,0.0
+Subordinate perceptions of abusive supervision,Subordinate neuroticism,Subordinate perceptions of abusive supervision,Subordinate neuroticism,0.45,0.45,0.0
+Subordinate perceptions of abusive supervision,Siblings' ratings of supervisors' previous experience of undermining,Subordinate perceptions of abusive supervision,Siblings' ratings of supervisors' previous experience of family undermining,0.32,0.32,0.0
+Subordinate perceptions of abusive supervision,Length of working relationship,Subordinate perceptions of abusive supervision,Length of working relationship,-0.25,-0.25,0.0

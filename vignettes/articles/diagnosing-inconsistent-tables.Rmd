@@ -1,0 +1,101 @@
+---
+title: "Diagnosing an inconsistent table"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+options(digits = 3, width = 90)
+```
+
+```{r setup}
+library(port)
+
+# Read a correlation table transcribed from an article (lower triangle filled in).
+read_table <- function(file) {
+  R <- as.matrix(read.csv(file, row.names = 1, check.names = FALSE))
+  R[upper.tri(R)] <- t(R)[upper.tri(R)]
+  diag(R) <- 1
+  R
+}
+```
+
+`check_corr_psd()` tells you *whether* a reported table is possible. When it says `inconsistent`, the next questions are *where* the problem is, *how large* it is, and *what kind* of problem it is. This article works through four real tables, transcribed from published articles and checked against the PDFs. They were among the MetaBUS tables that port flagged. Each shows a different kind of result.
+
+A non-PSD matrix is a global property, so a single culprit is often not identifiable. `localize_psd_fault()` therefore reports a *localization class* (`cell`, `triad`, `variable`, `joint`, `diffuse`) and never names a single cell unless the evidence supports one. Every claim it makes allows for rounding: "inconsistent" sub-claims are certified, and "feasible" sub-claims come with a verified matrix.
+
+## A single wrong cell: a sign typo
+
+Haar & Spell (2009, *International Journal of Human Resource Management*, 20(8), Table 1) report job satisfaction and turnover intentions as correlated +.79.
+
+```{r haar}
+haar <- read_table("diagnosing/haar_spell_2009.csv")
+colnames(haar)[9:10]
+haar[9, 10]
+check_corr_psd(haar, decimals = 2)$verdict
+localize_psd_fault(haar, decimals = 2)
+```
+
+port attributes the problem to one cell. Given all the other cells (within rounding), the job satisfaction × turnover intentions correlation must lie between about −.95 and 0. A reported +.79 is far outside that range, and four triples involving the same two variables are inconsistent on their own:
+
+```{r haar-detail}
+implied_interval(haar, cells = cbind(9, 10), decimals = 2)
+inconsistent_triples(haar, decimals = 2)
+```
+
+The obvious explanation is a dropped minus sign: with −.79 the table is a valid correlation matrix (smallest eigenvalue +0.13). `excusable_delta()` gives a single number for how bad the table is: the rounding half-width that would be needed to make it consistent. Here it is about .19, against .005 for two-decimal rounding.
+
+```{r haar-excusable}
+excusable_delta(haar)
+```
+
+## An inconsistent triangle
+
+Martin-Krumm et al. (2003, *Personality and Individual Differences*, 35(7), Table 1) report three correlations among a second success expectation, state anxiety and percentage of rebound that cannot all be true.
+
+```{r mk}
+mk <- read_table("diagnosing/martin_krumm_2003.csv")
+localize_psd_fault(mk, decimals = 2)
+```
+
+Here port does not pick one cell, because changing any one of the three would fix the table. That is the honest answer: the numbers alone cannot say which one is wrong. The source check found anxiety × rebound = +.56, which is likely a sign typo (with −.56 the table is valid). Telling which of the three is wrong needs substantive knowledge or the raw data.
+
+## No small explanation: pairwise deletion and country-level variables
+
+Hyun et al. (2015, *International Journal of Human Resource Management*, 26(6), Table 1) combine subsidiary-level variables with country-level institutional indicators assigned to each subsidiary, and the text says correlations were computed with pairwise deletion.
+
+```{r hyun}
+hyun <- read_table("diagnosing/hyun_2015.csv")
+loc <- localize_psd_fault(hyun, decimals = 2)
+loc
+```
+
+The verdict is `diffuse`: no single cell, triad or variable explains the problem, and leaving out any one variable does not fix it. The inconsistent triples all involve the country-level indicators (property rights, law and order, bureaucracy quality, corruption, population, geographic distance):
+
+```{r hyun-triples}
+tr <- inconsistent_triples(hyun, decimals = 2)
+tr$variables <- apply(tr[, c("i", "j", "k")], 1, function(v) paste(colnames(hyun)[v], collapse = " / "))
+tr[, c("variables", "box_max_det")]
+```
+
+That points to the block of country-level variables rather than to a single typo. In the source check, that block alone was already non-PSD (smallest eigenvalue −0.30). Country scores assigned to subsidiaries in many countries, combined with pairwise deletion, mean that different correlations rest on different sets of cases. The matrix is then no longer the correlation matrix of any one data set, and nothing guarantees that it is PSD. This is why every `inconsistent` result comes with a caution to rule out pairwise deletion, polychoric or tetrachoric correlations, correlations pooled from different sources, and disattenuation before reading the result as an error. The table alone cannot say whether this one is benign. The print also notes that a correction 14 times the rounding step is larger than those causes usually produce. `fault_evidence(loc)` returns all the ranked evidence behind the verdict.
+
+## Consistent, but only just: composites
+
+Gunia et al. (2011, *Journal of Applied Psychology*, 96(4), Table 3) report coded questions, coded answers and their sum ("Q&A"), and likewise for two other codes. A sum of variables is perfectly predicted by its parts, so the true matrix is singular. As printed, the table has a slightly negative eigenvalue:
+
+```{r gunia}
+gunia <- read_table("diagnosing/gunia_2011.csv")
+min(eigen(gunia, symmetric = TRUE, only.values = TRUE)$values)
+check_corr_psd(gunia, decimals = 2)$verdict
+localize_psd_fault(gunia, decimals = 2)
+```
+
+port finds it consistent: a valid matrix lies within rounding of the printed values. The localizer still reports that one variable is predicted by the others with R² above 100% at face value. That warns that the table sits on the boundary, as composites (and exhaustive sets of dummy variables) do by construction, without implying an error.
+
+## A checklist
+
+1. **Check:** `check_corr_psd(R, decimals = d)`. Use the precision actually printed, cell by cell if it varies, and mark missing cells as `NA`.
+2. **Localize:** `localize_psd_fault(R, decimals = d)` for the class, the cells or variables, and the severity. `inconsistent_triples()`, `implied_interval()` and `fault_evidence()` show the details.
+3. **Measure:** `excusable_delta(R)` gives the rounding half-width that would be needed to excuse the table. Compare it with δ = 0.5 × 10^−d^.
+4. **Rule out benign causes:** pairwise deletion or varying n, composites and exhaustive dummy sets, correlations of different types (polychoric, latent, disattenuated), and variables measured at a different level (country scores assigned to individuals).
+5. **Go to the source:** in the MetaBUS checks, about half of the flagged tables were extraction errors in the database (mostly dropped minus signs, misread digits, shifted columns), and the rest were problems in the printed tables themselves (sign typos, swapped columns, impossible dummy correlations, pairwise deletion). A `cell` or `triad` verdict tells you which numbers to compare first.

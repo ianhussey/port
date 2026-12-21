@@ -1,0 +1,14 @@
+,Task pcrtormancr,Contextual perfonrrarke,Organizational experience (b),Organizational exlxrience (w),Planer talent',First season (1 = yes),Rookie salary scale (1 = yes),Salary (b),Salary (w),Internal pay startling (b),Internal pay startling (w),External pay startling (b),External pay startling (w)
+Task pcrtormancr,1.0,-0.15,0.38,0.1,-0.4,-0.19,-0.08,0.53,0.08,0.02,0.06,0.39,0.05
+Contextual perfonrrarke,-0.15,1.0,0.14,0.06,-0.09,-0.07,-0.04,0.18,0.04,-0.01,0.001,-0.64,-0.03
+Organizational experience (b),0.38,0.14,1.0,0.0,-0.27,-0.18,-0.08,0.55,0.0,0.03,0.06,0.05,-0.03
+Organizational exlxrience (w),0.1,0.06,0.0,1.0,0.0,-0.21,-0.2,0.0,0.37,0.01,0.07,0.0,0.12
+Planer talent',-0.4,-0.09,-0.27,0.0,1.0,0.11,-0.15,-0.62,0.0,-0.03,-0.07,-0.11,0.0
+First season (1 = yes),-0.19,-0.07,-0.18,-0.21,0.11,1.0,0.44,-0.29,-0.26,-0.04,-0.08,-0.02,-0.02
+Rookie salary scale (1 = yes),-0.08,-0.04,-0.08,-0.2,-0.15,0.44,1.0,-0.02,-0.23,-0.01,-0.03,-0.02,0.0
+Salary (b),0.53,0.18,0.55,0.0,-0.62,-0.29,-0.02,1.0,0.0,0.09,0.13,0.1,-0.04
+Salary (w),0.08,0.04,0.0,0.37,0.0,-0.26,-0.23,0.0,1.0,0.06,0.18,0.0,0.24
+Internal pay startling (b),0.02,-0.01,0.03,0.01,-0.03,-0.04,-0.01,0.09,0.06,1.0,0.0,0.0,0.0
+Internal pay startling (w),0.06,0.001,0.06,0.07,-0.07,-0.08,-0.03,0.13,0.18,0.0,1.0,-0.01,0.26
+External pay startling (b),0.39,-0.64,0.05,0.0,-0.11,-0.02,-0.02,0.1,0.0,0.0,-0.01,1.0,0.0
+External pay startling (w),0.05,-0.03,-0.03,0.12,0.0,-0.02,0.0,-0.04,0.24,0.0,0.26,0.0,1.0

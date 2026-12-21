@@ -1,0 +1,232 @@
+var1,var2,article_r,metabus_r,diff
+"Gender (1= women, 2 = men)",Age (in years),0.04,0.04,0.0
+"Gender (1= women, 2 = men)","Education (1 = comprehensive, 5 = PhD)",0.13,0.13,0.0
+"Gender (1= women, 2 = men)","Personnel group (1 - academic, 2 = administrative)",-0.18,-0.18,0.0
+"Gender (1= women, 2 = men)","Managerial position (1 = yes, 2 = no)",-0.13,-0.13,0.0
+"Gender (1= women, 2 = men)","Type of employment contract (1 = permanent, 2 = temporary)",-0.01,-0.01,0.0
+"Gender (1= women, 2 = men)",Working hours per week,0.13,0.13,0.0
+"Gender (1= women, 2 = men)",Job control T1,0.12,0.12,0.0
+"Gender (1= women, 2 = men)",Workload T1,-0.01,-0.01,0.0
+"Gender (1= women, 2 = men)",Exhaustion Ti,0.03,0.03,0.0
+"Gender (1= women, 2 = men)",Vigour Tl,-0.09,-0.09,0.0
+"Gender (1= women, 2 = men)",Work-family enrichment T1,-0.12,-0.12,0.0
+"Gender (1= women, 2 = men)",Job control T2,0.09,0.09,0.0
+"Gender (1= women, 2 = men)",Workload T2,0.03,0.03,0.0
+"Gender (1= women, 2 = men)",Exhaustion T2,0.06,0.06,0.0
+"Gender (1= women, 2 = men)",Vigour T2,-0.12,-0.12,0.0
+"Gender (1= women, 2 = men)",Work-family enrichment T2,-0.13,-0.13,0.0
+"Gender (1= women, 2 = men)",Job control T3,0.1,0.1,0.0
+"Gender (1= women, 2 = men)",Workload T3,0.0,0.0,0.0
+"Gender (1= women, 2 = men)",Exhaustion T3,0.04,0.04,0.0
+"Gender (1= women, 2 = men)",Vigour T3,-0.08,-0.08,0.0
+"Gender (1= women, 2 = men)",Work-family enrichment T3,-0.15,-0.15,0.0
+Age (in years),"Education (1 = comprehensive, 5 = PhD)",0.07,0.07,0.0
+Age (in years),"Personnel group (1 - academic, 2 = administrative)",0.1,0.1,0.0
+Age (in years),"Managerial position (1 = yes, 2 = no)",-0.19,-0.19,0.0
+Age (in years),"Type of employment contract (1 = permanent, 2 = temporary)",-0.52,-0.52,0.0
+Age (in years),Working hours per week,0.12,0.12,0.0
+Age (in years),Job control T1,-0.18,-0.18,0.0
+Age (in years),Workload T1,0.13,0.13,0.0
+Age (in years),Exhaustion Ti,-0.09,-0.09,0.0
+Age (in years),Vigour Tl,0.24,0.24,0.0
+Age (in years),Work-family enrichment T1,0.15,0.15,0.0
+Age (in years),Job control T2,-0.16,-0.16,0.0
+Age (in years),Workload T2,0.1,0.1,0.0
+Age (in years),Exhaustion T2,-0.09,-0.09,0.0
+Age (in years),Vigour T2,0.2,0.2,0.0
+Age (in years),Work-family enrichment T2,0.1,0.1,0.0
+Age (in years),Job control T3,-0.16,-0.16,0.0
+Age (in years),Workload T3,0.04,0.04,0.0
+Age (in years),Exhaustion T3,-0.08,-0.08,0.0
+Age (in years),Vigour T3,0.17,0.17,0.0
+Age (in years),Work-family enrichment T3,0.15,0.15,0.0
+"Education (1 = comprehensive, 5 = PhD)","Personnel group (1 - academic, 2 = administrative)",-0.6,-0.6,0.0
+"Education (1 = comprehensive, 5 = PhD)","Managerial position (1 = yes, 2 = no)",-0.24,-0.24,0.0
+"Education (1 = comprehensive, 5 = PhD)","Type of employment contract (1 = permanent, 2 = temporary)",0.1,0.1,0.0
+"Education (1 = comprehensive, 5 = PhD)",Working hours per week,0.36,0.36,0.0
+"Education (1 = comprehensive, 5 = PhD)",Job control T1,0.2,0.2,0.0
+"Education (1 = comprehensive, 5 = PhD)",Workload T1,0.24,0.24,0.0
+"Education (1 = comprehensive, 5 = PhD)",Exhaustion Ti,0.05,0.05,0.0
+"Education (1 = comprehensive, 5 = PhD)",Vigour Tl,0.0,0.0,0.0
+"Education (1 = comprehensive, 5 = PhD)",Work-family enrichment T1,-0.02,-0.02,0.0
+"Education (1 = comprehensive, 5 = PhD)",Job control T2,0.25,0.25,0.0
+"Education (1 = comprehensive, 5 = PhD)",Workload T2,0.22,0.22,0.0
+"Education (1 = comprehensive, 5 = PhD)",Exhaustion T2,0.04,0.04,0.0
+"Education (1 = comprehensive, 5 = PhD)",Vigour T2,0.01,0.01,0.0
+"Education (1 = comprehensive, 5 = PhD)",Work-family enrichment T2,0.0,0.0,0.0
+"Education (1 = comprehensive, 5 = PhD)",Job control T3,0.18,0.18,0.0
+"Education (1 = comprehensive, 5 = PhD)",Workload T3,0.19,0.19,0.0
+"Education (1 = comprehensive, 5 = PhD)",Exhaustion T3,0.02,0.02,0.0
+"Education (1 = comprehensive, 5 = PhD)",Vigour T3,0.03,0.03,0.0
+"Education (1 = comprehensive, 5 = PhD)",Work-family enrichment T3,0.02,0.02,0.0
+"Personnel group (1 - academic, 2 = administrative)","Managerial position (1 = yes, 2 = no)",0.02,0.02,0.0
+"Personnel group (1 - academic, 2 = administrative)","Type of employment contract (1 = permanent, 2 = temporary)",-0.25,-0.25,0.0
+"Personnel group (1 - academic, 2 = administrative)",Working hours per week,-0.32,-0.32,0.0
+"Personnel group (1 - academic, 2 = administrative)",Job control T1,-0.19,-0.19,0.0
+"Personnel group (1 - academic, 2 = administrative)",Workload T1,-0.16,-0.16,0.0
+"Personnel group (1 - academic, 2 = administrative)",Exhaustion Ti,-0.1,-0.1,0.0
+"Personnel group (1 - academic, 2 = administrative)",Vigour Tl,0.06,0.06,0.0
+"Personnel group (1 - academic, 2 = administrative)",Work-family enrichment T1,0.01,0.01,0.0
+"Personnel group (1 - academic, 2 = administrative)",Job control T2,-0.23,-0.23,0.0
+"Personnel group (1 - academic, 2 = administrative)",Workload T2,-0.15,-0.15,0.0
+"Personnel group (1 - academic, 2 = administrative)",Exhaustion T2,-0.09,-0.09,0.0
+"Personnel group (1 - academic, 2 = administrative)",Vigour T2,0.03,0.03,0.0
+"Personnel group (1 - academic, 2 = administrative)",Work-family enrichment T2,0.04,0.04,0.0
+"Personnel group (1 - academic, 2 = administrative)",Job control T3,-0.16,-0.16,0.0
+"Personnel group (1 - academic, 2 = administrative)",Workload T3,-0.14,-0.14,0.0
+"Personnel group (1 - academic, 2 = administrative)",Exhaustion T3,-0.05,-0.05,0.0
+"Personnel group (1 - academic, 2 = administrative)",Vigour T3,-0.02,-0.02,0.0
+"Personnel group (1 - academic, 2 = administrative)",Work-family enrichment T3,0.02,0.02,0.0
+"Managerial position (1 = yes, 2 = no)","Type of employment contract (1 = permanent, 2 = temporary)",0.12,0.12,0.0
+"Managerial position (1 = yes, 2 = no)",Working hours per week,-0.28,-0.28,0.0
+"Managerial position (1 = yes, 2 = no)",Job control T1,-0.08,-0.08,0.0
+"Managerial position (1 = yes, 2 = no)",Workload T1,-0.24,-0.24,0.0
+"Managerial position (1 = yes, 2 = no)",Exhaustion Ti,-0.02,-0.02,0.0
+"Managerial position (1 = yes, 2 = no)",Vigour Tl,-0.07,-0.07,0.0
+"Managerial position (1 = yes, 2 = no)",Work-family enrichment T1,-0.01,-0.01,0.0
+"Managerial position (1 = yes, 2 = no)",Job control T2,-0.08,-0.08,0.0
+"Managerial position (1 = yes, 2 = no)",Workload T2,-0.22,-0.22,0.0
+"Managerial position (1 = yes, 2 = no)",Exhaustion T2,0.0,0.0,0.0
+"Managerial position (1 = yes, 2 = no)",Vigour T2,-0.09,-0.09,0.0
+"Managerial position (1 = yes, 2 = no)",Work-family enrichment T2,-0.07,-0.07,0.0
+"Managerial position (1 = yes, 2 = no)",Job control T3,-0.07,-0.07,0.0
+"Managerial position (1 = yes, 2 = no)",Workload T3,-0.18,-0.18,0.0
+"Managerial position (1 = yes, 2 = no)",Exhaustion T3,0.03,0.03,0.0
+"Managerial position (1 = yes, 2 = no)",Vigour T3,-0.09,-0.09,0.0
+"Managerial position (1 = yes, 2 = no)",Work-family enrichment T3,-0.08,-0.08,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Working hours per week,-0.05,-0.05,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Job control T1,0.23,0.23,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Workload T1,-0.1,-0.1,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Exhaustion Ti,0.01,0.01,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Vigour Tl,-0.13,-0.13,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Work-family enrichment T1,-0.02,-0.02,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Job control T2,0.2,0.2,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Workload T2,-0.1,-0.1,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Exhaustion T2,0.03,0.03,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Vigour T2,-0.12,-0.12,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Work-family enrichment T2,0.0,0.0,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Job control T3,0.17,0.17,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Workload T3,-0.06,-0.06,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Exhaustion T3,0.03,0.03,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Vigour T3,-0.12,-0.12,0.0
+"Type of employment contract (1 = permanent, 2 = temporary)",Work-family enrichment T3,-0.03,-0.03,0.0
+Working hours per week,Job control T1,0.03,0.03,0.0
+Working hours per week,Workload T1,0.39,0.39,0.0
+Working hours per week,Exhaustion Ti,0.07,0.07,0.0
+Working hours per week,Vigour Tl,0.08,0.08,0.0
+Working hours per week,Work-family enrichment T1,-0.02,-0.02,0.0
+Working hours per week,Job control T2,0.06,0.06,0.0
+Working hours per week,Workload T2,0.35,0.35,0.0
+Working hours per week,Exhaustion T2,0.07,0.07,0.0
+Working hours per week,Vigour T2,0.08,0.08,0.0
+Working hours per week,Work-family enrichment T2,0.01,0.01,0.0
+Working hours per week,Job control T3,0.05,0.05,0.0
+Working hours per week,Workload T3,0.33,0.33,0.0
+Working hours per week,Exhaustion T3,0.02,0.02,0.0
+Working hours per week,Vigour T3,0.1,0.1,0.0
+Working hours per week,Work-family enrichment T3,0.0,0.0,0.0
+Job control T1,Workload T1,-0.33,-0.33,0.0
+Job control T1,Exhaustion Ti,-0.27,-0.27,0.0
+Job control T1,Vigour Tl,0.18,0.18,0.0
+Job control T1,Work-family enrichment T1,0.17,0.17,0.0
+Job control T1,Job control T2,0.76,0.76,0.0
+Job control T1,Workload T2,-0.26,-0.26,0.0
+Job control T1,Exhaustion T2,-0.22,-0.22,0.0
+Job control T1,Vigour T2,0.15,0.15,0.0
+Job control T1,Work-family enrichment T2,0.18,0.18,0.0
+Job control T1,Job control T3,0.69,0.69,0.0
+Job control T1,Workload T3,-0.27,-0.27,0.0
+Job control T1,Exhaustion T3,-0.23,-0.23,0.0
+Job control T1,Vigour T3,0.18,0.18,0.0
+Job control T1,Work-family enrichment T3,0.17,0.17,0.0
+Workload T1,Exhaustion Ti,0.44,0.44,0.0
+Workload T1,Vigour Tl,-0.11,-0.11,0.0
+Workload T1,Work-family enrichment T1,-0.12,-0.12,0.0
+Workload T1,Job control T2,-0.26,-0.26,0.0
+Workload T1,Workload T2,0.74,0.74,0.0
+Workload T1,Exhaustion T2,0.38,0.38,0.0
+Workload T1,Vigour T2,-0.1,-0.1,0.0
+Workload T1,Work-family enrichment T2,-0.08,-0.08,0.0
+Workload T1,Job control T3,-0.25,-0.25,0.0
+Workload T1,Workload T3,0.68,0.68,0.0
+Workload T1,Exhaustion T3,0.33,0.33,0.0
+Workload T1,Vigour T3,-0.09,-0.09,0.0
+Workload T1,Work-family enrichment T3,-0.08,-0.08,0.0
+Exhaustion Ti,Vigour Tl,-0.7,-0.7,0.0
+Exhaustion Ti,Work-family enrichment T1,0.53,0.53,0.0
+Exhaustion Ti,Job control T2,0.14,0.14,0.0
+Exhaustion Ti,Workload T2,-0.1,-0.1,0.0
+Exhaustion Ti,Exhaustion T2,-0.58,-0.58,0.0
+Exhaustion Ti,Vigour T2,0.76,0.76,0.0
+Exhaustion Ti,Work-family enrichment T2,0.47,0.47,0.0
+Exhaustion Ti,Job control T3,0.18,0.18,0.0
+Exhaustion Ti,Workload T3,-0.11,-0.11,0.0
+Exhaustion Ti,Exhaustion T3,-0.56,-0.56,0.0
+Exhaustion Ti,Vigour T3,0.72,0.72,0.0
+Exhaustion Ti,Work-family enrichment T3,0.48,0.48,0.0
+Vigour Tl,Work-family enrichment T1,-0.43,-0.43,0.0
+Vigour Tl,Job control T2,-0.22,-0.22,0.0
+Vigour Tl,Workload T2,0.36,0.36,0.0
+Vigour Tl,Exhaustion T2,0.73,0.73,0.0
+Vigour Tl,Vigour T2,-0.57,-0.57,0.0
+Vigour Tl,Work-family enrichment T2,-0.4,-0.4,0.0
+Vigour Tl,Job control T3,-0.23,-0.23,0.0
+Vigour Tl,Workload T3,0.37,0.37,0.0
+Vigour Tl,Exhaustion T3,0.7,0.7,0.0
+Vigour Tl,Vigour T3,-0.57,-0.57,0.0
+Vigour Tl,Work-family enrichment T3,-0.39,-0.39,0.0
+Work-family enrichment T1,Job control T2,0.17,0.17,0.0
+Work-family enrichment T1,Workload T2,-0.1,-0.1,0.0
+Work-family enrichment T1,Exhaustion T2,-0.35,-0.35,0.0
+Work-family enrichment T1,Vigour T2,0.44,0.44,0.0
+Work-family enrichment T1,Work-family enrichment T2,0.67,0.67,0.0
+Work-family enrichment T1,Job control T3,0.19,0.19,0.0
+Work-family enrichment T1,Workload T3,-0.11,-0.11,0.0
+Work-family enrichment T1,Exhaustion T3,-0.34,-0.34,0.0
+Work-family enrichment T1,Vigour T3,0.44,0.44,0.0
+Work-family enrichment T1,Work-family enrichment T3,0.63,0.63,0.0
+Job control T2,Workload T2,-0.32,-0.32,0.0
+Job control T2,Exhaustion T2,-0.29,-0.29,0.0
+Job control T2,Vigour T2,0.17,0.17,0.0
+Job control T2,Work-family enrichment T2,0.23,0.23,0.0
+Job control T2,Job control T3,0.74,0.74,0.0
+Job control T2,Workload T3,-0.3,-0.3,0.0
+Job control T2,Exhaustion T3,-0.24,-0.24,0.0
+Job control T2,Vigour T3,0.19,0.19,0.0
+Job control T2,Work-family enrichment T3,0.21,0.21,0.0
+Workload T2,Exhaustion T2,0.42,0.42,0.0
+Workload T2,Vigour T2,-0.13,-0.13,0.0
+Workload T2,Work-family enrichment T2,-0.15,-0.15,0.0
+Workload T2,Job control T3,-0.27,-0.27,0.0
+Workload T2,Workload T3,0.73,0.73,0.0
+Workload T2,Exhaustion T3,0.35,0.35,0.0
+Workload T2,Vigour T3,-0.1,-0.1,0.0
+Workload T2,Work-family enrichment T3,-0.12,-0.12,0.0
+Exhaustion T2,Vigour T2,-0.72,-0.72,0.0
+Exhaustion T2,Work-family enrichment T2,0.54,0.54,0.0
+Exhaustion T2,Job control T3,0.2,0.2,0.0
+Exhaustion T2,Workload T3,-0.13,-0.13,0.0
+Exhaustion T2,Exhaustion T3,-0.6,-0.6,0.0
+Exhaustion T2,Vigour T3,0.76,0.76,0.0
+Exhaustion T2,Work-family enrichment T3,0.49,0.49,0.0
+Vigour T2,Work-family enrichment T2,-0.45,-0.45,0.0
+Vigour T2,Job control T3,-0.27,-0.27,0.0
+Vigour T2,Workload T3,0.41,0.41,0.0
+Vigour T2,Exhaustion T3,0.75,0.75,0.0
+Vigour T2,Vigour T3,-0.62,-0.62,0.0
+Vigour T2,Work-family enrichment T3,-0.42,-0.42,0.0
+Work-family enrichment T2,Job control T3,0.24,0.24,0.0
+Work-family enrichment T2,Workload T3,-0.12,-0.12,0.0
+Work-family enrichment T2,Exhaustion T3,-0.39,-0.39,0.0
+Work-family enrichment T2,Vigour T3,0.51,0.51,0.0
+Work-family enrichment T2,Work-family enrichment T3,0.71,0.71,0.0
+Job control T3,Workload T3,-0.36,-0.36,0.0
+Job control T3,Exhaustion T3,-0.34,-0.34,0.0
+Job control T3,Vigour T3,0.3,0.3,0.0
+Job control T3,Work-family enrichment T3,0.28,0.28,0.0
+Workload T3,Exhaustion T3,0.48,0.48,0.0
+Workload T3,Vigour T3,-0.19,-0.19,0.0
+Workload T3,Work-family enrichment T3,-0.17,-0.17,0.0
+Exhaustion T3,Vigour T3,-0.75,-0.75,0.0
+Exhaustion T3,Work-family enrichment T3,0.59,0.59,0.0
+Vigour T3,Work-family enrichment T3,-0.5,-0.5,0.0

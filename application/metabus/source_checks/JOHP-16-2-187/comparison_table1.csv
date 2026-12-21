@@ -1,0 +1,37 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Time pressure,Uncertainly,Time pressure,Uncertainty,0.12,0.12,0.0
+Supervisor support,Uncertainly,Supervisor support,Uncertainty,-0.12,-0.12,0.0
+Supervisor support,Time pressure,Supervisor support,Time pressure,-0.18,-0.18,0.0
+Social stressors,Uncertainly,Social stressors,Uncertainty,0.3,-0.3,-0.6
+Social stressors,Time pressure,Social stressors,Time pressure,0.3,-0.3,-0.6
+Social stressors,Supervisor support,Social stressors,Supervisor support,-0.33,-0.33,0.0
+Job distress,Uncertainly,Job distress,Uncertainty,0.34,-0.34,-0.68
+Job distress,Time pressure,Job distress,Time pressure,0.25,0.25,0.0
+Job distress,Supervisor support,Job distress,Supervisor support,-0.15,-0.15,0.0
+Job distress,Social stressors,Job distress,Social stressors,0.25,-0.25,-0.5
+Job control,Uncertainly,Job control,Uncertainty,-0.13,-0.13,0.0
+Job control,Time pressure,Job control,Time pressure,-0.13,-0.13,0.0
+Job control,Supervisor support,Job control,Supervisor support,0.28,0.28,0.0
+Job control,Social stressors,Job control,Social stressors,-0.19,-0.19,0.0
+Job control,Job distress,Job control,Job distress,0.02,0.02,0.0
+Customer stressors,Uncertainly,Customer stressors,Uncertainty,0.06,0.06,0.0
+Customer stressors,Time pressure,Customer stressors,Time pressure,0.04,0.04,0.0
+Customer stressors,Supervisor support,Customer stressors,Supervisor support,-0.22,-0.22,0.0
+Customer stressors,Social stressors,Customer stressors,Social stressors,0.16,0.16,0.0
+Customer stressors,Job distress,Customer stressors,Job distress,0.3,0.3,0.0
+Customer stressors,Job control,Customer stressors,Job control,-0.02,-0.02,0.0
+Coworker support,Uncertainly,Coworker support,Uncertainty,0.08,0.08,0.0
+Coworker support,Time pressure,Coworker support,Time pressure,-0.15,-0.15,0.0
+Coworker support,Supervisor support,Coworker support,Supervisor support,0.62,-0.62,-1.24
+Coworker support,Social stressors,Coworker support,Social stressors,-0.18,-0.18,0.0
+Coworker support,Job distress,Coworker support,Job distress,0.04,0.04,0.0
+Coworker support,Job control,Coworker support,Job control,0.12,0.12,0.0
+Coworker support,Customer stressors,Coworker support,Customer stressors,-0.08,-0.08,0.0
+Psychosomatic complaints,Uncertainly,Psychosomatic complaints,Uncertainty,0.29,0.29,0.0
+Psychosomatic complaints,Time pressure,Psychosomatic complaints,Time pressure,0.33,-0.33,-0.66
+Psychosomatic complaints,Supervisor support,Psychosomatic complaints,Supervisor support,0.09,0.09,0.0
+Psychosomatic complaints,Social stressors,Psychosomatic complaints,Social stressors,0.11,0.11,0.0
+Psychosomatic complaints,Job distress,Psychosomatic complaints,Job distress,0.44,0.44,0.0
+Psychosomatic complaints,Job control,Psychosomatic complaints,Job control,-0.11,-0.11,0.0
+Psychosomatic complaints,Customer stressors,Psychosomatic complaints,Customer stressors,0.02,0.02,0.0
+Psychosomatic complaints,Coworker support,Psychosomatic complaints,Coworker support,0.04,0.04,0.0

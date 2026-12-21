@@ -1,0 +1,37 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Safety performance,Task performance,Safety performance,Task performance,0.28,0.28,0.0
+Organizational citizenship behavior,Task performance,Organizational citizenship behavior,Task performance,0.6,0.6,0.0
+Organizational citizenship behavior,Safety performance,Organizational citizenship behavior,Safety performance,0.4,0.4,0.0
+Counterproductive work behavior,Task performance,Counterproductive work behavior,Task performance,-0.25,-0.25,0.0
+Counterproductive work behavior,Safety performance,Counterproductive work behavior,Safety performance,-0.33,-0.33,0.0
+Counterproductive work behavior,Organizational citizenship behavior,Counterproductive work behavior,Organizational citizenship behavior,-0.43,-0.43,0.0
+Conscientiousness (GRM),Task performance,Conscientiousness (GRM),Task performance,0.05,0.05,0.0
+Conscientiousness (GRM),Safety performance,Conscientiousness (GRM),Safety performance,0.07,0.07,0.0
+Conscientiousness (GRM),Organizational citizenship behavior,Conscientiousness (GRM),Organizational citizenship behavior,0.12,0.12,0.0
+Conscientiousness (GRM),Counterproductive work behavior,Conscientiousness (GRM),Counterproductive work behavior,-0.02,-0.02,0.0
+Conscientiousness (GGUM),Task performance,Conscientiousness (GGUM),Task performance,0.06,0.06,0.0
+Conscientiousness (GGUM),Safety performance,Conscientiousness (GGUM),Safety performance,0.06,0.06,0.0
+Conscientiousness (GGUM),Organizational citizenship behavior,Conscientiousness (GGUM),Organizational citizenship behavior,0.12,0.12,0.0
+Conscientiousness (GGUM),Counterproductive work behavior,Conscientiousness (GGUM),Counterproductive work behavior,-0.03,-0.03,0.0
+Conscientiousness (GGUM),Conscientiousness (GRM),Conscientiousness (GGUM),Conscientiousness (GRM),0.94,0.94,0.0
+Conscientiousness (FA),Task performance,Conscientiousness (FA),Task performance,0.07,0.07,0.0
+Conscientiousness (FA),Safety performance,Conscientiousness (FA),Safety performance,0.08,0.08,0.0
+Conscientiousness (FA),Organizational citizenship behavior,Conscientiousness (FA),Organizational citizenship behavior,0.13,0.13,0.0
+Conscientiousness (FA),Counterproductive work behavior,Conscientiousness (FA),Counterproductive work behavior,-0.05,-0.05,0.0
+Conscientiousness (FA),Conscientiousness (GRM),Conscientiousness (FA),Conscientiousness (GRM),0.94,0.94,0.0
+Conscientiousness (FA),Conscientiousness (GGUM),Conscientiousness (FA),Conscientiousness (GGUM),0.97,0.97,0.0
+Conscientiousness (CTT),Task performance,Conscientiousness (CTT),Task performance,0.09,0.09,0.0
+Conscientiousness (CTT),Safety performance,Conscientiousness (CTT),Safety performance,0.09,0.09,0.0
+Conscientiousness (CTT),Organizational citizenship behavior,Conscientiousness (CTT),Organizational citizenship behavior,0.14,0.14,0.0
+Conscientiousness (CTT),Counterproductive work behavior,Conscientiousness (CTT),Counterproductive work behavior,-0.07,-0.07,0.0
+Conscientiousness (CTT),Conscientiousness (GRM),Conscientiousness (CTT),Conscientiousness (GRM),0.92,0.92,0.0
+Conscientiousness (CTT),Conscientiousness (GGUM),Conscientiousness (CTT),Conscientiousness (GGUM),0.95,0.95,0.0
+Conscientiousness (CTT),Conscientiousness (FA),Conscientiousness (CTT),Conscientiousness (FA),0.98,0.98,0.0
+Global performance,Task performance,Global performance,Task performance,0.52,0.52,0.0
+Global performance,Safety performance,Global performance,Safety performance,-0.36,-0.36,0.0
+Global performance,Organizational citizenship behavior,Global performance,Organizational citizenship behavior,0.77,0.77,0.0
+Global performance,Counterproductive work behavior,Global performance,Counterproductive work behavior,-0.42,-0.42,0.0
+Global performance,Conscientiousness (GRM),Global performance,Conscientiousness (GRM),0.09,0.09,0.0
+Global performance,Conscientiousness (GGUM),Global performance,Conscientiousness (GGUM),0.1,0.1,0.0
+Global performance,Conscientiousness (FA),Global performance,Conscientiousness (FA),0.11,0.11,0.0
+Global performance,Conscientiousness (CTT),Global performance,Conscientiousness (CTT),0.12,0.12,0.0

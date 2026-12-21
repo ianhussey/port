@@ -102,6 +102,12 @@ Consistency is certified constructively: the tool exhibits an explicit in-box ma
 
 When no cheap construction succeeds and the witness margin sits in the precision-limited zone `[0, τ]` (default `τ = 10·δ`), the result escalates to a self-contained projections-onto-convex-sets (POCS) search: alternating Euclidean projections onto the box and onto the PSD cone (tightened by a small margin `μ` for a strictly positive-definite result). For two closed convex sets this converges to a point in their intersection whenever one exists; the recovered in-box matrix is then independently Rump-verified before a `consistent` verdict is accepted. A failure to find a verifiable point is inconclusive (`undecided`), never a rigorous inconsistency. This tier needs no external solver.
 
+**Optional SDP fallback.** If the suggested package [Rcsdp](https://cran.r-project.org/package=Rcsdp) is installed, a matrix still `undecided` (or consistent but uncertified) after these tiers goes to a semidefinite program for the smallest eigenvalue `t*` attainable in the box (Jaulin & Henrion 2005; Hladík 2018). The solver only proposes; it never decides. Its dual eigenvector, or a matrix witness `Z = WWᵀ` when the dual has rank > 1, is accepted as `inconsistent` only if port's own floating-point-safe bound certifies it. Its primal matrix is accepted as `consistent` only after clipping to the box and Rump verification. If both sides can only be bracketed within `boundary_tol` (default `1e-8`) of zero, the verdict is `consistent` with `boundary = TRUE`: the reported values fit only a singular or numerically singular matrix (a composite reported with its components, dummies, ipsative scores), and a note says so. Control this with `sdp = "fallback"` (default), `"never"` (solver-free 0.1.0 behaviour) or `"always"` (also attach the solver estimate `t_hat`). On the MetaBUS screen it resolves all 9 matrices that the solver-free tiers left undecided (8 certified inconsistent, 1 certified consistent), in about a second each.
+
+## Documentation
+
+The website, <https://ianhussey.github.io/port/>, has the function reference and articles on testing correlation matrices, on why rounded tables need a weak-PSD test, on diagnosing an inconsistent table, and on generating realistic correlation matrices.
+
 ## Installation
 
 ```r
@@ -113,7 +119,7 @@ There are no hard third-party dependencies beyond `tibble` (for the batch helper
 
 ## Usage
 
-See also vignette in the R package (`vignette("port")`).
+See also the vignette in the R package (`vignette("port")`) and the [articles on the website](https://ianhussey.github.io/port/articles/).
 
 ```r
 library(port)
@@ -208,13 +214,22 @@ Correlations corrected for measurement (un)reliability, `D_ij = R_ij / sqrt(rho_
 | `certificate(x)` | extract the witness vector and margin |
 | `excusable_delta(R)` | smallest reporting imprecision that could excuse the matrix (verdict + severity in precision units) |
 | `check_corr_psd_batch(mats, ...)` | screen a list of matrices → tibble |
-| `localize_psd_fault(x, verify = TRUE, sparse_k = 3, ...)` | localize the fault in an inconsistent matrix; returns a `psd_fault` |
-| `fault_evidence(x)` | the raw A–D + R² evidence behind a `psd_fault` |
+| `localize_psd_fault(x, verify = TRUE, sparse_k = 3, ...)` | localize the fault in an inconsistent matrix; returns a `corr_psd_fault` |
+| `fault_evidence(x)` | the raw A–D + R² evidence behind a `corr_psd_fault` |
 | `inconsistent_triples(R, decimals = 2, ...)` | standalone component B (rounding-robust inconsistent triples) → tibble |
 | `implied_interval(R, cells, ...)` | interval a cell could occupy; imputes a missing (`NA`) entry → tibble |
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |
 | `check_disattenuated_psd(R, reliability, ..., max_plausible_r)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware; or the critical reliability when unreported |
+| `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, mean_r = NULL, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model), optionally with a given mean correlation; `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
+| `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
+| `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |
+| `gen_model_error(x, target_rmsea = 0.05, ...)` | add model error at a target RMSEA/CFI to a `gen_clustered(details = TRUE)` draw (needs the suggested package fungible) |
+| `perturb_sign_flip()`, `perturb_decimal_shift()`, `perturb_p_hack()`, `perturb_mediation()`, `perturb_fabricate()`, ... | perturb a matrix with transcription errors, p-hacking or fabrication, with a record of every change (for power simulations) |
+
+## Simulating realistic correlation matrices
+
+`gen_clustered()` draws correlation matrices like the ones published in applied psychology and management: variables load on a few correlated constructs, with moderate and varying loadings and some reverse-keyed variables, and tables differ in how related their constructs are. The defaults were calibrated on the MetaBUS tables that port finds consistent. `gen_clustered_high_loadings()` and `gen_clustered_composite()` are near-boundary stress tests, and `gen_onion()` draws LKJ (onion-method) matrices. With `mean_r`, `gen_clustered()` draws a table with a given mean correlation (exact in the population matrix) whose other features follow the calibrated generator. With `details = TRUE` the generators also return the loadings, construct correlations, construct membership, table-level parameters, population matrix, n and seed. See the article ["Generating realistic correlation matrices"](https://ianhussey.github.io/port/articles/realistic-matrices.html) for how they compare with other generators.
 
 ## Provenance of the methods
 
@@ -238,6 +253,8 @@ This package assembles established results from verified numerical computing; th
 - C. Jansson, D. Chaykin, and C. Keil (2008), "Rigorous error bounds for the optimal value in semidefinite programming," *SIAM Journal on Numerical Analysis*, 46(1):180–200. [doi:10.1137/050622870](https://doi.org/10.1137/050622870)
 - C. Jansson (2009), "On verified numerical computations in convex programming," *Japan Journal of Industrial and Applied Mathematics*, 26(2–3):337–363. [doi:10.1007/BF03186539](https://doi.org/10.1007/BF03186539)
 - U. Lorenzo-Seva and P. J. Ferrando (2021), "Not positive definite correlation matrices in exploratory item factor analysis: causes, consequences and a proposed solution," *Structural Equation Modeling*, 28(1):138–147. [doi:10.1080/10705511.2020.1735393](https://doi.org/10.1080/10705511.2020.1735393)
+- M. Hladík (2018), "Positive semidefiniteness and positive definiteness of a linear parametric interval matrix," in *Constraint Programming and Decision Making: Theory and Applications*, Springer. [doi:10.1007/978-3-319-61753-4_11](https://doi.org/10.1007/978-3-319-61753-4_11)
+- L. Jaulin & D. Henrion (2005), "Contracting optimally an interval matrix without loosing any positive semi-definite matrix is a tractable problem," *Reliable Computing*, 11(1):1–17. [doi:10.1007/s11155-005-5939-3](https://doi.org/10.1007/s11155-005-5939-3)
 - S. M. Rump (2006), "Verification of positive definiteness," *BIT Numerical Mathematics*, 46(2):433–452. [doi:10.1007/s10543-006-0056-1](https://doi.org/10.1007/s10543-006-0056-1)
 - W. A. P. van Tilburg and L. J. A. van Tilburg (2023), "Inconsistent hypotheses and effect-size limits," *Advances in Methods and Practices in Psychological Science*, 6(4). [doi:10.1177/25152459231197605](https://doi.org/10.1177/25152459231197605)
 

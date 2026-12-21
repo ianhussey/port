@@ -1,0 +1,7 @@
+,Tenure diversity,Power disparity,Job complexity,Education level diversity,Competence,Group performance
+Tenure diversity,1.0,0.04,-0.19,1.0,-0.09,0.03
+Power disparity,0.04,1.0,-0.57,-0.58,-0.18,0.1
+Job complexity,-0.19,-0.57,1.0,0.44,0.04,0.08
+Education level diversity,1.0,-0.58,0.44,1.0,0.2,0.02
+Competence,-0.09,-0.18,0.04,0.2,1.0,-0.25
+Group performance,0.03,0.1,0.08,0.02,-0.25,1.0

@@ -1,0 +1,16 @@
+var1,var2,article_r,metabus_r,diff
+Workplace bullying,Need for autonomy,-0.64,-0.64,0.0
+Workplace bullying,Need for competence,-0.3,0.3,0.6
+Workplace bullying,Need for relatedness,-0.47,-0.47,0.0
+Workplace bullying,Burnout,0.73,0.73,0.0
+Workplace bullying,Work Engagement,-0.36,-0.36,0.0
+Need for autonomy,Need for competence,0.47,0.47,0.0
+Need for autonomy,Need for relatedness,0.53,0.53,0.0
+Need for autonomy,Burnout,-0.82,-0.82,0.0
+Need for autonomy,Work Engagement,0.61,0.61,0.0
+Need for competence,Need for relatedness,0.39,0.39,0.0
+Need for competence,Burnout,-0.39,-0.39,0.0
+Need for competence,Work Engagement,0.5,0.5,0.0
+Need for relatedness,Burnout,-0.48,-0.48,0.0
+Need for relatedness,Work Engagement,0.47,0.47,0.0
+Burnout,Work Engagement,-0.81,0.81,1.62

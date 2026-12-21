@@ -1,0 +1,29 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Perceived control,Satisfaction,Perceived control,Satisfaction,0.61,0.61,0.0
+Overall control,Satisfaction,Overall control,Satisfaction,0.6,0.6,0.0
+Overall control,Perceived control,Overall control,Perceived control,0.77,0.77,0.0
+Integration,Satisfaction,Integration,Satisfaction,0.01,0.01,0.0
+Integration,Perceived control,Integration,Perceived control,0.01,0.01,0.0
+Integration,Overall control,Integration,Overall control,-0.04,-0.04,0.0
+Goal congruency,Satisfaction,Goal congruency,Satisfaction,0.24,0.24,0.0
+Goal congruency,Perceived control,Goal congruency,Perceived control,0.15,0.15,0.0
+Goal congruency,Overall control,Goal congruency,Overall control,0.12,0.12,0.0
+Goal congruency,Integration,Goal congruency,Integration,0.12,0.12,0.0
+Expertise,Satisfaction,Expertise,Satisfaction,-0.08,-0.08,0.0
+Expertise,Perceived control,Expertise,Perceived control,-0.11,-0.11,0.0
+Expertise,Overall control,Expertise,Overall control,-0.09,-0.09,0.0
+Expertise,Integration,Expertise,Integration,-0.09,-0.09,0.0
+Expertise,Goal congruency,Expertise,Goal congruency,-0.02,-0.02,0.0
+Desire for control,Satisfaction,Desire for control,Satisfaction,0.32,0.32,0.0
+Desire for control,Perceived control,Desire for control,Perceived control,0.2,0.2,0.0
+Desire for control,Overall control,Desire for control,Overall control,0.78,0.78,0.0
+Desire for control,Integration,Desire for control,Integration,0.06,0.06,0.0
+Desire for control,Goal congruency,Desire for control,Goal congruency,0.45,0.45,0.0
+Desire for control,Expertise,Desire for control,Expertise,-0.16,-0.16,0.0
+Supplier sales,Satisfaction,Supplier sales,Satisfaction,0.36,0.36,0.0
+Supplier sales,Perceived control,Supplier sales,Perceived control,-0.04,-0.04,0.0
+Supplier sales,Overall control,Supplier sales,Overall control,0.31,0.31,0.0
+Supplier sales,Integration,Supplier sales,Integration,-0.02,-0.02,0.0
+Supplier sales,Goal congruency,Supplier sales,Goal congruency,0.05,0.05,0.0
+Supplier sales,Expertise,Supplier sales,Expertise,-0.04,-0.04,0.0
+Supplier sales,Desire for control,Supplier sales,Desire for control,0.51,0.51,0.0

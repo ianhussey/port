@@ -1,0 +1,154 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Workarounds T2,Workarounds T3,Workarounds (T2),Workarounds (T3),0.45,0.45,0.0
+Workarounds T1,Workarounds T3,Workarounds (T1),Workarounds (T3),0.69,0.69,0.0
+Workarounds T1,Workarounds T2,Workarounds (T1),Workarounds (T2),0.75,0.75,0.0
+Safety Behavioral Integrity T3,Workarounds T3,Safety BI (T3),Workarounds (T3),0.55,0.55,0.0
+Safety Behavioral Integrity T3,Workarounds T2,Safety BI (T3),Workarounds (T2),0.17,0.17,0.0
+Safety Behavioral Integrity T3,Workarounds T1,Safety BI (T3),Workarounds (T1),0.12,0.12,0.0
+Safety Behavioral Integrity T2,Workarounds T3,Safety BI (T2),Workarounds (T3),0.36,0.36,0.0
+Safety Behavioral Integrity T2,Workarounds T2,Safety BI (T2),Workarounds (T2),0.41,0.41,0.0
+Safety Behavioral Integrity T2,Workarounds T1,Safety BI (T2),Workarounds (T1),0.15,0.15,0.0
+Safety Behavioral Integrity T2,Safety Behavioral Integrity T3,Safety BI (T2),Safety BI (T3),0.55,0.55,0.0
+Safety Behavioral Integrity T1,Workarounds T3,Safety BI (T1),Workarounds (T3),0.39,0.39,0.0
+Safety Behavioral Integrity T1,Workarounds T2,Safety BI (T1),Workarounds (T2),0.43,0.43,0.0
+Safety Behavioral Integrity T1,Workarounds T1,Safety BI (T1),Workarounds (T1),0.5,0.5,0.0
+Safety Behavioral Integrity T1,Safety Behavioral Integrity T3,Safety BI (T1),Safety BI (T3),0.62,0.62,0.0
+Safety Behavioral Integrity T1,Safety Behavioral Integrity T2,Safety BI (T1),Safety BI (T2),0.69,0.69,0.0
+Reporting ratio T2,Workarounds T3,Reporting ratio (T2),Workarounds (T3),0.18,0.18,0.0
+Reporting ratio T2,Workarounds T2,Reporting ratio (T2),Workarounds (T2),0.29,0.29,0.0
+Reporting ratio T2,Workarounds T1,Reporting ratio (T2),Workarounds (T1),0.35,0.35,0.0
+Reporting ratio T2,Safety Behavioral Integrity T3,Reporting ratio (T2),Safety BI (T3),0.12,0.12,0.0
+Reporting ratio T2,Safety Behavioral Integrity T2,Reporting ratio (T2),Safety BI (T2),0.12,0.12,0.0
+Reporting ratio T2,Safety Behavioral Integrity T1,Reporting ratio (T2),Safety BI (T1),0.19,0.19,0.0
+Reporting ratio T1,Workarounds T3,Reporting ratio (T1),Workarounds (T3),0.19,0.19,0.0
+Reporting ratio T1,Workarounds T2,Reporting ratio (T1),Workarounds (T2),0.21,0.21,0.0
+Reporting ratio T1,Workarounds T1,Reporting ratio (T1),Workarounds (T1),0.29,0.29,0.0
+Reporting ratio T1,Safety Behavioral Integrity T3,Reporting ratio (T1),Safety BI (T3),0.12,0.12,0.0
+Reporting ratio T1,Safety Behavioral Integrity T2,Reporting ratio (T1),Safety BI (T2),0.11,0.11,0.0
+Reporting ratio T1,Safety Behavioral Integrity T1,Reporting ratio (T1),Safety BI (T1),0.15,0.15,0.0
+Reporting ratio T1,Reporting ratio T2,Reporting ratio (T1),Reporting ratio (T2),0.55,0.55,0.0
+Psych safety T3,Workarounds T3,Psych safety (T3),Workarounds (T3),0.07,0.07,0.0
+Psych safety T3,Workarounds T2,Psych safety (T3),Workarounds (T2),0.1,0.1,0.0
+Psych safety T3,Workarounds T1,Psych safety (T3),Workarounds (T1),0.1,0.1,0.0
+Psych safety T3,Safety Behavioral Integrity T3,Psych safety (T3),Safety BI (T3),0.31,0.31,0.0
+Psych safety T3,Safety Behavioral Integrity T2,Psych safety (T3),Safety BI (T2),0.29,0.29,0.0
+Psych safety T3,Safety Behavioral Integrity T1,Psych safety (T3),Safety BI (T1),0.35,0.35,0.0
+Psych safety T3,Reporting ratio T2,Psych safety (T3),Reporting ratio (T2),0.09,0.09,0.0
+Psych safety T3,Reporting ratio T1,Psych safety (T3),Reporting ratio (T1),0.19,0.19,0.0
+Psych safety T2,Workarounds T3,Psych safety (T2),Workarounds (T3),0.12,0.12,0.0
+Psych safety T2,Workarounds T2,Psych safety (T2),Workarounds (T2),0.11,0.11,0.0
+Psych safety T2,Workarounds T1,Psych safety (T2),Workarounds (T1),0.06,0.06,0.0
+Psych safety T2,Safety Behavioral Integrity T3,Psych safety (T2),Safety BI (T3),0.34,0.34,0.0
+Psych safety T2,Safety Behavioral Integrity T2,Psych safety (T2),Safety BI (T2),0.35,0.35,0.0
+Psych safety T2,Safety Behavioral Integrity T1,Psych safety (T2),Safety BI (T1),0.31,0.31,0.0
+Psych safety T2,Reporting ratio T2,Psych safety (T2),Reporting ratio (T2),0.3,0.3,0.0
+Psych safety T2,Reporting ratio T1,Psych safety (T2),Reporting ratio (T1),0.15,0.15,0.0
+Psych safety T2,Psych safety T3,Psych safety (T2),Psych safety (T3),0.61,0.61,0.0
+Psych safety T1,Workarounds T3,Psych safety (T1),Workarounds (T3),0.09,0.09,0.0
+Psych safety T1,Workarounds T2,Psych safety (T1),Workarounds (T2),0.1,0.1,0.0
+Psych safety T1,Workarounds T1,Psych safety (T1),Workarounds (T1),0.07,0.07,0.0
+Psych safety T1,Safety Behavioral Integrity T3,Psych safety (T1),Safety BI (T3),0.12,0.12,0.0
+Psych safety T1,Safety Behavioral Integrity T2,Psych safety (T1),Safety BI (T2),0.19,0.19,0.0
+Psych safety T1,Safety Behavioral Integrity T1,Psych safety (T1),Safety BI (T1),0.4,0.4,0.0
+Psych safety T1,Reporting ratio T2,Psych safety (T1),Reporting ratio (T2),0.39,0.39,0.0
+Psych safety T1,Reporting ratio T1,Psych safety (T1),Reporting ratio (T1),0.25,0.25,0.0
+Psych safety T1,Psych safety T3,Psych safety (T1),Psych safety (T3),0.59,0.59,0.0
+Psych safety T1,Psych safety T2,Psych safety (T1),Psych safety (T2),0.65,0.65,0.0
+Injury severity T3,Workarounds T3,Injury severity (T3),Workarounds (T3),-0.29,-0.29,0.0
+Injury severity T3,Workarounds T2,Injury severity (T3),Workarounds (T2),-0.48,-0.48,0.0
+Injury severity T3,Workarounds T1,Injury severity (T3),Workarounds (T1),-0.4,-0.4,0.0
+Injury severity T3,Safety Behavioral Integrity T3,Injury severity (T3),Safety BI (T3),-0.28,-0.28,0.0
+Injury severity T3,Safety Behavioral Integrity T2,Injury severity (T3),Safety BI (T2),-0.22,-0.22,0.0
+Injury severity T3,Safety Behavioral Integrity T1,Injury severity (T3),Safety BI (T1),-0.21,-0.21,0.0
+Injury severity T3,Reporting ratio T2,Injury severity (T3),Reporting ratio (T2),-0.03,-0.03,0.0
+Injury severity T3,Reporting ratio T1,Injury severity (T3),Reporting ratio (T1),-0.08,-0.08,0.0
+Injury severity T3,Psych safety T3,Injury severity (T3),Psych safety (T3),-0.16,-0.16,0.0
+Injury severity T3,Psych safety T2,Injury severity (T3),Psych safety (T2),-0.14,-0.14,0.0
+Injury severity T3,Psych safety T1,Injury severity (T3),Psych safety (T1),-0.12,-0.12,0.0
+Injury severity T2,Workarounds T3,Injury severity (T2),Workarounds (T3),-0.21,-0.21,0.0
+Injury severity T2,Workarounds T2,Injury severity (T2),Workarounds (T2),-0.45,-0.45,0.0
+Injury severity T2,Workarounds T1,Injury severity (T2),Workarounds (T1),-0.49,-0.49,0.0
+Injury severity T2,Safety Behavioral Integrity T3,Injury severity (T2),Safety BI (T3),-0.16,-0.16,0.0
+Injury severity T2,Safety Behavioral Integrity T2,Injury severity (T2),Safety BI (T2),-0.19,-0.19,0.0
+Injury severity T2,Safety Behavioral Integrity T1,Injury severity (T2),Safety BI (T1),-0.29,-0.29,0.0
+Injury severity T2,Reporting ratio T2,Injury severity (T2),Reporting ratio (T2),0.18,0.18,0.0
+Injury severity T2,Reporting ratio T1,Injury severity (T2),Reporting ratio (T1),-0.09,-0.09,0.0
+Injury severity T2,Psych safety T3,Injury severity (T2),Psych safety (T3),-0.19,-0.19,0.0
+Injury severity T2,Psych safety T2,Injury severity (T2),Psych safety (T2),-0.17,-0.17,0.0
+Injury severity T2,Psych safety T1,Injury severity (T2),Psych safety (T1),-0.09,-0.09,0.0
+Injury severity T2,Injury severity T3,Injury severity (T2),Injury severity (T3),0.17,0.17,0.0
+Injury severity T1,Workarounds T3,Injury severity (T1),Workarounds (T3),-0.16,-0.16,0.0
+Injury severity T1,Workarounds T2,Injury severity (T1),Workarounds (T2),-0.16,-0.16,0.0
+Injury severity T1,Workarounds T1,Injury severity (T1),Workarounds (T1),-0.49,-0.49,0.0
+Injury severity T1,Safety Behavioral Integrity T3,Injury severity (T1),Safety BI (T3),-0.29,-0.29,0.0
+Injury severity T1,Safety Behavioral Integrity T2,Injury severity (T1),Safety BI (T2),-0.29,-0.29,0.0
+Injury severity T1,Safety Behavioral Integrity T1,Injury severity (T1),Safety BI (T1),-0.29,-0.29,0.0
+Injury severity T1,Reporting ratio T2,Injury severity (T1),Reporting ratio (T2),-0.09,-0.09,0.0
+Injury severity T1,Reporting ratio T1,Injury severity (T1),Reporting ratio (T1),0.15,0.15,0.0
+Injury severity T1,Psych safety T3,Injury severity (T1),Psych safety (T3),-0.82,-0.82,0.0
+Injury severity T1,Psych safety T2,Injury severity (T1),Psych safety (T2),-0.28,-0.28,0.0
+Injury severity T1,Psych safety T1,Injury severity (T1),Psych safety (T1),-0.11,-0.11,0.0
+Injury severity T1,Injury severity T3,Injury severity (T1),Injury severity (T3),0.19,0.19,0.0
+Injury severity T1,Injury severity T2,Injury severity (T1),Injury severity (T2),0.27,0.27,0.0
+Injury frequency T3,Workarounds T3,Injury frequency (T3),Workarounds (T3),-0.36,-0.36,0.0
+Injury frequency T3,Workarounds T2,Injury frequency (T3),Workarounds (T2),-0.37,-0.37,0.0
+Injury frequency T3,Workarounds T1,Injury frequency (T3),Workarounds (T1),-0.35,-0.35,0.0
+Injury frequency T3,Safety Behavioral Integrity T3,Injury frequency (T3),Safety BI (T3),-0.13,-0.13,0.0
+Injury frequency T3,Safety Behavioral Integrity T2,Injury frequency (T3),Safety BI (T2),-0.17,-0.17,0.0
+Injury frequency T3,Safety Behavioral Integrity T1,Injury frequency (T3),Safety BI (T1),-0.19,-0.19,0.0
+Injury frequency T3,Reporting ratio T2,Injury frequency (T3),Reporting ratio (T2),-0.08,-0.08,0.0
+Injury frequency T3,Reporting ratio T1,Injury frequency (T3),Reporting ratio (T1),-0.1,-0.1,0.0
+Injury frequency T3,Psych safety T3,Injury frequency (T3),Psych safety (T3),-0.21,-0.21,0.0
+Injury frequency T3,Psych safety T2,Injury frequency (T3),Psych safety (T2),-0.18,-0.18,0.0
+Injury frequency T3,Psych safety T1,Injury frequency (T3),Psych safety (T1),-0.15,-0.15,0.0
+Injury frequency T3,Injury severity T3,Injury frequency (T3),Injury severity (T3),0.39,0.39,0.0
+Injury frequency T3,Injury severity T2,Injury frequency (T3),Injury severity (T2),0.21,0.21,0.0
+Injury frequency T3,Injury severity T1,Injury frequency (T3),Injury severity (T1),0.31,0.31,0.0
+Injury frequency T2,Workarounds T3,Injury frequency (T2),Workarounds (T3),-0.16,-0.16,0.0
+Injury frequency T2,Workarounds T2,Injury frequency (T2),Workarounds (T2),-0.31,-0.31,0.0
+Injury frequency T2,Workarounds T1,Injury frequency (T2),Workarounds (T1),-0.38,-0.38,0.0
+Injury frequency T2,Safety Behavioral Integrity T3,Injury frequency (T2),Safety BI (T3),-0.2,-0.2,0.0
+Injury frequency T2,Safety Behavioral Integrity T2,Injury frequency (T2),Safety BI (T2),-0.26,-0.26,0.0
+Injury frequency T2,Safety Behavioral Integrity T1,Injury frequency (T2),Safety BI (T1),-0.38,-0.38,0.0
+Injury frequency T2,Reporting ratio T2,Injury frequency (T2),Reporting ratio (T2),-0.16,-0.16,0.0
+Injury frequency T2,Reporting ratio T1,Injury frequency (T2),Reporting ratio (T1),-0.13,-0.13,0.0
+Injury frequency T2,Psych safety T3,Injury frequency (T2),Psych safety (T3),-0.25,-0.25,0.0
+Injury frequency T2,Psych safety T2,Injury frequency (T2),Psych safety (T2),-0.1,-0.1,0.0
+Injury frequency T2,Psych safety T1,Injury frequency (T2),Psych safety (T1),-0.16,-0.16,0.0
+Injury frequency T2,Injury severity T3,Injury frequency (T2),Injury severity (T3),0.12,0.12,0.0
+Injury frequency T2,Injury severity T2,Injury frequency (T2),Injury severity (T2),0.49,0.49,0.0
+Injury frequency T2,Injury severity T1,Injury frequency (T2),Injury severity (T1),0.52,0.52,0.0
+Injury frequency T2,Injury frequency T3,Injury frequency (T2),Injury frequency (T3),0.39,0.39,0.0
+Injury frequency T1,Workarounds T3,Injury frequency (T1),Workarounds (T3),-0.11,-0.11,0.0
+Injury frequency T1,Workarounds T2,Injury frequency (T1),Workarounds (T2),-0.16,-0.16,0.0
+Injury frequency T1,Workarounds T1,Injury frequency (T1),Workarounds (T1),-0.46,-0.46,0.0
+Injury frequency T1,Safety Behavioral Integrity T3,Injury frequency (T1),Safety BI (T3),-0.21,-0.21,0.0
+Injury frequency T1,Safety Behavioral Integrity T2,Injury frequency (T1),Safety BI (T2),-0.15,-0.15,0.0
+Injury frequency T1,Safety Behavioral Integrity T1,Injury frequency (T1),Safety BI (T1),-0.25,-0.25,0.0
+Injury frequency T1,Reporting ratio T2,Injury frequency (T1),Reporting ratio (T2),-0.17,-0.17,0.0
+Injury frequency T1,Reporting ratio T1,Injury frequency (T1),Reporting ratio (T1),-0.21,-0.21,0.0
+Injury frequency T1,Psych safety T3,Injury frequency (T1),Psych safety (T3),-0.23,-0.23,0.0
+Injury frequency T1,Psych safety T2,Injury frequency (T1),Psych safety (T2),-0.2,-0.2,0.0
+Injury frequency T1,Psych safety T1,Injury frequency (T1),Psych safety (T1),-0.12,-0.12,0.0
+Injury frequency T1,Injury severity T3,Injury frequency (T1),Injury severity (T3),0.39,0.39,0.0
+Injury frequency T1,Injury severity T2,Injury frequency (T1),Injury severity (T2),0.49,0.49,0.0
+Injury frequency T1,Injury severity T1,Injury frequency (T1),Injury severity (T1),0.52,0.52,0.0
+Injury frequency T1,Injury frequency T3,Injury frequency (T1),Injury frequency (T3),0.51,0.51,0.0
+Injury frequency T1,Injury frequency T2,Injury frequency (T1),Injury frequency (T2),0.67,0.67,0.0
+Reporting ratio T3,Workarounds T3,Reporting ratio (T3),Workarounds (T3),0.18,0.18,0.0
+Reporting ratio T3,Workarounds T2,Reporting ratio (T3),Workarounds (T2),0.35,0.35,0.0
+Reporting ratio T3,Workarounds T1,Reporting ratio (T3),Workarounds (T1),0.25,0.25,0.0
+Reporting ratio T3,Safety Behavioral Integrity T3,Reporting ratio (T3),Safety BI (T3),0.12,0.12,0.0
+Reporting ratio T3,Safety Behavioral Integrity T2,Reporting ratio (T3),Safety BI (T2),0.09,0.09,0.0
+Reporting ratio T3,Safety Behavioral Integrity T1,Reporting ratio (T3),Safety BI (T1),0.09,0.09,0.0
+Reporting ratio T3,Reporting ratio T2,Reporting ratio (T3),Reporting ratio (T2),0.39,0.39,0.0
+Reporting ratio T3,Reporting ratio T1,Reporting ratio (T3),Reporting ratio (T1),0.49,0.49,0.0
+Reporting ratio T3,Psych safety T3,Reporting ratio (T3),Psych safety (T3),0.45,0.45,0.0
+Reporting ratio T3,Psych safety T2,Reporting ratio (T3),Psych safety (T2),0.49,0.49,0.0
+Reporting ratio T3,Psych safety T1,Reporting ratio (T3),Psych safety (T1),0.23,0.23,0.0
+Reporting ratio T3,Injury severity T3,Reporting ratio (T3),Injury severity (T3),0.17,0.17,0.0
+Reporting ratio T3,Injury severity T2,Reporting ratio (T3),Injury severity (T2),-0.01,-0.01,0.0
+Reporting ratio T3,Injury severity T1,Reporting ratio (T3),Injury severity (T1),-0.1,-0.1,0.0
+Reporting ratio T3,Injury frequency T3,Reporting ratio (T3),Injury frequency (T3),-0.15,-0.15,0.0
+Reporting ratio T3,Injury frequency T2,Reporting ratio (T3),Injury frequency (T2),-0.05,-0.05,0.0
+Reporting ratio T3,Injury frequency T1,Reporting ratio (T3),Injury frequency (T1),-0.13,-0.13,0.0

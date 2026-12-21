@@ -1,0 +1,92 @@
+var1,var2,article_r,shift_reconstruction,metabus_r,diff_shift
+Age,Sex,-0.55,-0.55,-0.55,0.0
+Tenure (months),Sex,-0.21,-0.21,-0.21,0.0
+Tenure (months),Age,0.57,0.57,0.57,0.0
+Honesty-Humility,Sex,-0.11,-0.11,-0.11,0.0
+Honesty-Humility,Age,0.07,0.07,0.07,0.0
+Honesty-Humility,Tenure (months),,0.77,0.77,0.0
+Emotionality,Sex,0.42,0.42,0.42,0.0
+Emotionality,Age,-0.25,-0.25,-0.25,0.0
+Emotionality,Tenure (months),,-0.05,-0.05,0.0
+Emotionality,Honesty-Humility,-0.05,0.76,0.76,0.0
+Extraversion,Sex,0.04,0.04,0.04,0.0
+Extraversion,Age,-0.2,-0.2,-0.2,0.0
+Extraversion,Tenure (months),,-0.09,-0.09,0.0
+Extraversion,Honesty-Humility,-0.09,-0.15,-0.15,0.0
+Extraversion,Emotionality,-0.15,0.84,0.84,0.0
+Agreeableness,Sex,-0.06,-0.06,-0.06,0.0
+Agreeableness,Age,-0.04,-0.04,-0.04,0.0
+Agreeableness,Tenure (months),,0.22,0.22,0.0
+Agreeableness,Honesty-Humility,0.22,-0.15,-0.15,0.0
+Agreeableness,Emotionality,-0.15,0.16,0.16,0.0
+Agreeableness,Extraversion,0.16,0.82,0.82,0.0
+Conscientiousness,Sex,-0.15,-0.15,-0.15,0.0
+Conscientiousness,Age,0.16,0.16,0.16,0.0
+Conscientiousness,Tenure (months),,0.04,0.04,0.0
+Conscientiousness,Honesty-Humility,0.04,-0.1,-0.1,0.0
+Conscientiousness,Emotionality,-0.1,0.08,0.08,0.0
+Conscientiousness,Extraversion,0.08,0.09,0.09,0.0
+Conscientiousness,Agreeableness,0.09,0.8,0.8,0.0
+Openness,Sex,-0.18,-0.18,-0.18,0.0
+Openness,Age,0.08,0.08,0.08,0.0
+Openness,Tenure (months),,-0.04,-0.04,0.0
+Openness,Honesty-Humility,-0.04,-0.3,-0.3,0.0
+Openness,Emotionality,-0.3,0.22,0.22,0.0
+Openness,Extraversion,0.22,0.07,0.07,0.0
+Openness,Agreeableness,0.07,0.16,0.16,0.0
+Openness,Conscientiousness,0.16,0.79,0.79,0.0
+PRO OCB,Sex,-0.16,-0.16,-0.16,0.0
+PRO OCB,Age,0.1,0.1,0.1,0.0
+PRO OCB,Tenure (months),,-0.05,-0.05,0.0
+PRO OCB,Honesty-Humility,-0.05,0.04,0.04,0.0
+PRO OCB,Emotionality,0.04,0.12,0.12,0.0
+PRO OCB,Extraversion,0.12,0.09,0.09,0.0
+PRO OCB,Agreeableness,0.09,0.25,0.25,0.0
+PRO OCB,Conscientiousness,0.25,0.28,0.28,0.0
+PRO OCB,Openness,0.28,0.62,0.62,0.0
+ORG OCB,Sex,-0.29,-0.29,-0.29,0.0
+ORG OCB,Age,0.3,0.3,0.3,0.0
+ORG OCB,Tenure (months),,0.0,0.0,0.0
+ORG OCB,Honesty-Humility,0.0,-0.05,-0.05,0.0
+ORG OCB,Emotionality,-0.05,0.15,0.15,0.0
+ORG OCB,Extraversion,0.15,0.21,0.21,0.0
+ORG OCB,Agreeableness,0.21,0.33,0.33,0.0
+ORG OCB,Conscientiousness,0.33,0.09,0.09,0.0
+ORG OCB,Openness,0.09,0.36,0.36,0.0
+ORG OCB,PRO OCB,0.36,0.83,0.83,0.0
+IM OCB,Sex,-0.07,-0.07,-0.07,0.0
+IM OCB,Age,0.1,0.1,0.1,0.0
+IM OCB,Tenure (months),,-0.23,-0.23,0.0
+IM OCB,Honesty-Humility,-0.23,-0.04,-0.04,0.0
+IM OCB,Emotionality,-0.04,-0.03,-0.03,0.0
+IM OCB,Extraversion,-0.03,-0.07,-0.07,0.0
+IM OCB,Agreeableness,-0.07,0.12,0.12,0.0
+IM OCB,Conscientiousness,0.12,0.09,0.09,0.0
+IM OCB,Openness,0.09,0.15,0.15,0.0
+IM OCB,PRO OCB,0.15,0.19,0.19,0.0
+IM OCB,ORG OCB,0.19,0.8,0.8,0.0
+OCBI Rating,Sex,-0.23,-0.23,-0.23,0.0
+OCBI Rating,Age,0.22,0.22,0.22,0.0
+OCBI Rating,Tenure (months),,0.03,0.03,0.0
+OCBI Rating,Honesty-Humility,0.03,-0.1,-0.1,0.0
+OCBI Rating,Emotionality,-0.1,0.11,0.11,0.0
+OCBI Rating,Extraversion,0.11,0.02,0.02,0.0
+OCBI Rating,Agreeableness,0.02,0.13,0.13,0.0
+OCBI Rating,Conscientiousness,0.13,0.07,0.07,0.0
+OCBI Rating,Openness,0.07,0.12,0.12,0.0
+OCBI Rating,PRO OCB,0.12,0.21,0.21,0.0
+OCBI Rating,ORG OCB,0.21,0.13,0.13,0.0
+OCBI Rating,IM OCB,0.13,0.93,0.93,0.0
+OCBO Rating,Sex,-0.3,-0.3,-0.3,0.0
+OCBO Rating,Age,0.37,0.37,0.37,0.0
+OCBO Rating,Tenure (months),,0.04,0.04,0.0
+OCBO Rating,Honesty-Humility,0.04,-0.16,-0.16,0.0
+OCBO Rating,Emotionality,-0.16,0.07,0.07,0.0
+OCBO Rating,Extraversion,0.07,0.07,0.07,0.0
+OCBO Rating,Agreeableness,0.07,0.16,0.16,0.0
+OCBO Rating,Conscientiousness,0.16,0.1,0.1,0.0
+OCBO Rating,Openness,0.1,0.15,0.15,0.0
+OCBO Rating,PRO OCB,0.15,0.32,0.32,0.0
+OCBO Rating,ORG OCB,0.32,0.19,0.19,0.0
+OCBO Rating,IM OCB,0.19,0.67,0.67,0.0
+OCBO Rating,OCBI Rating,0.67,0.93,0.93,0.0

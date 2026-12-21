@@ -1,0 +1,16 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Power disparity,Tenure diversity,Power disparity,Tenure diversity,0.04,0.04,0.0
+Job complexity,Tenure diversity,Job complexity,Tenure diversity,-0.19,-0.19,0.0
+Job complexity,Power disparity,Job complexity,Power disparity,-0.57,-0.57,0.0
+Education level diversity,Tenure diversity,Education level diversity,Tenure diversity,-0.11,1.0,1.11
+Education level diversity,Power disparity,Education level diversity,Power disparity,-0.58,-0.58,0.0
+Education level diversity,Job complexity,Education level diversity,Job complexity,0.44,0.44,0.0
+Competence,Tenure diversity,Competence,Tenure diversity,-0.09,-0.09,0.0
+Competence,Power disparity,Competence,Power disparity,-0.18,-0.18,0.0
+Competence,Job complexity,Competence,Job complexity,0.04,0.04,0.0
+Competence,Education level diversity,Competence,Education level diversity,0.2,0.2,0.0
+Group performance,Tenure diversity,Group performance,Tenure diversity,0.03,0.03,0.0
+Group performance,Power disparity,Group performance,Power disparity,0.1,0.1,0.0
+Group performance,Job complexity,Group performance,Job complexity,0.08,0.08,0.0
+Group performance,Education level diversity,Group performance,Education level diversity,0.02,0.02,0.0
+Group performance,Competence,Group performance,Competence,-0.25,-0.25,0.0

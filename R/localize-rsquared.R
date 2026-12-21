@@ -40,9 +40,11 @@
 
 # Per-variable R^2 evidence. box_inconsistent is the rigorous box-witness verdict
 # along the residual direction; complement_pd gates clean attribution (V6).
-.rsquared_evidence <- function(R, delta) {
+.rsquared_evidence <- function(R, delta, R_box = R) {
+  # R: a complete matrix for the R^2 directions; R_box: the reported matrix
+  # (NA cells free) whose rounding box the witness bound is taken over.
   p <- nrow(R)
-  bnd <- .box_bounds(R, delta)
+  bnd <- .box_bounds(R_box, delta)
   recs <- vector("list", p)
   for (i in seq_len(p)) {
     d <- .rsquared_direction(R, i)
@@ -84,8 +86,8 @@
 # Plausibility gradient (V4): for a CONSISTENT matrix, per-variable reported-point
 # R^2 and the closest approach to the 100% ceiling. Only variables with a PD
 # complement give a meaningful R^2.
-.plausibility_gradient <- function(R, delta, ceiling = 0.95) {
-  rsq <- .rsquared_evidence(R, delta)
+.plausibility_gradient <- function(R, delta, ceiling = 0.95, R_box = R) {
+  rsq <- .rsquared_evidence(R, delta, R_box)
   ok <- vapply(
     rsq,
     function(z) isTRUE(z$complement_pd) && is.finite(z$r2),

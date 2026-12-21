@@ -1,0 +1,10 @@
+,Observing,Describing,Acting with Awareness,Non-Judging,Non-Reactivity,Depressive Symptoms,Anxiety Symptoms (Worry),Affective Lability,Distress Intolerance
+Observing,1.0,0.22,-0.15,-0.31,0.4,0.1,0.04,0.14,0.12
+Describing,0.22,1.0,0.32,0.19,0.31,-0.25,-0.22,-0.26,-0.23
+Acting with Awareness,-0.15,0.32,1.0,0.49,-0.01,-0.46,-0.33,-0.5,-0.43
+Non-Judging,-0.31,0.19,0.49,1.0,-0.03,-0.49,-0.42,-0.51,-0.52
+Non-Reactivity,0.4,0.31,-0.01,-0.03,1.0,-0.19,-0.25,-0.1,-0.15
+Depressive Symptoms,0.1,-0.25,-0.46,-0.49,-0.19,1.0,0.43,0.61,0.53
+Anxiety Symptoms (Worry),0.04,-0.22,-0.33,-0.42,-0.25,0.43,1.0,0.45,0.52
+Affective Lability,0.14,-0.26,-0.5,-0.51,-0.1,0.61,0.45,1.0,0.6
+Distress Intolerance,0.12,-0.23,-0.43,-0.52,-0.15,0.53,0.52,0.6,1.0

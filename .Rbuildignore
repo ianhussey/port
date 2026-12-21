@@ -16,3 +16,12 @@
 ^application$
 ^LICENSE\.md$
 ^app$
+^simulations$
+^TODO\.md$
+^manuscript$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/articles$
+^CITATION\.cff$
+^man/figures/logo\.html$

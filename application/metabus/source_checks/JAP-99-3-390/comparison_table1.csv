@@ -1,0 +1,137 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Team size,Transformational leadership,Team size,Transformational,0.1,0.1,0.0
+Reward systems,Transformational leadership,Reward systems,Transformational,0.24,0.24,0.0
+Reward systems,Team size,Reward systems,Team size,-0.1,-0.1,0.0
+Relative e-communication (Inv.),Transformational leadership,Relative e-communication (Inv.),Transformational,0.23,0.23,0.0
+Relative e-communication (Inv.),Team size,Relative e-communication (Inv.),Team size,-0.02,-0.02,0.0
+Relative e-communication (Inv.),Reward systems,Relative e-communication (Inv.),Reward systems,0.2,0.2,0.0
+PTS,Transformational leadership,PTS,Transformational,0.32,0.32,0.0
+PTS,Team size,PTS,Team size,0.09,0.09,0.0
+PTS,Reward systems,PTS,Reward systems,0.01,0.01,0.0
+PTS,Relative e-communication (Inv.),PTS,Relative e-communication (Inv.),-0.04,-0.04,0.0
+Process feedback,Transformational leadership,Process feedback,Transformational,0.31,0.31,0.0
+Process feedback,Team size,Process feedback,Team size,-0.02,-0.02,0.0
+Process feedback,Reward systems,Process feedback,Reward systems,0.23,0.23,0.0
+Process feedback,Relative e-communication (Inv.),Process feedback,Relative e-communication (Inv.),-0.04,-0.04,0.0
+Process feedback,PTS,Process feedback,PTS,0.52,0.52,0.0
+Nationalities/team,Transformational leadership,Nationalities/team,Transformational,-0.16,-0.16,0.0
+Nationalities/team,Team size,Nationalities/team,Team size,0.08,0.08,0.0
+Nationalities/team,Reward systems,Nationalities/team,Reward systems,-0.1,-0.1,0.0
+Nationalities/team,Relative e-communication (Inv.),Nationalities/team,Relative e-communication (Inv.),-0.34,-0.34,0.0
+Nationalities/team,PTS,Nationalities/team,PTS,-0.08,-0.98,-0.9
+Nationalities/team,Process feedback,Nationalities/team,Process feedback,-0.01,-0.91,-0.9
+MMX,Transformational leadership,MMX,Transformational,0.39,0.39,0.0
+MMX,Team size,MMX,Team size,0.1,0.1,0.0
+MMX,Reward systems,MMX,Reward systems,0.22,0.22,0.0
+MMX,Relative e-communication (Inv.),MMX,Relative e-communication (Inv.),0.11,0.11,0.0
+MMX,PTS,MMX,PTS,0.63,0.63,0.0
+MMX,Process feedback,MMX,Process feedback,0.5,0.5,0.0
+MMX,Nationalities/team,MMX,Nationalities/team,-0.1,-0.1,0.0
+Mentoring,Transformational leadership,Mentoring,Transformational,0.68,0.68,0.0
+Mentoring,Team size,Mentoring,Team size,0.12,0.12,0.0
+Mentoring,Reward systems,Mentoring,Reward systems,0.41,0.41,0.0
+Mentoring,Relative e-communication (Inv.),Mentoring,Relative e-communication (Inv.),0.16,0.16,0.0
+Mentoring,PTS,Mentoring,PTS,0.25,0.25,0.0
+Mentoring,Process feedback,Mentoring,Process feedback,0.27,0.27,0.0
+Mentoring,Nationalities/team,Mentoring,Nationalities/team,0.02,0.02,0.0
+Mentoring,MMX,Mentoring,MMX,0.26,0.26,0.0
+LMX,Transformational leadership,LMX,Transformational,0.72,0.72,0.0
+LMX,Team size,LMX,Team size,0.13,0.13,0.0
+LMX,Reward systems,LMX,Reward systems,0.39,0.39,0.0
+LMX,Relative e-communication (Inv.),LMX,Relative e-communication (Inv.),0.27,0.27,0.0
+LMX,PTS,LMX,PTS,0.26,0.26,0.0
+LMX,Process feedback,LMX,Process feedback,0.29,0.29,0.0
+LMX,Nationalities/team,LMX,Nationalities/team,-0.18,-0.18,0.0
+LMX,MMX,LMX,MMX,0.43,0.43,0.0
+LMX,Mentoring,LMX,Mentoring,0.7,0.7,0.0
+Information quality,Transformational leadership,Information quality,Transformational,0.21,0.21,0.0
+Information quality,Team size,Information quality,Team size,-0.02,-0.02,0.0
+Information quality,Reward systems,Information quality,Reward systems,0.35,0.35,0.0
+Information quality,Relative e-communication (Inv.),Information quality,Relative e-communication (Inv.),0.13,0.13,0.0
+Information quality,PTS,Information quality,PTS,0.03,0.03,0.0
+Information quality,Process feedback,Information quality,Process feedback,0.11,0.11,0.0
+Information quality,Nationalities/team,Information quality,Nationalities/team,-0.21,-0.21,0.0
+Information quality,MMX,Information quality,MMX,0.24,0.24,0.0
+Information quality,Mentoring,Information quality,Mentoring,0.11,0.11,0.0
+Information quality,LMX,Information quality,LMX,0.32,0.32,0.0
+Information Coordination Quality,Transformational leadership,Coordination,Transformational,0.28,0.28,0.0
+Information Coordination Quality,Team size,Coordination,Team size,-0.05,-0.05,0.0
+Information Coordination Quality,Reward systems,Coordination,Reward systems,0.28,0.28,0.0
+Information Coordination Quality,Relative e-communication (Inv.),Coordination,Relative e-communication (Inv.),0.06,0.06,0.0
+Information Coordination Quality,PTS,Coordination,PTS,0.29,0.29,0.0
+Information Coordination Quality,Process feedback,Coordination,Process feedback,0.44,0.44,0.0
+Information Coordination Quality,Nationalities/team,Coordination,Nationalities/team,-0.31,-0.31,0.0
+Information Coordination Quality,MMX,Coordination,MMX,0.5,0.59,0.08999999999999997
+Information Coordination Quality,Mentoring,Coordination,Mentoring,0.17,0.17,0.0
+Information Coordination Quality,LMX,Coordination,LMX,0.41,0.41,0.0
+Information Coordination Quality,Information quality,Coordination,Information quality,0.49,0.49,0.0
+Geographic dispersion,Transformational leadership,Geographic dispersion,Transformational,0.08,0.08,0.0
+Geographic dispersion,Team size,Geographic dispersion,Team size,0.05,0.05,0.0
+Geographic dispersion,Reward systems,Geographic dispersion,Reward systems,-0.05,-0.05,0.0
+Geographic dispersion,Relative e-communication (Inv.),Geographic dispersion,Relative e-communication (Inv.),-0.33,-0.33,0.0
+Geographic dispersion,PTS,Geographic dispersion,PTS,0.08,0.08,0.0
+Geographic dispersion,Process feedback,Geographic dispersion,Process feedback,0.11,0.11,0.0
+Geographic dispersion,Nationalities/team,Geographic dispersion,Nationalities/team,0.38,0.38,0.0
+Geographic dispersion,MMX,Geographic dispersion,MMX,-0.06,-0.06,0.0
+Geographic dispersion,Mentoring,Geographic dispersion,Mentoring,0.22,0.22,0.0
+Geographic dispersion,LMX,Geographic dispersion,LMX,-0.01,-0.01,0.0
+Geographic dispersion,Information quality,Geographic dispersion,Information quality,-0.11,-0.11,0.0
+Geographic dispersion,Information Coordination Quality,Geographic dispersion,Coordination,-0.19,-0.19,0.0
+Gender',Transformational leadership,Gendera,Transformational,-0.03,-0.03,0.0
+Gender',Team size,Gendera,Team size,-0.12,-0.12,0.0
+Gender',Reward systems,Gendera,Reward systems,0.01,0.01,0.0
+Gender',Relative e-communication (Inv.),Gendera,Relative e-communication (Inv.),0.07,0.07,0.0
+Gender',PTS,Gendera,PTS,0.03,0.03,0.0
+Gender',Process feedback,Gendera,Process feedback,-0.06,-0.06,0.0
+Gender',Nationalities/team,Gendera,Nationalities/team,0.03,0.03,0.0
+Gender',MMX,Gendera,MMX,-0.15,-0.15,0.0
+Gender',Mentoring,Gendera,Mentoring,-0.1,-0.1,0.0
+Gender',LMX,Gendera,LMX,-0.07,-0.07,0.0
+Gender',Information quality,Gendera,Information quality,0.01,0.01,0.0
+Gender',Information Coordination Quality,Gendera,Coordination,-0.08,-0.08,0.0
+Gender',Geographic dispersion,Gendera,Geographic dispersion,-0.14,-0.14,0.0
+Extrinsic motivation,Transformational leadership,Extrinsic motivation,Transformational,0.09,0.09,0.0
+Extrinsic motivation,Team size,Extrinsic motivation,Team size,0.1,0.1,0.0
+Extrinsic motivation,Reward systems,Extrinsic motivation,Reward systems,0.51,0.51,0.0
+Extrinsic motivation,Relative e-communication (Inv.),Extrinsic motivation,Relative e-communication (Inv.),-0.01,-0.01,0.0
+Extrinsic motivation,PTS,Extrinsic motivation,PTS,0.04,0.04,0.0
+Extrinsic motivation,Process feedback,Extrinsic motivation,Process feedback,0.13,0.13,0.0
+Extrinsic motivation,Nationalities/team,Extrinsic motivation,Nationalities/team,0.05,0.95,0.8999999999999999
+Extrinsic motivation,MMX,Extrinsic motivation,MMX,0.16,0.16,0.0
+Extrinsic motivation,Mentoring,Extrinsic motivation,Mentoring,0.26,0.26,0.0
+Extrinsic motivation,LMX,Extrinsic motivation,LMX,0.2,0.2,0.0
+Extrinsic motivation,Information quality,Extrinsic motivation,Information quality,-0.13,-0.13,0.0
+Extrinsic motivation,Information Coordination Quality,Extrinsic motivation,Coordination,0.06,0.06,0.0
+Extrinsic motivation,Geographic dispersion,Extrinsic motivation,Geographic dispersion,-0.16,-0.16,0.0
+Extrinsic motivation,Gender',Extrinsic motivation,Gendera,0.15,0.15,0.0
+Age,Transformational leadership,Age,Transformational,-0.13,-0.13,0.0
+Age,Team size,Age,Team size,-0.1,-0.1,0.0
+Age,Reward systems,Age,Reward systems,0.02,0.02,0.0
+Age,Relative e-communication (Inv.),Age,Relative e-communication (Inv.),0.12,0.12,0.0
+Age,PTS,Age,PTS,0.05,0.05,0.0
+Age,Process feedback,Age,Process feedback,-0.06,-0.06,0.0
+Age,Nationalities/team,Age,Nationalities/team,-0.26,-0.26,0.0
+Age,MMX,Age,MMX,-0.07,-0.07,0.0
+Age,Mentoring,Age,Mentoring,-0.17,-0.17,0.0
+Age,LMX,Age,LMX,-0.02,-0.02,0.0
+Age,Information quality,Age,Information quality,0.11,0.11,0.0
+Age,Information Coordination Quality,Age,Coordination,0.22,0.22,0.0
+Age,Geographic dispersion,Age,Geographic dispersion,-0.34,-0.34,0.0
+Age,Gender',Age,Gendera,0.04,0.04,0.0
+Age,Extrinsic motivation,Age,Extrinsic motivation,0.07,0.07,0.0
+Team Performanceb,Transformational leadership,Team Performanceb,Transformational,-0.12,-0.12,0.0
+Team Performanceb,Team size,Team Performanceb,Team size,-0.18,-0.18,0.0
+Team Performanceb,Reward systems,Team Performanceb,Reward systems,0.09,0.09,0.0
+Team Performanceb,Relative e-communication (Inv.),Team Performanceb,Relative e-communication (Inv.),-0.04,-0.04,0.0
+Team Performanceb,PTS,Team Performanceb,PTS,0.09,0.09,0.0
+Team Performanceb,Process feedback,Team Performanceb,Process feedback,0.05,0.05,0.0
+Team Performanceb,Nationalities/team,Team Performanceb,Nationalities/team,-0.1,-0.1,0.0
+Team Performanceb,MMX,Team Performanceb,MMX,0.18,0.18,0.0
+Team Performanceb,Mentoring,Team Performanceb,Mentoring,-0.09,-0.09,0.0
+Team Performanceb,LMX,Team Performanceb,LMX,0.13,0.13,0.0
+Team Performanceb,Information quality,Team Performanceb,Information quality,0.19,0.19,0.0
+Team Performanceb,Information Coordination Quality,Team Performanceb,Coordination,0.31,0.31,0.0
+Team Performanceb,Geographic dispersion,Team Performanceb,Geographic dispersion,-0.09,-0.09,0.0
+Team Performanceb,Gender',Team Performanceb,Gendera,0.11,0.11,0.0
+Team Performanceb,Extrinsic motivation,Team Performanceb,Extrinsic motivation,0.12,0.12,0.0
+Team Performanceb,Age,Team Performanceb,Age,-0.05,-0.05,0.0

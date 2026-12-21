@@ -8,8 +8,12 @@
 #' box), which is evidence that a reported matrix cannot be a genuine
 #' correlation matrix.
 #'
-#' See [check_corr_psd()] for the main entry point and the package README for
-#' the mathematics and the rigor guarantee.
+#' See [check_corr_psd()] for the main entry point, [localize_psd_fault()] for
+#' locating the source of an inconsistency, [check_disattenuated_psd()] for
+#' disattenuated correlations, and [gen_clustered()] for simulating realistic
+#' correlation matrices. The package README and website
+#' (<https://ianhussey.github.io/port/>) describe the mathematics and the rigor
+#' guarantee.
 #'
 #' @keywords internal
 "_PACKAGE"

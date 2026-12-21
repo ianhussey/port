@@ -1,0 +1,211 @@
+var1,var2,article_r,metabus_r,diff
+Diversity (transformed),Absenteeism,-0.15,-0.15,0.0
+Diversity (transformed),Turnover,-0.31,-0.31,0.0
+Diversity (transformed),Innovation,0.19,0.19,0.0
+Diversity (transformed),Performance,0.17,0.17,0.0
+Diversity (transformed),Institutional collectivism value,-0.31,-0.31,0.0
+Diversity (transformed),In-group collectivism value,-0.25,-0.25,0.0
+Diversity (transformed),Power distance value,-0.21,-0.21,0.0
+Diversity (transformed),Uncertainty avoidance value,-0.25,-0.25,0.0
+Diversity (transformed),Future orientation value,0.21,0.21,0.0
+Diversity (transformed),Gender egalitarianism value,0.22,0.22,0.0
+Diversity (transformed),Humane orientation value,0.11,0.11,0.0
+Diversity (transformed),Performance orientation value,0.26,0.26,0.0
+Diversity (transformed),Institutional collectivism practice,0.1,0.1,0.0
+Diversity (transformed),In-group collectivism practice,0.12,0.12,0.0
+Diversity (transformed),Power distance practice,-0.18,-0.18,0.0
+Diversity (transformed),Uncertainty avoidance practice,-0.16,-0.16,0.0
+Diversity (transformed),Future orientation practice,0.14,0.14,0.0
+Diversity (transformed),Gender egalitarianism practice,0.23,0.23,0.0
+Diversity (transformed),Humane orientation practice,0.31,0.31,0.0
+Diversity (transformed),Performance orientation practice,0.25,0.25,0.0
+Absenteeism,Turnover,0.05,0.05,0.0
+Absenteeism,Innovation,-0.18,-0.18,0.0
+Absenteeism,Performance,-0.23,-0.23,0.0
+Absenteeism,Institutional collectivism value,-0.38,-0.38,0.0
+Absenteeism,In-group collectivism value,-0.27,-0.27,0.0
+Absenteeism,Power distance value,-0.25,-0.25,0.0
+Absenteeism,Uncertainty avoidance value,-0.08,-0.08,0.0
+Absenteeism,Future orientation value,-0.2,-0.2,0.0
+Absenteeism,Gender egalitarianism value,-0.39,-0.39,0.0
+Absenteeism,Humane orientation value,-0.03,-0.03,0.0
+Absenteeism,Performance orientation value,-0.34,-0.34,0.0
+Absenteeism,Institutional collectivism practice,-0.12,-0.12,0.0
+Absenteeism,In-group collectivism practice,-0.06,-0.06,0.0
+Absenteeism,Power distance practice,-0.05,-0.05,0.0
+Absenteeism,Uncertainty avoidance practice,-0.22,-0.22,0.0
+Absenteeism,Future orientation practice,0.23,0.23,0.0
+Absenteeism,Gender egalitarianism practice,0.2,0.2,0.0
+Absenteeism,Humane orientation practice,0.07,0.07,0.0
+Absenteeism,Performance orientation practice,-0.16,-0.16,0.0
+Turnover,Innovation,-0.11,-0.11,0.0
+Turnover,Performance,-0.2,-0.2,0.0
+Turnover,Institutional collectivism value,-0.19,-0.19,0.0
+Turnover,In-group collectivism value,-0.13,-0.13,0.0
+Turnover,Power distance value,-0.23,-0.23,0.0
+Turnover,Uncertainty avoidance value,-0.03,-0.03,0.0
+Turnover,Future orientation value,-0.09,-0.09,0.0
+Turnover,Gender egalitarianism value,-0.18,-0.18,0.0
+Turnover,Humane orientation value,-0.02,-0.02,0.0
+Turnover,Performance orientation value,-0.31,-0.31,0.0
+Turnover,Institutional collectivism practice,-0.16,-0.16,0.0
+Turnover,In-group collectivism practice,-0.07,-0.07,0.0
+Turnover,Power distance practice,-0.07,-0.07,0.0
+Turnover,Uncertainty avoidance practice,-0.4,-0.4,0.0
+Turnover,Future orientation practice,-0.38,-0.38,0.0
+Turnover,Gender egalitarianism practice,-0.08,-0.08,0.0
+Turnover,Humane orientation practice,0.08,0.08,0.0
+Turnover,Performance orientation practice,-0.08,-0.08,0.0
+Innovation,Performance,0.55,0.55,0.0
+Innovation,Institutional collectivism value,-0.03,-0.03,0.0
+Innovation,In-group collectivism value,-0.04,-0.04,0.0
+Innovation,Power distance value,-0.09,-0.09,0.0
+Innovation,Uncertainty avoidance value,-0.05,-0.05,0.0
+Innovation,Future orientation value,0.13,0.13,0.0
+Innovation,Gender egalitarianism value,0.04,0.04,0.0
+Innovation,Humane orientation value,0.03,0.03,0.0
+Innovation,Performance orientation value,0.11,0.11,0.0
+Innovation,Institutional collectivism practice,-0.06,-0.06,0.0
+Innovation,In-group collectivism practice,-0.03,-0.03,0.0
+Innovation,Power distance practice,-0.05,-0.05,0.0
+Innovation,Uncertainty avoidance practice,-0.08,-0.08,0.0
+Innovation,Future orientation practice,0.09,0.09,0.0
+Innovation,Gender egalitarianism practice,0.03,0.03,0.0
+Innovation,Humane orientation practice,0.04,0.04,0.0
+Innovation,Performance orientation practice,0.13,0.13,0.0
+Performance,Institutional collectivism value,0.02,0.02,0.0
+Performance,In-group collectivism value,-0.04,-0.04,0.0
+Performance,Power distance value,-0.13,-0.13,0.0
+Performance,Uncertainty avoidance value,-0.03,-0.03,0.0
+Performance,Future orientation value,-0.14,-0.14,0.0
+Performance,Gender egalitarianism value,0.02,0.02,0.0
+Performance,Humane orientation value,0.09,0.09,0.0
+Performance,Performance orientation value,0.09,0.09,0.0
+Performance,Institutional collectivism practice,-0.09,-0.09,0.0
+Performance,In-group collectivism practice,-0.02,-0.02,0.0
+Performance,Power distance practice,-0.08,-0.08,0.0
+Performance,Uncertainty avoidance practice,-0.01,-0.01,0.0
+Performance,Future orientation practice,0.04,0.04,0.0
+Performance,Gender egalitarianism practice,0.02,0.02,0.0
+Performance,Humane orientation practice,0.03,0.03,0.0
+Performance,Performance orientation practice,0.09,0.09,0.0
+Institutional collectivism value,In-group collectivism value,0.37,0.37,0.0
+Institutional collectivism value,Power distance value,-0.35,-0.35,0.0
+Institutional collectivism value,Uncertainty avoidance value,0.34,0.34,0.0
+Institutional collectivism value,Future orientation value,0.1,0.1,0.0
+Institutional collectivism value,Gender egalitarianism value,-0.16,-0.16,0.0
+Institutional collectivism value,Humane orientation value,-0.17,-0.17,0.0
+Institutional collectivism value,Performance orientation value,-0.07,-0.07,0.0
+Institutional collectivism value,Institutional collectivism practice,0.47,0.47,0.0
+Institutional collectivism value,In-group collectivism practice,0.39,0.39,0.0
+Institutional collectivism value,Power distance practice,0.23,0.23,0.0
+Institutional collectivism value,Uncertainty avoidance practice,-0.04,-0.04,0.0
+Institutional collectivism value,Future orientation practice,-0.33,-0.33,0.0
+Institutional collectivism value,Gender egalitarianism practice,-0.05,-0.05,0.0
+Institutional collectivism value,Humane orientation practice,-0.53,-0.53,0.0
+Institutional collectivism value,Performance orientation practice,-0.1,-0.1,0.0
+In-group collectivism value,Power distance value,-0.25,-0.25,0.0
+In-group collectivism value,Uncertainty avoidance value,-0.24,-0.24,0.0
+In-group collectivism value,Future orientation value,0.04,0.04,0.0
+In-group collectivism value,Gender egalitarianism value,-0.25,-0.25,0.0
+In-group collectivism value,Humane orientation value,-0.05,-0.05,0.0
+In-group collectivism value,Performance orientation value,-0.06,-0.06,0.0
+In-group collectivism value,Institutional collectivism practice,0.15,0.15,0.0
+In-group collectivism value,In-group collectivism practice,0.26,0.26,0.0
+In-group collectivism value,Power distance practice,0.26,0.26,0.0
+In-group collectivism value,Uncertainty avoidance practice,-0.12,-0.12,0.0
+In-group collectivism value,Future orientation practice,-0.18,-0.18,0.0
+In-group collectivism value,Gender egalitarianism practice,-0.17,-0.17,0.0
+In-group collectivism value,Humane orientation practice,-0.28,-0.28,0.0
+In-group collectivism value,Performance orientation practice,-0.15,-0.15,0.0
+Power distance value,Uncertainty avoidance value,-0.06,-0.06,0.0
+Power distance value,Future orientation value,0.05,0.05,0.0
+Power distance value,Gender egalitarianism value,-0.31,-0.31,0.0
+Power distance value,Humane orientation value,-0.01,-0.01,0.0
+Power distance value,Performance orientation value,-0.05,-0.05,0.0
+Power distance value,Institutional collectivism practice,0.13,0.13,0.0
+Power distance value,In-group collectivism practice,0.21,0.21,0.0
+Power distance value,Power distance practice,-0.12,-0.12,0.0
+Power distance value,Uncertainty avoidance practice,-0.18,-0.18,0.0
+Power distance value,Future orientation practice,0.05,0.05,0.0
+Power distance value,Gender egalitarianism practice,-0.12,-0.12,0.0
+Power distance value,Humane orientation practice,-0.31,-0.31,0.0
+Power distance value,Performance orientation practice,0.26,0.26,0.0
+Uncertainty avoidance value,Future orientation value,0.32,0.32,0.0
+Uncertainty avoidance value,Gender egalitarianism value,-0.62,-0.62,0.0
+Uncertainty avoidance value,Humane orientation value,-0.61,-0.61,0.0
+Uncertainty avoidance value,Performance orientation value,-0.18,-0.18,0.0
+Uncertainty avoidance value,Institutional collectivism practice,-0.44,-0.44,0.0
+Uncertainty avoidance value,In-group collectivism practice,0.25,0.25,0.0
+Uncertainty avoidance value,Power distance practice,-0.15,-0.15,0.0
+Uncertainty avoidance value,Uncertainty avoidance practice,-0.26,-0.26,0.0
+Uncertainty avoidance value,Future orientation practice,-0.29,-0.29,0.0
+Uncertainty avoidance value,Gender egalitarianism practice,-0.26,-0.26,0.0
+Uncertainty avoidance value,Humane orientation practice,-0.43,-0.43,0.0
+Uncertainty avoidance value,Performance orientation practice,-0.4,-0.4,0.0
+Future orientation value,Gender egalitarianism value,0.04,0.04,0.0
+Future orientation value,Humane orientation value,-0.11,-0.11,0.0
+Future orientation value,Performance orientation value,0.14,0.14,0.0
+Future orientation value,Institutional collectivism practice,-0.42,-0.42,0.0
+Future orientation value,In-group collectivism practice,-0.44,-0.44,0.0
+Future orientation value,Power distance practice,-0.25,-0.25,0.0
+Future orientation value,Uncertainty avoidance practice,-0.39,-0.39,0.0
+Future orientation value,Future orientation practice,-0.49,-0.49,0.0
+Future orientation value,Gender egalitarianism practice,-0.27,-0.27,0.0
+Future orientation value,Humane orientation practice,0.17,0.17,0.0
+Future orientation value,Performance orientation practice,0.21,0.11,-0.1
+Gender egalitarianism value,Humane orientation value,0.39,0.39,0.0
+Gender egalitarianism value,Performance orientation value,0.17,0.17,0.0
+Gender egalitarianism value,Institutional collectivism practice,-0.03,-0.03,0.0
+Gender egalitarianism value,In-group collectivism practice,-0.64,-0.64,0.0
+Gender egalitarianism value,Power distance practice,-0.31,-0.31,0.0
+Gender egalitarianism value,Uncertainty avoidance practice,0.21,0.21,0.0
+Gender egalitarianism value,Future orientation practice,0.03,0.03,0.0
+Gender egalitarianism value,Gender egalitarianism practice,0.44,0.44,0.0
+Gender egalitarianism value,Humane orientation practice,0.16,0.16,0.0
+Gender egalitarianism value,Performance orientation practice,0.17,0.17,0.0
+Humane orientation value,Performance orientation value,0.21,0.21,0.0
+Humane orientation value,Institutional collectivism practice,0.31,0.31,0.0
+Humane orientation value,In-group collectivism practice,-0.49,-0.49,0.0
+Humane orientation value,Power distance practice,0.04,0.04,0.0
+Humane orientation value,Uncertainty avoidance practice,-0.63,-0.63,0.0
+Humane orientation value,Future orientation practice,-0.05,-0.05,0.0
+Humane orientation value,Gender egalitarianism practice,0.21,0.21,0.0
+Humane orientation value,Humane orientation practice,0.52,0.52,0.0
+Humane orientation value,Performance orientation practice,0.14,0.14,0.0
+Performance orientation value,Institutional collectivism practice,-0.47,-0.47,0.0
+Performance orientation value,In-group collectivism practice,0.07,0.07,0.0
+Performance orientation value,Power distance practice,-0.21,-0.21,0.0
+Performance orientation value,Uncertainty avoidance practice,-0.4,-0.4,0.0
+Performance orientation value,Future orientation practice,-0.07,-0.07,0.0
+Performance orientation value,Gender egalitarianism practice,0.1,0.1,0.0
+Performance orientation value,Humane orientation practice,-0.16,-0.16,0.0
+Performance orientation value,Performance orientation practice,0.04,0.04,0.0
+Institutional collectivism practice,In-group collectivism practice,-0.42,-0.42,0.0
+Institutional collectivism practice,Power distance practice,-0.18,-0.18,0.0
+Institutional collectivism practice,Uncertainty avoidance practice,-0.63,-0.63,0.0
+Institutional collectivism practice,Future orientation practice,-0.58,-0.58,0.0
+Institutional collectivism practice,Gender egalitarianism practice,-0.51,-0.51,0.0
+Institutional collectivism practice,Humane orientation practice,0.08,0.08,0.0
+Institutional collectivism practice,Performance orientation practice,0.17,0.17,0.0
+In-group collectivism practice,Power distance practice,0.19,0.19,0.0
+In-group collectivism practice,Uncertainty avoidance practice,-0.17,-0.17,0.0
+In-group collectivism practice,Future orientation practice,-0.63,-0.63,0.0
+In-group collectivism practice,Gender egalitarianism practice,0.04,0.04,0.0
+In-group collectivism practice,Humane orientation practice,0.03,0.03,0.0
+In-group collectivism practice,Performance orientation practice,-0.15,-0.15,0.0
+Power distance practice,Uncertainty avoidance practice,-0.18,-0.18,0.0
+Power distance practice,Future orientation practice,0.17,0.17,0.0
+Power distance practice,Gender egalitarianism practice,0.04,0.04,0.0
+Power distance practice,Humane orientation practice,0.48,0.48,0.0
+Power distance practice,Performance orientation practice,-0.63,-0.63,0.0
+Uncertainty avoidance practice,Future orientation practice,0.45,0.45,0.0
+Uncertainty avoidance practice,Gender egalitarianism practice,0.21,0.21,0.0
+Uncertainty avoidance practice,Humane orientation practice,0.42,0.42,0.0
+Uncertainty avoidance practice,Performance orientation practice,0.26,0.26,0.0
+Future orientation practice,Gender egalitarianism practice,0.22,0.22,0.0
+Future orientation practice,Humane orientation practice,0.41,0.41,0.0
+Future orientation practice,Performance orientation practice,0.69,0.69,0.0
+Gender egalitarianism practice,Humane orientation practice,0.42,0.42,0.0
+Gender egalitarianism practice,Performance orientation practice,0.15,0.15,0.0
+Humane orientation practice,Performance orientation practice,0.23,0.23,0.0

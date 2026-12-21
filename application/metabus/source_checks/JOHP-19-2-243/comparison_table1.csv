@@ -1,0 +1,211 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Vigor at work T3,"Working hours (1=full-time, 2=part-time)",Vigor at work T3,"Working hours (1 = full-time, 2 = part-time)",-0.03,-0.03,0.0
+Vigor at work T2,"Working hours (1=full-time, 2=part-time)",Vigor at work T2,"Working hours (1 = full-time, 2 = part-time)",-0.05,-0.05,0.0
+Vigor at work T2,Vigor at work T3,Vigor at work T2,Vigor at work T3,0.76,0.76,0.0
+Vigor at work T1,"Working hours (1=full-time, 2=part-time)",Vigor at work T1,"Working hours (1 = full-time, 2 = part-time)",-0.06,-0.06,0.0
+Vigor at work T1,Vigor at work T3,Vigor at work T1,Vigor at work T3,0.72,0.72,0.0
+Vigor at work T1,Vigor at work T2,Vigor at work T1,Vigor at work T2,0.76,0.76,0.0
+"University (1=A, 2=B)","Working hours (1=full-time, 2=part-time)","University (1 = A, 2 = B)","Working hours (1 = full-time, 2 = part-time)",0.06,0.06,0.0
+"University (1=A, 2=B)",Vigor at work T3,"University (1 = A, 2 = B)",Vigor at work T3,0.02,0.02,0.0
+"University (1=A, 2=B)",Vigor at work T2,"University (1 = A, 2 = B)",Vigor at work T2,0.02,0.02,0.0
+"University (1=A, 2=B)",Vigor at work T1,"University (1 = A, 2 = B)",Vigor at work T1,0.0,0.0,0.0
+"Type of employment contract (1 = permanent, 2=temporary)","Working hours (1=full-time, 2=part-time)","Type of employment contract (1 = permanent, 2 = temporary)","Working hours (1 = full-time, 2 = part-time)",0.03,0.03,0.0
+"Type of employment contract (1 = permanent, 2=temporary)",Vigor at work T3,"Type of employment contract (1 = permanent, 2 = temporary)",Vigor at work T3,-0.08,-0.08,0.0
+"Type of employment contract (1 = permanent, 2=temporary)",Vigor at work T2,"Type of employment contract (1 = permanent, 2 = temporary)",Vigor at work T2,-0.08,-0.08,0.0
+"Type of employment contract (1 = permanent, 2=temporary)",Vigor at work T1,"Type of employment contract (1 = permanent, 2 = temporary)",Vigor at work T1,-0.1,-0.1,0.0
+"Type of employment contract (1 = permanent, 2=temporary)","University (1=A, 2=B)","Type of employment contract (1 = permanent, 2 = temporary)","University (1 = A, 2 = B)",-0.01,-0.01,0.0
+Turnover intentions T2,"Working hours (1=full-time, 2=part-time)",Turnover intentions T2,"Working hours (1 = full-time, 2 = part-time)",0.03,0.03,0.0
+Turnover intentions T2,Vigor at work T3,Turnover intentions T2,Vigor at work T3,-0.26,-0.26,0.0
+Turnover intentions T2,Vigor at work T2,Turnover intentions T2,Vigor at work T2,0.33,0.33,0.0
+Turnover intentions T2,Vigor at work T1,Turnover intentions T2,Vigor at work T1,-0.25,-0.25,0.0
+Turnover intentions T2,"University (1=A, 2=B)",Turnover intentions T2,"University (1 = A, 2 = B)",-0.04,-0.04,0.0
+Turnover intentions T2,"Type of employment contract (1 = permanent, 2=temporary)",Turnover intentions T2,"Type of employment contract (1 = permanent, 2 = temporary)",0.39,0.39,0.0
+Turnover intentions T1,"Working hours (1=full-time, 2=part-time)",Turnover intentions T1,"Working hours (1 = full-time, 2 = part-time)",0.01,0.01,0.0
+Turnover intentions T1,Vigor at work T3,Turnover intentions T1,Vigor at work T3,-0.27,-0.27,0.0
+Turnover intentions T1,Vigor at work T2,Turnover intentions T1,Vigor at work T2,-0.27,-0.27,0.0
+Turnover intentions T1,Vigor at work T1,Turnover intentions T1,Vigor at work T1,-0.33,-0.33,0.0
+Turnover intentions T1,"University (1=A, 2=B)",Turnover intentions T1,"University (1 = A, 2 = B)",-0.06,-0.06,0.0
+Turnover intentions T1,"Type of employment contract (1 = permanent, 2=temporary)",Turnover intentions T1,"Type of employment contract (1 = permanent, 2 = temporary)",0.39,0.39,0.0
+Turnover intentions T1,Turnover intentions T2,Turnover intentions T1,Turnover intentions T2,0.74,0.74,0.0
+"Personnel group (1=academic, 2= administrative)","Working hours (1=full-time, 2=part-time)","Personnel group (1 = academic, 2 = administrative)","Working hours (1 = full-time, 2 = part-time)",0.07,0.07,0.0
+"Personnel group (1=academic, 2= administrative)",Vigor at work T3,"Personnel group (1 = academic, 2 = administrative)",Vigor at work T3,-0.05,-0.05,0.0
+"Personnel group (1=academic, 2= administrative)",Vigor at work T2,"Personnel group (1 = academic, 2 = administrative)",Vigor at work T2,-0.01,-0.01,0.0
+"Personnel group (1=academic, 2= administrative)",Vigor at work T1,"Personnel group (1 = academic, 2 = administrative)",Vigor at work T1,0.02,0.02,0.0
+"Personnel group (1=academic, 2= administrative)","University (1=A, 2=B)","Personnel group (1 = academic, 2 = administrative)","University (1 = A, 2 = B)",0.01,0.01,0.0
+"Personnel group (1=academic, 2= administrative)","Type of employment contract (1 = permanent, 2=temporary)","Personnel group (1 = academic, 2 = administrative)","Type of employment contract (1 = permanent, 2 = temporary)",-0.19,-0.19,0.0
+"Personnel group (1=academic, 2= administrative)",Turnover intentions T2,"Personnel group (1 = academic, 2 = administrative)",Turnover intentions T2,-0.12,-0.12,0.0
+"Personnel group (1=academic, 2= administrative)",Turnover intentions T1,"Personnel group (1 = academic, 2 = administrative)",Turnover intentions T1,-0.1,-0.1,0.0
+"Parental status (1=yes, 2=no)","Working hours (1=full-time, 2=part-time)","Parental status (1 = yes, 2 = no)","Working hours (1 = full-time, 2 = part-time)",-0.02,-0.02,0.0
+"Parental status (1=yes, 2=no)",Vigor at work T3,"Parental status (1 = yes, 2 = no)",Vigor at work T3,-0.11,-0.11,0.0
+"Parental status (1=yes, 2=no)",Vigor at work T2,"Parental status (1 = yes, 2 = no)",Vigor at work T2,-0.12,-0.12,0.0
+"Parental status (1=yes, 2=no)",Vigor at work T1,"Parental status (1 = yes, 2 = no)",Vigor at work T1,-0.2,-0.2,0.0
+"Parental status (1=yes, 2=no)","University (1=A, 2=B)","Parental status (1 = yes, 2 = no)","University (1 = A, 2 = B)",-0.05,-0.05,0.0
+"Parental status (1=yes, 2=no)","Type of employment contract (1 = permanent, 2=temporary)","Parental status (1 = yes, 2 = no)","Type of employment contract (1 = permanent, 2 = temporary)",0.12,0.12,0.0
+"Parental status (1=yes, 2=no)",Turnover intentions T2,"Parental status (1 = yes, 2 = no)",Turnover intentions T2,0.02,0.02,0.0
+"Parental status (1=yes, 2=no)",Turnover intentions T1,"Parental status (1 = yes, 2 = no)",Turnover intentions T1,0.03,0.03,0.0
+"Parental status (1=yes, 2=no)","Personnel group (1=academic, 2= administrative)","Parental status (1 = yes, 2 = no)","Personnel group (1 = academic, 2 = administrative)",0.04,0.04,0.0
+"Marital status (1=yes, 2=no)","Working hours (1=full-time, 2=part-time)","Marital status (1 = yes, 2 = no)","Working hours (1 = full-time, 2 = part-time)",0.03,0.03,0.0
+"Marital status (1=yes, 2=no)",Vigor at work T3,"Marital status (1 = yes, 2 = no)",Vigor at work T3,-0.11,-0.11,0.0
+"Marital status (1=yes, 2=no)",Vigor at work T2,"Marital status (1 = yes, 2 = no)",Vigor at work T2,-0.12,-0.12,0.0
+"Marital status (1=yes, 2=no)",Vigor at work T1,"Marital status (1 = yes, 2 = no)",Vigor at work T1,-0.15,-0.15,0.0
+"Marital status (1=yes, 2=no)","University (1=A, 2=B)","Marital status (1 = yes, 2 = no)","University (1 = A, 2 = B)",0.0,0.0,0.0
+"Marital status (1=yes, 2=no)","Type of employment contract (1 = permanent, 2=temporary)","Marital status (1 = yes, 2 = no)","Type of employment contract (1 = permanent, 2 = temporary)",-0.02,-0.02,0.0
+"Marital status (1=yes, 2=no)",Turnover intentions T2,"Marital status (1 = yes, 2 = no)",Turnover intentions T2,0.02,0.02,0.0
+"Marital status (1=yes, 2=no)",Turnover intentions T1,"Marital status (1 = yes, 2 = no)",Turnover intentions T1,0.03,0.03,0.0
+"Marital status (1=yes, 2=no)","Personnel group (1=academic, 2= administrative)","Marital status (1 = yes, 2 = no)","Personnel group (1 = academic, 2 = administrative)",0.12,0.12,0.0
+"Marital status (1=yes, 2=no)","Parental status (1=yes, 2=no)","Marital status (1 = yes, 2 = no)","Parental status (1 = yes, 2 = no)",0.32,0.32,0.0
+Job insecurity T3,"Working hours (1=full-time, 2=part-time)",Job insecurity T3,"Working hours (1 = full-time, 2 = part-time)",-0.01,-0.01,0.0
+Job insecurity T3,Vigor at work T3,Job insecurity T3,Vigor at work T3,-0.24,-0.24,0.0
+Job insecurity T3,Vigor at work T2,Job insecurity T3,Vigor at work T2,0.19,0.19,0.0
+Job insecurity T3,Vigor at work T1,Job insecurity T3,Vigor at work T1,-0.18,-0.18,0.0
+Job insecurity T3,"University (1=A, 2=B)",Job insecurity T3,"University (1 = A, 2 = B)",0.06,0.06,0.0
+Job insecurity T3,"Type of employment contract (1 = permanent, 2=temporary)",Job insecurity T3,"Type of employment contract (1 = permanent, 2 = temporary)",0.42,0.42,0.0
+Job insecurity T3,Turnover intentions T2,Job insecurity T3,Turnover intentions T2,0.41,0.41,0.0
+Job insecurity T3,Turnover intentions T1,Job insecurity T3,Turnover intentions T1,0.37,0.37,0.0
+Job insecurity T3,"Personnel group (1=academic, 2= administrative)",Job insecurity T3,"Personnel group (1 = academic, 2 = administrative)",-0.12,-0.12,0.0
+Job insecurity T3,"Parental status (1=yes, 2=no)",Job insecurity T3,"Parental status (1 = yes, 2 = no)",0.03,0.03,0.0
+Job insecurity T3,"Marital status (1=yes, 2=no)",Job insecurity T3,"Marital status (1 = yes, 2 = no)",0.03,0.03,0.0
+Job insecurity T2,"Working hours (1=full-time, 2=part-time)",Job insecurity T2,"Working hours (1 = full-time, 2 = part-time)",0.0,0.0,0.0
+Job insecurity T2,Vigor at work T3,Job insecurity T2,Vigor at work T3,-0.21,-0.21,0.0
+Job insecurity T2,Vigor at work T2,Job insecurity T2,Vigor at work T2,-0.23,-0.23,0.0
+Job insecurity T2,Vigor at work T1,Job insecurity T2,Vigor at work T1,-0.19,-0.19,0.0
+Job insecurity T2,"University (1=A, 2=B)",Job insecurity T2,"University (1 = A, 2 = B)",-0.04,-0.04,0.0
+Job insecurity T2,"Type of employment contract (1 = permanent, 2=temporary)",Job insecurity T2,"Type of employment contract (1 = permanent, 2 = temporary)",0.48,0.48,0.0
+Job insecurity T2,Turnover intentions T2,Job insecurity T2,Turnover intentions T2,0.51,0.51,0.0
+Job insecurity T2,Turnover intentions T1,Job insecurity T2,Turnover intentions T1,0.42,0.42,0.0
+Job insecurity T2,"Personnel group (1=academic, 2= administrative)",Job insecurity T2,"Personnel group (1 = academic, 2 = administrative)",-0.1,-0.1,0.0
+Job insecurity T2,"Parental status (1=yes, 2=no)",Job insecurity T2,"Parental status (1 = yes, 2 = no)",0.05,0.05,0.0
+Job insecurity T2,"Marital status (1=yes, 2=no)",Job insecurity T2,"Marital status (1 = yes, 2 = no)",0.05,0.05,0.0
+Job insecurity T2,Job insecurity T3,Job insecurity T2,Job insecurity T3,0.67,0.67,0.0
+Job insecurity T1,"Working hours (1=full-time, 2=part-time)",Job insecurity T1,"Working hours (1 = full-time, 2 = part-time)",0.05,0.05,0.0
+Job insecurity T1,Vigor at work T3,Job insecurity T1,Vigor at work T3,-0.24,-0.24,0.0
+Job insecurity T1,Vigor at work T2,Job insecurity T1,Vigor at work T2,-0.19,-0.19,0.0
+Job insecurity T1,Vigor at work T1,Job insecurity T1,Vigor at work T1,-0.24,-0.24,0.0
+Job insecurity T1,"University (1=A, 2=B)",Job insecurity T1,"University (1 = A, 2 = B)",-0.06,-0.06,0.0
+Job insecurity T1,"Type of employment contract (1 = permanent, 2=temporary)",Job insecurity T1,"Type of employment contract (1 = permanent, 2 = temporary)",0.44,0.44,0.0
+Job insecurity T1,Turnover intentions T2,Job insecurity T1,Turnover intentions T2,0.34,0.34,0.0
+Job insecurity T1,Turnover intentions T1,Job insecurity T1,Turnover intentions T1,0.45,0.45,0.0
+Job insecurity T1,"Personnel group (1=academic, 2= administrative)",Job insecurity T1,"Personnel group (1 = academic, 2 = administrative)",-0.05,-0.05,0.0
+Job insecurity T1,"Parental status (1=yes, 2=no)",Job insecurity T1,"Parental status (1 = yes, 2 = no)",0.1,0.1,0.0
+Job insecurity T1,"Marital status (1=yes, 2=no)",Job insecurity T1,"Marital status (1 = yes, 2 = no)",0.06,0.06,0.0
+Job insecurity T1,Job insecurity T3,Job insecurity T1,Job insecurity T3,0.62,0.62,0.0
+Job insecurity T1,Job insecurity T2,Job insecurity T1,Job insecurity T2,0.72,0.72,0.0
+Job exhaustion T3,"Working hours (1=full-time, 2=part-time)",Job exhaustion T3,"Working hours (1 = full-time, 2 = part-time)",0.03,0.03,0.0
+Job exhaustion T3,Vigor at work T3,Job exhaustion T3,Vigor at work T3,-0.75,-0.75,0.0
+Job exhaustion T3,Vigor at work T2,Job exhaustion T3,Vigor at work T2,-0.6,-0.6,0.0
+Job exhaustion T3,Vigor at work T1,Job exhaustion T3,Vigor at work T1,-0.56,-0.56,0.0
+Job exhaustion T3,"University (1=A, 2=B)",Job exhaustion T3,"University (1 = A, 2 = B)",-0.04,-0.04,0.0
+Job exhaustion T3,"Type of employment contract (1 = permanent, 2=temporary)",Job exhaustion T3,"Type of employment contract (1 = permanent, 2 = temporary)",0.02,0.02,0.0
+Job exhaustion T3,Turnover intentions T2,Job exhaustion T3,Turnover intentions T2,0.26,0.26,0.0
+Job exhaustion T3,Turnover intentions T1,Job exhaustion T3,Turnover intentions T1,0.24,0.24,0.0
+Job exhaustion T3,"Personnel group (1=academic, 2= administrative)",Job exhaustion T3,"Personnel group (1 = academic, 2 = administrative)",-0.04,-0.04,0.0
+Job exhaustion T3,"Parental status (1=yes, 2=no)",Job exhaustion T3,"Parental status (1 = yes, 2 = no)",0.07,0.07,0.0
+Job exhaustion T3,"Marital status (1=yes, 2=no)",Job exhaustion T3,"Marital status (1 = yes, 2 = no)",0.07,0.07,0.0
+Job exhaustion T3,Job insecurity T3,Job exhaustion T3,Job insecurity T3,0.22,0.22,0.0
+Job exhaustion T3,Job insecurity T2,Job exhaustion T3,Job insecurity T2,0.17,0.17,0.0
+Job exhaustion T3,Job insecurity T1,Job exhaustion T3,Job insecurity T1,0.19,0.19,0.0
+Job exhaustion T2,"Working hours (1=full-time, 2=part-time)",Job exhaustion T2,"Working hours (1 = full-time, 2 = part-time)",0.04,0.04,0.0
+Job exhaustion T2,Vigor at work T3,Job exhaustion T2,Vigor at work T3,-0.62,-0.62,0.0
+Job exhaustion T2,Vigor at work T2,Job exhaustion T2,Vigor at work T2,-0.72,-0.72,0.0
+Job exhaustion T2,Vigor at work T1,Job exhaustion T2,Vigor at work T1,-0.58,-0.58,0.0
+Job exhaustion T2,"University (1=A, 2=B)",Job exhaustion T2,"University (1 = A, 2 = B)",-0.03,-0.03,0.0
+Job exhaustion T2,"Type of employment contract (1 = permanent, 2=temporary)",Job exhaustion T2,"Type of employment contract (1 = permanent, 2 = temporary)",0.01,0.01,0.0
+Job exhaustion T2,Turnover intentions T2,Job exhaustion T2,Turnover intentions T2,0.34,0.34,0.0
+Job exhaustion T2,Turnover intentions T1,Job exhaustion T2,Turnover intentions T1,0.27,0.27,0.0
+Job exhaustion T2,"Personnel group (1=academic, 2= administrative)",Job exhaustion T2,"Personnel group (1 = academic, 2 = administrative)",-0.08,-0.08,0.0
+Job exhaustion T2,"Parental status (1=yes, 2=no)",Job exhaustion T2,"Parental status (1 = yes, 2 = no)",0.07,0.07,0.0
+Job exhaustion T2,"Marital status (1=yes, 2=no)",Job exhaustion T2,"Marital status (1 = yes, 2 = no)",0.07,0.07,0.0
+Job exhaustion T2,Job insecurity T3,Job exhaustion T2,Job insecurity T3,0.18,0.18,0.0
+Job exhaustion T2,Job insecurity T2,Job exhaustion T2,Job insecurity T2,0.19,0.19,0.0
+Job exhaustion T2,Job insecurity T1,Job exhaustion T2,Job insecurity T1,0.17,0.17,0.0
+Job exhaustion T2,Job exhaustion T3,Job exhaustion T2,Job exhaustion T3,0.75,0.75,0.0
+Job exhaustion T1,"Working hours (1=full-time, 2=part-time)",Job exhaustion T1,"Working hours (1 = full-time, 2 = part-time)",0.04,0.04,0.0
+Job exhaustion T1,Vigor at work T3,Job exhaustion T1,Vigor at work T3,-0.57,-0.57,0.0
+Job exhaustion T1,Vigor at work T2,Job exhaustion T1,Vigor at work T2,-0.57,-0.57,0.0
+Job exhaustion T1,Vigor at work T1,Job exhaustion T1,Vigor at work T1,-0.7,-0.7,0.0
+Job exhaustion T1,"University (1=A, 2=B)",Job exhaustion T1,"University (1 = A, 2 = B)",-0.01,-0.01,0.0
+Job exhaustion T1,"Type of employment contract (1 = permanent, 2=temporary)",Job exhaustion T1,"Type of employment contract (1 = permanent, 2 = temporary)",0.0,0.0,0.0
+Job exhaustion T1,Turnover intentions T2,Job exhaustion T1,Turnover intentions T2,0.24,0.24,0.0
+Job exhaustion T1,Turnover intentions T1,Job exhaustion T1,Turnover intentions T1,0.32,0.32,0.0
+Job exhaustion T1,"Personnel group (1=academic, 2= administrative)",Job exhaustion T1,"Personnel group (1 = academic, 2 = administrative)",-0.09,-0.09,0.0
+Job exhaustion T1,"Parental status (1=yes, 2=no)",Job exhaustion T1,"Parental status (1 = yes, 2 = no)",0.1,0.1,0.0
+Job exhaustion T1,"Marital status (1=yes, 2=no)",Job exhaustion T1,"Marital status (1 = yes, 2 = no)",0.1,0.1,0.0
+Job exhaustion T1,Job insecurity T3,Job exhaustion T1,Job insecurity T3,0.18,0.18,0.0
+Job exhaustion T1,Job insecurity T2,Job exhaustion T1,Job insecurity T2,0.17,0.17,0.0
+Job exhaustion T1,Job insecurity T1,Job exhaustion T1,Job insecurity T1,0.2,0.2,0.0
+Job exhaustion T1,Job exhaustion T3,Job exhaustion T1,Job exhaustion T3,0.71,0.71,0.0
+Job exhaustion T1,Job exhaustion T2,Job exhaustion T1,Job exhaustion T2,0.74,0.74,0.0
+"Gender (1= women, 2 =men)","Working hours (1=full-time, 2=part-time)","Gender (1 = women, 2 = men)","Working hours (1 = full-time, 2 = part-time)",-0.06,-0.06,0.0
+"Gender (1= women, 2 =men)",Vigor at work T3,"Gender (1 = women, 2 = men)",Vigor at work T3,-0.07,-0.07,0.0
+"Gender (1= women, 2 =men)",Vigor at work T2,"Gender (1 = women, 2 = men)",Vigor at work T2,-0.11,-0.11,0.0
+"Gender (1= women, 2 =men)",Vigor at work T1,"Gender (1 = women, 2 = men)",Vigor at work T1,-0.08,-0.08,0.0
+"Gender (1= women, 2 =men)","University (1=A, 2=B)","Gender (1 = women, 2 = men)","University (1 = A, 2 = B)",-0.08,-0.08,0.0
+"Gender (1= women, 2 =men)","Type of employment contract (1 = permanent, 2=temporary)","Gender (1 = women, 2 = men)","Type of employment contract (1 = permanent, 2 = temporary)",-0.01,-0.01,0.0
+"Gender (1= women, 2 =men)",Turnover intentions T2,"Gender (1 = women, 2 = men)",Turnover intentions T2,0.04,0.04,0.0
+"Gender (1= women, 2 =men)",Turnover intentions T1,"Gender (1 = women, 2 = men)",Turnover intentions T1,-0.01,-0.01,0.0
+"Gender (1= women, 2 =men)","Personnel group (1=academic, 2= administrative)","Gender (1 = women, 2 = men)","Personnel group (1 = academic, 2 = administrative)",-0.2,-0.2,0.0
+"Gender (1= women, 2 =men)","Parental status (1=yes, 2=no)","Gender (1 = women, 2 = men)","Parental status (1 = yes, 2 = no)",-0.06,-0.06,0.0
+"Gender (1= women, 2 =men)","Marital status (1=yes, 2=no)","Gender (1 = women, 2 = men)","Marital status (1 = yes, 2 = no)",-0.09,-0.09,0.0
+"Gender (1= women, 2 =men)",Job insecurity T3,"Gender (1 = women, 2 = men)",Job insecurity T3,-0.07,-0.07,0.0
+"Gender (1= women, 2 =men)",Job insecurity T2,"Gender (1 = women, 2 = men)",Job insecurity T2,-0.04,-0.04,0.0
+"Gender (1= women, 2 =men)",Job insecurity T1,"Gender (1 = women, 2 = men)",Job insecurity T1,-0.06,-0.06,0.0
+"Gender (1= women, 2 =men)",Job exhaustion T3,"Gender (1 = women, 2 = men)",Job exhaustion T3,0.02,0.02,0.0
+"Gender (1= women, 2 =men)",Job exhaustion T2,"Gender (1 = women, 2 = men)",Job exhaustion T2,0.05,0.05,0.0
+"Gender (1= women, 2 =men)",Job exhaustion T1,"Gender (1 = women, 2 = men)",Job exhaustion T1,0.02,0.02,0.0
+"Education (1=comprehensive, 5=PhD)","Working hours (1=full-time, 2=part-time)","Education (1 = comprehensive, 5 = PhD)","Working hours (1 = full-time, 2 = part-time)",-0.11,-0.11,0.0
+"Education (1=comprehensive, 5=PhD)",Vigor at work T3,"Education (1 = comprehensive, 5 = PhD)",Vigor at work T3,0.03,0.03,0.0
+"Education (1=comprehensive, 5=PhD)",Vigor at work T2,"Education (1 = comprehensive, 5 = PhD)",Vigor at work T2,0.0,0.0,0.0
+"Education (1=comprehensive, 5=PhD)",Vigor at work T1,"Education (1 = comprehensive, 5 = PhD)",Vigor at work T1,0.0,0.0,0.0
+"Education (1=comprehensive, 5=PhD)","University (1=A, 2=B)","Education (1 = comprehensive, 5 = PhD)","University (1 = A, 2 = B)",-0.02,-0.02,0.0
+"Education (1=comprehensive, 5=PhD)","Type of employment contract (1 = permanent, 2=temporary)","Education (1 = comprehensive, 5 = PhD)","Type of employment contract (1 = permanent, 2 = temporary)",0.1,0.1,0.0
+"Education (1=comprehensive, 5=PhD)",Turnover intentions T2,"Education (1 = comprehensive, 5 = PhD)",Turnover intentions T2,0.06,0.06,0.0
+"Education (1=comprehensive, 5=PhD)",Turnover intentions T1,"Education (1 = comprehensive, 5 = PhD)",Turnover intentions T1,0.05,0.05,0.0
+"Education (1=comprehensive, 5=PhD)","Personnel group (1=academic, 2= administrative)","Education (1 = comprehensive, 5 = PhD)","Personnel group (1 = academic, 2 = administrative)",-0.63,-0.63,0.0
+"Education (1=comprehensive, 5=PhD)","Parental status (1=yes, 2=no)","Education (1 = comprehensive, 5 = PhD)","Parental status (1 = yes, 2 = no)",-0.08,-0.08,0.0
+"Education (1=comprehensive, 5=PhD)","Marital status (1=yes, 2=no)","Education (1 = comprehensive, 5 = PhD)","Marital status (1 = yes, 2 = no)",-0.12,-0.12,0.0
+"Education (1=comprehensive, 5=PhD)",Job insecurity T3,"Education (1 = comprehensive, 5 = PhD)",Job insecurity T3,-0.02,-0.02,0.0
+"Education (1=comprehensive, 5=PhD)",Job insecurity T2,"Education (1 = comprehensive, 5 = PhD)",Job insecurity T2,-0.03,-0.03,0.0
+"Education (1=comprehensive, 5=PhD)",Job insecurity T1,"Education (1 = comprehensive, 5 = PhD)",Job insecurity T1,-0.09,-0.09,0.0
+"Education (1=comprehensive, 5=PhD)",Job exhaustion T3,"Education (1 = comprehensive, 5 = PhD)",Job exhaustion T3,0.02,0.02,0.0
+"Education (1=comprehensive, 5=PhD)",Job exhaustion T2,"Education (1 = comprehensive, 5 = PhD)",Job exhaustion T2,0.05,0.05,0.0
+"Education (1=comprehensive, 5=PhD)",Job exhaustion T1,"Education (1 = comprehensive, 5 = PhD)",Job exhaustion T1,0.06,0.06,0.0
+"Education (1=comprehensive, 5=PhD)","Gender (1= women, 2 =men)","Education (1 = comprehensive, 5 = PhD)","Gender (1 = women, 2 = men)",0.15,0.15,0.0
+Age (in years),"Working hours (1=full-time, 2=part-time)",Age (in years),"Working hours (1 = full-time, 2 = part-time)",0.02,0.02,0.0
+Age (in years),Vigor at work T3,Age (in years),Vigor at work T3,0.14,0.14,0.0
+Age (in years),Vigor at work T2,Age (in years),Vigor at work T2,0.16,0.16,0.0
+Age (in years),Vigor at work T1,Age (in years),Vigor at work T1,0.2,0.2,0.0
+Age (in years),"University (1=A, 2=B)",Age (in years),"University (1 = A, 2 = B)",0.04,0.04,0.0
+Age (in years),"Type of employment contract (1 = permanent, 2=temporary)",Age (in years),"Type of employment contract (1 = permanent, 2 = temporary)",-0.49,-0.49,0.0
+Age (in years),Turnover intentions T2,Age (in years),Turnover intentions T2,-0.39,-0.39,0.0
+Age (in years),Turnover intentions T1,Age (in years),Turnover intentions T1,-0.42,-0.42,0.0
+Age (in years),"Personnel group (1=academic, 2= administrative)",Age (in years),"Personnel group (1 = academic, 2 = administrative)",0.0,0.0,0.0
+Age (in years),"Parental status (1=yes, 2=no)",Age (in years),"Parental status (1 = yes, 2 = no)",-0.36,-0.36,0.0
+Age (in years),"Marital status (1=yes, 2=no)",Age (in years),"Marital status (1 = yes, 2 = no)",-0.01,-0.01,0.0
+Age (in years),Job insecurity T3,Age (in years),Job insecurity T3,-0.29,-0.29,0.0
+Age (in years),Job insecurity T2,Age (in years),Job insecurity T2,-0.3,-0.3,0.0
+Age (in years),Job insecurity T1,Age (in years),Job insecurity T1,-0.26,-0.26,0.0
+Age (in years),Job exhaustion T3,Age (in years),Job exhaustion T3,-0.06,-0.06,0.0
+Age (in years),Job exhaustion T2,Age (in years),Job exhaustion T2,-0.07,-0.07,0.0
+Age (in years),Job exhaustion T1,Age (in years),Job exhaustion T1,-0.07,-0.07,0.0
+Age (in years),"Gender (1= women, 2 =men)",Age (in years),"Gender (1 = women, 2 = men)",0.03,0.03,0.0
+Age (in years),"Education (1=comprehensive, 5=PhD)",Age (in years),"Education (1 = comprehensive, 5 = PhD)",0.07,0.07,0.0
+Turnover intentions T3,"Working hours (1=full-time, 2=part-time)",Turnover intentions T3,"Working hours (1 = full-time, 2 = part-time)",0.03,0.03,0.0
+Turnover intentions T3,Vigor at work T3,Turnover intentions T3,Vigor at work T3,-0.33,-0.33,0.0
+Turnover intentions T3,Vigor at work T2,Turnover intentions T3,Vigor at work T2,-0.27,-0.27,0.0
+Turnover intentions T3,Vigor at work T1,Turnover intentions T3,Vigor at work T1,-0.23,-0.23,0.0
+Turnover intentions T3,"University (1=A, 2=B)",Turnover intentions T3,"University (1 = A, 2 = B)",0.01,0.01,0.0
+Turnover intentions T3,"Type of employment contract (1 = permanent, 2=temporary)",Turnover intentions T3,"Type of employment contract (1 = permanent, 2 = temporary)",0.39,0.39,0.0
+Turnover intentions T3,Turnover intentions T2,Turnover intentions T3,Turnover intentions T2,0.74,0.74,0.0
+Turnover intentions T3,Turnover intentions T1,Turnover intentions T3,Turnover intentions T1,0.62,0.62,0.0
+Turnover intentions T3,"Personnel group (1=academic, 2= administrative)",Turnover intentions T3,"Personnel group (1 = academic, 2 = administrative)",-0.14,-0.14,0.0
+Turnover intentions T3,"Parental status (1=yes, 2=no)",Turnover intentions T3,"Parental status (1 = yes, 2 = no)",-0.02,-0.02,0.0
+Turnover intentions T3,"Marital status (1=yes, 2=no)",Turnover intentions T3,"Marital status (1 = yes, 2 = no)",-0.02,-0.02,0.0
+Turnover intentions T3,Job insecurity T3,Turnover intentions T3,Job insecurity T3,0.51,0.51,0.0
+Turnover intentions T3,Job insecurity T2,Turnover intentions T3,Job insecurity T2,0.4,0.4,0.0
+Turnover intentions T3,Job insecurity T1,Turnover intentions T3,Job insecurity T1,0.32,0.32,0.0
+Turnover intentions T3,Job exhaustion T3,Turnover intentions T3,Job exhaustion T3,0.35,0.35,0.0
+Turnover intentions T3,Job exhaustion T2,Turnover intentions T3,Job exhaustion T2,0.32,0.32,0.0
+Turnover intentions T3,Job exhaustion T1,Turnover intentions T3,Job exhaustion T1,0.25,0.25,0.0
+Turnover intentions T3,"Gender (1= women, 2 =men)",Turnover intentions T3,"Gender (1 = women, 2 = men)",0.04,0.04,0.0
+Turnover intentions T3,"Education (1=comprehensive, 5=PhD)",Turnover intentions T3,"Education (1 = comprehensive, 5 = PhD)",0.06,0.06,0.0
+Turnover intentions T3,Age (in years),Turnover intentions T3,Age (in years),-0.42,-0.42,0.0

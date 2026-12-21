@@ -1,0 +1,13 @@
+,Adjustment to general environment,Adjustment to interact with HCNs,Adjustment to the work situation,Training Yes/No,Training length,Training comprehensiveness,Language skills,Cultural distance,Geographical distance,Time in HC,Age,Gender
+Adjustment to general environment,1.0,0.599,0.505,0.026,0.095,0.119,0.376,-0.118,0.014,0.135,-0.031,-0.001
+Adjustment to interact with HCNs,0.599,1.0,0.525,-0.015,0.65,0.039,0.469,-0.092,-0.014,0.211,0.034,0.064
+Adjustment to the work situation,0.505,0.525,1.0,-0.056,-0.008,-0.047,0.157,-0.054,-0.019,0.116,0.151,-0.03
+Training Yes/No,0.026,-0.015,-0.056,1.0,0.533,0.541,-0.036,-0.025,0.145,-0.058,-0.098,0.085
+Training length,0.095,0.65,-0.008,0.533,1.0,0.012,0.072,0.051,-0.049,0.121,0.091,0.038
+Training comprehensiveness,0.119,0.039,-0.047,0.541,0.012,1.0,-0.026,-0.038,0.083,-0.068,-0.1,0.023
+Language skills,0.376,0.469,0.157,-0.036,0.072,-0.026,1.0,-0.281,0.019,0.157,-0.07,0.152
+Cultural distance,-0.118,-0.092,-0.054,-0.025,0.051,-0.038,-0.281,1.0,0.203,0.051,0.198,-0.064
+Geographical distance,0.014,-0.014,-0.019,0.145,-0.049,0.083,0.019,0.203,1.0,-0.007,-0.009,0.033
+Time in HC,0.135,0.211,0.116,-0.058,0.121,-0.068,0.157,0.051,-0.007,1.0,0.212,-0.065
+Age,-0.031,0.034,0.151,-0.098,0.091,-0.1,-0.07,0.198,-0.009,0.212,1.0,-0.2
+Gender,-0.001,0.064,-0.03,0.085,0.038,0.023,0.152,-0.064,0.033,-0.065,-0.2,1.0

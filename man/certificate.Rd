@@ -11,9 +11,13 @@ certificate(x)
 }
 \value{
 A list with \code{witness} (the certificate vector \code{v}, or \code{NULL} when the
-verdict is not \code{inconsistent} via the witness tier), \code{margin} (the value
-\verb{B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)}), \code{b_upper} (the rigorous upper
-bound \code{B_upper}), \code{verdict} and \code{tier}.
+verdict is not \code{inconsistent} via a vector witness), \code{witness_matrix} (the
+factor \code{W} of a matrix witness \verb{Z = WW'} found by the SDP tier, or \code{NULL}),
+\code{margin} (the value \verb{B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)}), \code{b_upper}
+(the rigorous upper bound \code{B_upper}), \code{bracket} (rigorous lower and upper
+bounds on the attainable minimum eigenvalue \verb{t*} when the SDP tier
+computed them), \code{t_hat} (the solver's estimate of \verb{t*}, not a
+certificate), \code{boundary}, \code{verdict} and \code{tier}.
 }
 \description{
 Extract the inconsistency certificate from a \code{corr_psd_check}

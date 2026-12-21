@@ -47,6 +47,11 @@
   c(lo = max(-1, g - rad), hi = min(1, g + rad))
 }
 
+# Validate with NA cells allowed only when there are any.
+.validate_corr_maybe_na <- function(R) {
+  if ((is.matrix(R) || is.data.frame(R)) && anyNA(R)) .validate_corr_na(R) else .validate_corr(R)
+}
+
 # Relaxed validation: like .validate_corr but permits NA off-diagonals.
 .validate_corr_na <- function(R) {
   if (is.data.frame(R)) {
@@ -61,19 +66,51 @@
   if (nrow(R) < 2L) {
     stop("`R` must have at least 2 variables.", call. = FALSE)
   }
+  if (any(is.nan(R)) || any(is.infinite(R))) {
+    stop(
+      "`R` contains NaN or infinite entries; use NA for unreported cells.",
+      call. = FALSE
+    )
+  }
   d <- diag(R)
   if (anyNA(d) || any(abs(d - 1) > 1e-8)) {
     stop("Diagonal entries must equal 1 (and be non-missing).", call. = FALSE)
-  }
-  asym <- max(abs(R - t(R)), na.rm = TRUE)
-  if (is.finite(asym) && asym > 1e-6) {
-    stop("`R` is not symmetric.", call. = FALSE)
   }
   # NA must be mirrored across the diagonal
   na_ok <- all(is.na(R) == is.na(t(R)))
   if (!na_ok) {
     stop("Missing (NA) entries must be symmetric.", call. = FALSE)
   }
+  # Same symmetry rules as .validate_corr(): error on a large asymmetry,
+  # symmetrize a small one (the box and the witness bound assume symmetry).
+  asym <- max(abs(R - t(R)), na.rm = TRUE)
+  if (is.finite(asym) && asym > 1e-4) {
+    stop(
+      sprintf(
+        paste0(
+          "`R` is not symmetric (max |R - t(R)| = %.3g > %.3g). ",
+          "Refusing to symmetrize a strongly asymmetric matrix."
+        ),
+        asym,
+        1e-4
+      ),
+      call. = FALSE
+    )
+  }
+  if (is.finite(asym) && asym > 1e-8) {
+    warning(
+      sprintf(
+        paste0(
+          "`R` is not exactly symmetric (max |R - t(R)| = %.3g); ",
+          "symmetrizing as (R + t(R)) / 2."
+        ),
+        asym
+      ),
+      call. = FALSE
+    )
+  }
+  R <- (R + t(R)) / 2
+  diag(R) <- 1
   R
 }
 
@@ -139,6 +176,15 @@ implied_interval <- function(
   }
   if (is.null(dim(cells))) {
     cells <- matrix(cells, nrow = 1)
+  }
+  if (ncol(cells) != 2L || anyNA(cells) || any(cells < 1L | cells > p)) {
+    stop(
+      sprintf(
+        "`cells` must be a length-2 vector or a 2-column matrix of (i, j) pairs with indices in 1..%d.",
+        p
+      ),
+      call. = FALSE
+    )
   }
   storage.mode(cells) <- "integer"
 

@@ -1,0 +1,381 @@
+---
+title: "Simulation 3: Pairwise deletion, missingness and rounding"
+subtitle: "Run after 01_correlation_generators.qmd and 02_rounding_simulation.qmd"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    number-sections: true
+    code-fold: show
+execute:
+  warning: false
+  message: false
+---
+
+# Introduction
+
+Simulation 2 showed that rounding alone rarely makes a valid correlation matrix invalid, unless the matrix was already very close to the boundary. This simulation adds a second innocuous source of invalid matrices: **pairwise deletion**. When data are missing and each correlation is computed from the cases that have both variables, different correlations rest on different subsets of cases. The resulting matrix is no longer the correlation matrix of any single dataset, so nothing guarantees that it is positive semidefinite (PSD).
+
+This follows the same ADEMP structure (Siepe et al., 2024) as Simulation 2, uses the same generators (from the port package: `gen_clustered()` and its stress variants), and the same rounding rule (half away from zero). Half up and truncation are not repeated: Simulation 2 showed half up is identical and truncation only makes violations rarer.
+
+```{r}
+#| label: setup
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggplot2)
+library(knitr)
+
+library(port)                            # gen_clustered(), gen_clustered_high_loadings(), gen_clustered_composite()
+
+source("functions/helpers.R")            # offdiag()
+
+options(scipen = 999)
+```
+
+# Aims
+
+1. Estimate how often pairwise deletion under missing completely at random (MCAR) data produces a matrix that is not PSD, by proportion missing, sample size n and number of variables p, with and without rounding.
+2. Estimate the shift in the smallest eigenvalue caused by pairwise deletion, compared with the complete-data matrix, and its lower tail.
+3. Find a cutoff for the smallest eigenvalue that accounts for pairwise deletion as well as rounding, and check whether it can be predicted from p, n and the proportion missing.
+
+# Data-generating mechanisms
+
+For each iteration:
+
+1. Generate a sample correlation matrix R with the hierarchical clustered-constructs generator (derived in `00_dgp_justification.qmd`) or its high-loadings variant (from `01_correlation_generators.qmd`), at sample size n. This is the same "true" matrix as in Simulation 2.
+2. Generate a dataset of n cases whose correlation matrix is exactly R, with `MASS::mvrnorm(empirical = TRUE)` (which `faux::rnorm_multi(empirical = TRUE)` calls). Because the complete-data matrix equals R exactly, any change in the smallest eigenvalue comes only from deletion and rounding.
+3. Delete each value independently with probability m (MCAR). The missingness masks are nested: a value missing at m = .05 is also missing at every larger m. So the missingness levels are compared on the same data (a paired design).
+4. Compute the pairwise-deletion correlation matrix (`cor(use = "pairwise.complete.obs")`), and round it to 2 and 3 decimals.
+
+The composite generator is not used. A total score is usually missing whenever one of its parts is missing, which is not MCAR per cell and would need its own missingness model.
+
+Factors:
+
+- `generator` ∈ {clustered, clustered_high_loadings}
+- `p` ∈ {3, 5, 8, 12, 20, 30, 40}
+- `n` ∈ {50, 100, 200, 500, 1000, MetaBUS-like}, each floored at p + 10
+- `m` (proportion of values missing, MCAR) ∈ {0, .01, .02, .05, .10, .20, .30}. m = 0 is the negative control: the pairwise matrix then equals the complete-data matrix.
+- `decimals` ∈ {unrounded, 2, 3}
+- K = 2000 datasets per generator × p × n: 168,000 datasets and 3.5 million matrices.
+
+```{r}
+#| label: generators
+n_levels <- c("50", "100", "200", "500", "1000", "MetaBUS-like")
+miss_levels <- c(0, 0.01, 0.02, 0.05, 0.10, 0.20, 0.30)
+
+draw_n <- function(p, n_level) {
+  n <- if (n_level == "MetaBUS-like") round(exp(rnorm(1, log(200), 0.88))) else as.numeric(n_level)
+  max(n, p + 10)
+}
+
+generate_matrix <- function(generator, p, n) {
+  switch(generator,
+    clustered               = gen_clustered(p, n = n),
+    clustered_high_loadings = gen_clustered_high_loadings(p, n = n))
+}
+
+generators <- c("clustered", "clustered_high_loadings")
+```
+
+# Estimands
+
+For each condition (generator × p × n × m × decimals):
+
+- **Violation rate**: Pr(λ_min < −10⁻¹⁰), the proportion of matrices that are not PSD. The tolerance follows Simulation 2.
+- **Shift**: Δ = λ_min(observed) − λ_min(complete data). Median, 95% prediction interval and 0.5th percentile.
+- **Cutoff**: the 0.5th percentile of Δ for pairwise deletion plus rounding, by p, n and m.
+
+A rough prediction for the size of the shift: under MCAR, a correlation computed from the n(1 − m)² cases that have both variables differs from the complete-data correlation with SD of about σ = √((1/(1 − m)² − 1)/n) (an upper bound, at r = 0). If these differences were independent across pairs, the smallest eigenvalue would drop by up to about 2σ√p, the edge of the semicircle law for a random symmetric p × p matrix with entries of SD σ. The simulation checks how well this predicts the lower tail.
+
+# Methods
+
+```{r}
+#| label: methods
+min_eig <- function(R) min(eigen(R, symmetric = TRUE, only.values = TRUE)$values)
+
+round_half_away <- function(x, d) sign(x) * floor(abs(x) * 10^d + 0.5) / 10^d
+
+round_matrix <- function(R, d) {
+  out <- R
+  out[upper.tri(out)] <- round_half_away(R[upper.tri(R)], d)
+  out[lower.tri(out)] <- t(out)[lower.tri(out)]
+  diag(out) <- 1
+  out
+}
+
+pairwise_cor <- function(X) suppressWarnings(cor(X, use = "pairwise.complete.obs"))
+```
+
+# Performance measures and Monte Carlo uncertainty
+
+As in Simulation 2: Wilson 95% CIs for proportions, and distribution-free order-statistic CIs for quantiles. With K = 2000 the 0.5th percentile rests on about 10 values, so cutoffs are reported with their CI lower limit.
+
+```{r}
+#| label: mc-helpers
+wilson <- function(x, n, z = 1.96) {
+  ph <- x / n
+  centre <- (ph + z^2 / (2 * n)) / (1 + z^2 / n)
+  half   <- z * sqrt(ph * (1 - ph) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+  tibble(est = ph, lo = pmax(0, centre - half), hi = pmin(1, centre + half))
+}
+
+quantile_ci <- function(x, q, z = 1.96) {
+  x <- sort(x); K <- length(x)
+  lo_rank <- max(1, floor(K * q - z * sqrt(K * q * (1 - q))))
+  hi_rank <- min(K, ceiling(K * q + z * sqrt(K * q * (1 - q))))
+  tibble(est = unname(quantile(x, q)), lo = x[lo_rank], hi = x[hi_rank])
+}
+```
+
+# Run the simulation
+
+Results are saved to `data/simulation_3_results.rds` the first time this runs (about 15 minutes on 3 cores). Later renders load that file. Set `rerun_simulation <- TRUE`, or delete the file, after changing anything above this chunk. The simulation runs in parallel on all but one core (not on Windows), with one seed per dataset, so results do not depend on the number of cores.
+
+```{r}
+#| label: run
+K <- 2000
+ps <- c(3, 5, 8, 12, 20, 30, 40)
+rerun_simulation <- FALSE
+results_path <- "data/simulation_3_results.rds"
+
+conditions <- expand_grid(m = miss_levels, decimals = c(NA, 2, 3)) |>
+  mutate(col = paste0("m", m, "_", ifelse(is.na(decimals), "none", paste0("d", decimals))))
+
+simulate_one <- function(generator, p, n_level, seed) {
+  set.seed(seed)
+  n <- draw_n(p, n_level)
+  R <- generate_matrix(generator, p, n)
+  X <- MASS::mvrnorm(n, mu = rep(0, p), Sigma = R, empirical = TRUE)
+  U <- matrix(runif(n * p), n, p)          # nested MCAR masks
+  out <- c(n = n, min_eigen_true = min_eig(R))
+  for (m in miss_levels) {
+    Xm <- X; Xm[U < m] <- NA
+    C <- pairwise_cor(Xm)
+    if (anyNA(C)) { out[conditions$col[conditions$m == m]] <- NA; next }
+    out[paste0("m", m, "_none")] <- min_eig(C)
+    for (d in 2:3) out[paste0("m", m, "_d", d)] <- min_eig(round_matrix(C, d))
+  }
+  out
+}
+
+if (!rerun_simulation && file.exists(results_path)) {
+  saved <- readRDS(results_path)
+  stopifnot(saved$K == K)
+  sims <- saved$sims
+} else {
+  design <- expand_grid(generator = generators, n_level = n_levels, p = ps, iteration = seq_len(K)) |>
+    mutate(seed = 30261219L + row_number())
+  cores <- if (.Platform$OS.type == "windows") 1 else max(1, parallel::detectCores() - 1)
+  out <- parallel::mclapply(seq_len(nrow(design)), \(i)
+    simulate_one(design$generator[i], design$p[i], design$n_level[i], design$seed[i]),
+    mc.cores = cores)
+  sims <- bind_cols(design, as_tibble(do.call(rbind, out))) |>
+    mutate(across(c(min_eigen_true, all_of(conditions$col)), \(x) signif(x, 7)))
+  saveRDS(list(K = K, sims = sims, created = Sys.time()), results_path, compress = "xz")
+}
+
+results <- sims |>
+  pivot_longer(all_of(conditions$col), names_to = "col", values_to = "min_eigen_obs") |>
+  left_join(conditions, by = "col") |>
+  select(-col) |>
+  mutate(shift = min_eigen_obs - min_eigen_true)
+```
+
+## Checks
+
+```{r}
+#| label: checks
+tol <- 1e-10
+
+# 1. negative control: with no missingness and no rounding, the pairwise matrix is the complete-data matrix
+results |>
+  filter(m == 0, is.na(decimals)) |>
+  summarise(max_abs_shift = max(abs(shift)), any_violation = any(min_eigen_obs < -tol)) |>
+  kable(digits = 12, caption = "Negative control (m = 0, unrounded).")
+
+# 2. no undefined pairwise correlations (every pair has at least 2 joint cases)
+results |> summarise(prop_missing_values = mean(is.na(min_eigen_obs))) |> kable(digits = 5)
+```
+
+# Results
+
+```{r}
+#| label: labels
+lab_gen <- c(clustered = "Clustered (reference)", clustered_high_loadings = "Clustered, high loadings")
+pal_m <- setNames(c("grey55", viridisLite::viridis(6, end = 0.92, direction = -1)),
+                  paste0(miss_levels * 100, "%"))
+
+res <- results |>
+  mutate(gen_lab = factor(lab_gen[generator], levels = lab_gen),
+         n_lab   = factor(ifelse(n_level == "MetaBUS-like", n_level, paste("n =", n_level)),
+                          levels = c(paste("n =", c(50, 100, 200, 500, 1000)), "MetaBUS-like")),
+         m_lab   = factor(paste0(m * 100, "%"), levels = paste0(miss_levels * 100, "%")),
+         dec_lab = factor(ifelse(is.na(decimals), "Unrounded", paste(decimals, "decimals")),
+                          levels = c("Unrounded", "2 decimals", "3 decimals")),
+         delta   = ifelse(is.na(decimals), 0, 0.5 * 10^-decimals),
+         sigma   = sqrt((1 / (1 - m)^2 - 1) / n))
+
+theme_sim <- theme_classic(base_size = 12) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold"))
+```
+
+## Violation rates
+
+```{r}
+#| label: violations
+viol <- res |>
+  filter(!is.na(min_eigen_obs)) |>
+  group_by(gen_lab, n_lab, p, m_lab, dec_lab) |>
+  summarise(k = n(), x = sum(min_eigen_obs < -tol), .groups = "drop") |>
+  mutate(ci = map2(x, k, wilson)) |>
+  unnest_wider(ci)
+
+plot_violations <- function(gen) {
+  viol |>
+    filter(gen_lab == gen) |>
+    ggplot(aes(p, est, colour = m_lab, fill = m_lab)) +
+    geom_ribbon(aes(ymin = lo, ymax = hi), colour = NA, alpha = 0.15) +
+    geom_line() + geom_point(size = 1.1) +
+    facet_grid(n_lab ~ dec_lab) +
+    scale_colour_manual(values = pal_m, name = "Missing (MCAR)") +
+    scale_fill_manual(values = pal_m, name = "Missing (MCAR)") +
+    scale_x_continuous(breaks = ps) +
+    scale_y_continuous(breaks = c(0, 0.5, 1)) +
+    labs(x = "Number of variables p", y = "Proportion not PSD", title = gen) +
+    theme_sim + guides(colour = guide_legend(nrow = 1), fill = guide_legend(nrow = 1))
+}
+```
+
+```{r}
+#| label: fig-violations-clustered
+#| fig-width: 11
+#| fig-height: 10
+#| fig-cap: "Clustered (reference): proportion of pairwise-deletion matrices that are not PSD, with Wilson 95% CIs, by sample size (rows), rounding (columns) and proportion missing (colours). 0% missing is the negative control without rounding."
+plot_violations("Clustered (reference)")
+```
+
+```{r}
+#| label: fig-violations-high
+#| fig-width: 11
+#| fig-height: 10
+#| fig-cap: "Clustered, high loadings: proportion of pairwise-deletion matrices that are not PSD."
+plot_violations("Clustered, high loadings")
+```
+
+```{r}
+#| label: tab-violations
+viol |>
+  filter(n_lab == "MetaBUS-like", dec_lab == "2 decimals", p %in% c(5, 12, 20, 40)) |>
+  transmute(generator = gen_lab, p, m_lab, rate = sprintf("%.3f [%.3f, %.3f]", est, lo, hi)) |>
+  pivot_wider(names_from = m_lab, values_from = rate) |>
+  kable(caption = "Violation rate [95% CI] at MetaBUS-like n, 2 decimals, by proportion missing.")
+```
+
+## The shift caused by pairwise deletion
+
+```{r}
+#| label: shift-summary
+shift_q <- res |>
+  filter(!is.na(shift), m > 0) |>
+  group_by(gen_lab, n_lab, n_level, p, m, m_lab, dec_lab, delta) |>
+  summarise(sigma = mean(sigma), median = median(shift),
+            pi_lo = quantile(shift, .025), pi_hi = quantile(shift, .975),
+            q005 = quantile(shift, .005), q005_ci = list(quantile_ci(shift, .005)),
+            .groups = "drop") |>
+  unnest_wider(q005_ci, names_sep = "_")
+```
+
+```{r}
+#| label: fig-shift-sigma
+#| fig-width: 11
+#| fig-height: 5
+#| fig-cap: "0.5th percentile of the shift caused by pairwise deletion (unrounded), against the predicted scale σ√p, for fixed n. Dashed line: −2σ√p, the semicircle-law prediction. Points below the line mean the lower tail is heavier than predicted."
+shift_q |>
+  filter(dec_lab == "Unrounded", n_level != "MetaBUS-like") |>
+  ggplot(aes(sigma * sqrt(p), q005, colour = m_lab)) +
+  geom_abline(slope = -2, intercept = 0, linetype = "dashed", colour = "grey40") +
+  geom_point(alpha = 0.8, size = 1.4) +
+  facet_wrap(~ gen_lab) +
+  scale_colour_manual(values = pal_m, name = "Missing (MCAR)") +
+  labs(x = "σ√p", y = "0.5th percentile of shift") +
+  theme_sim + guides(colour = guide_legend(nrow = 1))
+```
+
+```{r}
+#| label: shift-fit
+# how many multiples of sigma * sqrt(p) is the lower tail, at worst?
+fit_k <- shift_q |>
+  filter(dec_lab == "Unrounded", n_level != "MetaBUS-like") |>
+  mutate(k = -q005 / (sigma * sqrt(p)))
+
+fit_k |>
+  group_by(gen_lab, m_lab) |>
+  summarise(k_median = median(k), k_max = max(k), .groups = "drop") |>
+  mutate(across(where(is.double), \(x) round(x, 2))) |>
+  kable(caption = "Lower tail of the deletion shift in units of σ√p (0.5th percentile = −k·σ√p).")
+```
+
+## A cutoff for pairwise deletion plus rounding
+
+The cutoff for each p, n and proportion missing is the lowest 0.5th percentile of the shift after pairwise deletion and rounding to 2 decimals, across the two generators. Unlike rounding alone, it depends strongly on n and on m, so it is shown as a figure and a formula rather than one number.
+
+```{r}
+#| label: fig-cutoff
+#| fig-width: 11
+#| fig-height: 5
+#| fig-cap: "Cutoff (lowest 0.5th percentile of the shift across generators) after pairwise deletion and rounding to 2 decimals, by p, n and proportion missing. The grey line is the rounding-only rule of thumb from Simulation 2 (−3.5δ = −.0175)."
+cutoffs <- shift_q |>
+  filter(dec_lab == "2 decimals", n_level != "MetaBUS-like") |>
+  group_by(n_lab, n_level, p, m, m_lab, delta) |>
+  summarise(cutoff = min(q005), cutoff_ci_lo = min(q005_ci_lo), sigma = mean(sigma), .groups = "drop")
+
+ggplot(cutoffs, aes(p, cutoff, colour = m_lab)) +
+  geom_hline(yintercept = -3.5 * 0.005, colour = "grey60") +
+  geom_line() + geom_point(size = 1.1) +
+  facet_wrap(~ n_lab, nrow = 1) +
+  scale_colour_manual(values = pal_m, name = "Missing (MCAR)") +
+  scale_x_continuous(breaks = c(3, 12, 20, 40)) +
+  labs(x = "Number of variables p", y = "Cutoff (smallest eigenvalue)") +
+  theme_sim + guides(colour = guide_legend(nrow = 1))
+```
+
+```{r}
+#| label: cutoff-formula
+# formula cutoff: −(k · σ√p + 3.5δ), with k = 2 (semicircle law) and with the worst k observed
+k_worst <- max(fit_k$k)
+expand_grid(k = c(2, k_worst)) |>
+  mutate(coverage = map_dbl(k, \(kk) mean(-(kk * cutoffs$sigma * sqrt(cutoffs$p) + 3.5 * cutoffs$delta) <=
+                                            cutoffs$cutoff_ci_lo)),
+         median_slack = map_dbl(k, \(kk) median(cutoffs$cutoff +
+                                                (kk * cutoffs$sigma * sqrt(cutoffs$p) + 3.5 * cutoffs$delta)))) |>
+  mutate(across(where(is.double), \(x) round(x, 3))) |>
+  kable(caption = "Formula cutoff −(k·σ√p + 3.5δ): share of cells where it lies at or below the CI lower limit of the simulated cutoff, and the median gap.")
+```
+
+# Conclusions
+
+Numbers below are from the run rendered here (K = 2000 per cell, saved in `data/simulation_3_results.rds`).
+
+1. **The negative control behaves.** With no missing data and no rounding, the pairwise matrix equals the complete-data matrix exactly and no matrix is invalid.
+2. **Pairwise deletion is a far stronger source of invalid matrices than rounding.** At MetaBUS-like n and 2 decimals, the clustered reference generator gives:
+   - 5% missing: 0.8% invalid at p = 12, 3.8% at p = 20 and 19% at p = 40;
+   - 20% missing: 7.1%, 22% and 56%.
+
+   The high-loadings generator gives 11% invalid at p = 20 with 5% missing, and 41% at p = 40 (54% and 88% with 20% missing). Rounding alone, at MetaBUS-like n and 2 decimals, gave at most 1.2% (clustered) and 7.7% (high loadings).
+3. **Sample size and p drive it, as for rounding, but much more steeply.** With n = 1000, 30% missing gives at most 7.6% invalid matrices for the reference generator (69% for high loadings). With n = 50, 5% missing gives 15% invalid at p = 20 and 89% at p = 30 (69% and 100% for high loadings).
+4. **Once there is missing data, rounding adds almost nothing.** The unrounded and 2-decimal panels are nearly identical. The deletion shift is usually one or two orders of magnitude larger than the rounding shift.
+5. **The deletion shift scales with σ√p,** where σ = √((1/(1 − m)² − 1)/n) is the extra noise in each pairwise correlation. Its 0.5th percentile is −k·σ√p, with k typically between about 0.3 and 1.1 (10th to 90th percentile across cells; median 0.58) and at most 1.86, below the semicircle-law value of 2.
+6. **Cutoff.** A conservative cutoff for pairwise deletion plus rounding is **−(2σ√p + 3.5δ)**, which lies at or below the simulated cutoff in 99.5% of cells (using the worst observed k, 1.86, instead of 2 gives 99%). Unlike the rounding cutoff, it depends heavily on n and m. For example, with n = 200, 5% missing and p = 20, σ√p ≈ .10 and the cutoff is about −.225, more than ten times the rounding-only cutoff (−.0175).
+7. **For MetaBUS**, many of the 952 non-PD matrices that rounding cannot explain (Simulation 2) could be explained by pairwise deletion with modest missingness. MetaBUS does not record missingness, so this cannot be checked directly. Articles that report a range of N, or footnote pairwise deletion, are the natural place to look.
+
+# Limitations
+
+- Missingness is MCAR, the most benign case. Missingness related to the variables themselves (MAR, MNAR) also biases the pairwise correlations, which can move the matrix further from valid.
+- Every variable has the same missingness rate. Real tables often mix nearly complete demographics with sparsely answered scales.
+- Published tables rarely report the proportion missing, so the cutoff formula needs an assumed or reported m and the minimum pairwise n.
+
+# References
+
+Siepe, B. S., Bartoš, F., Morris, T. P., Boulesteix, A.-L., Heck, D. W., & Pawel, S. (2024). Simulation studies for methodological research in psychology: A standardized template for planning, preregistration, and reporting. *Psychological Methods*. https://doi.org/10.1037/met0000695

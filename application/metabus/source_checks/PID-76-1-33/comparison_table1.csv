@@ -1,0 +1,37 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Non-reactivity,Observing,Non-Reactivity,Observing,0.4,0.4,0.0
+Non-judging,Observing,Non-Judging,Observing,-0.31,0.31,0.62
+Non-judging,Non-reactivity,Non-Judging,Non-Reactivity,-0.03,-0.03,0.0
+Describing,Observing,Describing,Observing,0.22,0.22,0.0
+Describing,Non-reactivity,Describing,Non-Reactivity,0.31,0.31,0.0
+Describing,Non-judging,Describing,Non-Judging,0.19,0.19,0.0
+Depressive symptoms,Observing,Depressive Symptoms,Observing,0.1,0.1,0.0
+Depressive symptoms,Non-reactivity,Depressive Symptoms,Non-Reactivity,-0.19,-0.19,0.0
+Depressive symptoms,Non-judging,Depressive Symptoms,Non-Judging,-0.49,-0.49,0.0
+Depressive symptoms,Describing,Depressive Symptoms,Describing,-0.25,-0.25,0.0
+Anxiety symptoms (worry),Observing,Anxiety Symptoms (Worry),Observing,0.04,0.04,0.0
+Anxiety symptoms (worry),Non-reactivity,Anxiety Symptoms (Worry),Non-Reactivity,-0.25,-0.25,0.0
+Anxiety symptoms (worry),Non-judging,Anxiety Symptoms (Worry),Non-Judging,-0.42,-0.42,0.0
+Anxiety symptoms (worry),Describing,Anxiety Symptoms (Worry),Describing,-0.22,-0.22,0.0
+Anxiety symptoms (worry),Depressive symptoms,Anxiety Symptoms (Worry),Depressive Symptoms,0.43,0.43,0.0
+Affective lability,Observing,Affective Lability,Observing,0.14,0.14,0.0
+Affective lability,Non-reactivity,Affective Lability,Non-Reactivity,-0.1,-0.1,0.0
+Affective lability,Non-judging,Affective Lability,Non-Judging,-0.51,-0.51,0.0
+Affective lability,Describing,Affective Lability,Describing,-0.26,-0.26,0.0
+Affective lability,Depressive symptoms,Affective Lability,Depressive Symptoms,0.61,0.61,0.0
+Affective lability,Anxiety symptoms (worry),Affective Lability,Anxiety Symptoms (Worry),0.45,0.45,0.0
+Acting with awareness,Observing,Acting with Awareness,Observing,-0.15,0.15,0.3
+Acting with awareness,Non-reactivity,Acting with Awareness,Non-Reactivity,-0.01,-0.01,0.0
+Acting with awareness,Non-judging,Acting with Awareness,Non-Judging,0.49,0.49,0.0
+Acting with awareness,Describing,Acting with Awareness,Describing,0.32,0.32,0.0
+Acting with awareness,Depressive symptoms,Acting with Awareness,Depressive Symptoms,-0.46,-0.46,0.0
+Acting with awareness,Anxiety symptoms (worry),Acting with Awareness,Anxiety Symptoms (Worry),-0.33,-0.33,0.0
+Acting with awareness,Affective lability,Acting with Awareness,Affective Lability,-0.5,-0.5,0.0
+Distress intolerance,Observing,Distress Intolerance,Observing,0.12,0.12,0.0
+Distress intolerance,Non-reactivity,Distress Intolerance,Non-Reactivity,-0.15,-0.15,0.0
+Distress intolerance,Non-judging,Distress Intolerance,Non-Judging,-0.52,0.52,1.04
+Distress intolerance,Describing,Distress Intolerance,Describing,-0.23,-0.23,0.0
+Distress intolerance,Depressive symptoms,Distress Intolerance,Depressive Symptoms,0.53,0.53,0.0
+Distress intolerance,Anxiety symptoms (worry),Distress Intolerance,Anxiety Symptoms (Worry),0.52,0.52,0.0
+Distress intolerance,Affective lability,Distress Intolerance,Affective Lability,0.6,0.6,0.0
+Distress intolerance,Acting with awareness,Distress Intolerance,Acting with Awareness,-0.43,-0.43,0.0

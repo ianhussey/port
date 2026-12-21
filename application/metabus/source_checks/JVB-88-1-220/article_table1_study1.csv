@@ -1,0 +1,9 @@
+,Concern,Control,Curiosity,Confidence,Career planning,Career decision-making difficulties,Career exploration,Occupational self-efficacy
+Concern,1.0,0.31,0.3,0.4,0.55,-0.4,0.38,0.36
+Control,0.31,1.0,0.44,0.55,0.27,-0.31,0.11,0.5
+Curiosity,0.3,0.44,1.0,0.5,0.07,-0.07,0.17,0.32
+Confidence,0.4,0.55,0.5,1.0,0.21,-0.21,0.23,0.47
+Career planning,0.55,0.27,0.07,0.21,1.0,-0.7,0.2,0.37
+Career decision-making difficulties,-0.4,-0.31,-0.07,-0.21,-0.7,1.0,-0.07,-0.38
+Career exploration,0.38,0.11,0.17,0.23,0.2,-0.07,1.0,0.17
+Occupational self-efficacy,0.36,0.5,0.32,0.47,0.37,-0.38,0.17,1.0

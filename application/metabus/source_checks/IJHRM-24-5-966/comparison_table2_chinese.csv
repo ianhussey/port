@@ -1,0 +1,37 @@
+var1,var2,article_r,metabus_r,diff
+Gender,Age,-0.1,-0.1,0.0
+Gender,Education level,-0.08,-0.08,0.0
+Gender,Organizational rank,-0.02,-0.02,0.0
+Gender,Organizational tenure,-0.03,-0.03,0.0
+Gender,Turnover experience,-0.01,-0.01,0.0
+Gender,LMX,-0.01,-0.01,0.0
+Gender,Co-worker satisfaction,-0.0,0.0,0.0
+Gender,Turnover intention,-0.03,-0.03,0.0
+Age,Education level,-0.21,-0.21,0.0
+Age,Organizational rank,-0.47,-0.47,0.0
+Age,Organizational tenure,-0.17,-0.17,0.0
+Age,Turnover experience,-0.26,-0.26,0.0
+Age,LMX,0.0,0.0,0.0
+Age,Co-worker satisfaction,-0.06,-0.06,0.0
+Age,Turnover intention,-0.07,-0.07,0.0
+Education level,Organizational rank,-0.05,-0.05,0.0
+Education level,Organizational tenure,-0.24,-0.24,0.0
+Education level,Turnover experience,-0.18,-0.18,0.0
+Education level,LMX,-0.02,-0.02,0.0
+Education level,Co-worker satisfaction,-0.01,-0.01,0.0
+Education level,Turnover intention,-0.07,-0.07,0.0
+Organizational rank,Organizational tenure,-0.14,-0.14,0.0
+Organizational rank,Turnover experience,-0.19,-0.19,0.0
+Organizational rank,LMX,-0.02,-0.02,0.0
+Organizational rank,Co-worker satisfaction,-0.13,-0.13,0.0
+Organizational rank,Turnover intention,-0.11,-0.11,0.0
+Organizational tenure,Turnover experience,-0.04,-0.04,0.0
+Organizational tenure,LMX,-0.11,-0.11,0.0
+Organizational tenure,Co-worker satisfaction,-0.12,-0.12,0.0
+Organizational tenure,Turnover intention,-0.26,-0.26,0.0
+Turnover experience,LMX,0.07,0.07,0.0
+Turnover experience,Co-worker satisfaction,-0.03,-0.03,0.0
+Turnover experience,Turnover intention,-0.03,-0.03,0.0
+LMX,Co-worker satisfaction,-0.53,-0.53,0.0
+LMX,Turnover intention,-0.37,-0.37,0.0
+Co-worker satisfaction,Turnover intention,-0.39,-0.39,0.0

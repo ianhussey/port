@@ -1,0 +1,79 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Stress,Walking,Stress,Walking,-0.34,-0.34,0.0
+Standing,Walking,Standing,Walking,-0.36,-0.36,0.0
+Standing,Stress,Standing,Stress,0.04,0.04,0.0
+Sitting,Walking,Sitting,Walking,-0.37,-0.37,0.0
+Sitting,Stress,Sitting,Stress,0.24,0.24,0.0
+Sitting,Standing,Sitting,Standing,-0.34,-0.34,0.0
+Satisfaction,Walking,Satisfaction,Walking,0.29,0.29,0.0
+Satisfaction,Stress,Satisfaction,Stress,-0.18,-0.18,0.0
+Satisfaction,Standing,Satisfaction,Standing,-0.03,-0.03,0.0
+Satisfaction,Sitting,Satisfaction,Sitting,-0.01,-0.01,0.0
+Performance (Correct),Walking,Performance (Correct),Walking,-0.12,-0.12,0.0
+Performance (Correct),Stress,Performance (Correct),Stress,-0.04,-0.04,0.0
+Performance (Correct),Standing,Performance (Correct),Standing,0.18,0.18,0.0
+Performance (Correct),Sitting,Performance (Correct),Sitting,-0.09,-0.09,0.0
+Performance (Correct),Satisfaction,Performance (Correct),Satisfaction,0.14,0.14,0.0
+Gender,Walking,Gender,Walking,0.12,0.12,0.0
+Gender,Stress,Gender,Stress,0.06,0.06,0.0
+Gender,Standing,Gender,Standing,-0.07,-0.07,0.0
+Gender,Sitting,Gender,Sitting,0.03,0.03,0.0
+Gender,Satisfaction,Gender,Satisfaction,0.06,0.06,0.0
+Gender,Performance (Correct),Gender,Performance (Correct),-0.23,-0.23,0.0
+Exercise habits,Walking,Exercise habits,Walking,-0.05,-0.05,0.0
+Exercise habits,Stress,Exercise habits,Stress,-0.04,-0.04,0.0
+Exercise habits,Standing,Exercise habits,Standing,0.07,0.07,0.0
+Exercise habits,Sitting,Exercise habits,Sitting,-0.07,-0.07,0.0
+Exercise habits,Satisfaction,Exercise habits,Satisfaction,0.01,0.01,0.0
+Exercise habits,Performance (Correct),Exercise habits,Performance (Correct),-0.01,-0.01,0.0
+Exercise habits,Gender,Exercise habits,Gender,0.02,0.02,0.0
+Cycling,Walking,Cycling,Walking,-0.33,-0.33,0.0
+Cycling,Stress,Cycling,Stress,0.07,0.07,0.0
+Cycling,Standing,Cycling,Standing,-0.3,-0.3,0.0
+Cycling,Sitting,Cycling,Sitting,-0.31,-0.31,0.0
+Cycling,Satisfaction,Cycling,Satisfaction,-0.28,-0.28,0.0
+Cycling,Performance (Correct),Cycling,Performance (Correct),-0.15,-0.15,0.0
+Cycling,Gender,Cycling,Gender,-0.1,-0.1,0.0
+Cycling,Exercise habits,Cycling,Exercise habits,0.06,0.06,0.0
+Boredom,Walking,Boredom,Walking,-0.21,-0.21,0.0
+Boredom,Stress,Boredom,Stress,0.08,0.08,0.0
+Boredom,Standing,Boredom,Standing,0.19,0.19,0.0
+Boredom,Sitting,Boredom,Sitting,-0.23,-0.23,0.0
+Boredom,Satisfaction,Boredom,Satisfaction,-0.35,-0.35,0.0
+Boredom,Performance (Correct),Boredom,Performance (Correct),0.07,0.07,0.0
+Boredom,Gender,Boredom,Gender,-0.15,-0.15,0.0
+Boredom,Exercise habits,Boredom,Exercise habits,0.1,0.1,0.0
+Boredom,Cycling,Boredom,Cycling,-0.21,-0.21,0.0
+Arousal,Walking,Arousal,Walking,0.2,0.2,0.0
+Arousal,Stress,Arousal,Stress,-0.06,-0.06,0.0
+Arousal,Standing,Arousal,Standing,-0.19,-0.19,0.0
+Arousal,Sitting,Arousal,Sitting,-0.26,-0.26,0.0
+Arousal,Satisfaction,Arousal,Satisfaction,0.32,0.32,0.0
+Arousal,Performance (Correct),Arousal,Performance (Correct),0.03,0.03,0.0
+Arousal,Gender,Arousal,Gender,-0.03,-0.03,0.0
+Arousal,Exercise habits,Arousal,Exercise habits,0.03,0.03,0.0
+Arousal,Cycling,Arousal,Cycling,0.26,0.26,0.0
+Arousal,Boredom,Arousal,Boredom,-0.47,-0.47,0.0
+Age,Walking,Age,Walking,0.02,0.02,0.0
+Age,Stress,Age,Stress,-0.15,-0.15,0.0
+Age,Standing,Age,Standing,0.03,0.03,0.0
+Age,Sitting,Age,Sitting,-0.04,-0.04,0.0
+Age,Satisfaction,Age,Satisfaction,0.01,0.01,0.0
+Age,Performance (Correct),Age,Performance (Correct),0.05,0.05,0.0
+Age,Gender,Age,Gender,-0.05,-0.05,0.0
+Age,Exercise habits,Age,Exercise habits,-0.06,-0.06,0.0
+Age,Cycling,Age,Cycling,-0.01,-0.01,0.0
+Age,Boredom,Age,Boredom,0.0,0.0,0.0
+Age,Arousal,Age,Arousal,0.09,0.09,0.0
+Performance (Errors),Walking,Performance (Errors),Walking,0.01,0.01,0.0
+Performance (Errors),Stress,Performance (Errors),Stress,0.06,0.06,0.0
+Performance (Errors),Standing,Performance (Errors),Standing,-0.04,-0.04,0.0
+Performance (Errors),Sitting,Performance (Errors),Sitting,-0.07,-0.07,0.0
+Performance (Errors),Satisfaction,Performance (Errors),Satisfaction,-0.05,-0.05,0.0
+Performance (Errors),Performance (Correct),Performance (Errors),Performance (Correct),-0.13,-0.13,0.0
+Performance (Errors),Gender,Performance (Errors),Gender,-0.09,-0.09,0.0
+Performance (Errors),Exercise habits,Performance (Errors),Exercise habits,0.15,0.15,0.0
+Performance (Errors),Cycling,Performance (Errors),Cycling,0.11,0.11,0.0
+Performance (Errors),Boredom,Performance (Errors),Boredom,0.07,0.07,0.0
+Performance (Errors),Arousal,Performance (Errors),Arousal,0.09,0.09,0.0
+Performance (Errors),Age,Performance (Errors),Age,-0.01,-0.01,0.0

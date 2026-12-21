@@ -1,0 +1,67 @@
+var1,var2,art_var1,art_var2,article_r,metabus_r,diff
+Supervisors' angry rumination,Supervisors' history of family aggression,Supervisors’ angry rumination,Supervisors’ history of family aggression,0.41,0.41,0.0
+Supervisor gender,Supervisors' history of family aggression,Supervisor gender,Supervisors’ history of family aggression,-0.2,-0.2,0.0
+Supervisor gender,Supervisors' angry rumination,Supervisor gender,Supervisors’ angry rumination,-0.09,-0.09,0.0
+Supervisor age,Supervisors' history of family aggression,Supervisor age,Supervisors’ history of family aggression,-0.09,-0.09,0.0
+Supervisor age,Supervisors' angry rumination,Supervisor age,Supervisors’ angry rumination,-0.07,-0.07,0.0
+Supervisor age,Supervisor gender,Supervisor age,Supervisor gender,0.07,0.07,0.0
+Subordinate neuroticism,Supervisors' history of family aggression,Subordinate neuroticism,Supervisors’ history of family aggression,0.2,0.2,0.0
+Subordinate neuroticism,Supervisors' angry rumination,Subordinate neuroticism,Supervisors’ angry rumination,0.34,0.34,0.0
+Subordinate neuroticism,Supervisor gender,Subordinate neuroticism,Supervisor gender,-0.06,-0.06,0.0
+Subordinate neuroticism,Supervisor age,Subordinate neuroticism,Supervisor age,0.13,0.13,0.0
+Psychological contract violation,Supervisors' history of family aggression,Psychological contract violation,Supervisors’ history of family aggression,0.33,0.33,0.0
+Psychological contract violation,Supervisors' angry rumination,Psychological contract violation,Supervisors’ angry rumination,0.49,0.49,0.0
+Psychological contract violation,Supervisor gender,Psychological contract violation,Supervisor gender,-0.23,-0.23,0.0
+Psychological contract violation,Supervisor age,Psychological contract violation,Supervisor age,0.01,0.01,0.0
+Psychological contract violation,Subordinate neuroticism,Psychological contract violation,Subordinate neuroticism,0.32,0.32,0.0
+Procedural justice,Supervisors' history of family aggression,Procedural justice,Supervisors’ history of family aggression,-0.08,-0.08,0.0
+Procedural justice,Supervisors' angry rumination,Procedural justice,Supervisors’ angry rumination,-0.16,-0.16,0.0
+Procedural justice,Supervisor gender,Procedural justice,Supervisor gender,-0.01,-0.01,0.0
+Procedural justice,Supervisor age,Procedural justice,Supervisor age,0.15,0.15,0.0
+Procedural justice,Subordinate neuroticism,Procedural justice,Subordinate neuroticism,0.13,0.13,0.0
+Procedural justice,Psychological contract violation,Procedural justice,Psychological contract violation,-0.24,-0.24,0.0
+Interactional justice,Supervisors' history of family aggression,Interactional justice,Supervisors’ history of family aggression,-0.14,-0.14,0.0
+Interactional justice,Supervisors' angry rumination,Interactional justice,Supervisors’ angry rumination,-0.17,-0.17,0.0
+Interactional justice,Supervisor gender,Interactional justice,Supervisor gender,0.14,0.14,0.0
+Interactional justice,Supervisor age,Interactional justice,Supervisor age,-0.05,-0.05,0.0
+Interactional justice,Subordinate neuroticism,Interactional justice,Subordinate neuroticism,-0.37,-0.37,0.0
+Interactional justice,Psychological contract violation,Interactional justice,Psychological contract violation,-0.32,-0.32,0.0
+Interactional justice,Procedural justice,Interactional justice,Procedural justice,0.5,0.5,0.0
+Hostile cognitions (implicit; WCT),Supervisors' history of family aggression,Hostile cognitions (implicit; WCT),Supervisors’ history of family aggression,0.32,0.32,0.0
+Hostile cognitions (implicit; WCT),Supervisors' angry rumination,Hostile cognitions (implicit; WCT),Supervisors’ angry rumination,0.31,0.31,0.0
+Hostile cognitions (implicit; WCT),Supervisor gender,Hostile cognitions (implicit; WCT),Supervisor gender,-0.08,-0.08,0.0
+Hostile cognitions (implicit; WCT),Supervisor age,Hostile cognitions (implicit; WCT),Supervisor age,-0.04,-0.04,0.0
+Hostile cognitions (implicit; WCT),Subordinate neuroticism,Hostile cognitions (implicit; WCT),Subordinate neuroticism,0.26,0.26,0.0
+Hostile cognitions (implicit; WCT),Psychological contract violation,Hostile cognitions (implicit; WCT),Psychological contract violation,0.17,0.17,0.0
+Hostile cognitions (implicit; WCT),Procedural justice,Hostile cognitions (implicit; WCT),Procedural justice,-0.07,-0.07,0.0
+Hostile cognitions (implicit; WCT),Interactional justice,Hostile cognitions (implicit; WCT),Interactional justice,-0.35,-0.35,0.0
+Hostile affect,Supervisors' history of family aggression,Hostile affect,Supervisors’ history of family aggression,0.67,0.67,0.0
+Hostile affect,Supervisors' angry rumination,Hostile affect,Supervisors’ angry rumination,0.46,0.46,0.0
+Hostile affect,Supervisor gender,Hostile affect,Supervisor gender,-0.09,-0.09,0.0
+Hostile affect,Supervisor age,Hostile affect,Supervisor age,-0.04,-0.04,0.0
+Hostile affect,Subordinate neuroticism,Hostile affect,Subordinate neuroticism,0.35,0.35,0.0
+Hostile affect,Psychological contract violation,Hostile affect,Psychological contract violation,0.36,0.36,0.0
+Hostile affect,Procedural justice,Hostile affect,Procedural justice,-0.19,-0.19,0.0
+Hostile affect,Interactional justice,Hostile affect,Interactional justice,-0.31,-0.31,0.0
+Hostile affect,Hostile cognitions (implicit; WCT),Hostile affect,Hostile cognitions (implicit; WCT),0.38,0.38,0.0
+Duration of work relationship with supervisor,Supervisors' history of family aggression,Duration of work relationship with supervisor,Supervisors’ history of family aggression,-0.09,-0.09,0.0
+Duration of work relationship with supervisor,Supervisors' angry rumination,Duration of work relationship with supervisor,Supervisors’ angry rumination,0.02,0.02,0.0
+Duration of work relationship with supervisor,Supervisor gender,Duration of work relationship with supervisor,Supervisor gender,0.12,0.12,0.0
+Duration of work relationship with supervisor,Supervisor age,Duration of work relationship with supervisor,Supervisor age,0.4,0.4,0.0
+Duration of work relationship with supervisor,Subordinate neuroticism,Duration of work relationship with supervisor,Subordinate neuroticism,-0.01,-0.01,0.0
+Duration of work relationship with supervisor,Psychological contract violation,Duration of work relationship with supervisor,Psychological contract violation,0.09,0.09,0.0
+Duration of work relationship with supervisor,Procedural justice,Duration of work relationship with supervisor,Procedural justice,0.01,0.01,0.0
+Duration of work relationship with supervisor,Interactional justice,Duration of work relationship with supervisor,Interactional justice,-0.03,-0.03,0.0
+Duration of work relationship with supervisor,Hostile cognitions (implicit; WCT),Duration of work relationship with supervisor,Hostile cognitions (implicit; WCT),-0.1,-0.1,0.0
+Duration of work relationship with supervisor,Hostile affect,Duration of work relationship with supervisor,Hostile affect,-0.07,-0.07,0.0
+Subordinates' perceptions of abusive supervision,Supervisors' history of family aggression,Subordinates’ perceptions of abusive supervision,Supervisors’ history of family aggression,0.35,0.35,0.0
+Subordinates' perceptions of abusive supervision,Supervisors' angry rumination,Subordinates’ perceptions of abusive supervision,Supervisors’ angry rumination,0.34,0.34,0.0
+Subordinates' perceptions of abusive supervision,Supervisor gender,Subordinates’ perceptions of abusive supervision,Supervisor gender,-0.26,-0.26,0.0
+Subordinates' perceptions of abusive supervision,Supervisor age,Subordinates’ perceptions of abusive supervision,Supervisor age,-0.02,-0.02,0.0
+Subordinates' perceptions of abusive supervision,Subordinate neuroticism,Subordinates’ perceptions of abusive supervision,Subordinate neuroticism,0.47,0.47,0.0
+Subordinates' perceptions of abusive supervision,Psychological contract violation,Subordinates’ perceptions of abusive supervision,Psychological contract violation,0.34,0.34,0.0
+Subordinates' perceptions of abusive supervision,Procedural justice,Subordinates’ perceptions of abusive supervision,Procedural justice,-0.25,-0.25,0.0
+Subordinates' perceptions of abusive supervision,Interactional justice,Subordinates’ perceptions of abusive supervision,Interactional justice,0.56,0.56,0.0
+Subordinates' perceptions of abusive supervision,Hostile cognitions (implicit; WCT),Subordinates’ perceptions of abusive supervision,Hostile cognitions (implicit; WCT),0.49,0.49,0.0
+Subordinates' perceptions of abusive supervision,Hostile affect,Subordinates’ perceptions of abusive supervision,Hostile affect,0.52,0.52,0.0
+Subordinates' perceptions of abusive supervision,Duration of work relationship with supervisor,Subordinates’ perceptions of abusive supervision,Duration of work relationship with supervisor,-0.15,-0.15,0.0

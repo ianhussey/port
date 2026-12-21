@@ -1,0 +1,29 @@
+var1,var2,article_r,metabus_r,diff
+"Culture (United States = 1, India = 2)",Coded questions,-0.65,-0.65,0.0
+"Culture (United States = 1, India = 2)",Coded answers,-0.53,-0.53,0.0
+"Culture (United States = 1, India = 2)",Coded Q&A (2 plus 3),-0.66,-0.66,0.0
+"Culture (United States = 1, India = 2)",Coded substantiation,0.44,0.44,0.0
+"Culture (United States = 1, India = 2)",Coded offers,0.7,0.7,0.0
+"Culture (United States = 1, India = 2)",Coded substantiation and offers (5 plus 6),0.74,0.44,-0.3
+"Culture (United States = 1, India = 2)",Joint gains,-0.51,-0.51,0.0
+Coded questions,Coded answers,0.38,0.38,0.0
+Coded questions,Coded Q&A (2 plus 3),0.66,-0.66,-1.32
+Coded questions,Coded substantiation,-0.47,-0.47,0.0
+Coded questions,Coded offers,-0.62,-0.62,0.0
+Coded questions,Coded substantiation and offers (5 plus 6),-0.7,-0.7,0.0
+Coded questions,Joint gains,0.48,0.48,0.0
+Coded answers,Coded Q&A (2 plus 3),0.95,0.95,0.0
+Coded answers,Coded substantiation,-0.63,-0.63,0.0
+Coded answers,Coded offers,-0.75,-0.75,0.0
+Coded answers,Coded substantiation and offers (5 plus 6),-0.87,-0.87,0.0
+Coded answers,Joint gains,0.45,0.45,0.0
+Coded Q&A (2 plus 3),Coded substantiation,-0.68,-0.68,0.0
+Coded Q&A (2 plus 3),Coded offers,-0.82,-0.82,0.0
+Coded Q&A (2 plus 3),Coded substantiation and offers (5 plus 6),-0.95,-0.95,0.0
+Coded Q&A (2 plus 3),Joint gains,0.53,0.53,0.0
+Coded substantiation,Coded offers,0.26,0.26,0.0
+Coded substantiation,Coded substantiation and offers (5 plus 6),0.68,0.68,0.0
+Coded substantiation,Joint gains,-0.44,-0.44,0.0
+Coded offers,Coded substantiation and offers (5 plus 6),0.88,0.88,0.0
+Coded offers,Joint gains,-0.48,-0.48,0.0
+Coded substantiation and offers (5 plus 6),Joint gains,-0.58,-0.58,0.0

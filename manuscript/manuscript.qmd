@@ -1,0 +1,174 @@
+---
+title: "Manuscript: certified weak-PSD checks for rounded correlation tables"
+subtitle: "Working notes (not yet prose)"
+format:
+  html:
+    toc: true
+---
+
+# Paper plans
+
+Working plan (December 2026) for turning the ingredients in this repo (and the MetaBUS checks) into articles. Four papers, each moving heavy material to supplements. The notes further down this file are mostly for paper 2.
+
+## Paper A: a realistic correlation-table generator
+
+- **Claim:** a hierarchical clustered-constructs DGP, with every parameter justified and calibrated to MetaBUS, reproduces real tables far better than standard generators (onion, arbitrary structures). Calibrated and tested only on the MetaBUS tables that port finds consistent with rounding (871 of 12,547 excluded, 21% of tables with 16+ variables). Beats the fixed-parameter version on fresh samples; an article bootstrap shows the targets are stable, although against bootstrap targets the two versions are practically tied.
+- **Audience:** wider than the forensic work. Methodologists simulating for factor analysis, SEM, meta-analysis or network models need plausible matrices.
+- **Deliverable:** a small function, exported from port or in its own tiny package, with defaults set to the calibration.
+- **Format:** short paper, e.g. an AMPPS Tutorial or a short Behavior Research Methods article.
+- **Sources:** `simulations/00_dgp_justification.qmd`, `simulations/01_correlation_generators.qmd`. Nearly written already.
+- **Payoff:** papers B and D cite it in a sentence instead of spending pages on it.
+
+## Paper B: rounding alone makes tables non-PSD, and a certified test (port / RIPS)
+
+- **Main text:** non-PD tables are common; rounding alone causes many of them, and to what degree depends on table properties (`02_rounding_simulation.qmd`); prior literature and its limits (see Introduction below); port/RIPS, which goes beyond it.
+- **Headline result:** once improved, port returns zero inconsistent verdicts on rounded realistic tables, where a simple PSD check flags many.
+- **Supplement:** the full rounding grid, and the proofs behind the certified verdicts.
+
+## Paper C: port applied to MetaBUS (the high-impact one)
+
+- **Main text:** port across MetaBUS, separating tables that rounding explains from ones that need something more, and auditing the worst against the source articles. In the 21 already checked, about half the problems were MetaBUS coding errors and half were errors in the papers themselves.
+- **Reproducibility revisit:** re-examine the earlier study of analyses that don't reproduce from their reported matrices, and ask what share rounding explains versus something more.
+- **Supplement:** per-article comparisons, and a corrections list for MetaBUS (detecting and correcting MetaBUS errors).
+- Cites preprints A and B for its methods, so it can be short and punchy.
+
+### The study to revisit: Bergh, Sharp, Aguinis & Li (2017)
+
+Citation verified: Bergh, D. D., Sharp, B. M., Aguinis, H., & Li, M. (2017). Is there a credibility crisis in strategic management research? Evidence on the reproducibility of study findings. *Strategic Organization*, 15(3), 423–436. https://doi.org/10.1177/1476127017701076. Full text read from the authors' accepted manuscript (hermanaguinis.com/pdf/SOcredibility.pdf; also on the Liverpool repository, livrepository.liverpool.ac.uk/3007032).
+
+**Method.**
+
+- Sample: *Strategic Management Journal* only. 79 articles reporting OLS regression (50 from 2000–2004, 29 from 2010–2013; found by full-text search for "OLS"/"ordinary least squares"), plus the 10 most-cited SMJ articles using SEM (2016 Web of Science counts). One overlaps, so 88 articles.
+- Reproduction: no raw data. They rebuilt data from the reported means, SDs, correlations and N with Stata's `corr2data` and re-ran the published OLS models (discrepancies re-checked with SPSS matrix input). SEM models were re-fit in Amos from the matrices, with 10 random starts each.
+- Criteria: the sign of each coefficient and its significance band (p < .01, p < .05); magnitude deliberately ignored. The key outcome is whether hypothesis-linked coefficients keep their significance.
+
+**Findings.**
+
+- Only 26 of 88 articles (30%) could be re-tested at all (21 OLS, 5 fully and 16 partly; 6 SEM). 58 of 79 OLS articles could not, mainly because descriptives were missing, dummies (industry, firm, year) were not reported, transformed variables were analysed but untransformed ones described, or subsamples were analysed with full-sample descriptives.
+- **Non-PSD matrices were a stated reason for failure:** 4 of 50 articles (8%) in 2000–2004 and 1 of 29 (3%) in 2010–2013 could not be reproduced at all because the table was not positive semi-definite, and 1 more was only partly reproducible for that reason. Their footnote 1 lists table errors, rounding and pairwise Ns as possible causes (citing Aguinis & Whitehead, 1997), but they did not test which.
+- Signs: 670 of 732 OLS coefficients (91.5%) and 86 of 91 SEM coefficients (95%) matched. Significance bands: 538 of 732 (73.5%) and 79 of 91 (87%).
+- Hypotheses: in OLS, 14 of 144 hypothesis-linked coefficients (10%) went from significant to non-significant, in 6 of 21 articles; 3 went the other way. In SEM, 12 of 55 (22%) lost significance, in 2 of 6 studies, and none gained it. Overall about a third of re-testable studies had a supported hypothesis that did not reproduce.
+- **Rounding:** dismissed informally. Only one reproduced p-value was near the threshold (.053); the other 13 OLS failures had reproduced p from .087 to .909. They did not propagate rounding of the reported correlations, means and SDs through the regressions.
+- Limitations they state: one journal, only OLS and SEM, magnitude ignored, undisclosed SEM starting values; error versus opportunism left open.
+
+**Materials available.**
+
+- Online supplement (SAGE): Appendix 1 lists the 79 OLS and 10 SEM articles; Appendix 2 has the Stata `corr2data` code, illustrative data for one OLS study with reported versus reproduced results, SPSS syntax, and an Amos example. No dataset of all extracted matrices or coefficient-level results is mentioned, and no repository (OSF etc.). (check: the supplement itself is not yet read; the SAGE page could not be reached from the cloud container, so it needs Ian's browser.)
+- Whether they contacted the original authors is not reported.
+
+**Overlap with MetaBUS: none.** The MetaBUS `matrixList` (12,547 matrices) covers 28 journal codes (AMJ, JAP, JM, JOB, PPsych, LQ, OBHDP and others) and has no SMJ. So their sample cannot be matched to MetaBUS; revisiting it means extracting the SMJ tables ourselves. That is feasible: only 26 articles were re-testable, plus the 6 non-PSD ones.
+
+**What a revisit could add (ideas).**
+
+1. **Test their non-PSD verdicts with port.** For the 6 non-PSD tables, is the matrix inconsistent under rounding (an error in the table) or consistent (rounding explains it, and the analysis could have been reproduced from a nearby PSD matrix)? Small, but clean.
+2. **Propagate rounding properly.** Instead of "only one p was near .05", compute the range of each coefficient and p-value over all PSD matrices in the rounding box of the reported correlations (plus the rounding of means and SDs). A reproduction failure is evidence of a problem only if the reported result lies outside that range. This is the natural paper-C contribution and ties directly to paper B.
+3. **Same design on MetaBUS journals.** AMJ (918 matrices) and JM (253) are in MetaBUS, which supplies the matrices that port has already screened and partly audited; the regression results would still have to be extracted from the articles.
+
+## Paper D: power and false positives
+
+- **Detection power:** when matrices contain errors, or are fabricated or hacked, what kinds of perturbation does port detect, and how severe must they be? Largely unexplored so far; needs the most new simulation work.
+- **Perturbation design (decided by Ian, 21 Dec 2026; implemented in port `R/perturb.R`).** Each perturbation function takes a realistic, rounded table (`gen_clustered()` plus sampling error, rounded to 2 or 3 decimals) and returns the changed table with a record of every changed cell, so power can be scored per table and per cell. Severity is in real units (number of cells or variables, range of p-values, distribution parameters). Power is then plotted against severity × p × n × rounding.
+  - **Transcription errors** (the error types found in the MetaBUS source checks): sign flips in k cells (any, dropped minus, added minus); a reverse-keyed variable left unreversed (a negative control: stays PSD, so undetectable by construction); decimal shifts (.07 to .7 and .7 to .07, single cells or a whole column); transposed digits (.38 to .83); a lower-triangle row shifted by one column (the diagonal alpha pulled in, or a gap); two columns swapped below both; the lower triangle read by rows and filled by columns. Digit misreads (3 to 8, 1 to 7) left out for now.
+  - **p-hacking k correlations per table**: non-significant cells moved, keeping their sign, to values whose p-values are drawn uniformly from .01 to .04, checked after rounding. Correlated cells are not adjusted. Expected to be hard to detect: an honest limit, and a key result. Note that at 2 decimals and large n, rounding leaves only one or two possible values (n = 1,000: .07 or .08).
+  - **p-hacking a mediation model** (Sobel test of the indirect effect; optional "full mediation" with no direct effect): the smallest change to r_XM, r_MY and r_XY that reaches a target p drawn from .01 to .04. Three linked correlations are where PSD violations can appear.
+  - **Fabrication without PSD awareness**: values drawn independently from normal, Fisher-z normal, uniform or a user's distribution (by default with the mean and SD or range of the replaced cells), for the whole table, one variable's correlations, or k cells. Designed with p-hacking: both replace a set of cells with values from a distribution; they differ in which cells and which distribution.
+  - Not yet: benign reporting artefacts (pairwise deletion is in simulation 03; composites; mixed sources), and distance to the PSD boundary as a dimension of the results.
+- **False positives from benign assumption violations:** e.g. pairwise deletion (`03_pairwise_deletion_simulation.qmd`), mixed precision, typos.
+- **Practical line:** the possible-versus-plausible tier.
+- **Supplement:** the full perturbation grid, and validation of the cutoff formula.
+
+## Where the lines fall
+
+- A gives the tool for realistic tables; B proves what rounding can do; D measures what errors and other causes do; C uses both on real data.
+- Any of this can move to supplementary materials; not everything has to go in a main text.
+- C could become a section of B for fewer papers, but it is the most newsworthy part, so keep it separate.
+- The possible-versus-plausible cutoff from 03 can appear early as a section of B or C, so D doesn't block anything.
+
+## Sequence and preprint strategy
+
+1. **A: preprint now, journal later.** Nearly written, and later papers need something to cite.
+2. **B: preprint as soon as the planned port changes and validation land.** The methodological anchor. Submit to a journal in parallel rather than waiting for acceptance.
+3. **C: the high-impact paper.** Main new work is the reproducibility revisit; the 21-article checks and corpus-wide run are mostly done.
+4. **D: last.** Most new simulation work, but blocks nothing.
+
+- **Risk of racing to C:** reviewers will ask why rounding can't explain the flagged tables, and why port's flags can be trusted. Having preprints A and B up first answers both.
+
+# Introduction
+
+Brief points to develop into prose. Each bullet is a claim to make, with the source to cite.
+
+## Shared opening: Bergh et al. (2017) (use prominently in A–D)
+
+Ian (21 Dec): this study should feature prominently in the introductions of all the papers. Exact figures, from the full text (details under Paper C above):
+
+- **Non-PSD tables are common enough to matter.** Of 79 SMJ articles reporting OLS regression, 6 (7.6%) had a correlation table that was not positive semi-definite: 5 could not be reproduced at all for that reason and 1 only partly (by period: 5 of 50, 10%, in 2000–2004; 1 of 29, 3%, in 2010–2013). A non-PSD matrix cannot have come from any complete dataset exactly as printed, so the analyses built on it cannot be reproduced from the table.
+- **Results often don't survive re-analysis.** Only 26 of 88 articles reported enough to re-test. Among those, about a third (8 of 27 OLS and SEM studies) had a supported hypothesis that was no longer significant when re-run from the reported matrix (OLS: 14 of 144 hypothesis-linked coefficients, in 6 of 21 articles; SEM: 12 of 55, in 2 of 6). Losses outnumbered gains (3 OLS coefficients became significant; none in SEM).
+- **The open question they left: is it just rounding?** Their footnote names rounding, table errors and pairwise Ns as possible causes of non-PSD tables, but they did not test which applies. For the lost significance they argued rounding was unlikely because only one reproduced p was near .05 (.053), without propagating the rounding of the reported correlations, means and SDs. Our work answers both: port certifies whether a non-PSD table is still consistent with rounding (paper B), and the same rounding box gives the range of results a reported table can support (paper C).
+- **Per paper:**
+  - *A (generator):* motivates realistic tables, including realistic reporting artefacts (rounding), since real tables are analysed and re-analysed in this way.
+  - *B (rounding / port):* the lead example that non-PSD tables are common and that their cause was left open.
+  - *C (MetaBUS application):* the study being revisited; the main framing.
+  - *D (power / false positives):* errors in tables have consequences for substantive conclusions, so detecting them matters.
+
+## Positioning relative to Hladík (2018)
+
+- The question port answers has a name in interval linear algebra: *weak positive semidefiniteness* of an interval matrix, i.e., whether *any* PSD matrix lies inside the box of intervals implied by the reported (rounded) values.
+- Hladík (2018) names the problem and notes that it can be solved by semidefinite programming (SDP), crediting the SDP route to Jaulin & Henrion (2005).
+- Hladík does not propose a specific test. Calling port's procedure "Hladík's test" would overclaim on his behalf.
+- Accurate framing: "a certified test of weak positive semidefiniteness (Hladík, 2018) for rounded correlation tables." The literature supplies the question; the certified procedure is ours.
+- A name of its own is therefore justified, e.g. **RIPS** (the Rounding-Interval PSD test), implemented in the `port` package.
+
+## How port differs from a plain SDP check
+
+- **Certified verdicts.** port proves each verdict. Inconsistent tables are certified by a rigorous, floating-point-safe witness bound; consistent tables by exhibiting an in-box matrix that passes Rump's (2006) verified positive-definiteness test. A plain SDP gives a verdict read off a solver tolerance, so borderline cases are not proven either way.
+- **Specific to correlation tables.** The diagonal is fixed at 1; each cell can carry its own number of decimals; truncation (not just rounding) is handled; missing cells are allowed.
+- **Planned SDP fallback, not SDP verdicts.** Where an SDP solver is added, it will only propose candidate matrices. port still does the certifying.
+- **Beyond the yes/no verdict.** Fault localisation (which cells or variables are responsible for an inconsistency) and the possible-versus-plausible tier (consistent only under implausible values, e.g. after disattenuation).
+
+## Rigour versus completeness
+
+- Two properties to keep apart. A test is **rigorous** (sound) if every verdict it gives is proven. It is **complete** if it always reaches a verdict.
+- **A plain SDP check is complete but not rigorous.** Deciding weak PSD is a convex problem, so a solver finds the global optimum: the largest smallest-eigenvalue t* of any matrix in the box. Our prototype (simulation 04, CSDP via Rcsdp; Borchers, 1999) always returns a verdict. But that verdict is "t* ≥ −10⁻⁶" read from a numerical solver, accurate to about 6 to 8 digits and not proven. A table within about 10⁻⁶ of the boundary can be misclassified. It also needs a solver and takes seconds per table at p = 40 to 60, against milliseconds for port.
+- **port, as it stands, is rigorous but not complete.** Every verdict is certified: inconsistency by a witness vector whose bound carries rigorous floating-point error terms, consistency by a Rump-verified in-box matrix. Finding the witness or the in-box matrix is heuristic (eigenvectors, polishing, alternating projections), so when the search fails port reports "undecided". It is never wrong, only sometimes silent.
+- **Empirical comparison on MetaBUS** (all 1,458 non-PSD matrices, each with its own number of decimals): port decides 1,449 and agrees with the SDP on every one (860 inconsistent, 589 consistent). It leaves 9 undecided.
+- **The gap is in the search, not the certification.** In all 9 undecided cases, the SDP's dual solution has rank 1, so a single witness vector exists that settles the table. With the SDP's vector, port's bound is clearly negative for 8 of them (−0.0008 to −0.013), far beyond floating-point error. The ninth has an in-box matrix with smallest eigenvalue +0.00006, which Rump's test can verify. (To confirm: run these through port's certification code.)
+
+## Proposed changes to port
+
+- **SDP as a fallback search, never as a verdict.** Only when port's own tiers leave a table undecided or uncertified, and Rcsdp is installed (Suggests, not Imports), solve the SDP. Pass its dual vector through port's rigorous witness bound (certifies inconsistency); otherwise Rump-verify its best in-box matrix (certifies consistency). The solver's own verdict is never used, so no verdict depends on a solver tolerance. Option `sdp = "fallback"` (default when Rcsdp is available), `"never"`, or `"always"` (for validation).
+- **Matrix witnesses.** port's certificate is a vector v. In general the SDP's optimal certificate can have rank > 1, in which case no single vector may suffice. Extend the bound to Z = WWᵀ: ⟨Z, R⟩ + δ·Σ_{i≠j} |Z_ij| < 0 proves inconsistency, with the same a-priori error terms.
+- **Result: rigorous and complete except for a band set by floating-point arithmetic.** The remaining gap is tables whose best in-box smallest eigenvalue is within about 10⁻⁸ of zero, including boxes that reach the valid set only at singular matrices. Rump's test proves definiteness, so it cannot certify an exactly singular matrix, and no floating-point method can close this band (exact rational arithmetic could, impractically).
+- **Validation.** Replace the Frobenius-bound oracle in `validation/`, which excludes an "uncertain" near-boundary band from the denominators, with the SDP as reference, so power is estimated where it is hardest. Add the calibrated hierarchical generator (`simulations/00`) and the error types found in the source-article checks (dropped minus signs, .7x read as .3x, column shifts, decimals omitted). In simulation 04, a single random sign flip was detectable only about 15 to 20% of the time: an honest statement of the limits of any PSD-based check.
+- **MetaBUS application.** Use each matrix's own number of decimals instead of 2 throughout. That is sound either way, but costs power: 50 more matrices become inconsistent (46 at 3 decimals, 4 at 4), and one undecided matrix is resolved.
+
+## Conservative forensic decision rules
+
+- **Asymmetric costs.** Wrongly calling a table impossible is worse than missing an error. So port calls a table inconsistent only when it can prove it, and otherwise gives it the benefit of the doubt, as GRIM-style checks do (Brown & Heathers, 2017).
+- **Verdicts.**
+  - *Inconsistent (certified)*: the rigorous upper bound on t* is below 0. No valid matrix rounds to the table.
+  - *Consistent (certified)*: a positive-definite matrix in the box is verified.
+  - *Consistent, boundary* (with a warning): the rigorous bracket on t* (Rump-verified lower bound, witness upper bound) contains 0. The table is consistent only if the true matrix was singular or within numerical resolution of singular. The message names the usual causes (a composite reported with its components, sum scores, a full set of dummies, ipsative scores), attaches port's structural diagnosis, and reports the bracket width. The band is defined by the certificates, not by a chosen tolerance.
+  - *Undecided*: only when the SDP fallback could not run. Generosity is not safe without it, because a failed heuristic search does not mean the table is near the boundary: 8 of the 9 undecided MetaBUS tables are clearly inconsistent. The message suggests installing Rcsdp.
+- **Cost of generosity.** A truly inconsistent table within about 10⁻⁸ of the boundary would be reported as "consistent, boundary". This is negligible and errs in the right direction.
+- **Possible versus plausible.** Keep the certified verdict (possible at all under rounding) separate from plausibility under a realistic data-generating process. Simulation 02 shows that rounding to 2 or 3 decimals rarely moves the smallest eigenvalue below −3.5δ, so a table that is consistent but below −3.5δ is "possible but implausible" (36 MetaBUS tables). Simulation 03 gives the analogous cutoff for pairwise deletion, −(2σ√p + 3.5δ). Because these depend on a model, they are reported as descriptions, never as verdicts. "Boundary" and "possible but implausible" both mean: consistent only through an unusual mechanism.
+- **Box assumptions err wide.** Each cell uses its own reported precision; missing cells are free in [−1, 1]; when the number of decimals is uncertain (trailing zeros are often lost in extraction), assume fewer decimals, which widens the box. The rounding rule must match the one used: a symmetric box applied to truncated values can exclude the true matrix, so when the rule is unknown the union of the rounding and truncation boxes is the conservative choice.
+
+## Further points
+
+- *(Placeholder: Ian's message ended with "Also capture…". Add the remaining points here.)*
+
+# References
+
+Aguinis, H., & Whitehead, R. (1997). Sampling variance in the correlation coefficient under indirect range restriction: Implications for validity generalization. *Journal of Applied Psychology*, 82(4), 528–538. (check: cited in Bergh et al.'s footnote 1; confirm it is this paper)
+
+Bergh, D. D., Sharp, B. M., Aguinis, H., & Li, M. (2017). Is there a credibility crisis in strategic management research? Evidence on the reproducibility of study findings. *Strategic Organization*, 15(3), 423–436. https://doi.org/10.1177/1476127017701076
+
+Borchers, B. (1999). CSDP, a C library for semidefinite programming. *Optimization Methods and Software*, 11(1–4), 613–623.
+
+Brown, N. J. L., & Heathers, J. A. J. (2017). The GRIM test: A simple technique detects numerous anomalies in the reporting of results in psychology. *Social Psychological and Personality Science*, 8(4), 363–369. https://doi.org/10.1177/1948550616673876
+
+Hladík, M. (2018). Positive semidefiniteness and positive definiteness of a linear parametric interval matrix. In M. Ceberio & V. Kreinovich (Eds.), *Constraint programming and decision making: Theory and applications* (pp. 77–88). Springer. https://doi.org/10.1007/978-3-319-61753-4_11
+
+Jaulin, L., & Henrion, D. (2005). Contracting optimally an interval matrix without loosing any positive semi-definite matrix is a tractable problem. *Reliable Computing*, 11(1), 1–17. https://doi.org/10.1007/s11155-005-5939-3
+
+Rump, S. M. (2006). Verification of positive definiteness. *BIT Numerical Mathematics*, 46(2), 433–452. https://doi.org/10.1007/s10543-006-0056-1

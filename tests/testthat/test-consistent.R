@@ -26,7 +26,13 @@ test_that("consistent verdicts never carry a negative b_upper", {
 test_that("certificate() accessor returns the expected shape", {
   R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
   cert <- certificate(check_corr_psd(R, decimals = 2))
-  expect_named(cert, c("witness", "margin", "b_upper", "verdict", "tier"))
+  expect_named(
+    cert,
+    c(
+      "witness", "witness_matrix", "margin", "b_upper", "bracket", "t_hat",
+      "boundary", "verdict", "tier"
+    )
+  )
   expect_equal(cert$verdict, "inconsistent")
   expect_length(cert$witness, 3)
   # on a consistent case the witness is NULL

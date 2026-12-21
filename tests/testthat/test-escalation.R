@@ -46,9 +46,11 @@ test_that("POCS resolves the ambiguous case to a certified consistent", {
   expect_true(port:::.verify_psd(res$certified_matrix))
 })
 
-test_that("a genuinely boundary-only case is honestly undecided, not guessed", {
-  # b_upper ~ 6e-5: the box only grazes the PSD cone, so no strictly-PD in-box
-  # point exists for the one-sided Cholesky test to certify.
+test_that("a near-boundary case is honestly undecided without the SDP tier", {
+  # The best witness port's own search finds has b_upper ~ +6e-5 while no
+  # strictly-PD in-box point exists for the one-sided Cholesky test to certify.
+  # The SDP tier (next test) shows the minimum attainable eigenvalue is in fact
+  # -6.5e-5, i.e. the box misses the PSD cone by a hair.
   R <- matrix(
     c(
       1,
@@ -81,10 +83,19 @@ test_that("a genuinely boundary-only case is honestly undecided, not guessed", {
     5,
     byrow = TRUE
   )
-  res <- check_corr_psd(R, decimals = 2)
+  res <- check_corr_psd(R, decimals = 2, sdp = "never")
   expect_equal(res$verdict, "undecided")
   expect_equal(res$tier, "pocs")
   expect_false(identical(res$verdict, "inconsistent")) # never a false inconsistent
+
+  skip_if_not_installed("Rcsdp")
+  res2 <- check_corr_psd(R, decimals = 2)
+  expect_equal(res2$verdict, "inconsistent")
+  expect_equal(res2$tier, "sdp")
+  expect_true(res2$certified)
+  # the SDP-proposed witness passes port's own rigorous bound
+  wb <- port:::.witness_bound(R, res2$witness, res2$delta)
+  expect_lt(wb$B_upper, 0)
 })
 
 test_that(".pocs_consistent returns a verified in-box matrix when one exists", {

@@ -3,12 +3,14 @@
 # -----------------------------------------------------------------------------
 
 #' @export
-print.corr_psd_check <- function(x, digits = 4, ...) {
+print.corr_psd_check <- function(x, digits = 3, ...) {
   head <- switch(
     x$verdict,
     inconsistent = "INCONSISTENT  (no PSD matrix fits the rounding box)",
     consistent = if (isTRUE(x$certified)) {
       "CONSISTENT    (certified: in-box PSD matrix exhibited)"
+    } else if (isTRUE(x$boundary)) {
+      "CONSISTENT (boundary)  (only singular or near-singular fits)"
     } else {
       "CONSISTENT    (presumed: not shown inconsistent)"
     },
@@ -42,6 +44,20 @@ print.corr_psd_check <- function(x, digits = 4, ...) {
       cat("  reason  : ", paste(x$note, collapse = " "), "\n", sep = "")
     } else {
       v <- x$witness
+      if (is.null(v) && !is.null(x$witness_matrix)) {
+        cat(sprintf(
+          "  margin  : B_upper = %.*g < 0  (matrix witness Z = WW', rank %d)\n",
+          digits,
+          x$b_upper,
+          ncol(x$witness_matrix)
+        ))
+        cat(
+          "  certificate: <R, Z> + box slack < 0 for PSD Z; see certificate()\n"
+        )
+        if (length(x$note)) {
+          cat("  note    : ", paste(x$note, collapse = " "), "\n", sep = "")
+        }
+      } else {
       cat(sprintf(
         "  margin  : B = %.*g  (B_upper = %.*g < 0)\n",
         digits,
@@ -58,6 +74,7 @@ print.corr_psd_check <- function(x, digits = 4, ...) {
       if (length(x$note)) {
         cat("  note    : ", paste(x$note, collapse = " "), "\n", sep = "")
       }
+      }
     }
     cat(
       "  caution : pairwise deletion, polychoric estimation, meta-analytic\n",
@@ -66,6 +83,19 @@ print.corr_psd_check <- function(x, digits = 4, ...) {
       sep = ""
     )
   } else {
+    br <- x$bracket %||% c(NA_real_, NA_real_)
+    if (any(!is.na(br))) {
+      cat(sprintf(
+        "  bracket : t* in [%.*g, %.*g]  (smallest attainable min eigenvalue)\n",
+        digits,
+        br[1],
+        digits,
+        br[2]
+      ))
+    }
+    if (!is.null(x$t_hat) && !is.na(x$t_hat)) {
+      cat(sprintf("  t_hat   : %.*g  (SDP estimate, not a certificate)\n", digits, x$t_hat))
+    }
     if (!is.na(x$b_upper)) {
       cat(sprintf(
         "  margin  : B_upper = %.*g  (>= 0: no inconsistency certificate)\n",
@@ -100,9 +130,13 @@ print.corr_psd_check <- function(x, digits = 4, ...) {
 #'
 #' @param x A `corr_psd_check` object.
 #' @return A list with `witness` (the certificate vector `v`, or `NULL` when the
-#'   verdict is not `inconsistent` via the witness tier), `margin` (the value
-#'   `B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)`), `b_upper` (the rigorous upper
-#'   bound `B_upper`), `verdict` and `tier`.
+#'   verdict is not `inconsistent` via a vector witness), `witness_matrix` (the
+#'   factor `W` of a matrix witness `Z = WW'` found by the SDP tier, or `NULL`),
+#'   `margin` (the value `B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)`), `b_upper`
+#'   (the rigorous upper bound `B_upper`), `bracket` (rigorous lower and upper
+#'   bounds on the attainable minimum eigenvalue `t*` when the SDP tier
+#'   computed them), `t_hat` (the solver's estimate of `t*`, not a
+#'   certificate), `boundary`, `verdict` and `tier`.
 #' @examples
 #' R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 #' certificate(check_corr_psd(R, decimals = 2))
@@ -115,8 +149,12 @@ certificate <- function(x) {
 certificate.corr_psd_check <- function(x) {
   list(
     witness = x$witness,
+    witness_matrix = x$witness_matrix,
     margin = x$margin,
     b_upper = x$b_upper,
+    bracket = x$bracket %||% c(NA_real_, NA_real_),
+    t_hat = x$t_hat %||% NA_real_,
+    boundary = isTRUE(x$boundary),
     verdict = x$verdict,
     tier = x$tier
   )

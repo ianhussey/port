@@ -522,7 +522,7 @@ analyse_localize <- function(
     hit_variable <- (!is.null(var) && var == culprit_var) || in_col
   }
   tibble::tibble(
-    localization_verdict = lf$localization_verdict,
+    localization_verdict = lf$verdict,
     implicated = imp_str,
     hit_cell = hit_cell,
     hit_variable = hit_variable,

@@ -998,7 +998,7 @@ server <- function(input, output, session) {
               "notes"
             ),
             value = c(
-              f$localization_verdict,
+              f$verdict,
               fmt(f$severity$severity_max, 6),
               fmt(f$severity$severity_frob, 6),
               fmt(f$severity$best_lambda_min, 6),

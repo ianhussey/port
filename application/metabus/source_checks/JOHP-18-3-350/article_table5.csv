@@ -1,0 +1,17 @@
+,Composite (New climate scale),Organizational support (New climate scale),Healthy diet norms (New climate scale),Social support (New climate scale),Workplace health support (Existing climate scales),Leadership health support (Existing climate scales),Health motivation (Health-related scales),Health knowledge (Health-related scales),General health symptoms (Health-related scales),Diet quality (Health-related scales),Physical activity (Health-related scales),BMI (Health-related scales),Sex (Demographic variables),Age (Demographic variables),Race (Demographic variables),Tenure (Demographic variables)
+Composite (New climate scale),1.0,0.87,0.67,0.81,0.54,0.59,0.34,0.13,-0.26,0.39,0.39,-0.18,0.05,-0.06,-0.09,0.0
+Organizational support (New climate scale),0.87,1.0,0.29,0.56,0.71,0.72,0.33,0.06,-0.22,0.39,0.29,-0.16,0.03,-0.08,-0.1,0.03
+Healthy diet norms (New climate scale),0.67,0.29,1.0,0.32,0.16,0.23,0.18,0.03,-0.26,0.45,0.36,-0.21,-0.05,-0.01,0.03,0.04
+Social support (New climate scale),0.81,0.56,0.32,1.0,0.41,0.34,0.31,0.25,-0.13,0.24,0.29,-0.13,0.12,-0.02,-0.12,-0.07
+Workplace health support (Existing climate scales),0.54,0.71,0.16,0.41,1.0,0.71,0.3,0.12,-0.11,0.36,0.28,-0.09,0.08,0.03,-0.18,0.08
+Leadership health support (Existing climate scales),0.59,0.72,0.23,0.34,0.71,1.0,0.25,-0.06,-0.1,0.26,0.27,-0.09,-0.04,0.0,-0.05,-0.09
+Health motivation (Health-related scales),0.34,0.33,0.18,0.31,0.3,0.25,1.0,0.46,-0.25,0.56,0.25,-0.17,0.33,-0.07,-0.11,-0.12
+Health knowledge (Health-related scales),0.13,0.06,0.03,0.25,0.12,-0.06,0.46,1.0,-0.13,0.36,0.01,-0.04,0.24,-0.07,-0.09,-0.04
+General health symptoms (Health-related scales),-0.26,-0.22,-0.26,-0.13,-0.11,-0.1,-0.25,-0.13,1.0,-0.38,-0.33,0.22,-0.06,0.13,-0.02,0.18
+Diet quality (Health-related scales),0.39,0.39,0.45,0.24,0.36,0.26,0.56,0.36,-0.38,1.0,0.38,-0.07,0.2,0.01,-0.12,-0.01
+Physical activity (Health-related scales),0.39,0.29,0.36,0.29,0.28,0.27,0.25,0.01,-0.33,0.38,1.0,-0.28,0.0,-0.21,-0.03,-0.15
+BMI (Health-related scales),-0.18,-0.16,-0.21,-0.13,-0.09,-0.09,-0.17,-0.04,0.22,-0.07,-0.28,1.0,-0.03,0.12,0.01,0.1
+Sex (Demographic variables),0.05,0.03,-0.05,0.12,0.08,-0.04,0.33,0.24,-0.06,0.2,0.0,-0.03,1.0,-0.12,-0.14,-0.03
+Age (Demographic variables),-0.06,-0.08,-0.01,-0.02,0.03,0.0,-0.07,-0.07,0.13,0.01,-0.21,0.12,-0.12,1.0,-0.08,0.52
+Race (Demographic variables),-0.09,-0.1,0.03,-0.12,-0.18,-0.05,-0.11,-0.09,-0.02,-0.12,-0.03,0.01,-0.14,-0.08,1.0,-0.06
+Tenure (Demographic variables),0.0,0.03,0.04,-0.07,0.08,-0.09,-0.12,-0.04,0.18,-0.01,-0.15,0.1,-0.03,0.52,-0.06,1.0

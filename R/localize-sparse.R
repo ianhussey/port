@@ -20,6 +20,27 @@
 # Nearest-correlation-matrix by alternating PSD / unit-diagonal projection
 # (Higham-style, simple variant). Used only to report an achievable Frobenius
 # severity; not on any rigorous path.
+# Completion of NA cells for the point-based heuristics: alternate between the
+# PSD cone and the set with the reported cells fixed (NA cells in [-1, 1]).
+.complete_na <- function(R, max_iter = 500L, tol = 1e-10) {
+  miss <- is.na(R)
+  X <- R
+  X[miss] <- 0
+  for (k in seq_len(max_iter)) {
+    Y <- .proj_psd_margin(X, 0)
+    Y[!miss] <- R[!miss]
+    Y[miss] <- pmin(pmax(Y[miss], -1), 1)
+    Y <- (Y + t(Y)) / 2
+    diag(Y) <- 1
+    if (max(abs(Y - X)) < tol) {
+      X <- Y
+      break
+    }
+    X <- Y
+  }
+  X
+}
+
 .nearcorr <- function(R, max_iter = 500L, tol = 1e-10) {
   X <- R
   off <- upper.tri(R) | lower.tri(R)
@@ -36,7 +57,8 @@
   X
 }
 
-# excess_ij(X) = distance of X_ij from the rounding interval [R_ij +/- delta].
+# excess_ij(X) = distance of X_ij from the rounding interval [R_ij +/- delta]
+# (0 for NA cells, which are free).
 .excess_offdiag <- function(X, R, delta) {
   p <- nrow(R)
   idx <- which(upper.tri(R), arr.ind = TRUE)
@@ -44,28 +66,39 @@
   for (r in seq_len(nrow(idx))) {
     i <- idx[r, 1]
     j <- idx[r, 2]
-    ex[r] <- max(0, X[i, j] - (R[i, j] + delta), (R[i, j] - delta) - X[i, j])
+    ex[r] <- if (is.na(R[i, j])) 0 else
+      max(0, X[i, j] - (R[i, j] + delta), (R[i, j] - delta) - X[i, j])
   }
   list(idx = idx, excess = ex)
 }
 
 # severity_frob (D3): achievable total beyond-rounding mass (Frobenius).
-.severity_frob <- function(R, delta) {
-  Xnc <- .nearcorr(R)
+.severity_frob <- function(R, delta, R_pt = R) {
+  Xnc <- .nearcorr(R_pt)
   ex <- .excess_offdiag(Xnc, R, delta)$excess
   sqrt(sum(ex^2))
 }
 
 # severity_max (D2): smallest uniform box-widening eps giving feasibility.
+# A widening counts as infeasible only when inconsistency is certified, so the
+# result never exceeds the truth because a search failed: a box that
+# check_corr_psd() does not call inconsistent gets eps = 0. Missing (NA) cells
+# are free in [-1, 1] at every eps.
 .severity_max <- function(R, delta, verify = TRUE, tol = 1e-6, max_it = 40L) {
   p <- nrow(R)
   off <- upper.tri(R) | lower.tri(R)
+  miss <- off & is.na(R)
   feas <- function(eps) {
     lo <- matrix(0, p, p)
     hi <- matrix(0, p, p)
     lo[off] <- pmax(R[off] - delta - eps, -1)
     hi[off] <- pmin(R[off] + delta + eps, 1)
-    identical(.box_feasible(lo, hi, off, verify = verify)$status, "feasible")
+    lo[miss] <- -1
+    hi[miss] <- 1
+    !identical(.box_feasible(lo, hi, off, verify = verify)$status, "infeasible")
+  }
+  if (feas(0)) {
+    return(0)
   }
   lo_e <- 0
   hi_e <- 2 # eps = 2 makes every box [-1,1]
@@ -147,7 +180,7 @@
   max_cells_exhaustive = 15L
 ) {
   bnd <- .box_bounds(R, delta)
-  allcells <- which(upper.tri(R), arr.ind = TRUE)
+  allcells <- which(upper.tri(R) & !is.na(R), arr.ind = TRUE) # NA cells are already free
   m <- nrow(allcells)
 
   score_set <- function(cells, X) {
@@ -249,8 +282,10 @@
       )
       return(list(cells = cells, magnitudes = mags, cardinality = nrow(cells)))
     }
-    # otherwise greedily commit the cell whose addition most lowers the witness
-    # violation (approximate); pick the first remaining as a simple heuristic
+    # Otherwise commit a cell and continue. This is a simple heuristic (the first
+    # remaining cell, in column order), not a scored greedy choice, so for
+    # large p the returned support is an upper bound on the sparsest correction,
+    # not necessarily the sparsest.
     chosen <- rbind(chosen, remaining[1, , drop = FALSE])
     remaining <- remaining[-1, , drop = FALSE]
     if (nrow(remaining) == 0L) break

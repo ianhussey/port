@@ -1,11 +1,11 @@
 # -----------------------------------------------------------------------------
-# Fault-localization integration: deterministic ruleset -> localization_verdict.
+# Fault-localization integration: deterministic ruleset -> verdict.
 # -----------------------------------------------------------------------------
 
 .cell_key <- function(i, j) paste(min(i, j), max(i, j), sep = "-")
 
 .new_psd_fault <- function(
-  localization_verdict,
+  verdict,
   implicated,
   convergence,
   evidence,
@@ -20,7 +20,7 @@
 ) {
   structure(
     list(
-      localization_verdict = localization_verdict,
+      verdict = verdict,
       implicated = implicated, # list(cells = matrix|NULL, variable = int|NULL)
       convergence = convergence, # "all" / "partial" / NA
       evidence = evidence, # A-D + R^2 raw outputs
@@ -33,7 +33,7 @@
       notes = notes,
       base_check = base_check
     ),
-    class = "psd_fault"
+    class = "corr_psd_fault"
   )
 }
 
@@ -97,9 +97,8 @@
 #' @param verify If `TRUE` (default), certify inconsistency sub-claims with the
 #'   witness + Rump machinery rather than trusting the search.
 #' @param sparse_k Maximum cardinality for the sparse-support / joint search.
-#' @param tol Magnitude threshold for treating an edit / excess as non-zero.
 #'
-#' @return An S3 `psd_fault` object; see the print method and [fault_evidence()].
+#' @return An S3 `corr_psd_fault` object; see the print method and [fault_evidence()].
 #' @examples
 #' R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 #' localize_psd_fault(R, decimals = 2)
@@ -110,8 +109,7 @@ localize_psd_fault <- function(
   decimals = 2,
   delta = NULL,
   verify = TRUE,
-  sparse_k = 3L,
-  tol = 1e-6
+  sparse_k = 3L
 ) {
   # Resolve input to a base check. Localization currently requires a UNIFORM
   # nearest-rounding box (no asymmetric rules, per-cell precision, or NA cells).
@@ -125,27 +123,35 @@ localize_psd_fault <- function(
         call. = FALSE
       )
     }
-    if (!isTRUE(attr(chk, "uniform_box") %||% TRUE)) {
+    if (isTRUE(attr(chk, "uniform_box") %||% TRUE)) {
+      delta <- chk$delta
+    } else if (!is.null(attr(chk, "na_box_delta"))) {
+      delta <- attr(chk, "na_box_delta")
+    } else {
       stop(
         "localize_psd_fault() supports only uniform nearest-rounding boxes ",
-        "(no asymmetric rounding, per-cell precision, or NA cells yet).",
+        "(no asymmetric rounding or per-cell precision); NA cells are allowed.",
         call. = FALSE
       )
     }
-    delta <- chk$delta
   } else {
-    R <- .validate_corr(x)
+    R <- if (is.matrix(x) && is.numeric(x) && anyNA(x)) .validate_corr_na(x) else .validate_corr(x)
     if (is.null(delta)) {
       delta <- 0.5 * 10^(-decimals)
     }
     chk <- check_corr_psd(R, delta = delta)
   }
   p <- nrow(R)
+  # Box-based evidence treats NA cells as free in [-1, 1]. The point-based
+  # heuristics (R^2 directions, structural pattern, Frobenius severity) need a
+  # complete matrix: they use R_pt, with NA cells filled by an alternating-
+  # projection completion that keeps the reported cells fixed.
+  R_pt <- if (anyNA(R)) .complete_na(R) else R
 
   # Rule 7: not inconsistent -> localization not applicable, but still report the
   # plausibility gradient (per-variable R^2 distance to the 100% ceiling, V4).
   if (!identical(chk$verdict, "inconsistent")) {
-    plaus <- .plausibility_gradient(R, delta)
+    plaus <- .plausibility_gradient(R_pt, delta, R_box = R)
     note <- sprintf(
       "Matrix is '%s' given rounding; localization not applicable.",
       chk$verdict
@@ -167,7 +173,7 @@ localize_psd_fault <- function(
       )
     }
     return(.new_psd_fault(
-      localization_verdict = "none",
+      verdict = "none",
       implicated = list(cells = NULL, variable = NULL),
       convergence = NA_character_,
       evidence = list(
@@ -219,7 +225,7 @@ localize_psd_fault <- function(
   sev <- list(
     # severity
     severity_max = sev_max,
-    severity_frob = .severity_frob(R, delta),
+    severity_frob = .severity_frob(R, delta, R_pt),
     best_lambda_min = .best_lambda_min(R, delta),
     witness_margin = chk$margin,
     # smallest uniform reporting half-width that could excuse the matrix:
@@ -227,9 +233,9 @@ localize_psd_fault <- function(
     excusable_delta = delta + sev_max
   )
 
-  rsq <- .rsquared_evidence(R, delta) # R^2 (V1+V2)
+  rsq <- .rsquared_evidence(R_pt, delta, R) # R^2 (V1+V2)
   S_r2 <- which(.rsquared_blamed(rsq)) # cleanly-blamed vars
-  structural <- .structural_diagnosis(R, delta, sev$severity_max) # causes (V5)
+  structural <- .structural_diagnosis(R_pt, delta, sev$severity_max) # causes (V5)
 
   # ---- Precompute set primitives -----------------------------------------
   S_sole_keys <- if (nrow(sole_cells) > 0L) {
