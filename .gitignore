@@ -6,3 +6,4 @@ Meta/
 *.DS_store
 *.Rhistory
 /application/metabus/source_checks
+docs/
