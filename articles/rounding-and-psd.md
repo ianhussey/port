@@ -57,8 +57,8 @@ check_corr_psd(R, decimals = 2)
 #>   verdict : CONSISTENT    (certified: in-box PSD matrix exhibited)
 #>   tier    : witness
 #>   p       : 6      delta : 0.005
-#>   corr    : min -0.34  max 0.66  mean 0.1013  sd 0.2785  (off-diagonal)
-#>   margin  : B_upper = 0.02275  (>= 0: no inconsistency certificate)
+#>   corr    : min -0.34  max 0.66  mean 0.101  sd 0.279  (off-diagonal)
+#>   margin  : B_upper = 0.0227  (>= 0: no inconsistency certificate)
 #>   evidence: the reported matrix itself is PSD
 ```
 

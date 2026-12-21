@@ -1,5 +1,51 @@
 # Changelog
 
+## port 0.6.0
+
+API consistency review. These are breaking changes, with no deprecated
+aliases.
+
+- Class names now share the `corr_` prefix:
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  returns a `corr_psd_fault` (was `psd_fault`) and
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  returns a `corr_disattenuation_check` (was `disattenuation_check`).
+- [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md):
+  the field `localization_verdict` is now `verdict`, as in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  The unused `tol` argument is removed.
+  [`localize_psd_fault_batch()`](https://ianhussey.github.io/port/reference/localize_psd_fault_batch.md)
+  names its column `verdict` and gains `on_error = c("row", "stop")`.
+- [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md),
+  [`disattenuate()`](https://ianhussey.github.io/port/reference/disattenuate.md)
+  and
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  now accept matrices with missing (`NA`) cells, as
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  does: a missing cell is free in \[-1, 1\]. Previously the localizer
+  refused any check object with missing cells.
+- [`fault_evidence()`](https://ianhussey.github.io/port/reference/fault_evidence.md)
+  is now an S3 generic and gives a clear error for anything other than a
+  `corr_psd_fault`.
+- Generators:
+  [`gen_clustered_high_loadings()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  now defaults to `n = NULL` (the population matrix), like
+  [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md);
+  pass `n = "metabus"` for the old behavior.
+  [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  passes `...` on to
+  [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md).
+  [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
+  gains `seed`.
+- With `details = TRUE`,
+  [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md),
+  [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  and
+  [`gen_model_error()`](https://ianhussey.github.io/port/reference/gen_model_error.md)
+  return a `corr_draw` object that records which generator made it, with
+  a compact [`print()`](https://rdrr.io/r/base/print.html) method.
+- All print methods take `digits` (default 3).
+
 ## port 0.5.0
 
 - New perturbation functions for simulations of detection power. Each

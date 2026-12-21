@@ -12,14 +12,7 @@ evidence only supports a set.
 ## Usage
 
 ``` r
-localize_psd_fault(
-  x,
-  decimals = 2,
-  delta = NULL,
-  verify = TRUE,
-  sparse_k = 3L,
-  tol = 1e-06
-)
+localize_psd_fault(x, decimals = 2, delta = NULL, verify = TRUE, sparse_k = 3L)
 ```
 
 ## Arguments
@@ -42,13 +35,9 @@ localize_psd_fault(
 
   Maximum cardinality for the sparse-support / joint search.
 
-- tol:
-
-  Magnitude threshold for treating an edit / excess as non-zero.
-
 ## Value
 
-An S3 `psd_fault` object; see the print method and
+An S3 `corr_psd_fault` object; see the print method and
 [`fault_evidence()`](https://ianhussey.github.io/port/reference/fault_evidence.md).
 
 ## Details
@@ -126,7 +115,7 @@ Feasibility-type claims exhibit a Rump-verified witnessing matrix. With
 ``` r
 R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 localize_psd_fault(R, decimals = 2)
-#> <psd_fault>
+#> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) 
 #>     cells: (1,2), (1,3), (2,3) 

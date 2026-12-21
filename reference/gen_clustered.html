@@ -25,7 +25,7 @@ repository."><meta property="og:image" content="https://ianhussey.github.io/port
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,9 +93,9 @@ repository.</p>
 <span>  max_tries <span class="op">=</span> <span class="fl">1000</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">gen_clustered_high_loadings</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="st">"metabus"</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">gen_clustered_high_loadings</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">gen_clustered_composite</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="st">"metabus"</span>, seed <span class="op">=</span> <span class="cn">NULL</span>, details <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">gen_clustered_composite</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="st">"metabus"</span>, seed <span class="op">=</span> <span class="cn">NULL</span>, details <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -138,9 +138,10 @@ of \(\rho_j\) and \(\mu_j\).</p></dd>
 
 
 <dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
-<dd><p>Sample size. <code>NULL</code> returns the population matrix (not for
-<code>gen_clustered_composite()</code>, whose composite is built from a sample
-covariance matrix); <code>"metabus"</code> draws \(n\) from a log-normal with
+<dd><p>Sample size. <code>NULL</code> (the default, except for
+<code>gen_clustered_composite()</code>) returns the population matrix;
+<code>gen_clustered_composite()</code> needs a sample, because its composite is
+built from a sample covariance matrix, and defaults to <code>"metabus"</code>; <code>"metabus"</code> draws \(n\) from a log-normal with
 median 200 and SD of \(\log n\) = .88, matching the MetaBUS
 quartiles; a number uses that \(n\). \(n\) is raised to \(p + 10\)
 if smaller.</p></dd>
@@ -169,15 +170,18 @@ draw (see Details).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>For <code>gen_clustered_high_loadings()</code>, further arguments passed
-to <code>gen_clustered()</code> (for example <code>seed</code> or <code>details</code>).</p></dd>
+<dd><p>For <code>gen_clustered_high_loadings()</code> and
+<code>gen_clustered_composite()</code>, further arguments passed to
+<code>gen_clustered()</code>: its parameters (such as <code>mu</code> or <code>mean_r</code>), and for
+<code>gen_clustered_high_loadings()</code> also <code>seed</code> and <code>details</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>With <code>details = FALSE</code>, a \(p \times p\) correlation matrix.
-With <code>details = TRUE</code>, a list (as Waller's generators in the fungible
-package return) with elements</p><dl><dt><code>R</code></dt>
+With <code>details = TRUE</code>, a list of class <code>corr_draw</code> (see
+<code><a href="print.corr_draw.html">print.corr_draw()</a></code>; as Waller's generators in the fungible package
+return the structure) with elements, besides <code>generator</code>,</p><dl><dt><code>R</code></dt>
 <dd><p>The returned correlation matrix (sampled if <code>n</code> was given).</p></dd>
 
 <dt><code>R_pop</code></dt>
@@ -363,7 +367,7 @@ American Statistician, 79</em>(1), 23–29.
 <span class="r-in"><span><span class="va">R_high</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered_high_loadings</span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">R_comp</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered_composite</span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/eigen.html" class="external-link">eigen</a></span><span class="op">(</span><span class="va">R_comp</span>, only.values <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">values</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -7.767292e-17</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.147518e-16</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

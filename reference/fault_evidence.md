@@ -12,7 +12,7 @@ fault_evidence(x)
 
 - x:
 
-  A `psd_fault` object.
+  A `corr_psd_fault` object.
 
 ## Value
 

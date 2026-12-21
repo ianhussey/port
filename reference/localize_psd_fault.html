@@ -17,7 +17,7 @@ only supports a set."><meta property="og:image" content="https://ianhussey.githu
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,14 +64,7 @@ only supports a set.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">localize_psd_fault</span><span class="op">(</span></span>
-<span>  <span class="va">x</span>,</span>
-<span>  decimals <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  delta <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  verify <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  sparse_k <span class="op">=</span> <span class="fl">3L</span>,</span>
-<span>  tol <span class="op">=</span> <span class="fl">1e-06</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">localize_psd_fault</span><span class="op">(</span><span class="va">x</span>, decimals <span class="op">=</span> <span class="fl">2</span>, delta <span class="op">=</span> <span class="cn">NULL</span>, verify <span class="op">=</span> <span class="cn">TRUE</span>, sparse_k <span class="op">=</span> <span class="fl">3L</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -95,14 +88,10 @@ witness + Rump machinery rather than trusting the search.</p></dd>
 <dt id="arg-sparse-k">sparse_k<a class="anchor" aria-label="anchor" href="#arg-sparse-k"></a></dt>
 <dd><p>Maximum cardinality for the sparse-support / joint search.</p></dd>
 
-
-<dt id="arg-tol">tol<a class="anchor" aria-label="anchor" href="#arg-tol"></a></dt>
-<dd><p>Magnitude threshold for treating an edit / excess as non-zero.</p></dd>
-
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An S3 <code>psd_fault</code> object; see the print method and <code><a href="fault_evidence.html">fault_evidence()</a></code>.</p>
+    <p>An S3 <code>corr_psd_fault</code> object; see the print method and <code><a href="fault_evidence.html">fault_evidence()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -181,7 +170,7 @@ labelled search-based.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="op">-</span><span class="fl">0.9</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">localize_psd_fault</span><span class="op">(</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;psd_fault&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;corr_psd_fault&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Inconsistent given rounding (delta = 0.005).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     cells: (1,2), (1,3), (2,3) </span>

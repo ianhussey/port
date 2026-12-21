@@ -170,9 +170,9 @@ check_corr_psd(R, decimals = 2)
 #>   verdict : INCONSISTENT  (no PSD matrix fits the rounding box)
 #>   tier    : witness
 #>   p       : 3      delta : 0.005
-#>   corr    : min -0.9  max 0.9  mean 0.3  sd 1.039  (off-diagonal)
+#>   corr    : min -0.9  max 0.9  mean 0.3  sd 1.04  (off-diagonal)
 #>   margin  : B = -0.79  (B_upper = -0.79 < 0)
-#>   witness : v = (0.5774, -0.5774, -0.5774) 
+#>   witness : v = (0.577, -0.577, -0.577) 
 #>   certificate: v'Rv + delta*(||v||_1^2 - ||v||_2^2) = -0.79 < 0
 #>   caution : pairwise deletion, polychoric estimation, meta-analytic
 #>             assembly, or upstream disattenuation can legitimately
@@ -185,7 +185,7 @@ check_corr_psd(G, decimals = 2)
 #>   verdict : CONSISTENT    (certified: in-box PSD matrix exhibited)
 #>   tier    : witness
 #>   p       : 4      delta : 0.005
-#>   corr    : min -0.08  max 0.4  mean 0.05333  sd 0.1797  (off-diagonal)
-#>   margin  : B_upper = 0.5921  (>= 0: no inconsistency certificate)
+#>   corr    : min -0.08  max 0.4  mean 0.0533  sd 0.18  (off-diagonal)
+#>   margin  : B_upper = 0.592  (>= 0: no inconsistency certificate)
 #>   evidence: the reported matrix itself is PSD
 ```

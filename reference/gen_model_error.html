@@ -27,7 +27,7 @@ Browne (CB) or Wu and Browne (WB) methods."><meta property="og:image" content="h
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -139,7 +139,8 @@ a number passed to <code><a href="https://rdrr.io/r/base/Random.html" class="ext
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>With <code>details = FALSE</code>, a correlation matrix. With
-<code>details = TRUE</code>, a list with elements</p><dl><dt><code>R</code></dt>
+<code>details = TRUE</code>, a list of class <code>corr_draw</code> (see <code><a href="print.corr_draw.html">print.corr_draw()</a></code>)
+with elements, besides <code>generator</code>,</p><dl><dt><code>R</code></dt>
 <dd><p>The returned correlation matrix (sampled if <code>n</code> was given).</p></dd>
 
 <dt><code>R_pop_me</code></dt>

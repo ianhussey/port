@@ -9,7 +9,7 @@ zero.
 ## Usage
 
 ``` r
-gen_onion(p, eta = 1)
+gen_onion(p, eta = 1, seed = NULL)
 ```
 
 ## Arguments
@@ -21,6 +21,12 @@ gen_onion(p, eta = 1)
 - eta:
 
   Positive shape parameter of the LKJ distribution.
+
+- seed:
+
+  `NULL` (default) to use the current random number stream, or a number
+  passed to [`set.seed()`](https://rdrr.io/r/base/Random.html) before
+  drawing.
 
 ## Value
 

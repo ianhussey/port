@@ -13,7 +13,8 @@ disattenuate(R, reliability)
 
 - R:
 
-  A symmetric correlation matrix with unit diagonal.
+  A symmetric correlation matrix with unit diagonal. Missing (`NA`)
+  cells stay missing.
 
 - reliability:
 

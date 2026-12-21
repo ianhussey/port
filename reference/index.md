@@ -54,6 +54,8 @@ variants.
   : Add model error to a generated correlation matrix
 - [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md)
   : Random correlation matrices by the onion method
+- [`print(`*`<corr_draw>`*`)`](https://ianhussey.github.io/port/reference/print.corr_draw.md)
+  : Print a simulated correlation matrix and its details
 
 ## Perturbing correlation matrices
 

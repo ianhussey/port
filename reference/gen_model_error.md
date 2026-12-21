@@ -77,7 +77,9 @@ gen_model_error(
 ## Value
 
 With `details = FALSE`, a correlation matrix. With `details = TRUE`, a
-list with elements
+list of class `corr_draw` (see
+[`print.corr_draw()`](https://ianhussey.github.io/port/reference/print.corr_draw.md))
+with elements, besides `generator`,
 
 - `R`:
 

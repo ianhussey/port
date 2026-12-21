@@ -19,7 +19,7 @@ correlations and the reliabilities is taken into account."><meta property="og:im
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,9 @@ correlations and the reliabilities is taken into account.</p>
 
 
 <dl><dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
-<dd><p>A reported correlation matrix (rounded), symmetric, unit diagonal.</p></dd>
+<dd><p>A reported correlation matrix (rounded), symmetric, unit diagonal.
+Missing (<code>NA</code>) cells are free in <code>[-1, 1]</code>, as in <code><a href="check_corr_psd.html">check_corr_psd()</a></code>; the
+point (closed-form) thresholds then use a completion of them.</p></dd>
 
 
 <dt id="arg-reliability">reliability<a class="anchor" aria-label="anchor" href="#arg-reliability"></a></dt>
@@ -117,7 +119,7 @@ plausibly attain, used only for the narrative when <code>reliability = NULL</cod
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An S3 <code>disattenuation_check</code> object; see the print method.</p>
+    <p>An S3 <code>corr_disattenuation_check</code> object; see the print method.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -135,21 +137,21 @@ inconsistent / consistent but implausible) – useful when reliabilities were no
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.60</span>, <span class="fl">0.55</span>, <span class="fl">0.60</span>, <span class="fl">1</span>, <span class="fl">0.50</span>, <span class="fl">0.55</span>, <span class="fl">0.50</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># reported reliabilities:</span></span></span>
 <span class="r-in"><span><span class="fu">check_disattenuated_psd</span><span class="op">(</span><span class="va">R</span>, reliability <span class="op">=</span> <span class="fl">0.6</span>, decimals <span class="op">=</span> <span class="fl">2</span>, max_plausible_r <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;disattenuation_check&gt;  mode: common </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;corr_disattenuation_check&gt;  mode: common </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Observed matrix: consistent given rounding.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Disattenuated (reliability = 0.60): CONSISTENT BUT IMPLAUSIBLE.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Largest corrected correlation (at reported values): 1.00.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Valid, but a corrected correlation exceeds the plausibility cutoff 0.90: (1,2) disattenuates to 1.00; (1,3) disattenuates to 0.92.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     Valid only if reliability &gt;= 0.60 (rounding-aware; boundary at exact reported values: 0.61) (it loses positive semidefiniteness below that); valid AND plausible only if &gt;= 0.67.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     Valid only if reliability &gt;= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if &gt;= 0.667.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     The reported 0.60 falls 0.00 short of the inconsistency boundary.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     (lambda_min(observed) = 0.39; max|r| = 0.60.)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     (lambda_min(observed) = 0.392; max|r| = 0.600.)</span>
 <span class="r-in"><span><span class="co"># reliabilities not reported -&gt; critical thresholds:</span></span></span>
 <span class="r-in"><span><span class="fu">check_disattenuated_psd</span><span class="op">(</span><span class="va">R</span>, reliability <span class="op">=</span> <span class="cn">NULL</span>, decimals <span class="op">=</span> <span class="fl">2</span>, max_plausible_r <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;disattenuation_check&gt;  mode: critical </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;corr_disattenuation_check&gt;  mode: critical </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Observed matrix: consistent given rounding.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Critical reliability: the disattenuated matrix is valid only for reliability &gt;= 0.60 (rounding-aware; boundary at exact reported values: 0.61) (it loses positive semidefiniteness below that).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   It is also *plausible* (all corrected |r| &lt;= 0.90) only for reliability &gt;= 0.67.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   (lambda_min(observed) = 0.39; max|r| = 0.60.)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Critical reliability: the disattenuated matrix is valid only for reliability &gt;= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   It is also *plausible* (all corrected |r| &lt;= 0.90) only for reliability &gt;= 0.667.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   (lambda_min(observed) = 0.392; max|r| = 0.600.)</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

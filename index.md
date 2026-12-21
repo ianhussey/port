@@ -404,8 +404,8 @@ worked examples.
 | `certificate(x)` | extract the witness vector and margin |
 | `excusable_delta(R)` | smallest reporting imprecision that could excuse the matrix (verdict + severity in precision units) |
 | `check_corr_psd_batch(mats, ...)` | screen a list of matrices → tibble |
-| `localize_psd_fault(x, verify = TRUE, sparse_k = 3, ...)` | localize the fault in an inconsistent matrix; returns a `psd_fault` |
-| `fault_evidence(x)` | the raw A–D + R² evidence behind a `psd_fault` |
+| `localize_psd_fault(x, verify = TRUE, sparse_k = 3, ...)` | localize the fault in an inconsistent matrix; returns a `corr_psd_fault` |
+| `fault_evidence(x)` | the raw A–D + R² evidence behind a `corr_psd_fault` |
 | `inconsistent_triples(R, decimals = 2, ...)` | standalone component B (rounding-robust inconsistent triples) → tibble |
 | `implied_interval(R, cells, ...)` | interval a cell could occupy; imputes a missing (`NA`) entry → tibble |
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |

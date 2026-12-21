@@ -46,7 +46,7 @@ haar[9, 10]
 check_corr_psd(haar, decimals = 2)$verdict
 #> [1] "inconsistent"
 localize_psd_fault(haar, decimals = 2)
-#> <psd_fault>
+#> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: CELL - Attributable to a single cell 
 #>     cell (9,10): reported 0.79, but given the other cells (within rounding) it must lie in [-0.95, 0.00408];
@@ -111,7 +111,7 @@ true.
 
 mk <- read_table("diagnosing/martin_krumm_2003.csv")
 localize_psd_fault(mk, decimals = 2)
-#> <psd_fault>
+#> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) 
 #>     cells: (6,7), (6,8), (7,8) 
@@ -146,7 +146,7 @@ correlations were computed with pairwise deletion.
 hyun <- read_table("diagnosing/hyun_2015.csv")
 loc <- localize_psd_fault(hyun, decimals = 2)
 loc
-#> <psd_fault>
+#> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: DIFFUSE - Diffuse: no small explanation 
 #>     4 inconsistent triple(s); leave-one-out restoring vars: {}.
@@ -213,7 +213,7 @@ min(eigen(gunia, symmetric = TRUE, only.values = TRUE)$values)
 check_corr_psd(gunia, decimals = 2)$verdict
 #> [1] "consistent"
 localize_psd_fault(gunia, decimals = 2)
-#> <psd_fault>
+#> <corr_psd_fault>
 #>   localization: NONE - Matrix is 'consistent' given rounding; localization not applicable. 
 #>   Plausibility: variable 2 has reported-point R^2 = 106.7% -- exceeds 100% at the exact reported values, but consistent within rounding.
 ```

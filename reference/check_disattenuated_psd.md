@@ -27,6 +27,9 @@ check_disattenuated_psd(
 - R:
 
   A reported correlation matrix (rounded), symmetric, unit diagonal.
+  Missing (`NA`) cells are free in `[-1, 1]`, as in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md);
+  the point (closed-form) thresholds then use a completion of them.
 
 - reliability:
 
@@ -60,7 +63,7 @@ check_disattenuated_psd(
 
 ## Value
 
-An S3 `disattenuation_check` object; see the print method.
+An S3 `corr_disattenuation_check` object; see the print method.
 
 ## Details
 
@@ -80,19 +83,19 @@ were not reported.
 R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 # reported reliabilities:
 check_disattenuated_psd(R, reliability = 0.6, decimals = 2, max_plausible_r = 0.9)
-#> <disattenuation_check>  mode: common 
+#> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.60): CONSISTENT BUT IMPLAUSIBLE.
 #>     Largest corrected correlation (at reported values): 1.00.
 #>     Valid, but a corrected correlation exceeds the plausibility cutoff 0.90: (1,2) disattenuates to 1.00; (1,3) disattenuates to 0.92.
-#>     Valid only if reliability >= 0.60 (rounding-aware; boundary at exact reported values: 0.61) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.67.
+#>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.60 falls 0.00 short of the inconsistency boundary.
-#>     (lambda_min(observed) = 0.39; max|r| = 0.60.)
+#>     (lambda_min(observed) = 0.392; max|r| = 0.600.)
 # reliabilities not reported -> critical thresholds:
 check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
-#> <disattenuation_check>  mode: critical 
+#> <corr_disattenuation_check>  mode: critical 
 #>   Observed matrix: consistent given rounding.
-#>   Critical reliability: the disattenuated matrix is valid only for reliability >= 0.60 (rounding-aware; boundary at exact reported values: 0.61) (it loses positive semidefiniteness below that).
-#>   It is also *plausible* (all corrected |r| <= 0.90) only for reliability >= 0.67.
-#>   (lambda_min(observed) = 0.39; max|r| = 0.60.)
+#>   Critical reliability: the disattenuated matrix is valid only for reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that).
+#>   It is also *plausible* (all corrected |r| <= 0.90) only for reliability >= 0.667.
+#>   (lambda_min(observed) = 0.392; max|r| = 0.600.)
 ```

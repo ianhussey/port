@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -319,12 +319,12 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 </tr>
 <tr>
 <td><code>localize_psd_fault(x, verify = TRUE, sparse_k = 3, ...)</code></td>
-<td>localize the fault in an inconsistent matrix; returns a <code>psd_fault</code>
+<td>localize the fault in an inconsistent matrix; returns a <code>corr_psd_fault</code>
 </td>
 </tr>
 <tr>
 <td><code>fault_evidence(x)</code></td>
-<td>the raw A–D + R² evidence behind a <code>psd_fault</code>
+<td>the raw A–D + R² evidence behind a <code>corr_psd_fault</code>
 </td>
 </tr>
 <tr>

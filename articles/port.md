@@ -52,7 +52,7 @@ check_corr_psd(R_ok, decimals = 2)
 #>   tier    : witness
 #>   p       : 3      delta : 0.005
 #>   corr    : min 0.2  max 0.3  mean 0.25  sd 0.05  (off-diagonal)
-#>   margin  : B_upper = 0.6989  (>= 0: no inconsistency certificate)
+#>   margin  : B_upper = 0.699  (>= 0: no inconsistency certificate)
 #>   evidence: the reported matrix itself is PSD
 ```
 
@@ -72,9 +72,9 @@ res
 #>   verdict : INCONSISTENT  (no PSD matrix fits the rounding box)
 #>   tier    : witness
 #>   p       : 3      delta : 0.005
-#>   corr    : min -0.9  max 0.9  mean 0.3  sd 1.039  (off-diagonal)
+#>   corr    : min -0.9  max 0.9  mean 0.3  sd 1.04  (off-diagonal)
 #>   margin  : B = -0.79  (B_upper = -0.79 < 0)
-#>   witness : v = (0.5774, -0.5774, -0.5774) 
+#>   witness : v = (0.577, -0.577, -0.577) 
 #>   certificate: v'Rv + delta*(||v||_1^2 - ||v||_2^2) = -0.79 < 0
 #>   caution : pairwise deletion, polychoric estimation, meta-analytic
 #>             assembly, or upstream disattenuation can legitimately
@@ -192,7 +192,7 @@ so the fault is not separable to a single cell:
 ``` r
 
 localize_psd_fault(R_bad, decimals = 2)
-#> <psd_fault>
+#> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) 
 #>     cells: (1,2), (1,3), (2,3) 
@@ -224,7 +224,7 @@ R_cell <- matrix(c( 1,    0.56,  0.68,  0.05,  0.82,
                     0.05, -0.31, -0.18, 1,     0.27,
                     0.82, -0.75, 0.50,  0.27,  1), 5, 5, byrow = TRUE)
 localize_psd_fault(R_cell, decimals = 2)
-#> <psd_fault>
+#> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: CELL - Attributable to a single cell 
 #>     cell (1,2): reported 0.56, but given the other cells (within rounding) it must lie in [-0.884, -0.243];
@@ -251,7 +251,7 @@ Two independent inconsistencies mean no single edit repairs the matrix:
 blk <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 R_joint <- matrix(0, 6, 6); R_joint[1:3, 1:3] <- blk; R_joint[4:6, 4:6] <- blk
 diag(R_joint) <- 1
-localize_psd_fault(R_joint, decimals = 2)$localization_verdict
+localize_psd_fault(R_joint, decimals = 2)$verdict
 #> [1] "joint"
 ```
 
@@ -348,7 +348,7 @@ exceeds 100% at face value:
 
 R_exact <- round(rbind(cbind(Sig, r), c(r, 1)), 2)   # composite = sum of subscores
 lf0 <- localize_psd_fault(R_exact, decimals = 2)
-lf0$localization_verdict        # "none": consistent given rounding
+lf0$verdict        # "none": consistent given rounding
 #> [1] "none"
 lf0$plausibility$max_r2         # ... but a variable's reported-point R^2 exceeds 1
 #> [1] 1.055
@@ -432,15 +432,15 @@ With a low reliability, the correction easily pushes correlations past
 
 R_obs <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 check_disattenuated_psd(R_obs, reliability = 0.34, decimals = 2, max_plausible_r = 0.9)
-#> <disattenuation_check>  mode: common 
+#> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.34): INCONSISTENT.
 #>     Largest corrected correlation (at reported values): 1.76.
 #>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.76; (1,3) disattenuates to 1.62; (2,3) disattenuates to 1.47 -- an inconsistent correlation.
 #>     The disattenuated matrix is not positive semidefinite (no valid construct correlation matrix fits, even within rounding).
-#>     Valid only if reliability >= 0.60 (rounding-aware; boundary at exact reported values: 0.61) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.67.
+#>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.34 falls 0.26 short of the inconsistency boundary.
-#>     (lambda_min(observed) = 0.39; max|r| = 0.60.)
+#>     (lambda_min(observed) = 0.392; max|r| = 0.600.)
 ```
 
 `max_plausible_r` adds a third verdict level between `consistent` and
@@ -452,14 +452,14 @@ mathematical contradiction:
 ``` r
 
 check_disattenuated_psd(R_obs, reliability = 0.62, decimals = 2, max_plausible_r = 0.9)
-#> <disattenuation_check>  mode: common 
+#> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.62): CONSISTENT BUT IMPLAUSIBLE.
 #>     Largest corrected correlation (at reported values): 0.97.
 #>     Valid, but a corrected correlation exceeds the plausibility cutoff 0.90: (1,2) disattenuates to 0.97.
-#>     Valid only if reliability >= 0.60 (rounding-aware; boundary at exact reported values: 0.61) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.67.
+#>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.62 clears the inconsistency boundary by 0.02.
-#>     (lambda_min(observed) = 0.39; max|r| = 0.60.)
+#>     (lambda_min(observed) = 0.392; max|r| = 0.600.)
 ```
 
 The inconsistency can also bind on positive semidefiniteness rather than
@@ -476,12 +476,12 @@ realistically attain:
 
 check_disattenuated_psd(R_obs, reliability = NULL, decimals = 2,
                         max_plausible_r = 0.9, plausible_floor = 0.3)
-#> <disattenuation_check>  mode: critical 
+#> <corr_disattenuation_check>  mode: critical 
 #>   Observed matrix: consistent given rounding.
-#>   Critical reliability: the disattenuated matrix is valid only for reliability >= 0.60 (rounding-aware; boundary at exact reported values: 0.61) (it loses positive semidefiniteness below that).
-#>   It is also *plausible* (all corrected |r| <= 0.90) only for reliability >= 0.67.
-#>   Taking 0.30 as the lowest reliability these measures plausibly attain, the whole range [0.30, 0.60) yields an INCONSISTENT construct matrix: unless every measure was unusually reliable (>= 0.60), the disattenuation cannot be valid.
-#>   (lambda_min(observed) = 0.39; max|r| = 0.60.)
+#>   Critical reliability: the disattenuated matrix is valid only for reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that).
+#>   It is also *plausible* (all corrected |r| <= 0.90) only for reliability >= 0.667.
+#>   Taking 0.300 as the lowest reliability these measures plausibly attain, the whole range [0.300, 0.601) yields an INCONSISTENT construct matrix: unless every measure was unusually reliable (>= 0.601), the disattenuation cannot be valid.
+#>   (lambda_min(observed) = 0.392; max|r| = 0.600.)
 ```
 
 The critical reliability is governed by the observed matrix’s smallest

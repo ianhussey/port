@@ -32,9 +32,9 @@ gen_clustered(
   max_tries = 1000
 )
 
-gen_clustered_high_loadings(p, n = "metabus", ...)
+gen_clustered_high_loadings(p, n = NULL, ...)
 
-gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE)
+gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE, ...)
 ```
 
 ## Arguments
@@ -75,11 +75,13 @@ gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE)
 
 - n:
 
-  Sample size. `NULL` returns the population matrix (not for
-  `gen_clustered_composite()`, whose composite is built from a sample
-  covariance matrix); `"metabus"` draws \\n\\ from a log-normal with
-  median 200 and SD of \\\log n\\ = .88, matching the MetaBUS quartiles;
-  a number uses that \\n\\. \\n\\ is raised to \\p + 10\\ if smaller.
+  Sample size. `NULL` (the default, except for
+  `gen_clustered_composite()`) returns the population matrix;
+  `gen_clustered_composite()` needs a sample, because its composite is
+  built from a sample covariance matrix, and defaults to `"metabus"`;
+  `"metabus"` draws \\n\\ from a log-normal with median 200 and SD of
+  \\\log n\\ = .88, matching the MetaBUS quartiles; a number uses that
+  \\n\\. \\n\\ is raised to \\p + 10\\ if smaller.
 
 - seed:
 
@@ -106,14 +108,18 @@ gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE)
 
 - ...:
 
-  For `gen_clustered_high_loadings()`, further arguments passed to
-  `gen_clustered()` (for example `seed` or `details`).
+  For `gen_clustered_high_loadings()` and `gen_clustered_composite()`,
+  further arguments passed to `gen_clustered()`: its parameters (such as
+  `mu` or `mean_r`), and for `gen_clustered_high_loadings()` also `seed`
+  and `details`.
 
 ## Value
 
 With `details = FALSE`, a \\p \times p\\ correlation matrix. With
-`details = TRUE`, a list (as Waller's generators in the fungible package
-return) with elements
+`details = TRUE`, a list of class `corr_draw` (see
+[`print.corr_draw()`](https://ianhussey.github.io/port/reference/print.corr_draw.md);
+as Waller's generators in the fungible package return the structure)
+with elements, besides `generator`,
 
 - `R`:
 
@@ -321,5 +327,5 @@ sd(d$R_pop[upper.tri(d$R_pop)])
 R_high <- gen_clustered_high_loadings(8)
 R_comp <- gen_clustered_composite(8)
 min(eigen(R_comp, only.values = TRUE)$values)
-#> [1] -7.767292e-17
+#> [1] 3.147518e-16
 ```

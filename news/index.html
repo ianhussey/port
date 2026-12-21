@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,20 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.6.0" id="port-060">port 0.6.0<a class="anchor" aria-label="anchor" href="#port-060"></a></h2>
+<p>API consistency review. These are breaking changes, with no deprecated aliases.</p>
+<ul><li>Class names now share the <code>corr_</code> prefix: <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> returns a <code>corr_psd_fault</code> (was <code>psd_fault</code>) and <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> returns a <code>corr_disattenuation_check</code> (was <code>disattenuation_check</code>).</li>
+<li>
+<code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code>: the field <code>localization_verdict</code> is now <code>verdict</code>, as in <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code>. The unused <code>tol</code> argument is removed. <code><a href="../reference/localize_psd_fault_batch.html">localize_psd_fault_batch()</a></code> names its column <code>verdict</code> and gains <code>on_error = c("row", "stop")</code>.</li>
+<li>
+<code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code>, <code><a href="../reference/disattenuate.html">disattenuate()</a></code> and <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> now accept matrices with missing (<code>NA</code>) cells, as <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> does: a missing cell is free in [-1, 1]. Previously the localizer refused any check object with missing cells.</li>
+<li>
+<code><a href="../reference/fault_evidence.html">fault_evidence()</a></code> is now an S3 generic and gives a clear error for anything other than a <code>corr_psd_fault</code>.</li>
+<li>Generators: <code><a href="../reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> now defaults to <code>n = NULL</code> (the population matrix), like <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code>; pass <code>n = "metabus"</code> for the old behavior. <code><a href="../reference/gen_clustered.html">gen_clustered_composite()</a></code> passes <code>...</code> on to <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code>. <code><a href="../reference/gen_onion.html">gen_onion()</a></code> gains <code>seed</code>.</li>
+<li>With <code>details = TRUE</code>, <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code>, <code><a href="../reference/gen_clustered.html">gen_clustered_composite()</a></code> and <code><a href="../reference/gen_model_error.html">gen_model_error()</a></code> return a <code>corr_draw</code> object that records which generator made it, with a compact <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> method.</li>
+<li>All print methods take <code>digits</code> (default 3).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="port-050">port 0.5.0<a class="anchor" aria-label="anchor" href="#port-050"></a></h2>
 <ul><li>New perturbation functions for simulations of detection power. Each takes a (rounded) correlation matrix and returns the changed matrix with a record of every changed cell and the smallest eigenvalue before and after.
