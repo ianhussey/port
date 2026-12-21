@@ -1,0 +1,57 @@
+# Figure 1 of paper A: distribution of off-diagonal correlations from common generators
+# (package defaults) against the port-consistent ("trimmed") MetaBUS tables, with the
+# final hierarchical generator as a reference line in every panel.
+# Reads the cached comparison in vignettes/articles/generator-comparison/results.rds
+# (one generated table per eligible MetaBUS table, same p, Wishart sampling error at
+# log-normal N). Run from the repository root:
+#   Rscript manuscript/figures/fig1_generators.R
+library(ggplot2)
+
+res  <- readRDS("vignettes/articles/generator-comparison/results.rds")
+mids <- head(res$breaks, -1) + diff(res$breaks) / 2
+bw   <- diff(res$breaks)[1]
+
+# pooled over all table sizes: sum the histogram counts of the four p bins
+pooled_density <- function(set) {
+  h <- Reduce(`+`, res$sets[[set]]$hist)
+  data.frame(r = mids, density = h / sum(h) / bw)
+}
+
+labels <- c(
+  "Onion / LKJ (η = 1)"                      = "Onion / LKJ, η = 1\n(clusterGeneration, port)",
+  "clusterGeneration eigen (defaults)"       = "Eigenvalue method\n(clusterGeneration defaults)",
+  "fungible simFA (defaults: orthogonal)"    = "simFA defaults, orthogonal\n(fungible)",
+  "fungible simFA (oblique, default Phi)"    = "simFA defaults, oblique\n(fungible)",
+  "fungible Ravgr (MetaBUS mean r)"          = "Ravgr, MetaBUS mean r\n(fungible)",
+  "fungible Ravgr (each table's own mean r)" = "Ravgr, each table's own mean r\n(fungible)"
+)
+names(labels)[1] <- grep("^Onion", names(res$sets), value = TRUE)
+
+comp  <- do.call(rbind, lapply(names(labels), function(g)
+  cbind(pooled_density(g), panel = labels[[g]])))
+comp$panel <- factor(comp$panel, levels = labels)
+panels <- levels(comp$panel)
+rep_panels <- function(d) do.call(rbind, lapply(panels, function(p) cbind(d, panel = p)))
+real  <- rep_panels(pooled_density("MetaBUS"))
+final <- rep_panels(pooled_density("port: gen_clustered()"))
+real$panel  <- factor(real$panel, levels = panels)
+final$panel <- factor(final$panel, levels = panels)
+
+p <- ggplot() +
+  geom_area(data = real, aes(r, density, fill = "MetaBUS (port-consistent tables)")) +
+  geom_line(data = comp, aes(r, density, colour = "Generator in panel (defaults)"), linewidth = .7) +
+  geom_line(data = final, aes(r, density, colour = "Calibrated hierarchical generator"),
+            linewidth = .5, linetype = "dashed") +
+  scale_fill_manual(values = c("MetaBUS (port-consistent tables)" = "grey80"), name = NULL) +
+  scale_colour_manual(values = c("Generator in panel (defaults)" = "#c0392b",
+                                 "Calibrated hierarchical generator" = "black"), name = NULL) +
+  guides(colour = guide_legend(override.aes = list(linetype = c("dashed", "solid")))) +
+  facet_wrap(~ panel, ncol = 3) +
+  coord_cartesian(xlim = c(-.8, 1)) +
+  labs(x = "Off-diagonal correlation r", y = "Density") +
+  theme_classic(base_size = 11) +
+  theme(legend.position = "bottom", strip.background = element_blank(),
+        strip.text = element_text(face = "bold", size = 9))
+
+ggsave("manuscript/figures/fig1_generators.png", p, width = 8, height = 5.6, dpi = 300)
+ggsave("manuscript/figures/fig1_generators.pdf", p, width = 8, height = 5.6, device = cairo_pdf)
