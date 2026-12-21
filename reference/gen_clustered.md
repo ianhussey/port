@@ -4,10 +4,12 @@
 published research: variables that measure a few correlated constructs,
 with moderate and varying loadings, some reverse-keyed variables, and
 optionally sampling error. The defaults were calibrated against the
-MetaBUS corpus of published correlation tables (only the tables that
+MetaBUS corpus of published correlation tables: only the tables that
 [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
-finds consistent with rounding were used); the calibration is documented
-in `simulations/00_dgp_justification.qmd` in the package's source
+finds consistent with rounding were used, and only a training set of 70%
+of the articles; the other 30% were held out and used once, to test the
+final values. The calibration is documented in
+`simulations/00_dgp_justification.qmd` in the package's source
 repository.
 
 ## Usage
@@ -15,14 +17,14 @@ repository.
 ``` r
 gen_clustered(
   p,
-  m = 5,
-  mu = 0.55,
-  phi = 2.6,
-  pi_rev = 0.09,
+  m = 4.5,
+  mu = 0.57,
+  phi = 2.8,
+  pi_rev = 0.08,
   rho = 0.56,
-  w = 0.69,
-  s_rho = 1.01,
-  s_mu = 0.12,
+  w = 0.73,
+  s_rho = 0.54,
+  s_mu = 0.28,
   n = NULL,
   seed = NULL,
   details = FALSE
@@ -220,14 +222,14 @@ set.seed(1)
 R <- gen_clustered(8, n = "metabus")
 round(R, 2)
 #>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]
-#> [1,] 1.00 0.35 0.09 0.14 0.45 0.59 0.36 0.34
-#> [2,] 0.35 1.00 0.19 0.20 0.51 0.58 0.33 0.39
-#> [3,] 0.09 0.19 1.00 0.22 0.24 0.18 0.16 0.03
-#> [4,] 0.14 0.20 0.22 1.00 0.34 0.28 0.28 0.31
-#> [5,] 0.45 0.51 0.24 0.34 1.00 0.76 0.51 0.65
-#> [6,] 0.59 0.58 0.18 0.28 0.76 1.00 0.60 0.61
-#> [7,] 0.36 0.33 0.16 0.28 0.51 0.60 1.00 0.37
-#> [8,] 0.34 0.39 0.03 0.31 0.65 0.61 0.37 1.00
+#> [1,] 1.00 0.41 0.14 0.14 0.21 0.47 0.53 0.53
+#> [2,] 0.41 1.00 0.16 0.15 0.16 0.37 0.42 0.46
+#> [3,] 0.14 0.16 1.00 0.06 0.13 0.13 0.23 0.19
+#> [4,] 0.14 0.15 0.06 1.00 0.74 0.08 0.16 0.04
+#> [5,] 0.21 0.16 0.13 0.74 1.00 0.09 0.17 0.05
+#> [6,] 0.47 0.37 0.13 0.08 0.09 1.00 0.52 0.54
+#> [7,] 0.53 0.42 0.23 0.16 0.17 0.52 1.00 0.54
+#> [8,] 0.53 0.46 0.19 0.04 0.05 0.54 0.54 1.00
 
 # Everything behind the draw
 d <- gen_clustered(8, n = 250, seed = 42, details = TRUE)
@@ -237,9 +239,9 @@ d$cluster
 #> [1] 2 2 1 3 3 1 1 2
 round(d$Phi, 2)
 #>      [,1] [,2] [,3]
-#> [1,] 1.00 0.19 0.37
-#> [2,] 0.19 1.00 0.27
-#> [3,] 0.37 0.27 1.00
+#> [1,] 1.00 0.12 0.31
+#> [2,] 0.12 1.00 0.21
+#> [3,] 0.31 0.21 1.00
 identical(d$R, gen_clustered(8, n = 250, seed = 42))
 #> [1] TRUE
 
@@ -247,5 +249,5 @@ identical(d$R, gen_clustered(8, n = 250, seed = 42))
 R_high <- gen_clustered_high_loadings(8)
 R_comp <- gen_clustered_composite(8)
 min(eigen(R_comp, only.values = TRUE)$values)
-#> [1] 5.239732e-18
+#> [1] -1.947602e-16
 ```

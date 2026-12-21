@@ -95,14 +95,14 @@ exactly 0. Round it to two decimals, as a journal would print it:</p>
 <code class="sourceCode R"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="../reference/gen_clustered.html">gen_clustered_composite</a></span><span class="op">(</span><span class="fl">6</span>, n <span class="op">=</span> <span class="fl">200</span>, seed <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">R</span></span>
 <span><span class="co">#&gt;       [,1]  [,2]  [,3]  [,4]  [,5]  [,6]</span></span>
-<span><span class="co">#&gt; [1,]  1.00 -0.33 -0.02 -0.20  0.16  0.26</span></span>
-<span><span class="co">#&gt; [2,] -0.33  1.00 -0.01  0.07 -0.11  0.38</span></span>
-<span><span class="co">#&gt; [3,] -0.02 -0.01  1.00  0.23 -0.09  0.66</span></span>
-<span><span class="co">#&gt; [4,] -0.20  0.07  0.23  1.00 -0.01  0.57</span></span>
-<span><span class="co">#&gt; [5,]  0.16 -0.11 -0.09 -0.01  1.00 -0.03</span></span>
-<span><span class="co">#&gt; [6,]  0.26  0.38  0.66  0.57 -0.03  1.00</span></span>
+<span><span class="co">#&gt; [1,]  1.00 -0.34 -0.02 -0.20  0.17  0.25</span></span>
+<span><span class="co">#&gt; [2,] -0.34  1.00 -0.01  0.08 -0.12  0.38</span></span>
+<span><span class="co">#&gt; [3,] -0.02 -0.01  1.00  0.24 -0.09  0.66</span></span>
+<span><span class="co">#&gt; [4,] -0.20  0.08  0.24  1.00 -0.02  0.57</span></span>
+<span><span class="co">#&gt; [5,]  0.17 -0.12 -0.09 -0.02  1.00 -0.03</span></span>
+<span><span class="co">#&gt; [6,]  0.25  0.38  0.66  0.57 -0.03  1.00</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/eigen.html" class="external-link">eigen</a></span><span class="op">(</span><span class="va">R</span>, symmetric <span class="op">=</span> <span class="cn">TRUE</span>, only.values <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">values</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.00277</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.00477</span></span></code></pre></div>
 <p>The printed table has a negative eigenvalue, so a strict PSD check
 calls it impossible. But nothing is wrong with it: every printed value
 is within ±.005 of a value from a real data set. The question that
@@ -115,9 +115,9 @@ weak positive semidefiniteness:</p>
 <span><span class="co">#&gt;   verdict : CONSISTENT    (certified: in-box PSD matrix exhibited)</span></span>
 <span><span class="co">#&gt;   tier    : witness</span></span>
 <span><span class="co">#&gt;   p       : 6      delta : 0.005</span></span>
-<span><span class="co">#&gt;   corr    : min -0.33  max 0.66  mean 0.102  sd 0.2765  (off-diagonal)</span></span>
-<span><span class="co">#&gt;   margin  : B_upper = 0.01527  (&gt;= 0: no inconsistency certificate)</span></span>
-<span><span class="co">#&gt;   evidence: an in-box matrix shrunk toward the diagonal is PSD</span></span></code></pre></div>
+<span><span class="co">#&gt;   corr    : min -0.34  max 0.66  mean 0.1013  sd 0.2785  (off-diagonal)</span></span>
+<span><span class="co">#&gt;   margin  : B_upper = 0.02275  (&gt;= 0: no inconsistency certificate)</span></span>
+<span><span class="co">#&gt;   evidence: the reported matrix itself is PSD</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="how-far-can-rounding-move-the-smallest-eigenvalue">How far can rounding move the smallest eigenvalue?<a class="anchor" aria-label="anchor" href="#how-far-can-rounding-move-the-smallest-eigenvalue"></a>
@@ -138,15 +138,15 @@ smallest eigenvalue by:</p>
 <tbody>
 <tr class="odd">
 <td align="left">0.1%</td>
-<td align="right">-2.39</td>
+<td align="right">-2.46</td>
 </tr>
 <tr class="even">
 <td align="left">0.5%</td>
-<td align="right">-1.91</td>
+<td align="right">-1.95</td>
 </tr>
 <tr class="odd">
 <td align="left">2.5%</td>
-<td align="right">-1.38</td>
+<td align="right">-1.40</td>
 </tr>
 <tr class="even">
 <td align="left">50%</td>
@@ -154,24 +154,26 @@ smallest eigenvalue by:</p>
 </tr>
 <tr class="odd">
 <td align="left">97.5%</td>
-<td align="right">1.08</td>
+<td align="right">1.09</td>
 </tr>
 <tr class="even">
 <td align="left">99.5%</td>
-<td align="right">1.44</td>
+<td align="right">1.45</td>
 </tr>
 <tr class="odd">
 <td align="left">99.9%</td>
-<td align="right">1.79</td>
+<td align="right">1.80</td>
 </tr>
 </tbody>
 </table>
 <p>So 99% of shifts lie within ±2δ, far from the worst case of (p − 1)δ,
 which is 39δ at p = 40. Rounding alone moved the smallest eigenvalue
-below −3.5δ in only 7 of 525,000 rounded tables (all at two decimals),
-and the 0.1th percentile stayed above −3.5δ in every condition studied.
-That gives a rule of thumb, but only for tables like the simulated ones.
-port’s verdict needs no such assumption.</p>
+below −3.5δ in only 15 of 525,000 tables rounded to two decimals (and
+none at three), and the 0.1th percentile stayed above −3.5δ in every
+condition studied but one: very reliable measures at p = 40 with n = 50,
+an extreme ratio of variables to cases (−3.6δ). That gives a rule of
+thumb, but only for tables like the simulated ones. port’s verdict needs
+no such assumption.</p>
 <div class="figure">
 <img src="rounding-and-psd_files/figure-html/shift-plot-1.png" class="r-plt" alt="Middle 98% (bars) and median (points) of the shift in the smallest eigenvalue caused by rounding half away from zero, in units of δ, by number of variables and generator." width="100%"><p class="caption">
 Middle 98% (bars) and median (points) of the shift in the smallest
@@ -199,7 +201,7 @@ decimals.
 checked with port. port flagged none of them as inconsistent. It cannot:
 the true matrix is always inside its own rounding box, and port only
 says <code>inconsistent</code> with a proof that no PSD matrix fits. The
-strict check flagged 36% of the tables with a composite.</p>
+strict check flagged 35% of the tables with a composite.</p>
 <table class="table">
 <caption>False alarms on rounded valid tables (simulation 04).</caption>
 <colgroup>
@@ -247,9 +249,9 @@ strict check flagged 36% of the tables with a composite.</p>
 </tr>
 <tr class="even">
 <td align="left">Strict PSD (any negative eigenvalue)</td>
-<td align="right">0.0%</td>
-<td align="right">35.6%</td>
-<td align="right">0.4%</td>
+<td align="right">0.1%</td>
+<td align="right">35.0%</td>
+<td align="right">0.6%</td>
 </tr>
 </tbody>
 </table>
@@ -286,48 +288,48 @@ strict check, without the strict check’s false alarms:</p>
 <tbody>
 <tr class="odd">
 <td align="left">digit misread (.7x as .3x)</td>
-<td align="left">15%</td>
+<td align="left">16%</td>
 <td align="left">15%</td>
 <td align="left">5%</td>
 <td align="left">4%</td>
-<td align="left">16%</td>
-<td align="left">21%</td>
+<td align="left">17%</td>
+<td align="left">22%</td>
 </tr>
 <tr class="even">
 <td align="left">sign flip (largest |r|)</td>
 <td align="left">79%</td>
 <td align="left">79%</td>
-<td align="left">77%</td>
-<td align="left">77%</td>
+<td align="left">78%</td>
+<td align="left">78%</td>
 <td align="left">79%</td>
 <td align="left">80%</td>
 </tr>
 <tr class="odd">
 <td align="left">sign flip (random cell)</td>
 <td align="left">17%</td>
-<td align="left">17%</td>
+<td align="left">16%</td>
 <td align="left">15%</td>
 <td align="left">15%</td>
 <td align="left">18%</td>
-<td align="left">19%</td>
+<td align="left">20%</td>
 </tr>
 <tr class="even">
 <td align="left">two sign flips</td>
-<td align="left">29%</td>
-<td align="left">28%</td>
-<td align="left">24%</td>
-<td align="left">24%</td>
-<td align="left">30%</td>
-<td align="left">32%</td>
+<td align="left">31%</td>
+<td align="left">31%</td>
+<td align="left">27%</td>
+<td align="left">27%</td>
+<td align="left">33%</td>
+<td align="left">35%</td>
 </tr>
 <tr class="odd">
 <td align="left">All error types</td>
 <td align="left">36%</td>
-<td align="left">35%</td>
-<td align="left">31%</td>
-<td align="left">31%</td>
 <td align="left">36%</td>
-<td align="left">38%</td>
+<td align="left">32%</td>
+<td align="left">32%</td>
+<td align="left">37%</td>
+<td align="left">40%</td>
 </tr>
 </tbody>
 </table>

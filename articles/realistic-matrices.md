@@ -30,14 +30,14 @@ set.seed(1)
 R <- gen_clustered(8, n = "metabus")   # n drawn like the published tables'
 round(R, 2)
 #>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]
-#> [1,] 1.00 0.35 0.09 0.14 0.45 0.59 0.36 0.34
-#> [2,] 0.35 1.00 0.19 0.20 0.51 0.58 0.33 0.39
-#> [3,] 0.09 0.19 1.00 0.22 0.24 0.18 0.16 0.03
-#> [4,] 0.14 0.20 0.22 1.00 0.34 0.28 0.28 0.31
-#> [5,] 0.45 0.51 0.24 0.34 1.00 0.76 0.51 0.65
-#> [6,] 0.59 0.58 0.18 0.28 0.76 1.00 0.60 0.61
-#> [7,] 0.36 0.33 0.16 0.28 0.51 0.60 1.00 0.37
-#> [8,] 0.34 0.39 0.03 0.31 0.65 0.61 0.37 1.00
+#> [1,] 1.00 0.41 0.14 0.14 0.21 0.47 0.53 0.53
+#> [2,] 0.41 1.00 0.16 0.15 0.16 0.37 0.42 0.46
+#> [3,] 0.14 0.16 1.00 0.06 0.13 0.13 0.23 0.19
+#> [4,] 0.14 0.15 0.06 1.00 0.74 0.08 0.16 0.04
+#> [5,] 0.21 0.16 0.13 0.74 1.00 0.09 0.17 0.05
+#> [6,] 0.47 0.37 0.13 0.08 0.09 1.00 0.52 0.54
+#> [7,] 0.53 0.42 0.23 0.16 0.17 0.52 1.00 0.54
+#> [8,] 0.53 0.46 0.19 0.04 0.05 0.54 0.54 1.00
 ```
 
 With `details = TRUE`, you also get everything behind the draw: the
@@ -54,12 +54,12 @@ d$K
 d$cluster
 #> [1] 2 2 1 3 3 1 1 2
 round(d$loadings, 2)
-#> [1]  0.87 -0.48  0.85 -0.08  0.52  0.13  0.21  0.24
+#> [1]  0.86 -0.48  0.84 -0.09  0.52  0.14  0.22  0.25
 round(d$Phi, 2)
 #>      [,1] [,2] [,3]
-#> [1,] 1.00 0.19 0.37
-#> [2,] 0.19 1.00 0.27
-#> [3,] 0.37 0.27 1.00
+#> [1,] 1.00 0.12 0.31
+#> [2,] 0.12 1.00 0.21
+#> [3,] 0.31 0.21 1.00
 d$n
 #> [1] 159
 ```
@@ -97,18 +97,19 @@ data:
 
 | Feature | fungible::simFA() | psych::sim.congeneric() / sim.hierarchical() | Onion / LKJ, clusterGeneration | port calibrated (MetaBUS) |
 |:---|:---|:---|:---|:---|
-| Absolute loadings | U(.3, .7): mean .50, SD .12 | .8, .7, .6, .5 / .4 to .8 | none (no factor structure) | Beta: mean 0.55, SD 0.26 |
-| Reverse-keyed variables | none | none | n/a | 9% |
-| Variables per construct | 3 | 4 / 3 | n/a | 4.1 on average, varying with p |
-| Construct (factor) correlations | 0 (orthogonal); oblique option bounded \|φ\| ≤ .5 | 1 factor / .56 to .72 | n/a | median 0.17; 90% between -0.34 and 0.69 |
+| Absolute loadings | U(.3, .7): mean .50, SD .12 | .8, .7, .6, .5 / .4 to .8 | none (no factor structure) | Beta: mean 0.58, SD 0.26 |
+| Reverse-keyed variables | none | none | n/a | 8% |
+| Variables per construct | 3 | 4 / 3 | n/a | 3.9 on average, varying with p |
+| Construct (factor) correlations | 0 (orthogonal); oblique option bounded \|φ\| ≤ .5 | 1 factor / .56 to .72 | n/a | median 0.15; 90% between -0.38 and 0.67 |
 | Off-diagonal correlations | implied | implied | symmetric around 0: half negative | 32% negative (MetaBUS) |
 
 The calibrated loadings are about twice as variable as simFA’s default,
-a tenth of variables are reverse-keyed, and construct correlations range
-from negative to strong rather than being zero or tightly bounded. These
-are the features that give real tables their shape: a right tail of
-strong within-construct correlations, a substantial minority of negative
-correlations, and large differences between tables.
+about one variable in twelve is reverse-keyed, and construct
+correlations range from negative to strong rather than being zero or
+tightly bounded. These are the features that give real tables their
+shape: a right tail of strong within-construct correlations, a
+substantial minority of negative correlations, and large differences
+between tables.
 
 ## Comparison with real tables
 
@@ -127,7 +128,7 @@ achieve, each table’s own mean.
 | Generator | Mean r | SD of table means | Within-table SD | % negative | Median λmin | Eigenvalues \> 1 (share) | Distance from MetaBUS (KS, mean of 4) |
 |:---|---:|---:|---:|---:|---:|---:|---:|
 | MetaBUS | 0.13 | 0.15 | 0.23 | 31.6 | 0.25 | 0.35 | NA |
-| port: gen_clustered() | 0.12 | 0.12 | 0.23 | 31.1 | 0.26 | 0.32 | 0.05 |
+| port: gen_clustered() | 0.13 | 0.13 | 0.23 | 31.1 | 0.25 | 0.32 | 0.05 |
 | Onion / LKJ (eta = 1) | 0.00 | 0.09 | 0.33 | 50.1 | 0.02 | 0.42 | 0.56 |
 | clusterGeneration eigen (defaults) | 0.01 | 0.07 | 0.13 | 48.7 | 0.42 | 0.47 | 0.44 |
 | fungible simFA (defaults: orthogonal) | 0.07 | 0.05 | 0.13 | 37.3 | 0.54 | 0.40 | 0.43 |
@@ -203,7 +204,7 @@ of negative correlations, and smallest eigenvalue. Grey area: MetaBUS.
 
 The numbers above were computed by
 [`vignettes/articles/generator-comparison/compute.R`](https://github.com/ianhussey/port/blob/main/vignettes/articles/generator-comparison/compute.R)
-(run on 2026-12-20, port 0.1.0, fungible 2.4.8, clusterGeneration
+(run on 2026-12-21, port 0.3.0, fungible 2.4.8, clusterGeneration
 1.3.8), which needs the MetaBUS data in the repository’s
 `application/metabus/` folder.
 

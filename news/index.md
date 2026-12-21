@@ -1,5 +1,21 @@
 # Changelog
 
+## port (development version)
+
+- [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  has new defaults (`m = 4.5`, `mu = .57`, `phi = 2.8`, `pi_rev = .08`,
+  `rho = .56`, `w = .73`, `s_rho = .54`, `s_mu = .28`; previously 5,
+  .55, 2.6, .09, .56, .69, 1.01, .12). The calibration now uses a locked
+  train/test split of the port-consistent MetaBUS tables by article
+  (70/30, stratified by table size): all values are tuned on the
+  training articles, and the held-out articles are used once, to test
+  them. Draws with the default arguments differ from earlier versions;
+  pass the old values explicitly to reproduce them.
+  [`gen_clustered_high_loadings()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  and
+  [`gen_clustered_composite()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  inherit the new defaults.
+
 ## port 0.3.0
 
 - New
