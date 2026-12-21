@@ -17,7 +17,7 @@ delta = 0.5 * 10^(-decimals) unless a delta is supplied directly."><meta propert
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -101,10 +101,9 @@ a <code>p x p</code> symmetric matrix. Overrides <code>decimals</code>; requires
 
 <dt id="arg-tau">tau<a class="anchor" aria-label="anchor" href="#arg-tau"></a></dt>
 <dd><p>Non-negative width of the precision-limited ambiguous zone. When
-the witness upper bound lies in <code>[0, tau]</code> and no in-box PSD matrix is
-certified by the cheap constructions, the result escalates to the
-self-contained alternating-projection search, and is reported <code>undecided</code>
-if that too fails. Defaults to <code>10 *</code> the (maximum) box half-width.</p></dd>
+neither the cheap tiers nor alternating projections certify a verdict, the
+result is <code>undecided</code> if the witness upper bound lies in <code>[0, tau]</code>, and a
+presumed (uncertified) <code>consistent</code> if it is larger. Defaults to <code>10 *</code> the (maximum) box half-width.</p></dd>
 
 
 <dt id="arg-rounding">rounding<a class="anchor" aria-label="anchor" href="#arg-rounding"></a></dt>
@@ -169,8 +168,9 @@ depend on any solver tolerance.</p>
 <dl><dt><code>inconsistent</code></dt>
 <dd><p>No PSD matrix exists in the rounding box. Reached at
 tier <code>precheck</code> (a reported entry is out of range even at its nearest box
-edge) or <code>witness</code> (a test vector <code>v</code> gives a rigorously-negative upper
-bound <code>B_upper &lt; 0</code>). Always certified.</p></dd>
+edge), <code>witness</code> (a test vector <code>v</code> gives a rigorously-negative upper
+bound <code>B_upper &lt; 0</code>) or <code>pocs</code> (alternating projections find a vector or
+matrix witness with such a bound). Always certified.</p></dd>
 
 <dt><code>consistent</code></dt>
 <dd><p><code>certified = TRUE</code> when an explicit in-box matrix was
@@ -181,8 +181,8 @@ verdict means only "not shown inconsistent".</p></dd>
 
 <dt><code>undecided</code></dt>
 <dd><p>The witness margin sits in the precision-limited
-ambiguous zone <code>[0, tau]</code> and no in-box PSD matrix could be certified,
-including by the alternating-projection escalation.</p></dd>
+ambiguous zone <code>[0, tau]</code> and alternating projections could certify
+neither an in-box PSD matrix nor an inconsistency.</p></dd>
 
 
 </dl></div>

@@ -438,7 +438,6 @@ check_disattenuated_psd(R_obs, reliability = 0.34, decimals = 2, max_plausible_r
 #>   Disattenuated (reliability = 0.34): INCONSISTENT.
 #>     Largest corrected correlation (at reported values): 1.76.
 #>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.76; (1,3) disattenuates to 1.62; (2,3) disattenuates to 1.47 -- an inconsistent correlation.
-#>     The disattenuated matrix is not positive semidefinite (no valid construct correlation matrix fits, even within rounding).
 #>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.34 falls 0.26 short of the inconsistency boundary.
 #>     (lambda_min(observed) = 0.392; max|r| = 0.600.)
@@ -496,9 +495,9 @@ so it carries the same floating-point guarantee.
 
 Everything above uses one self-contained numerical engine: a verified
 witness-vector bound and a one-sided Cholesky test (Rump 2006) for the
-rigorous sides, projections onto convex sets (POCS) as the search, and
-interval arithmetic for the triple scan. No external solver is required.
-If the suggested package Rcsdp is installed, matrices the engine leaves
-undecided go to a semidefinite program, but its solutions are only
-accepted after the same rigorous checks. See the package README for the
-full method provenance and references.
+rigorous sides, projections onto convex sets (POCS) as the search for
+both, and interval arithmetic for the triple scan. No external solver is
+required. If the suggested package Rcsdp is installed, matrices the
+engine leaves undecided go to a semidefinite program, but its solutions
+are only accepted after the same rigorous checks. See the package README
+for the full method provenance and references.

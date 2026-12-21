@@ -46,12 +46,11 @@ check_corr_psd(
 
 - tau:
 
-  Non-negative width of the precision-limited ambiguous zone. When the
-  witness upper bound lies in `[0, tau]` and no in-box PSD matrix is
-  certified by the cheap constructions, the result escalates to the
-  self-contained alternating-projection search, and is reported
-  `undecided` if that too fails. Defaults to `10 *` the (maximum) box
-  half-width.
+  Non-negative width of the precision-limited ambiguous zone. When
+  neither the cheap tiers nor alternating projections certify a verdict,
+  the result is `undecided` if the witness upper bound lies in
+  `[0, tau]`, and a presumed (uncertified) `consistent` if it is larger.
+  Defaults to `10 *` the (maximum) box half-width.
 
 - rounding:
 
@@ -116,9 +115,10 @@ inconsistency verdict does not depend on any solver tolerance.
 - `inconsistent`:
 
   No PSD matrix exists in the rounding box. Reached at tier `precheck`
-  (a reported entry is out of range even at its nearest box edge) or
+  (a reported entry is out of range even at its nearest box edge),
   `witness` (a test vector `v` gives a rigorously-negative upper bound
-  `B_upper < 0`). Always certified.
+  `B_upper < 0`) or `pocs` (alternating projections find a vector or
+  matrix witness with such a bound). Always certified.
 
 - `consistent`:
 
@@ -131,8 +131,8 @@ inconsistency verdict does not depend on any solver tolerance.
 - `undecided`:
 
   The witness margin sits in the precision-limited ambiguous zone
-  `[0, tau]` and no in-box PSD matrix could be certified, including by
-  the alternating-projection escalation.
+  `[0, tau]` and alternating projections could certify neither an in-box
+  PSD matrix nor an inconsistency.
 
 ## Rigor guarantee (and what it does not prove)
 

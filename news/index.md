@@ -1,5 +1,38 @@
 # Changelog
 
+## port 0.8.0
+
+- [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  can now prove inconsistency without a solver where it needed Rcsdp
+  before. When the rounding box and the PSD cone do not meet,
+  alternating projections converge to the closest pair of points, and
+  the gap between them gives a witness, which is accepted only if it
+  passes the same rigorous bound as before. All 871 inconsistent MetaBUS
+  tables are certified without Rcsdp (previously 863). The tier is
+  `pocs`.
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md),
+  [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md),
+  `implied_interval(hold = "box")` and
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  use it too. Rcsdp stays optional; it still helps with tables that fit
+  only a singular or nearly singular matrix.
+- [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  now runs the alternating-projection search before calling a table
+  presumed (uncertified) `consistent`, so fewer results are uncertified.
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  is now exact about the rounding of the reliabilities. It treated each
+  corrected correlation’s interval separately, although all the cells of
+  a variable share one reliability, and so called some impossible tables
+  `consistent` (11 of 1,500 simulated tables; none the other way round).
+  The corrected matrix is valid only if the observed matrix with the
+  reliabilities on its diagonal is, and there the upper ends of the
+  reliabilities are always the most favorable. A corrected correlation
+  of exactly 1 is no longer called impossible because of floating-point
+  error.
+- [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
+  and its variants warn when they raise a sample size you supplied to
+  `p + 10`.
+
 ## port 0.7.0
 
 - `implied_interval(hold = "points")` could report a `feasible` interval

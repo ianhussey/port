@@ -18,8 +18,8 @@ certificate(x)
 
 A list with `witness` (the certificate vector `v`, or `NULL` when the
 verdict is not `inconsistent` via a vector witness), `witness_matrix`
-(the factor `W` of a matrix witness `Z = WW'` found by the SDP tier, or
-`NULL`), `margin` (the value
+(the factor `W` of a matrix witness `Z = WW'` found by the `pocs` or SDP
+tier, or `NULL`), `margin` (the value
 `B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)`), `b_upper` (the rigorous
 upper bound `B_upper`), `bracket` (rigorous lower and upper bounds on
 the attainable minimum eigenvalue `t*` when the SDP tier computed them),

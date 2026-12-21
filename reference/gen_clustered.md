@@ -81,7 +81,8 @@ gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE, ...)
   built from a sample covariance matrix, and defaults to `"metabus"`;
   `"metabus"` draws \\n\\ from a log-normal with median 200 and SD of
   \\\log n\\ = .88, matching the MetaBUS quartiles; a number uses that
-  \\n\\. \\n\\ is raised to \\p + 10\\ if smaller.
+  \\n\\. \\n\\ is raised to \\p + 10\\ if smaller, with a warning if you
+  supplied it.
 
 - seed:
 
@@ -327,5 +328,5 @@ sd(d$R_pop[upper.tri(d$R_pop)])
 R_high <- gen_clustered_high_loadings(8)
 R_comp <- gen_clustered_composite(8)
 min(eigen(R_comp, only.values = TRUE)$values)
-#> [1] 3.147518e-16
+#> [1] -3.832998e-16
 ```

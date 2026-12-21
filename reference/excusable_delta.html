@@ -15,7 +15,7 @@ the units of reporting precision:"><meta property="og:image" content="https://ia
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -96,8 +96,8 @@ installed, the SDP fallback of <code><a href="check_corr_psd.html">check_corr_ps
 widening counts as too small only when inconsistency is certified, so the
 value is never inflated by a failed search: a matrix that
 <code>check_corr_psd(R, delta = d)</code> does not call <code>inconsistent</code> has
-<code>excusable_delta(R) &lt;= d</code>. Without Rcsdp, boxes near the boundary that the
-cheap tiers cannot refute count as excusable. Set
+<code>excusable_delta(R) &lt;= d</code>. Without Rcsdp, the few boxes near
+the boundary that alternating projections cannot refute count as excusable. Set
 <code>options(port.sdp = "never")</code> to skip the solver.</p>
 <p>Missing (<code>NA</code>) cells are treated as unreported and free in <code>[-1, 1]</code>, as in
 <code><a href="check_corr_psd.html">check_corr_psd()</a></code>.</p>

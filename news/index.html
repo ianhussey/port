@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,17 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.8.0" id="port-080">port 0.8.0<a class="anchor" aria-label="anchor" href="#port-080"></a></h2>
+<ul><li>
+<code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> can now prove inconsistency without a solver where it needed Rcsdp before. When the rounding box and the PSD cone do not meet, alternating projections converge to the closest pair of points, and the gap between them gives a witness, which is accepted only if it passes the same rigorous bound as before. All 871 inconsistent MetaBUS tables are certified without Rcsdp (previously 863). The tier is <code>pocs</code>. <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code>, <code><a href="../reference/excusable_delta.html">excusable_delta()</a></code>, <code>implied_interval(hold = "box")</code> and <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> use it too. Rcsdp stays optional; it still helps with tables that fit only a singular or nearly singular matrix.</li>
+<li>
+<code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> now runs the alternating-projection search before calling a table presumed (uncertified) <code>consistent</code>, so fewer results are uncertified.</li>
+<li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> is now exact about the rounding of the reliabilities. It treated each corrected correlation’s interval separately, although all the cells of a variable share one reliability, and so called some impossible tables <code>consistent</code> (11 of 1,500 simulated tables; none the other way round). The corrected matrix is valid only if the observed matrix with the reliabilities on its diagonal is, and there the upper ends of the reliabilities are always the most favorable. A corrected correlation of exactly 1 is no longer called impossible because of floating-point error.</li>
+<li>
+<code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> and its variants warn when they raise a sample size you supplied to <code>p + 10</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.7.0" id="port-070">port 0.7.0<a class="anchor" aria-label="anchor" href="#port-070"></a></h2>
 <ul><li>
