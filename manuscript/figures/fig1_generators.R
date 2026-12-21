@@ -35,7 +35,7 @@ lines <- list(
   list("psych", "sim.minor() (p = 12)",                                     from_r(psy[["psych::sim.minor()"]]$r)),
   list("port (this article)", "gen_clustered(): calibrated, hierarchical",  from_hist("port: gen_clustered()"))
 )
-facets <- c("clusterGeneration", "fungible", "psych", "port (this article)")
+facets <- c("psych", "clusterGeneration", "fungible", "port (this article)")
 d <- do.call(rbind, lapply(lines, function(l)
   data.frame(package = l[[1]], fun = l[[2]], r = mids, density = l[[3]])))
 real <- data.frame(r = mids, density = from_hist("MetaBUS"))
