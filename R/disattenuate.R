@@ -62,54 +62,42 @@ disattenuate <- function(R, reliability) {
   if (length(reliability) == 1L) rep(reliability, p) else reliability
 }
 
-# Per-cell disattenuated intervals from the boxed correlations and boxed
-# reliabilities (sound interval arithmetic; denominators are strictly positive).
-# Returns clipped [lo, hi] for the PSD box, the unclipped minimum achievable
-# magnitude per cell (for the range / plausibility flags), and the point centre.
-.disattenuated_intervals <- function(
-  R,
-  reliability,
-  delta_R,
-  delta_rel,
-  eps = 1e-6
-) {
+# The box of corrected correlations to test. X = (corrected matrix) is PSD iff the
+# observed matrix with the reliabilities on its diagonal is PSD (the two are
+# congruent through diag(sqrt(rho))). A larger diagonal can only help, so over
+# the rounding box of the reliabilities the most favourable choice is always the
+# upper end of every one of them, whatever the correlations are. Scaling by
+# those upper ends gives a unit-diagonal box that contains a PSD matrix exactly
+# when some admissible correlations and reliabilities give a valid corrected
+# matrix. The same choice gives the smallest |D_ij| of every cell, and |D| <= 1
+# is implied by positive semidefiniteness.
+#
+# Returns the box clipped to [-1, 1], the smallest attainable magnitude per cell
+# (for the range / plausibility flags), and the point centre. Bounds are widened
+# by a few rounding errors, so that a cell at exactly 1 is not called impossible.
+.disattenuated_box <- function(R, reliability, delta_R, delta_rel) {
   p <- nrow(R)
   rel <- .check_reliability(reliability, p)
-  rel_lo <- pmax(rel - delta_rel, eps)
-  rel_hi <- pmin(rel + delta_rel, 1)
-  s_lo <- 1 / sqrt(rel_hi) # s = 1/sqrt(rho) decreases in rho
-  s_hi <- 1 / sqrt(rel_lo)
-
+  s <- 1 / sqrt(pmin(rel + delta_rel, 1))
+  ss <- outer(s, s)
   off <- upper.tri(R) | lower.tri(R)
-  loD <- matrix(0, p, p)
-  hiD <- matrix(0, p, p)
-  min_abs <- matrix(0, p, p)
-  for (i in seq_len(p - 1L)) {
-    for (j in (i + 1L):p) {
-      ss_lo <- s_lo[i] * s_lo[j]
-      ss_hi <- s_hi[i] * s_hi[j] # positive
-      if (is.na(R[i, j])) {
-        # unreported cell: free in [-1, 1] after correction too
-        loD[i, j] <- loD[j, i] <- -1
-        hiD[i, j] <- hiD[j, i] <- 1
-        next
-      }
-      rlo <- R[i, j] - delta_R
-      rhi <- R[i, j] + delta_R
-      prods <- c(ss_lo * rlo, ss_lo * rhi, ss_hi * rlo, ss_hi * rhi)
-      dlo <- min(prods)
-      dhi <- max(prods)
-      ma <- if (dlo <= 0 && dhi >= 0) 0 else min(abs(dlo), abs(dhi))
-      loD[i, j] <- loD[j, i] <- max(dlo, -1)
-      hiD[i, j] <- hiD[j, i] <- min(dhi, 1)
-      min_abs[i, j] <- min_abs[j, i] <- ma
-    }
-  }
-  diag(loD) <- 1
-  diag(hiD) <- 1
+  pad <- 8 * .unit_roundoff() * (abs(R) + delta_R) * ss
+  lo <- (R - delta_R) * ss - pad
+  hi <- (R + delta_R) * ss + pad
+  # unreported cells: free in [-1, 1] after correction too
+  miss <- is.na(R)
+  lo[miss] <- -1
+  hi[miss] <- 1
+  min_abs <- pmax(lo, -hi, 0)
+  diag(min_abs) <- 0
+  min_abs[miss] <- 0
+  lo <- pmin(pmax(lo, -1), 1)
+  hi <- pmin(pmax(hi, -1), 1)
+  diag(lo) <- 1
+  diag(hi) <- 1
   list(
-    lo = loD,
-    hi = hiD,
+    lo = lo,
+    hi = hi,
     off = off,
     min_abs = min_abs,
     center = disattenuate(R, reliability)
@@ -187,7 +175,7 @@ disattenuate <- function(R, reliability) {
 # Box-sound critical reliability: the largest common rho at which the
 # disattenuated BOX (correlations rounded to delta_R; reliabilities treated as
 # exact, since rho is the variable being solved for) is still certifiably
-# inconsistent via the rigorous box witness. The claim "the disattenuation is
+# inconsistent via the rigorous witness bounds. The claim "the disattenuation is
 # inconsistent for any common reliability <= rho*_box" is therefore sound even
 # allowing for rounding of the reported correlations -- unlike the point closed
 # form, which ignores the rounding box. Located by bisection (the certified-
@@ -206,11 +194,12 @@ disattenuate <- function(R, reliability) {
     return(NA_real_)
   }
   cert_imp <- function(rho) {
-    iv <- .disattenuated_intervals(R, rho, delta_R, delta_rel = 0)
+    iv <- .disattenuated_box(R, rho, delta_R, delta_rel = 0)
     if (any(iv$min_abs[upper.tri(iv$min_abs)] > 1)) {
       return(TRUE)
     } # range precheck
-    isTRUE(.box_inconsistent(iv$lo, iv$hi, iv$off)$inconsistent)
+    isTRUE(.box_inconsistent(iv$lo, iv$hi, iv$off)$inconsistent) ||
+      !is.null(.projection_witness(iv$lo, iv$hi, iv$off, max_iter = 500L))
   }
   if (!cert_imp(floor_rho)) {
     return(0)
@@ -332,7 +321,7 @@ check_disattenuated_psd <- function(
   }
 
   rel <- .check_reliability(reliability, p)
-  iv <- .disattenuated_intervals(R, rel, delta_R, delta_rel)
+  iv <- .disattenuated_box(R, rel, delta_R, delta_rel)
   fwd <- .disatten_forward(iv, cutoff)
   reported_rho <- if (length(reliability) == 1L) reliability else NA_real_
   # headroom is measured against the box-sound boundary (falls back to the point

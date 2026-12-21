@@ -1,8 +1,8 @@
 # -----------------------------------------------------------------------------
 # Self-contained consistency search by projections onto convex sets (POCS).
 #
-# Escalation tier used only in the precision-limited ambiguous zone, when the
-# cheap constructions in construct.R did not settle consistency. It is fully
+# Escalation tier used when neither the witness search nor the cheap
+# constructions in construct.R settled the verdict. It is fully
 # self-contained: no external solver or optional dependency.
 #
 # The feasible set is the intersection of two closed convex sets:
@@ -16,6 +16,14 @@
 # *find* a candidate, which is then independently Rump-verified. A failure to
 # find a verifiable point is inconclusive (undecided), never an inconsistency
 # certificate.
+#
+# The same iteration also finds inconsistency certificates (.projection_witness()).
+# If the box B and the PSD cone C do not intersect, alternating projections
+# converge to the closest pair of points X in B and Y in C, and the gap Y - X
+# separates the two sets (Cheney-Goldstein). Y - X is the negative part of X,
+# Z = sum_{lambda_k < 0} |lambda_k| v_k v_k', which is PSD by construction, so
+# W = V sqrt(|lambda|) is a matrix witness. As ever, the search only proposes:
+# every candidate is certified by the rigorous bound of witness-matrix.R.
 # -----------------------------------------------------------------------------
 
 # Euclidean projection onto the box (unit diagonal; off-diagonals clipped).
@@ -76,4 +84,77 @@
     }
   }
   NULL
+}
+
+# Search for an inconsistency certificate by alternating projections. Returns
+# NULL if none was found within `max_iter` iterations, or if the iteration
+# reached the PSD cone; else list(witness, witness_matrix, b_upper, margin),
+# with exactly one of `witness` (a vector, when one suffices) and
+# `witness_matrix` non-NULL.
+.projection_witness <- function(lo, hi, off, max_iter = 3000L, every = 10L) {
+  p <- nrow(lo)
+  X <- matrix(0, p, p)
+  X[off] <- (lo[off] + hi[off]) / 2
+  diag(X) <- 1
+  best <- NULL
+  for (k in seq_len(max_iter)) {
+    eg <- eigen(X, symmetric = TRUE)
+    lam <- -eg$values[eg$values < 0]
+    if (length(lam) == 0L || lam[length(lam)] < 1e-12) {
+      break
+    }
+    V <- eg$vectors[, eg$values < 0, drop = FALSE]
+    if (k %% every == 1L) {
+      # scaled to trace(W W') = 1
+      W <- V %*% diag(sqrt(lam / sum(lam)), length(lam))
+      mb <- .matrix_witness_bound(lo, hi, off, W)
+      if (mb$B_upper < 0) {
+        if (is.null(best)) {
+          max_iter <- min(max_iter, 2L * k) # as long again, to strengthen it
+        }
+        if (is.null(best) || mb$B_upper < best$B_upper) {
+          best <- mb
+        }
+      }
+    }
+    if (k >= max_iter) {
+      break
+    }
+    Y <- X + V %*% (lam * t(V))
+    X <- .proj_box((Y + t(Y)) / 2, lo, hi, off)
+  }
+  if (is.null(best)) {
+    return(NULL)
+  }
+  # Prefer a single vector: simpler to report and to check by hand.
+  v <- svd(best$W, nu = 1L, nv = 0L)$u[, 1L]
+  vb <- .polish_witness_box(lo, hi, off, v)
+  if (vb$B_upper < 0) {
+    return(list(
+      witness = vb$v,
+      witness_matrix = NULL,
+      b_upper = vb$B_upper,
+      margin = vb$M_hat
+    ))
+  }
+  list(
+    witness = NULL,
+    witness_matrix = best$W,
+    b_upper = best$B_upper,
+    margin = best$M_hat
+  )
+}
+
+# How an inconsistency found by .projection_witness() is described.
+.projection_note <- function(pw) {
+  if (is.null(pw$witness_matrix)) {
+    return("witness vector from alternating projections, verified by the rigorous bound")
+  }
+  sprintf(
+    paste(
+      "rank-%d witness matrix from alternating projections,",
+      "verified by the rigorous matrix bound"
+    ),
+    ncol(pw$witness_matrix)
+  )
 }

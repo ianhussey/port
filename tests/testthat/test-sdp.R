@@ -37,25 +37,37 @@ test_that("matrix witness bound is sound against random in-box matrices", {
   }
 })
 
-test_that("SDP fallback resolves the MetaBUS matrices port 0.1.0 left undecided", {
-  skip_if_not_installed("Rcsdp")
+test_that("MetaBUS matrices port 0.1.0 left undecided are settled, without a solver if inconsistent", {
   skip_on_cran()
   fx <- readRDS(test_path("fixtures", "metabus_undecided.rds"))
   expect_length(fx, 9L)
   for (f in fx) {
     r0 <- check_corr_psd(f$R, decimals = f$decimals, sdp = "never")
-    expect_identical(r0$verdict, "undecided", info = f$id)
-    r1 <- check_corr_psd(f$R, decimals = f$decimals)
-    expect_true(isTRUE(r1$certified), info = f$id)
-    expect_identical(r1$tier, "sdp", info = f$id)
-    expected <- if (identical(f$id, "JVB-50-2-291|1|503")) "consistent" else "inconsistent"
-    expect_identical(r1$verdict, expected, info = f$id)
-    if (expected == "inconsistent") {
-      expect_lt(r1$b_upper, 0)
-      expect_true(!is.null(r1$witness) || !is.null(r1$witness_matrix))
-    } else {
+    if (identical(f$id, "JVB-50-2-291|1|503")) {
+      expect_false(identical(r0$verdict, "inconsistent"), info = f$id)
+      skip_if_not_installed("Rcsdp")
+      r1 <- check_corr_psd(f$R, decimals = f$decimals)
+      expect_identical(r1$verdict, "consistent", info = f$id)
+      expect_true(isTRUE(r1$certified), info = f$id)
       expect_false(is.null(r1$certified_matrix))
+    } else {
+      expect_identical(r0$verdict, "inconsistent", info = f$id)
+      expect_identical(r0$tier, "pocs", info = f$id)
+      expect_true(isTRUE(r0$certified), info = f$id)
+      expect_lt(r0$b_upper, 0)
+      expect_true(!is.null(r0$witness) || !is.null(r0$witness_matrix))
     }
+  }
+})
+
+test_that("the SDP tier agrees on those matrices", {
+  skip_if_not_installed("Rcsdp")
+  skip_on_cran()
+  fx <- readRDS(test_path("fixtures", "metabus_undecided.rds"))
+  for (f in fx) {
+    bb <- port:::.box_bounds(f$R, 0.5 * 10^(-f$decimals))
+    expected <- if (identical(f$id, "JVB-50-2-291|1|503")) "consistent" else "inconsistent"
+    expect_identical(port:::.sdp_tier(bb$lo, bb$hi, bb$off)$status, expected, info = f$id)
   }
 })
 

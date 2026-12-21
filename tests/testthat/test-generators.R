@@ -185,3 +185,11 @@ test_that("API consistency: n defaults, seed in gen_onion, ... in the composite"
   expect_equal(d$items$mu_j, 0.8)
   expect_s3_class(d, "corr_draw")
 })
+
+test_that("raising a supplied n gives a warning, drawing a small one does not", {
+  expect_warning(gen_clustered(40, n = 30, seed = 1), "p \\+ 10")
+  expect_no_warning(gen_clustered(40, n = 50, seed = 1))
+  for (s in 1:20) {
+    expect_no_warning(gen_clustered(40, n = "metabus", seed = s))
+  }
+})
