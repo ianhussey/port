@@ -12,6 +12,7 @@ options(digits = 3)
 library(port)
 library(ggplot2)
 res <- readRDS("generator-comparison/results.rds")
+mr  <- readRDS("mean-r/summary.rds")
 ```
 
 Simulation studies, power analyses and teaching examples often need correlation matrices. The usual tools make it easy to draw a *valid* matrix, but say nothing about whether it looks like the tables researchers actually report. port's `gen_clustered()` draws matrices from a data-generating process calibrated on published correlation tables. This article shows what it does and compares it, and the defaults of other popular generators, with real tables.
@@ -150,16 +151,65 @@ ggplot() +
 - **A realistic mean is not enough.** Even when `Ravgr()` is given each table's own mean correlation, so that the table means match MetaBUS by construction, the spread within tables is about two thirds of the real one and there are too few negative correlations. Realism is about the shape of a table, not only its level.
 - **The calibrated generator matches all four features**, including the smallest eigenvalue, which was not a calibration target. Its remaining misfit is in large tables with a high mean correlation, where real tables are a little more variable.
 
+## Tables with a given mean correlation
+
+Researchers often know the typical correlation in their field, which is why Waller (2025) wrote `Ravgr()`: it draws a matrix with an exact mean correlation. `gen_clustered(p, mean_r = )` does the same with the calibrated generator. It draws a table *conditional on* the population mean correlation and hits that mean exactly. Nothing else is fixed. The spread of the correlations, the share of negative ones, the largest correlation and the eigenvalues follow the generator's own relationship with the mean.
+
+```{r}
+R <- gen_clustered(12, mean_r = 0.20, n = 300, seed = 1)
+mean(R[upper.tri(R)])   # .20 in the population, plus sampling error
+```
+
+To check this, every held-out port-consistent MetaBUS table (`r format(mr$n_tables, big.mark = ",")` tables from the 30% of articles not used for calibration) got a partner from each of three generators. Each partner had the same p and the same MetaBUS-like sample size. The three generators were `gen_clustered()` conditioned on that table's own mean, `Ravgr()` given that same mean, and the unconditional `gen_clustered()` for reference. `r sum(mr$failed)` targets could not be reached (a negative mean in a large table) and are left out. For `r round(100 * mean(mr$percentile < 1 | mr$percentile > 99, na.rm = TRUE))`% of the tables, the target was outside the generator's central 98% for that p, which gave a warning.
+
+```{r mean-r-bins, fig.height = 5.5}
+ok  <- !mr$failed
+bin <- cut(mr$target, c(-1, .05, .15, .30, 1),
+           labels = c("below .05", ".05 to .15", ".15 to .30", "above .30"))
+stats <- c(sd_r = "SD of r within table", prop_neg = "Share of negative r",
+           max_r = "Largest r", min_eig = "Smallest eigenvalue")
+sets <- c("MetaBUS", "gen_clustered(mean_r = )", "Ravgr (same mean r)")
+by_bin <- do.call(rbind, lapply(sets, function(g) do.call(rbind, lapply(names(stats), function(v) {
+  data.frame(set = g, stat = stats[[v]], bin = levels(bin),
+             value = as.numeric(tapply(mr$sets[[g]][[v]][ok], bin[ok], median, na.rm = TRUE)))
+}))))
+by_bin$bin <- factor(by_bin$bin, levels(bin))
+by_bin$set <- factor(by_bin$set, sets)
+ggplot(by_bin, aes(bin, value, colour = set, group = set)) +
+  geom_line(linewidth = 0.8) + geom_point(size = 2) +
+  facet_wrap(~stat, scales = "free_y") +
+  scale_colour_manual(values = c("black", "#0072B2", "#D55E00")) +
+  labs(x = "Table's mean correlation", y = "Median across tables", colour = NULL) +
+  theme_minimal(base_size = 11) + theme(legend.position = "bottom")
+```
+
+```{r mean-r-ks}
+ks <- c(sd_r = "SD of r", prop_neg = "% negative", max_r = "Largest r",
+        min_eig = "Smallest eigenvalue", kaiser_prop = "Kaiser share")
+ks_tab <- t(sapply(names(mr$sets)[-1], function(g) sapply(names(ks), function(v)
+  suppressWarnings(stats::ks.test(mr$sets[[g]][[v]][ok], mr$sets$MetaBUS[[v]][ok])$statistic))))
+colnames(ks_tab) <- ks
+ks_tab <- cbind(ks_tab, Average = rowMeans(ks_tab))
+knitr::kable(ks_tab, digits = 3,
+             caption = "Kolmogorov-Smirnov distance from the held-out MetaBUS tables (0 = same distribution).")
+```
+
+- **The shape follows the mean as it does in real tables.** The share of negative correlations falls from about half in tables with a mean near zero to almost none in tables with a mean above .30. The conditioned generator reproduces this closely, although that relationship was never a calibration target. Up to a mean of .30, its spread within tables and its smallest eigenvalues match too.
+- **`Ravgr()` gets the mean right and the shape wrong.** At the same means, its tables have a little over half the real spread and a largest correlation that is far too small. Their smallest eigenvalues are too far from zero. The table's mean alone does not tell `Ravgr()` how correlations are distributed in a real table.
+- **Remaining misfit.** In tables with a high mean (above .30), the conditioned generator's spread and largest correlation are somewhat too high, and its smallest eigenvalue is too low: it reaches a high mean with tables that have fewer, more tightly related constructs than real tables do. This is the same misfit as in the unconditional comparison above.
+- **Conditioning costs little realism.** Its average distance from MetaBUS is about the same as the unconditional generator's, but every table now has the requested mean.
+
 ## Using the generator
 
 - For a simulation meant to represent typical published tables in applied psychology and management, use the defaults, with `n = "metabus"` or a sample size of your choice.
 - To study a different field or a specific condition, change one parameter at a time (for example `mu` for more reliable measures, or `rho` for more closely related constructs), and say that you left the calibrated region.
+- If you know the typical correlation in your field, give it as `mean_r`, for example `gen_clustered(10, mean_r = 0.25, n = "metabus")`. The table has that population mean, and everything else stays as the calibrated generator makes it. A target that is unusual for tables of that size gives a warning: such tables are outside the calibrated region (see `?gen_clustered`).
 - For near-boundary stress tests, use `gen_clustered_high_loadings()` and `gen_clustered_composite()`.
 - Real data never fit a factor model exactly. For studies of factor analysis or structural equation models, `gen_model_error()` adds model error at a chosen RMSEA and/or CFI to a `details = TRUE` draw. It passes the loadings and Φ to fungible's `simFA()` and adds minor-factor error with `noisemaker()` (Tucker–Koopman–Linn, Cudeck–Browne or Wu–Browne). For example, `gen_model_error(gen_clustered(12, details = TRUE), target_rmsea = 0.05, n = "metabus")`. It needs the suggested package fungible.
 
 ## Reproducing this article
 
-The numbers above were computed by [`vignettes/articles/generator-comparison/compute.R`](https://github.com/ianhussey/port/blob/main/vignettes/articles/generator-comparison/compute.R) (run on `r res$session$date`, port `r res$session$port`, fungible `r res$session$fungible`, clusterGeneration `r res$session$clusterGeneration`), which needs the MetaBUS data in the repository's `application/metabus/` folder.
+The numbers above were computed by [`vignettes/articles/generator-comparison/compute.R`](https://github.com/ianhussey/port/blob/main/vignettes/articles/generator-comparison/compute.R) (run on `r res$session$date`, port `r res$session$port`, fungible `r res$session$fungible`, clusterGeneration `r res$session$clusterGeneration`), which needs the MetaBUS data in the repository's `application/metabus/` folder. The section on a given mean correlation was computed by [`vignettes/articles/mean-r/compute.R`](https://github.com/ianhussey/port/blob/main/vignettes/articles/mean-r/compute.R) (run on `r mr$session$date`, port `r mr$session$port`).
 
 ## References
 

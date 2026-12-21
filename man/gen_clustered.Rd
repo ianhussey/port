@@ -18,7 +18,9 @@ gen_clustered(
   s_mu = 0.28,
   n = NULL,
   seed = NULL,
-  details = FALSE
+  details = FALSE,
+  mean_r = NULL,
+  max_tries = 1000
 )
 
 gen_clustered_high_loadings(p, n = "metabus", ...)
@@ -61,6 +63,13 @@ a number passed to \code{\link[=set.seed]{set.seed()}} before drawing.}
 \code{TRUE} returns a list with the matrix and everything needed to describe
 or reproduce it (see Value).}
 
+\item{mean_r}{\code{NULL} (default) or a target mean of the off-diagonal
+correlations of the population matrix, between -1 and 1 (see Details).
+Needs \code{p} of at least 2.}
+
+\item{max_tries}{With \code{mean_r}, the largest number of candidate tables to
+draw (see Details).}
+
 \item{...}{For \code{gen_clustered_high_loadings()}, further arguments passed
 to \code{gen_clustered()} (for example \code{seed} or \code{details}).}
 }
@@ -84,8 +93,17 @@ reverse-keyed).}
 \item{\code{Phi}}{The \eqn{K \times K} construct correlation matrix.}
 \item{\code{rho_j}, \code{mu_j}}{This table's construct-correlation level and
 mean loading.}
-\item{\code{params}}{The generator's parameters.}
+\item{\code{params}}{The generator's parameters (with \code{mean_r}, also the
+target).}
 }
+With \code{mean_r}, the list also has \code{mean_r_pop} (the population matrix's
+mean off-diagonal r, equal to the target up to floating-point error),
+\code{z_rho} and \code{z_mu} (how far \eqn{\rho_j} and \eqn{\mu_j} are from their
+calibrated centers, in SD on the logit scale; \code{z_rho} is \code{NA} with one
+construct, where \eqn{\rho_j} plays no part), \code{candidates} (number of
+candidate tables drawn), \code{ess} (their effective sample size) and
+\code{percentile} (where the target lies among the population mean r of the
+generator's unconditional tables with \code{p} variables).
 For \code{gen_clustered_composite()} the list has \code{R}, \code{n}, \code{seed},
 \code{rng_state}, \code{composite_of} (the indices of the summed variables) and
 \code{items}, the \code{details = TRUE} list of the underlying population draw of
@@ -130,6 +148,41 @@ matrix is the correlation matrix of a Wishart draw with \eqn{n - 1}
 degrees of freedom and scale \eqn{R}.
 }
 
+\strong{Tables with a given mean correlation.} Researchers often know the
+typical correlation in their field (the use case of Waller's \code{Ravgr()},
+2025). With \code{mean_r}, \code{gen_clustered()} draws from the same generator
+\emph{conditional on} the population matrix having that mean off-diagonal
+correlation, which it hits exactly. Only the level is fixed: the spread of
+the correlations, the share of negative ones, the clustering and the
+eigenvalues follow the generator's own relationship with the mean, which is
+what makes them realistic. Sampling error (\code{n}) is added afterwards, so the
+returned matrix's mean differs from \code{mean_r} by sampling error.
+
+The conditioning works on the two table-level levels: the population mean
+r is linear in \eqn{\rho_j} and a smooth function of \eqn{\mu_j}. The
+other draws (constructs, membership, loading quantiles, reverse keying and
+the onion component) are drawn as usual for a batch of candidate tables;
+for each, the prior density of the levels on the curve where the mean
+equals \code{mean_r} is integrated numerically, and one candidate is chosen with
+probability proportional to it (sampling-importance-resampling) and its
+levels drawn from that curve. Candidates are added until the weights'
+effective sample size reaches 10, or \code{max_tries} candidates have been
+drawn. Checked against brute-force rejection sampling, the conditional
+distributions agree.
+
+A \code{mean_r} that the generator rarely produces for tables of \code{p} variables
+(for example a mean of .30 or of 0 in a table of 40) is reached through
+unusual tables: few constructs, high loadings or extreme construct
+correlations. Such tables are outside the region the generator was
+calibrated on. A warning says so when the target is below the 1st or above
+the 99th percentile of the population mean r of the generator's own tables
+with \code{p} variables (returned as \code{percentile}; computed once per session
+from 2,000 draws, without changing the random number stream). Targets that
+would need levels more than 8 SD from their calibrated centers are an
+error. The draws use the random number stream differently from the
+unconditional generator, so \code{mean_r} does not pick out a subset of the
+tables the same seed gives without it.
+
 \code{gen_clustered_high_loadings()} is the same generator with loadings
 around .83 (\code{mu = .83}, \code{phi = 7.2}): tables of highly reliable, closely
 related measures, a stress test for tests of positive semidefiniteness.
@@ -164,10 +217,22 @@ d$cluster
 round(d$Phi, 2)
 identical(d$R, gen_clustered(8, n = 250, seed = 42))
 
+# A table with a given mean correlation (exact in the population matrix)
+d <- gen_clustered(12, mean_r = 0.20, n = 300, seed = 1, details = TRUE)
+d$mean_r_pop
+mean(d$R[upper.tri(d$R)])   # differs by sampling error
+sd(d$R_pop[upper.tri(d$R_pop)])
+
 # Stress-test variants
 R_high <- gen_clustered_high_loadings(8)
 R_comp <- gen_clustered_composite(8)
 min(eigen(R_comp, only.values = TRUE)$values)
+}
+\references{
+Waller, N. G. (2025). A simple and fast algorithm for generating
+correlation matrices with a known average correlation coefficient. \emph{The
+American Statistician, 79}(1), 23--29.
+\doi{10.1080/00031305.2024.2350449}
 }
 \seealso{
 \code{\link[=gen_onion]{gen_onion()}} for the construct-correlation component;
