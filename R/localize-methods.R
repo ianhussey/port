@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# S3 methods and accessors for psd_fault.
+# S3 methods and accessors for corr_psd_fault.
 # -----------------------------------------------------------------------------
 
 .cells_str <- function(cells) {
@@ -13,9 +13,9 @@
 }
 
 #' @export
-print.psd_fault <- function(x, digits = 3, ...) {
-  cat("<psd_fault>\n")
-  v <- x$localization_verdict
+print.corr_psd_fault <- function(x, digits = 3, ...) {
+  cat("<corr_psd_fault>\n")
+  v <- x$verdict
   d <- x$delta
 
   if (identical(v, "none")) {
@@ -187,7 +187,7 @@ print.psd_fault <- function(x, digits = 3, ...) {
 
 #' Accessor for the raw fault-localization evidence
 #'
-#' @param x A `psd_fault` object.
+#' @param x A `corr_psd_fault` object.
 #' @return The `evidence` list: `sole_culprit_cells` (component A),
 #'   `inconsistent_triples` (B), `lofo_restoring` (C), `sparse_support` (D), and
 #'   `rsquared` (per-variable R^2 localizer).
@@ -196,8 +196,15 @@ print.psd_fault <- function(x, digits = 3, ...) {
 #' fault_evidence(localize_psd_fault(R, decimals = 2))
 #' @export
 fault_evidence <- function(x) {
-  if (!inherits(x, "psd_fault")) {
-    stop("`fault_evidence()` expects a <psd_fault> object.", call. = FALSE)
-  }
+  UseMethod("fault_evidence")
+}
+
+#' @export
+fault_evidence.corr_psd_fault <- function(x) {
   x$evidence
+}
+
+#' @export
+fault_evidence.default <- function(x) {
+  stop("`fault_evidence()` expects a <corr_psd_fault> object.", call. = FALSE)
 }

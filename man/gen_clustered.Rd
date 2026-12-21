@@ -23,9 +23,9 @@ gen_clustered(
   max_tries = 1000
 )
 
-gen_clustered_high_loadings(p, n = "metabus", ...)
+gen_clustered_high_loadings(p, n = NULL, ...)
 
-gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE)
+gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE, ...)
 }
 \arguments{
 \item{p}{Number of variables (at least 1; at least 3 for
@@ -49,9 +49,10 @@ table-level \eqn{\rho_j} is centered on it on the logit scale).}
 \item{s_rho, s_mu}{Between-table standard deviations, on the logit scale,
 of \eqn{\rho_j} and \eqn{\mu_j}.}
 
-\item{n}{Sample size. \code{NULL} returns the population matrix (not for
-\code{gen_clustered_composite()}, whose composite is built from a sample
-covariance matrix); \code{"metabus"} draws \eqn{n} from a log-normal with
+\item{n}{Sample size. \code{NULL} (the default, except for
+\code{gen_clustered_composite()}) returns the population matrix;
+\code{gen_clustered_composite()} needs a sample, because its composite is
+built from a sample covariance matrix, and defaults to \code{"metabus"}; \code{"metabus"} draws \eqn{n} from a log-normal with
 median 200 and SD of \eqn{\log n} = .88, matching the MetaBUS
 quartiles; a number uses that \eqn{n}. \eqn{n} is raised to \eqn{p + 10}
 if smaller.}
@@ -70,13 +71,16 @@ Needs \code{p} of at least 2.}
 \item{max_tries}{With \code{mean_r}, the largest number of candidate tables to
 draw (see Details).}
 
-\item{...}{For \code{gen_clustered_high_loadings()}, further arguments passed
-to \code{gen_clustered()} (for example \code{seed} or \code{details}).}
+\item{...}{For \code{gen_clustered_high_loadings()} and
+\code{gen_clustered_composite()}, further arguments passed to
+\code{gen_clustered()}: its parameters (such as \code{mu} or \code{mean_r}), and for
+\code{gen_clustered_high_loadings()} also \code{seed} and \code{details}.}
 }
 \value{
 With \code{details = FALSE}, a \eqn{p \times p} correlation matrix.
-With \code{details = TRUE}, a list (as Waller's generators in the fungible
-package return) with elements
+With \code{details = TRUE}, a list of class \code{corr_draw} (see
+\code{\link[=print.corr_draw]{print.corr_draw()}}; as Waller's generators in the fungible package
+return the structure) with elements, besides \code{generator},
 \describe{
 \item{\code{R}}{The returned correlation matrix (sampled if \code{n} was given).}
 \item{\code{R_pop}}{The population matrix \eqn{\Lambda\Phi\Lambda'} with

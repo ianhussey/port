@@ -7,7 +7,7 @@
 fault_evidence(x)
 }
 \arguments{
-\item{x}{A \code{psd_fault} object.}
+\item{x}{A \code{corr_psd_fault} object.}
 }
 \value{
 The \code{evidence} list: \code{sole_culprit_cells} (component A),

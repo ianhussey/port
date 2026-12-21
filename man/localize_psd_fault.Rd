@@ -4,14 +4,7 @@
 \alias{localize_psd_fault}
 \title{Localize the fault in an inconsistent-given-rounding correlation matrix}
 \usage{
-localize_psd_fault(
-  x,
-  decimals = 2,
-  delta = NULL,
-  verify = TRUE,
-  sparse_k = 3L,
-  tol = 1e-06
-)
+localize_psd_fault(x, decimals = 2, delta = NULL, verify = TRUE, sparse_k = 3L)
 }
 \arguments{
 \item{x}{A \code{corr_psd_check} object, or a numeric correlation matrix.}
@@ -23,11 +16,9 @@ localize_psd_fault(
 witness + Rump machinery rather than trusting the search.}
 
 \item{sparse_k}{Maximum cardinality for the sparse-support / joint search.}
-
-\item{tol}{Magnitude threshold for treating an edit / excess as non-zero.}
 }
 \value{
-An S3 \code{psd_fault} object; see the print method and \code{\link[=fault_evidence]{fault_evidence()}}.
+An S3 \code{corr_psd_fault} object; see the print method and \code{\link[=fault_evidence]{fault_evidence()}}.
 }
 \description{
 When \code{\link[=check_corr_psd]{check_corr_psd()}} reports \code{inconsistent}, this runs a box-aware

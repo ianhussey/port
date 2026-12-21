@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# Print method for disattenuation_check: the plain-language forensic conclusion.
+# Print method for corr_disattenuation_check: the plain-language forensic conclusion.
 # -----------------------------------------------------------------------------
 
 .fmt_cell <- function(cells, D) {
@@ -18,8 +18,8 @@
 }
 
 #' @export
-print.disattenuation_check <- function(x, digits = 2, ...) {
-  cat("<disattenuation_check>  mode:", x$mode, "\n")
+print.corr_disattenuation_check <- function(x, digits = 3, ...) {
+  cat("<corr_disattenuation_check>  mode:", x$mode, "\n")
   thr <- x$thresholds
   cut <- x$max_plausible_r
   cat(sprintf("  Observed matrix: %s given rounding.\n", x$observed_verdict))

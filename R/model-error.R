@@ -43,7 +43,8 @@
 #'   `tkl_ctrl` or `wb_mod`.
 #'
 #' @return With `details = FALSE`, a correlation matrix. With
-#'   `details = TRUE`, a list with elements
+#'   `details = TRUE`, a list of class `corr_draw` (see [print.corr_draw()])
+#'   with elements, besides `generator`,
 #'   \describe{
 #'     \item{`R`}{The returned correlation matrix (sampled if `n` was given).}
 #'     \item{`R_pop_me`}{The population matrix with model error.}
@@ -120,6 +121,8 @@ gen_model_error <- function(x, method = c("TKL", "CB", "WB"), target_rmsea = 0.0
   if (!is.null(n)) R <- stats::cov2cor(matrix(stats::rWishart(1, n - 1, R_pop_me)[, , 1], p, p))
 
   if (!details) return(R)
-  list(R = R, R_pop_me = R_pop_me, R_pop = x$R_pop, rmsea = nm$rmsea, cfi = nm$cfi,
-       method = method, n = n, seed = seed, rng_state = rng_state, noisemaker = nm)
+  new_corr_draw(list(R = R, R_pop_me = R_pop_me, R_pop = x$R_pop, rmsea = nm$rmsea,
+                     cfi = nm$cfi, method = method, n = n, seed = seed,
+                     rng_state = rng_state, noisemaker = nm),
+                "gen_model_error")
 }

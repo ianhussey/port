@@ -253,7 +253,7 @@ if (file.exists(results_path) && !rerun_simulation) {
     set.seed(design_a$seed[i]); p <- design_a$p[i]
     R <- switch(design_a$generator[i],
                 clustered = gen_clustered(p, n = "metabus"),
-                clustered_high_loadings = gen_clustered_high_loadings(p),
+                clustered_high_loadings = gen_clustered_high_loadings(p, n = "metabus"),
                 clustered_composite = gen_clustered_composite(p))
     rbind(c(rounding = 1, flags(round(R, 2), 2)),
           c(rounding = 2, flags(round(R, 3), 3)),
@@ -365,9 +365,9 @@ if (file.exists(loc_path) && !rerun_simulation) {
     imp <- f$implicated$cells
     tibble(p = p, detected = TRUE,
            n_candidates = length(cand),
-           verdict = f$localization_verdict,
+           verdict = f$verdict,
            true_is_candidate = length(hit) == 1,
-           true_is_verdict = f$localization_verdict %in% c("cell", "cell_tentative") &&
+           true_is_verdict = f$verdict %in% c("cell", "cell_tentative") &&
              !is.null(imp) && nrow(imp) == 1 && all(sort(imp[1, ]) == sort(ij[1, ])),
            # the interval of consistent values covers the original (pre-flip) value, up to rounding
            covers_original = if (length(hit) == 1)
@@ -441,7 +441,7 @@ scans <- articles |>
 cell_name <- function(R, x) paste0(rownames(R)[x$i], " × ", colnames(R)[x$j])
 scans |>
   transmute(Table = table,
-            `Localization` = map_chr(f, "localization_verdict"),
+            `Localization` = map_chr(f, "verdict"),
             `Cells that alone restore consistency` = map_int(cand, length),
             `Smallest-edit candidate` = map2_chr(R, best, \(R, b) if (is.null(b)) "none" else cell_name(R, b)),
             Reported = map_dbl(best, \(b) if (is.null(b)) NA else b$reported),

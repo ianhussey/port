@@ -47,6 +47,11 @@
   c(lo = max(-1, g - rad), hi = min(1, g + rad))
 }
 
+# Validate with NA cells allowed only when there are any.
+.validate_corr_maybe_na <- function(R) {
+  if ((is.matrix(R) || is.data.frame(R)) && anyNA(R)) .validate_corr_na(R) else .validate_corr(R)
+}
+
 # Relaxed validation: like .validate_corr but permits NA off-diagonals.
 .validate_corr_na <- function(R) {
   if (is.data.frame(R)) {

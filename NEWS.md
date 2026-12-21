@@ -1,3 +1,15 @@
+# port 0.6.0
+
+API consistency review. These are breaking changes, with no deprecated aliases.
+
+* Class names now share the `corr_` prefix: `localize_psd_fault()` returns a `corr_psd_fault` (was `psd_fault`) and `check_disattenuated_psd()` returns a `corr_disattenuation_check` (was `disattenuation_check`).
+* `localize_psd_fault()`: the field `localization_verdict` is now `verdict`, as in `check_corr_psd()`. The unused `tol` argument is removed. `localize_psd_fault_batch()` names its column `verdict` and gains `on_error = c("row", "stop")`.
+* `localize_psd_fault()`, `disattenuate()` and `check_disattenuated_psd()` now accept matrices with missing (`NA`) cells, as `check_corr_psd()` does: a missing cell is free in [-1, 1]. Previously the localizer refused any check object with missing cells.
+* `fault_evidence()` is now an S3 generic and gives a clear error for anything other than a `corr_psd_fault`.
+* Generators: `gen_clustered_high_loadings()` now defaults to `n = NULL` (the population matrix), like `gen_clustered()`; pass `n = "metabus"` for the old behavior. `gen_clustered_composite()` passes `...` on to `gen_clustered()`. `gen_onion()` gains `seed`.
+* With `details = TRUE`, `gen_clustered()`, `gen_clustered_composite()` and `gen_model_error()` return a `corr_draw` object that records which generator made it, with a compact `print()` method.
+* All print methods take `digits` (default 3).
+
 # port 0.5.0
 
 * New perturbation functions for simulations of detection power. Each takes a (rounded) correlation matrix and returns the changed matrix with a record of every changed cell and the smallest eigenvalue before and after.

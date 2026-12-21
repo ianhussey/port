@@ -163,8 +163,8 @@ test_that("rounded reliabilities widen the disattenuated intervals", {
     reliability_decimals = 1,
     max_plausible_r = 0.9
   )
-  expect_s3_class(exact, "disattenuation_check")
-  expect_s3_class(rounded, "disattenuation_check")
+  expect_s3_class(exact, "corr_disattenuation_check")
+  expect_s3_class(rounded, "corr_disattenuation_check")
   # the point disattenuated matrix is identical; only the box differs
   expect_equal(exact$disattenuated, rounded$disattenuated)
 })

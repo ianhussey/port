@@ -10,7 +10,9 @@ test_that("gen_model_error() hits the target RMSEA and returns valid matrices", 
   d <- gen_clustered(10, seed = 3, details = TRUE)
   out <- gen_model_error(d, target_rmsea = 0.05, seed = 4, details = TRUE)
   expect_named(out, c("R", "R_pop_me", "R_pop", "rmsea", "cfi", "method", "n",
-                      "seed", "rng_state", "noisemaker"))
+                      "seed", "rng_state", "noisemaker", "generator"))
+  expect_s3_class(out, "corr_draw")
+  expect_output(print(out), "RMSEA")
   expect_equal(out$rmsea, 0.05, tolerance = 1e-3)
   expect_identical(out$R, out$R_pop_me)
   expect_null(out$n)

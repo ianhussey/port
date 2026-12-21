@@ -31,9 +31,12 @@
 #'
 #' @param mats A (optionally named) list of correlation matrices.
 #' @param decimals,delta,verify,sparse_k Passed to [localize_psd_fault()].
+#' @param on_error How to handle a matrix that fails: `"row"` (default)
+#'   records a verdict of `"error"` with the message; `"stop"` re-raises the
+#'   error. As in [check_corr_psd_batch()].
 #' @param quiet If `TRUE`, suppress the verdict-class summary message.
 #'
-#' @return A [tibble][tibble::tibble] with columns `id`, `localization_verdict`,
+#' @return A [tibble][tibble::tibble] with columns `id`, `verdict`,
 #'   `implicated`, `severity_max`, `severity_frob`, and `message`.
 #' @examples
 #' triad <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
@@ -46,8 +49,10 @@ localize_psd_fault_batch <- function(
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L,
+  on_error = c("row", "stop"),
   quiet = FALSE
 ) {
+  on_error <- match.arg(on_error)
   if (!is.list(mats)) {
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
@@ -76,11 +81,14 @@ localize_psd_fault_batch <- function(
       error = function(e) e
     )
     if (inherits(lf, "error")) {
+      if (on_error == "stop") {
+        stop(lf)
+      }
       verdict[i] <- "error"
       msg[i] <- conditionMessage(lf)
       next
     }
-    verdict[i] <- lf$localization_verdict
+    verdict[i] <- lf$verdict
     implicated[i] <- .implicated_str(lf)
     smax[i] <- lf$severity$severity_max
     sfrob[i] <- lf$severity$severity_frob
@@ -97,7 +105,7 @@ localize_psd_fault_batch <- function(
 
   tibble::tibble(
     id = ids,
-    localization_verdict = verdict,
+    verdict = verdict,
     implicated = implicated,
     severity_max = smax,
     severity_frob = sfrob,

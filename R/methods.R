@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 
 #' @export
-print.corr_psd_check <- function(x, digits = 4, ...) {
+print.corr_psd_check <- function(x, digits = 3, ...) {
   head <- switch(
     x$verdict,
     inconsistent = "INCONSISTENT  (no PSD matrix fits the rounding box)",
