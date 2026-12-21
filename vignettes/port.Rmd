@@ -84,7 +84,7 @@ check_corr_psd_batch(mats, decimals = 2, quiet = TRUE)
 
 ## Localizing the fault
 
-When a matrix is inconsistent, `localize_psd_fault()` asks where the problem is and how severe it is. Non-PSDness is a global property, so a unique culprit is often under-identified; the tool reports an honest localization class rather than inventing one. The verdict is one of `cell`, `cell_tentative`, `triad`, `variable`, `joint`, `diffuse`, or `none`.
+When a matrix is inconsistent, `localize_psd_fault()` asks where the problem is and how severe it is. Non-PSDness is a global property, so a unique culprit is often under-identified; the tool reports an honest localization class rather than inventing one. The verdict is one of `cell`, `cell_tentative`, `triad`, `cell_ambiguous`, `variable`, `joint`, `diffuse`, or `none`.
 
 ### A frustrated triangle is a `triad`
 
@@ -137,7 +137,7 @@ inconsistent_triples(R_bad, decimals = 2)
 
 Non-PSDness is *often benign*. A composite score plus its subscores, or a full set of category dummies, is exactly rank-deficient by construction, not a sign of a data problem (van Tilburg & van Tilburg 2023; Lorenzo-Seva & Ferrando 2021). Beyond structure, whole classes of reported matrices are legitimately non-PSD: pairwise-deletion tables (each cell from different available cases), polychoric/tetrachoric matrices, meta-analytically assembled cells, and already-disattenuated matrices. For a forensic tool this matters, so every inconsistent result carries a `structural` diagnosis that separates a benign near-boundary rank-deficiency from a substantive over-the-boundary violation, and the print lists the generators to rule out before inferring a reporting error.
 
-Here a composite equal to the sum of three subscores is nudged just past the rounding boundary. The cellular verdict is `diffuse` (there is no single cell to blame), but the structural read names the likely cause:
+Here a composite equal to the sum of three subscores is nudged just past the rounding boundary. The cellular verdict is `cell_ambiguous` (a small change to any of several cells would repair it, so none can be singled out), but the structural read names the likely cause:
 
 ```{r}
 Sig <- matrix(0.5, 3, 3); diag(Sig) <- 1

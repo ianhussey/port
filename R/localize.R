@@ -78,7 +78,9 @@
 #' @section Localization verdicts:
 #' `cell` (a single cell, methods converge), `cell_tentative` (single cell,
 #' partial corroboration), `triad` (three cells of one inconsistent triangle; any
-#' one edit resolves it -- not separable), `variable` (one variable's removal
+#' one edit resolves it -- not separable), `cell_ambiguous` (two or more cells,
+#' not one triangle, could each resolve it alone; all are listed, smallest
+#' required edit first), `variable` (one variable's removal
 #' restores feasibility), `joint` (>= 2 cells needed, no single cell suffices),
 #' `diffuse` (no small explanation), or `none` (matrix was consistent given
 #' rounding).
@@ -350,6 +352,31 @@ localize_psd_fault <- function(
       }
     }
 
+    # Rule 3b: several cells, not one triangle, could each explain it alone.
+    # (Freeing cell (i,j) restoring consistency implies that removing i or
+    # removing j does too, so this never pre-empts rule 4.)
+    if (length(S_sole_keys) >= 2L) {
+      ord <- order(abs(sole_edits))
+      return(.new_psd_fault(
+        "cell_ambiguous",
+        implicated = list(cells = sole_cells[ord, , drop = FALSE], variable = NULL),
+        convergence = "partial",
+        evidence = evidence,
+        severity = sev,
+        delta = delta,
+        p = p,
+        verify = verify,
+        notes = sprintf(
+          paste(
+            "Not separable: correcting any one of %d cells would resolve the",
+            "violation (listed by size of the edit needed, smallest first)."
+          ),
+          length(S_sole_keys)
+        ),
+        base_check = chk
+      ))
+    }
+
     # Rule 4: variable -- exactly one variable's removal restores feasibility.
     if (length(lofo$restoring) == 1L) {
       k <- lofo$restoring[1]
@@ -428,7 +455,7 @@ localize_psd_fault <- function(
       delta = delta,
       p = p,
       verify = verify,
-      notes = "No small explanation: ranked evidence only (see fault_evidence()).",
+      notes = "No small explanation found: ranked evidence only (see fault_evidence()).",
       base_check = chk
     )
   }

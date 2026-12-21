@@ -40,6 +40,7 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
     cell = "Attributable to a single cell",
     cell_tentative = "Tentatively attributable to a single cell",
     triad = "Attributable to an inconsistent triangle (three cells)",
+    cell_ambiguous = "Attributable to a single cell, but several cells qualify",
     variable = "Attributable to a single variable",
     joint = "Attributable to a joint set of cells (no single cell suffices)",
     diffuse = "Diffuse: no small explanation",
@@ -74,7 +75,7 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
         d
       ))
     }
-  } else if (v %in% c("triad", "joint")) {
+  } else if (v %in% c("triad", "cell_ambiguous", "joint")) {
     cat("    cells:", .cells_str(x$implicated$cells), "\n")
   } else if (identical(v, "variable")) {
     cat(sprintf(
