@@ -17,6 +17,7 @@ articles:
 - title: Testing correlation matrices
   navbar: Testing correlation matrices
   contents:
+  - articles/checking-a-printed-table
   - articles/rounding-and-psd
   - articles/diagnosing-inconsistent-tables
 - title: Simulating correlation matrices

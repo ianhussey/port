@@ -109,5 +109,6 @@ sig <- matrix(c(NA,   .001, .001,
 check_corr_stars(R, sig, n = 100, tails = 2, decimals = 2)
 }
 \seealso{
-\code{\link[=parse_corr_table]{parse_corr_table()}}, which reads the symbols; \code{\link[=check_corr_psd]{check_corr_psd()}}
+\code{\link[=parse_corr_table]{parse_corr_table()}}, which reads the symbols; \code{\link[=check_corr_psd]{check_corr_psd()}}. The tutorial
+\href{https://ianhussey.github.io/port/articles/checking-a-printed-table.html}{Checking a printed table, step by step}.
 }

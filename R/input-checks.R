@@ -599,7 +599,8 @@
 #' @examples
 #' R <- matrix(c(1, .35, .42, .35, 1, 28, .42, 28, 1), 3)
 #' check_corr_input(R, decimals = 2)
-#' @seealso [check_corr_psd()], [parse_corr_table()]
+#' @seealso [check_corr_psd()], [parse_corr_table()]. The tutorial
+#'   [Checking a printed table, step by step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html).
 #' @export
 check_corr_input <- function(R, decimals = NULL, reliability = NULL) {
   problems <- .text_problem(R)

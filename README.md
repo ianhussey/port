@@ -106,6 +106,8 @@ tab$changes
 check_corr_psd(tab$R, decimals = tab$decimals)
 ```
 
+The tutorial [Checking a printed table, step by step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html) goes through this and the next check with a complete example.
+
 ### Do the stars fit?
 
 The p-value of a Pearson correlation follows from r and n. `check_corr_stars()` flags cells whose significance symbol is not possible for the printed correlation and sample size. It finds errors that leave the matrix possible, such as a misplaced decimal point:
@@ -163,7 +165,7 @@ When neither the witness search nor a cheap construction succeeds, the result es
 
 ## Documentation
 
-The website, <https://ianhussey.github.io/port/>, has the function reference and articles on testing correlation matrices, on why rounded tables need a weak-PSD test, on diagnosing an inconsistent table, and on generating realistic correlation matrices.
+The website, <https://ianhussey.github.io/port/>, has the function reference, a [step-by-step tutorial on checking a printed table](https://ianhussey.github.io/port/articles/checking-a-printed-table.html), and articles on testing correlation matrices, on why rounded tables need a weak-PSD test, on diagnosing an inconsistent table, and on generating realistic correlation matrices.
 
 ## Installation
 
@@ -207,13 +209,17 @@ check_corr_psd(G, decimals = 2)$verdict
 ### Screening a corpus
 
 ```r
-mats <- list(good = diag(3), bad = R)
+R_ok <- matrix(c(1,    0.30, 0.20,
+                 0.30, 1,    0.25,
+                 0.20, 0.25, 1), 3, 3)
+mats <- list(good = R_ok, bad = R)
 check_corr_psd_batch(mats, decimals = 2)
-#> # A tibble: 2 x 8
-#>   id    verdict    tier    margin b_upper delta     p message
-#>   <chr> <chr>      <chr>    <dbl>   <dbl> <dbl> <int> <chr>
-#> 1 good  consistent   witness  1       1     0.005     3 the reported matrix ...
-#> 2 bad   inconsistent witness -0.79   -0.79  0.005     3 NA
+#> # A tibble: 2 x 15
+#>   id    verdict      tier    certified boundary margin b_upper delta     p
+#>   <chr> <chr>        <chr>   <lgl>     <lgl>     <dbl>   <dbl> <dbl> <int>
+#> 1 good  consistent   witness TRUE      FALSE     0.699   0.699 0.005     3
+#> 2 bad   inconsistent witness TRUE      FALSE    -0.79   -0.79  0.005     3
+#> # 6 more variables: r_min, r_max, r_mean, r_sd, t_hat, message
 ```
 
 The batch helper logs how often the POCS escalation tier fired:  it is expected to be rare, since the cheap rigorous tiers settle most cases.
@@ -267,15 +273,17 @@ Correlations corrected for measurement (un)reliability, `D_ij = R_ij / sqrt(rho_
 
 | function | purpose |
 |---|---|
-| `check_corr_psd(R, decimals = 2, delta = NULL, tau = NULL, rounding = "nearest")` | main entry point; `decimals`/`delta` may be per-cell matrices, `NA` cells are freed, asymmetric rounding rules supported; returns a `corr_psd_check` with a `certified` flag |
+| `parse_corr_table(table, key = NULL, unmarked, triangle)` | turn a printed table into numbers: correlations, decimals and significance level per cell, and the diagonal, with a list of every change |
+| `check_corr_psd(R, decimals = NULL, delta = NULL, tau = NULL, rounding = "nearest")` | main entry point; needs `decimals` or `delta`, which may be per-cell matrices, `NA` cells are freed, asymmetric rounding rules supported; returns a `corr_psd_check` with a `certified` flag |
 | `certificate(x)` | extract the witness vector and margin |
 | `check_witness(R, witness, ...)` | check a given witness vector against a table, without any search → tibble |
 | `excusable_delta(R)` | smallest reporting imprecision that could excuse the matrix (verdict + severity in precision units) |
 | `check_corr_psd_batch(mats, ...)` | screen a list of matrices, with one setting for all or one per table → tibble |
 | `check_corr_input(R, decimals, reliability)` | list signs that the table was typed or read wrongly, even if it is consistent |
+| `check_corr_stars(R, sig, n, tails, decimals, ...)` | test whether the significance level of each cell is possible for its correlation and sample size |
 | `localize_psd_fault(x, verify = TRUE, sparse_k = 3, rounding = "nearest", ...)` | localize the fault in an inconsistent matrix, under any of the rounding rules; returns a `corr_psd_fault` |
 | `fault_evidence(x)` | the raw A–D + R² evidence behind a `corr_psd_fault` |
-| `inconsistent_triples(R, decimals = 2, ...)` | standalone component B (rounding-robust inconsistent triples) → tibble |
+| `inconsistent_triples(R, decimals, ...)` | standalone component B (rounding-robust inconsistent triples) → tibble |
 | `implied_interval(R, cells, ...)` | interval a cell could occupy; imputes a missing (`NA`) entry → tibble |
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |

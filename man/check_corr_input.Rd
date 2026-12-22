@@ -72,5 +72,6 @@ R <- matrix(c(1, .35, .42, .35, 1, 28, .42, 28, 1), 3)
 check_corr_input(R, decimals = 2)
 }
 \seealso{
-\code{\link[=check_corr_psd]{check_corr_psd()}}, \code{\link[=parse_corr_table]{parse_corr_table()}}
+\code{\link[=check_corr_psd]{check_corr_psd()}}, \code{\link[=parse_corr_table]{parse_corr_table()}}. The tutorial
+\href{https://ianhussey.github.io/port/articles/checking-a-printed-table.html}{Checking a printed table, step by step}.
 }

@@ -367,7 +367,8 @@
 #'
 #' # Do the stars fit the correlations and the sample size?
 #' check_corr_stars(tab$R, tab$sig, n = 80, tails = 2, decimals = tab$decimals)
-#' @seealso [check_corr_psd()], [check_corr_stars()], [check_corr_input()]
+#' @seealso [check_corr_psd()], [check_corr_stars()], [check_corr_input()]. The tutorial
+#'   [Checking a printed table, step by step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html).
 #' @export
 parse_corr_table <- function(table, key = NULL, unmarked = c("unknown", "ns"),
                              triangle = c("both", "lower", "upper")) {
