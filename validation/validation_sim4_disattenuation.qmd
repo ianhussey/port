@@ -159,7 +159,8 @@ run_threshold <- function(generator, p, seed, eta, loading_sd, regime,
   below_ok <- NA
   if (is.finite(box) && box > 0.06) {
     below_ok <- check_disattenuated_psd(Rt, reliability = box - 0.02,
-                                        decimals = decimals)$verdict == "inconsistent"
+                                        decimals = decimals,
+                                        reliability_decimals = 2)$verdict == "inconsistent"
   }
   tibble::tibble(tool_rho = tool, oracle_rho = orc, abs_diff = abs(tool - orc),
                  rho_box = box, box_le_point = box_le_point, below_ok = below_ok)

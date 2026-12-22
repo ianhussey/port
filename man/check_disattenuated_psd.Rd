@@ -7,8 +7,8 @@
 check_disattenuated_psd(
   R,
   reliability = NULL,
-  decimals = 2,
-  reliability_decimals = 2,
+  decimals = NULL,
+  reliability_decimals = NULL,
   max_plausible_r = 1,
   plausible_floor = NULL,
   n = NULL,
@@ -27,10 +27,12 @@ Per-variable thresholds are a later addition; with a vector, the forward
 verdict is returned but the \verb{rho*} thresholds refer to the common-reliability
 model.}
 
-\item{decimals}{Decimals the correlations were rounded to (sets the box on R).}
+\item{decimals}{Decimals the correlations were rounded to (sets the box on
+R). Required.}
 
 \item{reliability_decimals}{Decimals the reliabilities were rounded to (sets
-the box on the reliabilities). Use \code{Inf} to treat reliabilities as exact.}
+the box on the reliabilities). Required if \code{reliability} is given. Use \code{Inf}
+to treat reliabilities as exact.}
 
 \item{max_plausible_r}{Plausibility cutoff on corrected correlations. A
 corrected \verb{|D_ij|} above this (but at most 1) is flagged \verb{consistent but implausible}.
@@ -105,10 +107,12 @@ evidence of a reporting error.
 \examples{
 R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 # reported reliabilities:
-check_disattenuated_psd(R, reliability = 0.6, decimals = 2, max_plausible_r = 0.9)
+check_disattenuated_psd(R, reliability = 0.6, decimals = 2,
+                        reliability_decimals = 2, max_plausible_r = 0.9)
 # corrected correlations that are too high, but not for a sample of 80:
 R80 <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
-check_disattenuated_psd(R80, reliability = 0.7, n = 80, items = 4)
+check_disattenuated_psd(R80, reliability = 0.7, decimals = 2,
+                        reliability_decimals = 2, n = 80, items = 4)
 # reliabilities not reported -> critical thresholds:
 check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
 }

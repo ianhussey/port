@@ -92,6 +92,51 @@
   R
 }
 
+# The decimals a table was printed with have no default: numbers drop trailing
+# zeros, so only the article can tell, and too many decimals can flag a valid
+# table.
+.require_decimals <- function(decimals, delta = NULL) {
+  if (is.null(decimals) && is.null(delta)) {
+    stop(
+      "Set `decimals`: how many decimal places were the correlations printed ",
+      "with? For example, .50 has two, so `decimals = 2`. R drops trailing ",
+      "zeros, so check the article itself.",
+      call. = FALSE
+    )
+  }
+  invisible()
+}
+
+# Precision arguments of check_disattenuated_psd(). Reliabilities known exactly
+# have `reliability_decimals = Inf`; without reliabilities it is not needed.
+.validate_reliability_precision <- function(decimals, reliability,
+                                            reliability_decimals) {
+  .require_decimals(decimals)
+  if (is.null(reliability)) {
+    return(invisible())
+  }
+  if (is.null(reliability_decimals)) {
+    stop(
+      "Set `reliability_decimals`: how many decimal places were the ",
+      "reliabilities printed with? For example, .80 has two, so ",
+      "`reliability_decimals = 2`. Use `Inf` for exact values.",
+      call. = FALSE
+    )
+  }
+  ok <- is.numeric(reliability_decimals) &&
+    length(reliability_decimals) == 1L &&
+    !is.na(reliability_decimals) &&
+    reliability_decimals >= 0 &&
+    reliability_decimals == round(reliability_decimals)
+  if (!ok) {
+    stop(
+      "`reliability_decimals` must be a single non-negative integer, or `Inf`.",
+      call. = FALSE
+    )
+  }
+  invisible()
+}
+
 # Validate a single `decimals` or `delta` for the functions that support only
 # a uniform nearest-rounding box, and return the half-width.
 .uniform_delta <- function(decimals, delta, p) {
@@ -110,6 +155,7 @@
 # check_witness(): `decimals` or `delta` (scalar or p x p matrix) and the
 # rounding rule. Errors on invalid input; returns nothing.
 .validate_precision <- function(decimals, delta, rounding, p) {
+  .require_decimals(decimals, delta)
   dec_ok <- function(x) {
     is.numeric(x) &&
       !anyNA(x) &&

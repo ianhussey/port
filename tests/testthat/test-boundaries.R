@@ -133,7 +133,7 @@ test_that("implied_interval() does not flag valid tables by default", {
     expect_identical(out$hold, rep("box", 2))
     expect_identical(out$status, rep("feasible", 2))
     expect_true(all(abs(out$required_edit) < 1e-5))
-    pt <- implied_interval(R, cells = rbind(c(1, 2), c(1, p)), hold = "points")
+    pt <- implied_interval(R, cells = rbind(c(1, 2), c(1, p)), hold = "points", decimals = 2)
     n_points <- n_points + any(pt$status == "empty")
   }
   expect_gt(n_points, 0) # why "points" is not the default
@@ -168,17 +168,17 @@ test_that("a table printed to fewer decimals than declared gives a warning", {
   R <- diag(4)
   R[upper.tri(R)] <- c(0.3, 0.2, -0.1, 0.4, 0.5, 0)
   R <- R + t(R) - diag(4)
-  expect_warning(check_corr_psd(R), "fewer decimals")
-  expect_warning(localize_psd_fault(R), "fewer decimals")
+  expect_warning(check_corr_psd(R, decimals = 2), "fewer decimals")
+  expect_warning(localize_psd_fault(R, decimals = 2), "fewer decimals")
   expect_warning(
-    out <- check_corr_psd_batch(list(smith2001 = R), quiet = TRUE),
+    out <- check_corr_psd_batch(list(smith2001 = R), quiet = TRUE, decimals = 2),
     "Table smith2001: .*fewer decimals"
   )
   expect_identical(out$verdict, "consistent")
   expect_no_warning(check_corr_psd(R, decimals = 1))
   expect_no_warning(check_corr_psd(R, delta = 0.005))
   R[1, 2] <- R[2, 1] <- 0.31
-  expect_no_warning(check_corr_psd(R))
+  expect_no_warning(check_corr_psd(R, decimals = 2))
   # Too few values to tell.
-  expect_no_warning(check_corr_psd(R[2:4, 2:4]))
+  expect_no_warning(check_corr_psd(R[2:4, 2:4], decimals = 2))
 })

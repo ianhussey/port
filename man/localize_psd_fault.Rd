@@ -4,13 +4,19 @@
 \alias{localize_psd_fault}
 \title{Localize the fault in an inconsistent-given-rounding correlation matrix}
 \usage{
-localize_psd_fault(x, decimals = 2, delta = NULL, verify = TRUE, sparse_k = 3L)
+localize_psd_fault(
+  x,
+  decimals = NULL,
+  delta = NULL,
+  verify = TRUE,
+  sparse_k = 3L
+)
 }
 \arguments{
 \item{x}{A \code{corr_psd_check} object, or a numeric correlation matrix.}
 
-\item{decimals, delta}{Rounding precision when \code{x} is a matrix (as in
-\code{\link[=check_corr_psd]{check_corr_psd()}}).}
+\item{decimals, delta}{Rounding precision, one of which is required when \code{x} is
+a matrix (as in \code{\link[=check_corr_psd]{check_corr_psd()}}). A \code{corr_psd_check} object already has it.}
 
 \item{verify}{If \code{TRUE} (default), certify inconsistency sub-claims with the
 witness + Rump machinery rather than trusting the search.}

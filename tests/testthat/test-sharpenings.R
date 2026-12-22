@@ -73,7 +73,7 @@ test_that("the undecided fixture is explicitly uncertified", {
 })
 
 test_that("batch output includes the certified column", {
-  out <- check_corr_psd_batch(list(a = diag(3), b = triad_R), quiet = TRUE)
+  out <- check_corr_psd_batch(list(a = diag(3), b = triad_R), quiet = TRUE, decimals = 2)
   expect_true("certified" %in% names(out))
   expect_true(all(out$certified))
 })
@@ -233,7 +233,7 @@ test_that("localize_psd_fault accepts NA cells but refuses other non-uniform box
   Rna[1, 2] <- Rna[2, 1] <- NA
   chk <- check_corr_psd(Rna, decimals = 2)
   expect_s3_class(localize_psd_fault(chk), "corr_psd_fault")
-  expect_s3_class(localize_psd_fault(Rna), "corr_psd_fault")
+  expect_s3_class(localize_psd_fault(Rna, decimals = 2), "corr_psd_fault")
   chk2 <- check_corr_psd(triad_R, decimals = 2, rounding = "truncate")
   expect_error(localize_psd_fault(chk2), "uniform")
 })
@@ -250,18 +250,18 @@ test_that("localize_psd_fault localizes around NA cells and never blames them", 
   if (!is.null(cells)) expect_false(any(cells[, 1] == 4 & cells[, 2] == 5))
   b <- localize_psd_fault_batch(list(a = J), delta = 0.005, quiet = TRUE)
   expect_identical(b$verdict, f$verdict)
-  expect_error(localize_psd_fault_batch(list(a = "x"), on_error = "stop"))
-  expect_identical(localize_psd_fault_batch(list(a = "x"), quiet = TRUE)$verdict, "error")
+  expect_error(localize_psd_fault_batch(list(a = "x"), on_error = "stop", decimals = 2))
+  expect_identical(localize_psd_fault_batch(list(a = "x"), quiet = TRUE, decimals = 2)$verdict, "error")
 })
 
 test_that("disattenuation accepts NA cells", {
   R3 <- matrix(c(1, 0.60, NA, 0.60, 1, 0.50, NA, 0.50, 1), 3, 3)
   D <- disattenuate(R3, 0.8)
   expect_true(is.na(D[1, 3]))
-  res <- check_disattenuated_psd(R3, reliability = 0.8)
+  res <- check_disattenuated_psd(R3, reliability = 0.8, decimals = 2, reliability_decimals = 2)
   expect_s3_class(res, "corr_disattenuation_check")
   expect_true(res$verdict %in% c("consistent", "consistent but implausible", "undecided"))
-  expect_true(is.finite(check_disattenuated_psd(R3)$thresholds$rho_inconsistent_box))
+  expect_true(is.finite(check_disattenuated_psd(R3, decimals = 2)$thresholds$rho_inconsistent_box))
   expect_error(fault_evidence(res), "corr_psd_fault")
 })
 
@@ -278,7 +278,7 @@ test_that("the box-sound critical reliability is <= the point closed form", {
   # and inconsistency genuinely holds just below the box-sound boundary
   below <- thr$rho_inconsistent_box - 0.02
   expect_equal(
-    check_disattenuated_psd(R3, reliability = below, decimals = 2)$verdict,
+    check_disattenuated_psd(R3, reliability = below, decimals = 2, reliability_decimals = 2)$verdict,
     "inconsistent"
   )
 })
@@ -293,7 +293,7 @@ test_that("box-sound rho* tightens toward the point value as rounding vanishes",
 
 test_that("headroom is anchored on the box-sound boundary", {
   R3 <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
-  res <- check_disattenuated_psd(R3, reliability = 0.95, decimals = 2)
+  res <- check_disattenuated_psd(R3, reliability = 0.95, decimals = 2, reliability_decimals = 2)
   thr <- res$thresholds
   expect_equal(res$headroom, 0.95 - thr$rho_inconsistent_box, tolerance = 1e-9)
 })

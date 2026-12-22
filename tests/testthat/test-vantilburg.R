@@ -156,8 +156,8 @@ test_that("a comfortably-PSD matrix reports no ceiling concern", {
 
 test_that("closed-form implied interval matches the box path on a reported cell", {
   R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
-  pt <- implied_interval(R, cells = c(1, 2), hold = "points")
-  bx <- implied_interval(R, cells = c(1, 2), hold = "box")
+  pt <- implied_interval(R, cells = c(1, 2), hold = "points", decimals = 2)
+  bx <- implied_interval(R, cells = c(1, 2), hold = "box", decimals = 2)
   expect_equal(pt$status, "feasible")
   expect_equal(bx$status, "feasible")
   # both agree the cell must move far negative
@@ -174,7 +174,7 @@ test_that("single-missing-cell imputation recovers the feasible interval", {
   C <- rbind(cbind(Sig, r), c(r, 1))
   Cna <- C
   Cna[1, 4] <- Cna[4, 1] <- NA
-  out <- implied_interval(Cna)
+  out <- implied_interval(Cna, decimals = 2)
   expect_equal(nrow(out), 1L)
   expect_equal(c(out$i, out$j), c(1L, 4L))
   expect_true(is.na(out$reported))
@@ -187,7 +187,7 @@ test_that("implied_interval errors on multiple missing cells for one interrogati
   R <- diag(3)
   R[1, 2] <- R[2, 1] <- NA
   R[1, 3] <- R[3, 1] <- NA
-  expect_error(implied_interval(R), "non-missing")
+  expect_error(implied_interval(R, decimals = 2), "non-missing")
 })
 
 test_that("closed-form interval is empty when the other cells are inconsistent", {
@@ -195,8 +195,8 @@ test_that("closed-form interval is empty when the other cells are inconsistent",
   R <- diag(5)
   R[1:3, 1:3] <- c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1)
   R[4, 5] <- R[5, 4] <- 0.3
-  pt <- implied_interval(R, cells = c(4, 5), hold = "points")
-  bx <- implied_interval(R, cells = c(4, 5), hold = "box")
+  pt <- implied_interval(R, cells = c(4, 5), hold = "points", decimals = 2)
+  bx <- implied_interval(R, cells = c(4, 5), hold = "box", decimals = 2)
   expect_equal(pt$status, "empty")
   expect_equal(bx$status, "empty")
   expect_true(is.na(pt$lo) && is.na(pt$hi))
@@ -206,7 +206,7 @@ test_that("closed-form interval endpoints are the PSD boundary", {
   set.seed(4)
   for (p in c(3, 5, 8)) {
     R <- gen_onion(p)
-    pt <- implied_interval(R, cells = c(1, 3), hold = "points")
+    pt <- implied_interval(R, cells = c(1, 3), hold = "points", decimals = 2)
     for (end in c(pt$lo, pt$hi)) {
       X <- R
       X[1, 3] <- X[3, 1] <- end
@@ -222,11 +222,11 @@ test_that("closed-form interval handles an exactly singular complement", {
   R[3, 4] <- R[4, 3] <- 1
   R[1, 3:4] <- R[3:4, 1] <- 0.6
   R[2, 3:4] <- R[3:4, 2] <- 0.5
-  pt <- implied_interval(R, cells = c(1, 2), hold = "points")
+  pt <- implied_interval(R, cells = c(1, 2), hold = "points", decimals = 2)
   half <- sqrt((1 - 0.6^2) * (1 - 0.5^2))
   expect_equal(pt$status, "feasible")
   expect_equal(c(pt$lo, pt$hi), 0.3 + c(-half, half), tolerance = 1e-6)
   # Duplicates that disagree about variable 1 leave no valid value.
   R[1, 4] <- R[4, 1] <- 0.7
-  expect_equal(implied_interval(R, cells = c(1, 2), hold = "points")$status, "empty")
+  expect_equal(implied_interval(R, cells = c(1, 2), hold = "points", decimals = 2)$status, "empty")
 })

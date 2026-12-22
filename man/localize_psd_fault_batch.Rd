@@ -6,7 +6,7 @@
 \usage{
 localize_psd_fault_batch(
   mats,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L,
@@ -36,7 +36,7 @@ occurs is logged as a message.
 }
 \examples{
 triad <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
-localize_psd_fault_batch(list(triad = triad, ok = diag(3)))
+localize_psd_fault_batch(list(triad = triad, ok = diag(3)), decimals = 2)
 }
 \seealso{
 \code{\link[=localize_psd_fault]{localize_psd_fault()}}

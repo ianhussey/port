@@ -6,7 +6,7 @@
 \usage{
 check_corr_psd_batch(
   mats,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   tau = NULL,
   rounding = c("nearest", "truncate", "floor", "ceiling"),

@@ -39,7 +39,7 @@ test_that("the print method shows the correlation summary line", {
 })
 
 test_that("batch output carries the correlation summary columns", {
-  out <- check_corr_psd_batch(list(a = R3, id = diag(3)), quiet = TRUE)
+  out <- check_corr_psd_batch(list(a = R3, id = diag(3)), quiet = TRUE, decimals = 2)
   expect_true(all(c("r_min", "r_max", "r_mean", "r_sd") %in% names(out)))
   expect_equal(out$r_min[1], 0.2)
   expect_equal(out$r_max[1], 0.6)
@@ -50,7 +50,8 @@ test_that("batch output carries the correlation summary columns", {
 test_that("error rows leave the summary as NA", {
   out <- check_corr_psd_batch(
     list(ok = R3, broken = matrix(1, 2, 3)),
-    quiet = TRUE
+    quiet = TRUE,
+    decimals = 2
   )
   expect_true(all(is.na(c(
     out$r_min[2],
