@@ -1,5 +1,25 @@
 # Changelog
 
+## port 0.19.1
+
+- New tutorial on the website, “Checking a printed table, step by step”:
+  reading a table with
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md),
+  looking for typing errors with
+  [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md),
+  and testing the table and its significance symbols with
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  and
+  [`check_corr_stars()`](https://ianhussey.github.io/port/reference/check_corr_stars.md).
+  Get started, the README and the help pages link to it.
+- The README lists
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+  and
+  [`check_corr_stars()`](https://ianhussey.github.io/port/reference/check_corr_stars.md)
+  in its table of functions, no longer shows `decimals = 2` as a
+  default, and its example of screening a corpus no longer gives a
+  warning about zeros.
+
 ## port 0.19.0
 
 This version separates reading a table from testing it. The functions

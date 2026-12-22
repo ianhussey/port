@@ -98,7 +98,9 @@ Problems with severity `"warning"`:
 ## See also
 
 [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
-[`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+[`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md).
+The tutorial [Checking a printed table, step by
+step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html).
 
 ## Examples
 

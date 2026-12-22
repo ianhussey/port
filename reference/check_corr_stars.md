@@ -129,7 +129,9 @@ used Fisher's z instead of the t-test.
 
 [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md),
 which reads the symbols;
-[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+The tutorial [Checking a printed table, step by
+step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html).
 
 ## Examples
 

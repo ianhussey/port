@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Testing correlation matrices</h6></li>
+    <li><a class="dropdown-item" href="articles/checking-a-printed-table.html">Checking a printed table, step by step</a></li>
     <li><a class="dropdown-item" href="articles/rounding-and-psd.html">Why rounded tables need a weak-PSD test</a></li>
     <li><a class="dropdown-item" href="articles/diagnosing-inconsistent-tables.html">Diagnosing an inconsistent table</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -190,6 +191,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/parse_corr_table.html">parse_corr_table</a></span><span class="op">(</span><span class="va">printed</span>, key <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"*"</span> <span class="op">=</span> <span class="fl">.05</span>, <span class="st">"**"</span> <span class="op">=</span> <span class="fl">.01</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">tab</span><span class="op">$</span><span class="va">changes</span></span>
 <span><span class="fu"><a href="reference/check_corr_psd.html">check_corr_psd</a></span><span class="op">(</span><span class="va">tab</span><span class="op">$</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="va">tab</span><span class="op">$</span><span class="va">decimals</span><span class="op">)</span></span></code></pre></div>
+<p>The tutorial <a href="https://ianhussey.github.io/port/articles/checking-a-printed-table.html">Checking a printed table, step by step</a> goes through this and the next check with a complete example.</p>
 </div>
 <div class="section level3">
 <h3 id="do-the-stars-fit">Do the stars fit?<a class="anchor" aria-label="anchor" href="#do-the-stars-fit"></a>
@@ -247,7 +249,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
 </h2>
-<p>The website, <a href="https://ianhussey.github.io/port/" class="uri">https://ianhussey.github.io/port/</a>, has the function reference and articles on testing correlation matrices, on why rounded tables need a weak-PSD test, on diagnosing an inconsistent table, and on generating realistic correlation matrices.</p>
+<p>The website, <a href="https://ianhussey.github.io/port/" class="uri">https://ianhussey.github.io/port/</a>, has the function reference, a <a href="https://ianhussey.github.io/port/articles/checking-a-printed-table.html">step-by-step tutorial on checking a printed table</a>, and articles on testing correlation matrices, on why rounded tables need a weak-PSD test, on diagnosing an inconsistent table, and on generating realistic correlation matrices.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -289,13 +291,17 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <h3 id="screening-a-corpus">Screening a corpus<a class="anchor" aria-label="anchor" href="#screening-a-corpus"></a>
 </h3>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>good <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span>, bad <span class="op">=</span> <span class="va">R</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">R_ok</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,    <span class="fl">0.30</span>, <span class="fl">0.20</span>,</span>
+<span>                 <span class="fl">0.30</span>, <span class="fl">1</span>,    <span class="fl">0.25</span>,</span>
+<span>                 <span class="fl">0.20</span>, <span class="fl">0.25</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">mats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>good <span class="op">=</span> <span class="va">R_ok</span>, bad <span class="op">=</span> <span class="va">R</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/check_corr_psd_batch.html">check_corr_psd_batch</a></span><span class="op">(</span><span class="va">mats</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 x 8</span></span>
-<span><span class="co">#&gt;   id    verdict    tier    margin b_upper delta     p message</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;    &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 good  consistent   witness  1       1     0.005     3 the reported matrix ...</span></span>
-<span><span class="co">#&gt; 2 bad   inconsistent witness -0.79   -0.79  0.005     3 NA</span></span></code></pre></div>
+<span><span class="co">#&gt; # A tibble: 2 x 15</span></span>
+<span><span class="co">#&gt;   id    verdict      tier    certified boundary margin b_upper delta     p</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;        &lt;chr&gt;   &lt;lgl&gt;     &lt;lgl&gt;     &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 good  consistent   witness TRUE      FALSE     0.699   0.699 0.005     3</span></span>
+<span><span class="co">#&gt; 2 bad   inconsistent witness TRUE      FALSE    -0.79   -0.79  0.005     3</span></span>
+<span><span class="co">#&gt; # 6 more variables: r_min, r_max, r_mean, r_sd, t_hat, message</span></span></code></pre></div>
 <p>The batch helper logs how often the POCS escalation tier fired: it is expected to be rare, since the cheap rigorous tiers settle most cases.</p>
 </div>
 </div>
@@ -361,8 +367,12 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 </tr></thead>
 <tbody>
 <tr>
-<td><code>check_corr_psd(R, decimals = 2, delta = NULL, tau = NULL, rounding = "nearest")</code></td>
-<td>main entry point; <code>decimals</code>/<code>delta</code> may be per-cell matrices, <code>NA</code> cells are freed, asymmetric rounding rules supported; returns a <code>corr_psd_check</code> with a <code>certified</code> flag</td>
+<td><code>parse_corr_table(table, key = NULL, unmarked, triangle)</code></td>
+<td>turn a printed table into numbers: correlations, decimals and significance level per cell, and the diagonal, with a list of every change</td>
+</tr>
+<tr>
+<td><code>check_corr_psd(R, decimals = NULL, delta = NULL, tau = NULL, rounding = "nearest")</code></td>
+<td>main entry point; needs <code>decimals</code> or <code>delta</code>, which may be per-cell matrices, <code>NA</code> cells are freed, asymmetric rounding rules supported; returns a <code>corr_psd_check</code> with a <code>certified</code> flag</td>
 </tr>
 <tr>
 <td><code>certificate(x)</code></td>
@@ -385,6 +395,10 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <td>list signs that the table was typed or read wrongly, even if it is consistent</td>
 </tr>
 <tr>
+<td><code>check_corr_stars(R, sig, n, tails, decimals, ...)</code></td>
+<td>test whether the significance level of each cell is possible for its correlation and sample size</td>
+</tr>
+<tr>
 <td><code>localize_psd_fault(x, verify = TRUE, sparse_k = 3, rounding = "nearest", ...)</code></td>
 <td>localize the fault in an inconsistent matrix, under any of the rounding rules; returns a <code>corr_psd_fault</code>
 </td>
@@ -395,7 +409,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 </td>
 </tr>
 <tr>
-<td><code>inconsistent_triples(R, decimals = 2, ...)</code></td>
+<td><code>inconsistent_triples(R, decimals, ...)</code></td>
 <td>standalone component B (rounding-robust inconsistent triples) → tibble</td>
 </tr>
 <tr>

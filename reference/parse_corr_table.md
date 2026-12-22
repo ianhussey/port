@@ -128,7 +128,9 @@ use the number of decimals printed in the article.
 
 [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
 [`check_corr_stars()`](https://ianhussey.github.io/port/reference/check_corr_stars.md),
-[`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
+[`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md).
+The tutorial [Checking a printed table, step by
+step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html).
 
 ## Examples
 

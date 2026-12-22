@@ -214,6 +214,12 @@ check_corr_stars(tab$R, tab$sig, n = 100, tails = 2, decimals = tab$decimals)
 A correlation of .05 cannot have p \< .001 with 100 people. The article
 may print .50.
 
+The article [Checking a printed table, step by
+step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html)
+on the website explains these steps in full: other significance symbols,
+tables with two samples, what to do about each warning, and how to read
+flagged stars.
+
 ## Screening a corpus
 
 [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)

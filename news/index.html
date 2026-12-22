@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,6 +21,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Testing correlation matrices</h6></li>
+    <li><a class="dropdown-item" href="../articles/checking-a-printed-table.html">Checking a printed table, step by step</a></li>
     <li><a class="dropdown-item" href="../articles/rounding-and-psd.html">Why rounded tables need a weak-PSD test</a></li>
     <li><a class="dropdown-item" href="../articles/diagnosing-inconsistent-tables.html">Diagnosing an inconsistent table</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -42,6 +43,11 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.19.1" id="port-0191">port 0.19.1<a class="anchor" aria-label="anchor" href="#port-0191"></a></h2>
+<ul><li>New tutorial on the website, “Checking a printed table, step by step”: reading a table with <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code>, looking for typing errors with <code><a href="../reference/check_corr_input.html">check_corr_input()</a></code>, and testing the table and its significance symbols with <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> and <code><a href="../reference/check_corr_stars.html">check_corr_stars()</a></code>. Get started, the README and the help pages link to it.</li>
+<li>The README lists <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code> and <code><a href="../reference/check_corr_stars.html">check_corr_stars()</a></code> in its table of functions, no longer shows <code>decimals = 2</code> as a default, and its example of screening a corpus no longer gives a warning about zeros.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.19.0" id="port-0190">port 0.19.0<a class="anchor" aria-label="anchor" href="#port-0190"></a></h2>
 <p>This version separates reading a table from testing it. The functions that test a table report bad input and never repair it. All tidying is done by the new <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code>.</p>

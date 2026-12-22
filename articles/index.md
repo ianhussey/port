@@ -2,6 +2,8 @@
 
 ### Testing correlation matrices
 
+- [Checking a printed table, step by
+  step](https://ianhussey.github.io/port/articles/checking-a-printed-table.md):
 - [Why rounded tables need a weak-PSD
   test](https://ianhussey.github.io/port/articles/rounding-and-psd.md):
 - [Diagnosing an inconsistent
