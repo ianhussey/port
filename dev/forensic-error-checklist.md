@@ -1,6 +1,6 @@
 # Error checklist for forensic packages
 
-Where errors usually come from in software that tests whether published statistics are possible (GRIM-type tests, p-value recalculation, correlation tables and so on). It is written for any such package. Lines marked **port**, [**scrutiny**](https://github.com/lhdjung/scrutiny) or [**strait**](https://github.com/ianhussey/strait) are bugs that these packages actually had, with the issue number or the version that fixed them.
+Where errors usually come from in software that tests whether published statistics are possible (GRIM-type tests, p-value recalculation, correlation tables and so on). It is written for any such package. Lines marked **port**, [**recalc**](https://github.com/ianhussey/recalc), [**scrutiny**](https://github.com/lhdjung/scrutiny) or [**strait**](https://github.com/ianhussey/strait) are bugs that these packages actually had, with the issue number or the version that fixed them.
 
 For every approximation, tolerance, default and fallback, ask first: **if this is slightly wrong, does it push toward flagging a sound study or toward missing an error?** Errors should fall on the side of not flagging, and the output should say when that happens.
 
@@ -59,6 +59,8 @@ Outputs shown as `# result` were run in R 4.3.3.
 
 - [ ] **"Not found" is not "impossible".** Trace what happens when a search hits its iteration limit, a solver fails or `tryCatch()` returns `NULL`. The result must be `undecided`.
   **port:** an unsettled search was reported as `empty` (0.10.0).
+- [ ] **A method that fails does not disappear.** When a value is compared with several methods, a method that stops with an error leaves the set smaller, and the value it would have explained is flagged. Use a fallback, or say which method was not tried.
+  **recalc:** Fisher's exact test was dropped without a message when R could not compute it for a large table, so a correct p was flagged (0.10.0).
 - [ ] **Every branch says what was found.** Read the last `else` of each verdict and its message. Ask which cases reach it that its author did not have in mind.
   **port:** tables with several possible one-cell repairs were labelled "no small explanation" (0.7.0).
 - [ ] **Preconditions are checked in code, not only in a comment.** Typical ones are invertible, positive definite, sorted, complete and n > p.
@@ -81,6 +83,8 @@ Outputs shown as `# result` were run in R 4.3.3.
   **port:** `check_disattenuated_psd()` flagged 40% of sound studies with n = 200 and constructs correlated .9 (option added in 0.11.0).
 - [ ] **Harmless explanations.** Look for pairwise deletion, other types of correlation, covariates, weights, imputation, corrected p-values or degrees of freedom, one-sided tests, and values combined from several samples. The output should name those that apply.
 - [ ] **Which formula did the authors use?** SD with n or n - 1, SE printed as SD, pooled or Welch t, which standardizer for d. A mismatch with one formula is not an error if another common one fits.
+- [ ] **Simulated results differ between runs.** A p-value from a Monte Carlo test, bootstrap or permutation cannot be reproduced exactly. Allow for its simulation error, or say that it cannot be tested.
+  **recalc:** 31.5% of correct p-values from a simulated Fisher's test were flagged (0.10.0).
 - [ ] **Sample size and number of items.** The n per analysis is often smaller than the n in the methods section. Means of multi-item scales have finer steps than single items. Sum scores are one whole number per person.
   **scrutiny:** GRIMMER was wrong for multi-item scales (#20). **strait:** sum scores were treated as item averages, which made GRIM too lenient (0.5.0).
 - [ ] **Can the test detect anything here?** GRIM says nothing about a single-item mean with two decimals once n reaches 100. Report "not testable", not "passed".
@@ -90,7 +94,11 @@ Outputs shown as `# result` were run in R 4.3.3.
 
 - [ ] **Number formats.** Test a Unicode minus sign, a decimal comma, a thousands separator, `.35**`, `<.001`, a dash for missing, and a missing leading zero. `as.numeric()` turns most of these into `NA`, and `suppressWarnings()` hides it.
 - [ ] **Inequalities.** p < .05 is a range, not .05. F < 1 is not F = 1.
+- [ ] **Inequalities keep their full range.** p < .001 reaches down to 0. If the code cuts it off at a smallest value, for example to turn it into a z, very strong effects fall outside the range.
+  **recalc:** the cut limited z to about 8.2, and 7 of 400 correct mediation results were flagged (0.10.0).
 - [ ] **Layout.** Check upper against lower triangle, a diagonal that holds reliabilities, shifted rows, and rows and columns in a different order. If something is overwritten, such as the diagonal, say so.
+- [ ] **Rows and columns may be exchanged.** Check whether each test gives the same result for the transposed table. If not, try both layouts.
+  **recalc:** the unpooled z-test for two proportions depends on which variable is in the rows, and only one layout was tried (0.10.0).
 - [ ] **Columns keep their meaning.** Refer to them by name, not by position, also after reshaping, renaming or swapping groups.
   **scrutiny:** means and SDs were swapped in half of the rows of some results (#81).
 - [ ] **R's own conversions.** `as.numeric(factor(c("10", "20")))  # 1 2`. `as.character(100000)  # "1e+05"`. `options(OutDec = ",")` changes the decimal mark in text.
