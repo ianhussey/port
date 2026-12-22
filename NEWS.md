@@ -1,3 +1,11 @@
+# port 0.9.0
+
+* `gen_clustered()` has a simpler model for how constructs relate, and new defaults. This is a breaking change: the argument `w` is gone, and the same seed gives different tables than before.
+  * The construct correlations are now `Phi = rho_j * J + (1 - rho_j) * R_onion`, with `J` all ones. `rho_j` is the construct correlation to expect in table j, so `rho` can be read directly as the typical construct correlation. Before, `rho` and `w` traded off against each other and neither could be estimated well.
+  * New defaults: `m = 3.6`, `mu = .56`, `phi = 2.1`, `pi_rev = .06`, `rho = .15`, `s_rho = .55`, `s_mu = .33`.
+  * The recalibration also fixes two problems in how the old defaults were found. Simulated tables are now rounded like the published ones before they are compared with them (a printed .00 is not negative). And the search no longer stops early: all simulated tables used to share one random number stream, which made the fit measure jump between neighbouring parameter values.
+* The simulations in `simulations/` were re-run with the new generator. The pairwise-deletion simulation (03) now also covers whole scales and whole waves missing. Cutoffs are now judged by how often they flag valid tables. For rounding, −3.5δ stands. For pairwise deletion plus rounding, −(1.5σ√p + 3.5δ) replaces −(2σ√p + 3.5δ), which was stricter than needed.
+
 # port 0.8.0
 
 * `check_corr_psd()` can now prove inconsistency without a solver where it needed Rcsdp before. When the rounding box and the PSD cone do not meet, alternating projections converge to the closest pair of points, and the gap between them gives a witness, which is accepted only if it passes the same rigorous bound as before. All 871 inconsistent MetaBUS tables are certified without Rcsdp (previously 863). The tier is `pocs`. `localize_psd_fault()`, `excusable_delta()`, `implied_interval(hold = "box")` and `check_disattenuated_psd()` use it too. Rcsdp stays optional; it still helps with tables that fit only a singular or nearly singular matrix.

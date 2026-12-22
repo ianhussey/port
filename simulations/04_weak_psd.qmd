@@ -343,7 +343,7 @@ power |>
 
 ## Localising the error {#sec-localisation}
 
-When a table is inconsistent, `localize_psd_fault()` collects several kinds of box-aware evidence. The one used here is the per-cell interval: for each cell, the range of values it could take with every other cell held within rounding. A cell whose interval is not empty can, on its own, explain the inconsistency (a "sole culprit" candidate), and the interval gives the values it would need. The function combines this with inconsistent triples, leave-one-variable-out and a sparse correction into a localization verdict (`cell`, `triad`, `variable`, `joint`, `diffuse`). This is useful for dropped minus signs, by far the most common MetaBUS error.
+When a table is inconsistent, `localize_psd_fault()` collects several kinds of box-aware evidence. The one used here is the per-cell interval: for each cell, the range of values it could take with every other cell held within rounding. A cell whose interval is not empty can, on its own, explain the inconsistency (a "sole culprit" candidate), and the interval gives the values it would need. The function combines this with inconsistent triples, leave-one-variable-out and a sparse correction into a localization verdict (`cell`, `cell_ambiguous`, `triad`, `variable`, `joint`, `diffuse`). This is useful for dropped minus signs, by far the most common MetaBUS error.
 
 ```{r}
 #| label: localisation
@@ -451,7 +451,7 @@ scans |>
 
 - **Haar & Spell** and **Hirschi & Valero (study 2)**: localization verdict `cell`. Exactly one cell can restore consistency, and it is the cell identified by hand as a sign typo (job satisfaction × turnover intentions, +.79; core self-evaluations × confidence, −.48). Its consistent range lies on the other side of zero.
 - **Martin-Krumm et al.**: verdict `triad`, three cells of one inconsistent triangle, any one of which could be wrong. The suspected typo (anxiety × rebound, +.56) is one of them, and the only one whose consistent range, [−.89, .23], contains its sign-flipped value. The other two would need values near zero.
-- **Kim et al. (Chinese sample)**: verdict `diffuse`. 15 cells could each restore consistency, consistent with the whole-table sign error found by hand rather than a single typo.
+- **Kim et al. (Chinese sample)**: verdict `cell_ambiguous`. 15 cells could each restore consistency, consistent with the whole-table sign error found by hand rather than a single typo.
 - **Hyun et al.**: no single cell is enough (`diffuse`). The problem is spread over the country-level block, consistent with pairwise deletion and country scores assigned to subsidiaries.
 
 # MetaBUS {#sec-metabus}

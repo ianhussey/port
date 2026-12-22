@@ -19,7 +19,7 @@ This simulation follows the ADEMP structure (Aims, Data-generating mechanisms, E
 - **Realistic and stress-test generators.** The main generator is the clustered-constructs generator from `01_correlation_generators.qmd`, with sampling error. Two stress tests, also from 01, put matrices close to or on the PD boundary in ways that happen in real tables. Onion and other generators that 01 shows to be unrealistic are not used.
 - **Realistic rounding only.** Rounding half away from zero and half up (the two usual reporting conventions, e.g. `roundwork::round_up()`), and truncation (what some software and hand-copying do). Floor and ceiling are not used, because correlations are not reported that way. The two half-rounding rules differ only when a value lies exactly halfway, and only for negative values: −.125 becomes −.13 half away from zero and −.12 half up. Correlations computed from data are continuous, so exact halves do not occur here and the two rules give identical results. They would differ under double rounding, for example a value stored at 3 decimals and later rounded to 2. R's `round()` (halves to even) likewise matches both here.
 - **The lower tail, not the mean.** The smallest eigenvalue is bounded below by its value before rounding plus a small shift. So the quantity of interest is the *shift* in the smallest eigenvalue caused by rounding, and its lower tail. This is summarised with quantiles and 95% prediction intervals rather than means.
-- **A cutoff.** From the lower tail of the shift, the simulation derives a cutoff below zero. A reported matrix whose smallest eigenvalue is above the cutoff is consistent with rounding a valid matrix. A matrix below it needs another explanation.
+- **A cutoff.** The simulation looks for a cutoff below zero that the smallest eigenvalue of a rounded valid matrix almost never falls below. A reported matrix whose smallest eigenvalue is above the cutoff is consistent with rounding a valid matrix. A matrix below it needs another explanation.
 - **Matched to real tables.** p goes up to 40, as in MetaBUS (3 to 46 variables), and decimals 2 and 3 cover 99% of MetaBUS matrices.
 
 ```{r}
@@ -53,7 +53,7 @@ This simulation asks a complementary question: how far does rounding *typically*
 
 1. Estimate how often rounding a valid correlation matrix produces a non-positive-definite matrix ("violation"), by number of variables p, decimals and rounding method, under several data-generating mechanisms.
 2. Estimate the distribution of the smallest eigenvalue after rounding, and of the shift in the smallest eigenvalue caused by rounding, with 95% prediction intervals.
-3. Derive a data-driven cutoff below zero for the smallest eigenvalue of a rounded matrix: the value that rounding of a valid matrix almost never goes below. Compare it with the analytic worst case.
+3. Find a cutoff below zero that the smallest eigenvalue of a rounded valid matrix almost never falls below, and state how often it does. Compare the size of the shift with the analytic worst case.
 4. Check how much the answers to 1 to 3 depend on the data-generating mechanism.
 
 # Data-generating mechanisms
@@ -63,7 +63,7 @@ Every condition starts from a valid ("true") correlation matrix, which is then r
 | Generator | What it represents |
 |---|---|
 | `clustered` | Hierarchical clustered-constructs generator with sampling error: derived and calibrated against MetaBUS in `00_dgp_justification.qmd`, compared with MetaBUS in 01. Each table has its own construct-correlation level and mean loading. The realistic reference. |
-| `clustered_high_loadings` | Same, with a mean loading of .83 instead of .55 and less spread in loadings (loadings around Beta(6, 1.2)). Tables of highly reliable, closely related measures. Sits closer to the boundary. |
+| `clustered_high_loadings` | Same, with a mean loading of .83 instead of about .6 and less spread in loadings (loadings around Beta(6, 1.2)). Tables of highly reliable, closely related measures. Sits closer to the boundary. |
 | `clustered_composite` | Same as `clustered`, with one extra variable that is the sum of 2 to 5 of the others (a total score reported next to its subscales). The true matrix is exactly singular: smallest eigenvalue 0. The worst realistic case. |
 
 Factors:
@@ -107,7 +107,7 @@ For each condition (generator × p × decimals × method):
 - **Violation rate**: Pr(λ_min(rounded) < −10⁻¹⁰), the proportion of rounded matrices that are not positive semidefinite (the tolerance is explained under the negative control below). Also Pr(newly non-PD) = Pr(λ_min(true) > 10⁻¹⁰ and λ_min(rounded) < −10⁻¹⁰), which leaves out the exactly singular composite matrices.
 - **Smallest eigenvalue after rounding**: median and 95% prediction interval (2.5th and 97.5th percentiles) of λ_min(rounded), next to the same for λ_min(true).
 - **Shift**: Δ = λ_min(rounded) − λ_min(true). Median, 95% prediction interval, and lower-tail quantiles (1st, 0.5th, 0.1th percentile).
-- **Cutoff**: c(p, d) = the 0.5th percentile of Δ, taking the lowest value across generators. If the true matrix is valid (λ_min(true) ≥ 0), then λ_min(rounded) < c happens with probability below .005 under every generator studied. The 0.1th percentile is reported as a stricter alternative.
+- **False-flag rate of a cutoff**: Pr(λ_min(rounded) < −cδ), the proportion of valid matrices that a rule "smallest eigenvalue below −cδ" would wrongly flag, for c = 2, 2.5, 3 and 3.5. This is what a user of the rule cares about. (Quantiles of the shift would be a stricter basis than needed: λ_min(rounded) = λ_min(true) + Δ, and λ_min(true) ≥ 0, so a large negative shift does no harm in a matrix that was far from the boundary.)
 
 The analytic **worst case** for comparison: rounding to d decimals changes each off-diagonal entry by at most δ = 0.5 × 10^−d, so Δ ≥ −(p − 1)·δ (Weyl's inequality and the bound of the spectral norm by the maximum row sum). A first-order perturbation argument gives a much smaller *typical* shift: Δ ≈ v′Ev, where v is the eigenvector of λ_min and E the rounding error matrix. If rounding errors are independent and uniform on (−δ, δ), its SD is at most √(2/3)·δ ≈ 0.82·δ, whatever p is. The simulation shows which of the two describes real rounding better.
 
@@ -137,8 +137,8 @@ min_eig <- function(R) min(eigen(R, symmetric = TRUE, only.values = TRUE)$values
 # Performance measures and Monte Carlo uncertainty
 
 - Proportions are reported with Wilson 95% confidence intervals. The Wald MCSE is 0 when a proportion is 0, so it is not used on its own.
-- Quantiles (and so prediction-interval limits and cutoffs) are reported with distribution-free 95% confidence intervals from order statistics. For the q-th quantile of K values, the interval runs between the order statistics at ranks Kq ± 1.96·√(Kq(1 − q)).
-- With K = 5000, the 0.5th percentile rests on about 25 values below it and the 0.1th on about 5, so their CIs are wide, especially the latter. They are reported rather than hidden.
+- Quantiles (and so prediction-interval limits) are reported with distribution-free 95% confidence intervals from order statistics. For the q-th quantile of K values, the interval runs between the order statistics at ranks Kq ± 1.96·√(Kq(1 − q)).
+- With K = 5000, the 0.5th percentile rests on about 25 values below it and the 0.1th on about 5, so their CIs are wide, especially the latter.
 
 ```{r}
 #| label: mc-helpers
@@ -434,56 +434,58 @@ shift_q |>
 
 ## A cutoff for "non-PD by rounding alone"
 
-The cutoff for each p and number of decimals is the lowest 0.5th percentile of the shift across the three generators and all sample sizes, for rounding half away from zero. The same with truncation is shown separately, because truncation biases every correlation towards zero and so gives a different shift.
+A rule of the form "smallest eigenvalue below −cδ" is judged by how often it flags a matrix that was valid before rounding. The table gives that false-flag rate in the worst of the conditions studied (generator × n × p), and over all of them.
 
 ```{r}
-#| label: cutoffs
-cutoffs <- shift_q |>
-  group_by(method, method_lab, decimals, p, delta) |>
-  summarise(cutoff_0.5pct   = min(q005),
-            cutoff_0.5pct_ci_lo = min(q005_ci_lo),
-            cutoff_0.1pct   = min(q001),
-            worst_generator = paste0(gen_lab[which.min(q005)], ", ", n_lab[which.min(q005)]),
-            .groups = "drop") |>
-  mutate(worst_case = -(p - 1) * delta,
-         cutoff_in_delta = cutoff_0.5pct / delta)
+#| label: false-flags
+cell_rate <- function(cc) {
+  res |>
+    filter(method == "half_away") |>
+    group_by(gen_lab, n_lab, p, decimals) |>
+    summarise(n = n(), x = sum(min_eigen_rounded < -cc * delta), .groups = "drop") |>
+    mutate(c = cc, rate = x / n)
+}
+flag_cells <- map_dfr(c(2, 2.5, 3, 3.5), cell_rate)
 
-cutoffs |>
+flag_cells |>
   filter(decimals %in% 2:3) |>
-  transmute(method = method_lab, decimals, p,
-            `cutoff (0.5%)` = round(cutoff_0.5pct, 4),
-            `CI lower limit` = round(cutoff_0.5pct_ci_lo, 4),
-            `stricter (0.1%)` = round(cutoff_0.1pct, 4),
-            `in units of δ` = round(cutoff_in_delta, 2),
-            `worst case −(p−1)δ` = round(worst_case, 4),
-            `set by` = worst_generator) |>
-  arrange(method, decimals, p) |>
-  kable(caption = "Data-driven cutoffs for the smallest eigenvalue of a rounded matrix, against the analytic worst case.")
+  group_by(decimals, c) |>
+  summarise(worst = max(rate),
+            where = paste0(gen_lab[which.max(rate)], ", p = ", p[which.max(rate)], ", ", n_lab[which.max(rate)]),
+            overall = sum(x) / sum(n), .groups = "drop") |>
+  transmute(decimals, cutoff = paste0("−", c, "δ"), `worst condition` = sprintf("%.2f%%", 100 * worst),
+            `which one` = ifelse(worst == 0, "", where), `all conditions` = sprintf("%.3f%%", 100 * overall)) |>
+  kable(caption = "False-flag rate: valid matrices whose smallest eigenvalue after rounding (half away from zero) is below the cutoff.")
 ```
 
 ```{r}
 #| label: fig-cutoffs
 #| fig-width: 9
 #| fig-height: 4.5
-#| fig-cap: "Cutoff (0.5th percentile of the shift, lowest across generators and sample sizes) in units of δ, against the analytic worst case. Shaded: 95% CI lower limit of the cutoff. Half up lies exactly on top of half away from zero."
-cutoffs |>
-  filter(decimals %in% 2:3) |>
-  ggplot(aes(p, cutoff_in_delta, colour = method_lab)) +
-  geom_line(aes(y = worst_case / delta), colour = "grey60", linetype = "dashed") +
-  geom_ribbon(aes(ymin = cutoff_0.5pct_ci_lo / delta, ymax = cutoff_in_delta, fill = method_lab),
-              colour = NA, alpha = 0.2) +
+#| fig-cap: "0.1th percentile of the smallest eigenvalue after rounding, in units of δ (rounding half away from zero). One in a thousand valid matrices falls below each point. Lines: the lowest value across sample sizes for each generator. Dashed: −3.5δ."
+low_tail <- res |>
+  filter(method == "half_away", decimals %in% 2:3) |>
+  group_by(gen_lab, n_lab, p, decimals, delta) |>
+  summarise(q001 = quantile(min_eigen_rounded, .001), .groups = "drop") |>
+  mutate(q001 = q001 / delta)
+low_tail |>
+  group_by(gen_lab, p, decimals) |>
+  summarise(q001 = min(q001), .groups = "drop") |>
+  ggplot(aes(p, q001, colour = gen_lab)) +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  geom_hline(yintercept = -3.5, linetype = "dashed") +
   geom_line() + geom_point() +
   facet_wrap(~ paste(decimals, "decimals")) +
-  coord_cartesian(ylim = c(-12, 0)) +
+  scale_colour_manual(values = pal_gen, name = NULL) +
   scale_x_continuous(breaks = c(3, 5, 8, 12, 20, 30, 40)) +
-  labs(x = "Number of variables p", y = "Cutoff / δ", colour = NULL, fill = NULL,
-       caption = "Grey dashed: analytic worst case −(p − 1)·δ (leaves the plot above p ≈ 13).") +
+  coord_cartesian(ylim = c(-4, 4)) +
+  labs(x = "Number of variables p", y = "0.1th percentile of smallest eigenvalue / δ") +
   theme_sim
 ```
 
 ## Applying the cutoff to MetaBUS
 
-`01_correlation_generators.qmd` writes the smallest eigenvalue, p and number of decimals of every MetaBUS matrix to `data/metabus_min_eigen.csv`. Here each non-PD MetaBUS matrix is classified by whether its smallest eigenvalue is above the rounding cutoff for its p and decimals (rounding half away from zero). For p between the simulated values, the cutoff of the next larger simulated p is used, which is the more lenient choice.
+`01_correlation_generators.qmd` writes the smallest eigenvalue, p and number of decimals of every MetaBUS matrix to `data/metabus_min_eigen.csv`. Here each non-PD MetaBUS matrix is classified by whether its smallest eigenvalue is above −3.5δ for its number of decimals.
 
 This classification assumes that the matrix as originally computed was valid. A matrix above the cutoff is *consistent with* rounding alone. It is not proof that nothing else went wrong.
 
@@ -491,20 +493,12 @@ This classification assumes that the matrix as originally computed was valid. A 
 #| label: metabus
 metabus <- read.csv("data/metabus_min_eigen.csv")
 
-cut_lookup <- cutoffs |>
-  filter(method == "half_away") |>
-  select(decimals, p_grid = p, cutoff_0.5pct, cutoff_0.1pct)
-
-p_grid <- sort(unique(cut_lookup$p_grid))
-
 metabus_class <- metabus |>
   filter(!is.na(decimals), decimals %in% 1:3) |>
-  mutate(p_grid = map_dbl(p, \(x) p_grid[which(p_grid >= x)[1]] %||% max(p_grid))) |>
-  left_join(cut_lookup, by = c("decimals", "p_grid")) |>
   mutate(status = case_when(
-    min_eigen >= 0             ~ "PD",
-    min_eigen >= cutoff_0.5pct ~ "Non-PD, consistent with rounding",
-    TRUE                       ~ "Non-PD, beyond rounding"),
+    min_eigen >= 0                            ~ "PD",
+    min_eigen >= -3.5 * 0.5 * 10^-decimals    ~ "Non-PD, consistent with rounding",
+    TRUE                                      ~ "Non-PD, beyond rounding"),
     status = factor(status, levels = c("PD", "Non-PD, consistent with rounding", "Non-PD, beyond rounding")),
     p_bin = cut(p, c(2, 5, 8, 12, 20, Inf),
                 labels = c("p = 3–5", "p = 6–8", "p = 9–12", "p = 13–20", "p = 21+")))
@@ -514,7 +508,7 @@ metabus_class |>
   group_by(p_bin) |>
   mutate(prop = round(n / sum(n), 3)) |>
   pivot_wider(names_from = status, values_from = c(n, prop), values_fill = 0) |>
-  kable(caption = "MetaBUS matrices by status, using the 0.5% rounding cutoff.")
+  kable(caption = "MetaBUS matrices by status, using the −3.5δ rule.")
 ```
 
 ```{r}
@@ -532,22 +526,24 @@ Numbers below are from the run rendered here (K = 5000 per cell, saved in `data/
 
 1. **Rounding to 2 or 3 decimals moves the smallest eigenvalue by about ±1δ, not (p − 1)·δ.** At MetaBUS-like n and 2 decimals, the 95% prediction interval of the shift runs from about −1.6δ to +1.1δ for the reference generator across p (down to −2.1δ for high loadings at large p), and the median shift stays within ±0.7δ of zero. This matches the first-order approximation (SD ≤ 0.82·δ, independent of p). The analytic worst case is far too pessimistic beyond p ≈ 5: at p = 40 it is −39δ. With 1 decimal the shift drifts negative as p grows, so the first-order picture holds only for 2 and 3 decimals.
 2. **Sample size matters, mainly for violation rates.** Smaller samples put matrices closer to the boundary. At 2 decimals, half away from zero:
-   - clustered reference: no violations at any p once n ≥ 200 (0.06% at p = 40 with n = 100), 1.2% at p = 40 with MetaBUS-like n, but 5.3% at p = 30 and 21% at p = 40 when n = p + 10;
-   - high loadings: almost none up to p = 40 with n ≥ 200 (0.14% at p = 40 with n = 200, 3.4% with n = 100), 7.7% at p = 40 with MetaBUS-like n, but 12% at p = 20, 46% at p = 30 and 80% at p = 40 when n = p + 10;
-   - total score next to its components (MetaBUS-like n): 51 to 62% at every p, because the true matrix is exactly singular.
+   - clustered reference: no violations at any p once n ≥ 200 (0.18% at p = 40 with n = 100), 1.7% at p = 40 with MetaBUS-like n, but 8.9% at p = 30 and 28% at p = 40 when n = p + 10;
+   - high loadings: almost none up to p = 40 with n ≥ 200 (0.3% at p = 40 with n = 200, 3.8% with n = 100), 7.5% at p = 40 with MetaBUS-like n, but 13% at p = 20, 43% at p = 30 and 78% at p = 40 when n = p + 10;
+   - total score next to its components (MetaBUS-like n): 52 to 63% at every p, because the true matrix is exactly singular.
 
    At 3 decimals, violations stay at or below 0.4% for both non-singular generators even at n = p + 10. A single "violation rate due to rounding" therefore says more about how many tables sit near the boundary, which depends on p/n and on the measures, than about rounding.
-3. **The shift itself depends on p/n only when p/n is large.** For p/n below about 0.1 the lower tail of the shift is close to flat, as the first-order argument predicts. As p/n approaches 1, several small eigenvalues bunch together and the lower tail grows: at p = 40 with 2 decimals, the 0.5th percentile goes from −1.6δ (reference) and −2.2δ (high loadings) at n = 1000 to −2.6δ and −3.2δ at n = 50.
-4. **Cutoff.** Taking the lowest 0.5th percentile across generators and sample sizes, the cutoff is −1.5δ at p = 3 rising to −3.2δ at p = 40 for 2 decimals (−.0074 to −.0161), and −1.5δ to −2.2δ for 3 decimals (−.00074 to −.00108). The stricter 0.1th percentiles reach −3.6δ (2 decimals) and −2.5δ (3 decimals). A simple rule of thumb: treat a smallest eigenvalue above **−3.5δ** (−.0175 at 2 decimals, −.00175 at 3) as consistent with rounding alone. That covers every 0.5th percentile in this study, for p up to 40 and n down to p + 10, and every 0.1th percentile but one: high loadings at p = 40 with n = p + 10 (p/n = 0.8) and 2 decimals, where the 0.1th percentile is −3.59δ. For large samples (p/n < 0.1), −2.5δ covers every 0.5th percentile (lowest −2.2δ); the 0.1th percentiles reach −2.7δ.
+3. **The shift itself depends on p/n only when p/n is large.** For p/n below about 0.1 the lower tail of the shift is close to flat, as the first-order argument predicts. As p/n approaches 1, several small eigenvalues bunch together and the lower tail grows: at p = 40 with 2 decimals, the 0.5th percentile goes from −1.7δ (reference) and −2.3δ (high loadings) at n = 1000 to −2.6δ and −3.2δ at n = 50.
+4. **Cutoff.** Treat a smallest eigenvalue above **−3.5δ** (−.0175 at 2 decimals, −.00175 at 3) as consistent with rounding alone. At 2 decimals this rule flags at most 0.04% of the valid matrices in any condition (high loadings, p = 40, n = p + 10), and 3 of the 525,000 matrices overall. At 3 decimals it flags none. A less strict cutoff costs more false flags in the hardest conditions: up to 0.26% at −3δ, 1.5% at −2.5δ and 6.6% at −2δ, all for high loadings with p = 40 and n = 50. When p/n is below 0.1, −2.5δ is enough: it flags about 1 in 300,000. **The rule does not hold for tables with 1 decimal**, where it flags up to 66% of valid matrices in the hardest condition.
+
+   What matters for a rule is where the rounded matrix ends up, not how far it moved. An earlier version of this document set the cutoff from the lowest percentiles of the *shift*. That is stricter than needed, because a matrix that moves far usually did not start at zero.
 5. **Half up and half away from zero give identical results.** The smallest eigenvalues are equal in every matrix, because correlations computed from data never sit exactly halfway. The distinction would matter only under double rounding.
 6. **Truncation is not like rounding to the nearest value.** It moves every correlation towards zero, which pulls the matrix towards the identity and usually *raises* the smallest eigenvalue. Its lower tail is shorter (0.5th percentile no lower than −2.2δ at 2 decimals, and that only at p/n near 1), so truncation causes fewer violations. Results for truncation should not be pooled with rounding to the nearest value.
-7. **In MetaBUS**, using the 0.5% cutoff for each p and number of decimals, 487 non-PD matrices (34%) are consistent with rounding and 952 (66%) are not. The cutoff assumes the worst sample size studied, so this errs towards calling a matrix consistent with rounding.
+7. **In MetaBUS**, 563 non-PD matrices (39%) are above −3.5δ for their number of decimals, so rounding alone could plausibly explain them, and 876 (61%) are below it (tables with 1 to 3 decimals). port's certified test, which needs no simulation, proves 840 of the 876, and 10 of the 563, impossible under rounding.
 
 # Limitations
 
 - The cutoffs are calibrated on three generators. A real table could hold structures not covered here, such as several composites, or two variables that are the same measure under different names. Those would sit on or near the boundary like the composite generator, whose shift is already included in the cutoff.
 - The cutoff assumes the only change after computing the matrix is rounding of every entry to the same number of decimals. Mixed precision within a table, pairwise deletion and typos are not covered. Detecting them is the purpose of the cutoff.
-- The 0.5th-percentile cutoff has a noticeable Monte Carlo CI even at K = 5000. The CI lower limit is reported and is the safer value to use.
+- False-flag rates below about 0.05% rest on one or two matrices per condition (K = 5000).
 
 # References
 
