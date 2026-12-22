@@ -165,11 +165,61 @@ also supports:
 - **tables as printed**: one triangle is enough, and the values can be
   text (`".50"`, `"-.12**"`), as from
   `read.csv(file, colClasses = "character")`. The decimals are then
-  counted in each cell. Results name the variables;
+  counted in each cell (but see the [Excel
+  problem](#known-failure-case-false-precision-from-excel) below).
+  Results name the variables;
 - **missing cells**: symmetric `NA` off-diagonals are freed to
   `[-1, 1]`, so a verdict holds for *every* value the missing entries
   could take; an `inconsistent` with missing cells is the stronger claim
   “inconsistent whatever the unreported values were”.
+
+### Known failure case: false precision from Excel
+
+Declaring too many decimals can make a valid table `inconsistent`,
+because the rounding ranges become too narrow. Excel makes this mistake
+easy, **above all if your own code counts the digits to fill in
+`decimals`.**
+
+Excel stores .29 as `0.28999999999999998`, although the cell shows 0.29.
+The extra digits appear when the value is read as text, for example with
+`readxl::read_excel(col_types = "text")`, or when a column mixes numbers
+with dashes or stars. Code that counts digits then finds 17 decimals
+instead of 2. port’s own count, used when `decimals` is left out for a
+table given as text, makes the same mistake.
+
+``` r
+
+# Two subscales and their total: valid, and printed with two decimals
+R <- matrix(c(1,   .30, .81,
+              .30, 1,   .81,
+              .81, .81, 1), 3, 3)
+check_corr_psd(R, decimals = 2)$verdict
+#> [1] "consistent"
+
+# The same values with all the digits that Excel stores
+x <- sprintf("%.17g", R[upper.tri(R)])
+x
+#> [1] "0.29999999999999999" "0.81000000000000005" "0.81000000000000005"
+count_decimals <- function(x) max(nchar(sub("^[^.]*\\.?", "", x)))
+check_corr_psd(R, decimals = count_decimals(x))$verdict   # wrong
+#> [1] "inconsistent"
+
+# Drop the false digits before counting
+count_decimals(as.character(signif(as.numeric(x), 15)))
+#> [1] 2
+```
+
+There may be no warning, as in this example. To avoid the problem:
+
+- **Take `decimals` from the article**, not from the file, and pass it
+  explicitly: `decimals = 2`.
+- **If you must count digits**, round to 15 significant digits first, as
+  above, and look at the result. More than three or four decimals is
+  almost never what an article printed.
+- **Remember that Excel also drops zeros at the end**: .50 becomes 0.5.
+  A count per cell is then too low, which cannot flag a valid table but
+  can miss an error. Zeros can be kept by formatting the cells as text
+  before typing the values.
 
 ## The consistent side: verified in-box PSD matrix
 
