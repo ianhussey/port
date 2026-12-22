@@ -42,12 +42,17 @@ in another order than the columns.
 \item \code{diagonal}: the diagonal is not 1. It may hold reliabilities.
 \item \code{triangles}: the two triangles differ.
 \item \code{decimal_point}: whole numbers of 2 or more, such as 35 for .35 or 5 for .05.
+\item \code{minus_sign}: values between 2 and 3, such as 2.12. The text of some PDFs has a 2
+in place of a minus sign (2.12 for -.12).
 \item \code{reliability_range}: a reliability outside (0, 1].
 }
 
 Problems with severity \code{"warning"}:
 \itemize{
 \item \code{range}: a correlation beyond 1 or -1. The table is then \code{inconsistent}.
+\item \code{false_digits}: for tables given as text only, values with more than 15 digits, as
+Excel stores them (0.28999999999999998 for .29). They are rounded to 15
+significant digits.
 \item \code{more_decimals}: values with more decimals than declared.
 \item \code{fewer_decimals}: too many values end in zero for the declared decimals, or for
 the largest number of decimals in the table if none are declared (binomial test

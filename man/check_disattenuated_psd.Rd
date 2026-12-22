@@ -105,9 +105,24 @@ is then too strong in every sample, whatever its size. With loadings from .3 to
 \code{inconsistent}. An observed matrix that is itself inconsistent stays so:
 correlations from one complete sample are always PSD.
 
+Allowing for sampling error also hides some real errors. In simulated tables of six
+scales (n from 100 to 500) with one flipped sign, 41 were invalid only after the
+correction. With \code{n}, 16 of these 41 were \verb{within sampling error}.
+
 Without \code{n}, \code{inconsistent} says only that the corrected matrix cannot be used
 as it stands (for example in a meta-analytic model). It is then not by itself
 evidence of a reporting error.
+}
+
+\section{Scales that share items}{
+
+The correction assumes that the measurement errors of the scales are independent.
+Scales with items in common share their errors, and the corrected correlations are
+then too high. A total score and its subscales are one example, a broad scale and a
+narrow one that use some of the same items another. In samples from real
+questionnaire data with such scales, all 120 corrected matrices were \code{inconsistent},
+also with \code{n}. Test only scales without shared items. A warning appears if one
+variable is almost fully predicted by the others, but that misses many such tables.
 }
 
 \section{Reliabilities on the diagonal}{

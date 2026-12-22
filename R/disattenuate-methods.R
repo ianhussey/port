@@ -151,6 +151,13 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
         sep = ""
       )
     }
+    if (!identical(x$observed_verdict, "inconsistent")) {
+      cat(
+        "    Scales that share items, such as a total and its subscales, also cause\n",
+        "    this: their errors are shared, and the correction does not hold.\n",
+        sep = ""
+      )
+    }
     smp <- x$sampling
     if (!is.null(smp)) {
       cat(sprintf(

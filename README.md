@@ -99,7 +99,7 @@ Every result carries a `certified` flag. `inconsistent` is always certified (a w
 
 Declaring too many decimals can make a valid table `inconsistent`, because the rounding ranges become too narrow. Excel makes this mistake easy, **above all if your own code counts the digits to fill in `decimals`.**
 
-Excel stores .29 as `0.28999999999999998`, although the cell shows 0.29. The extra digits appear when the value is read as text, for example with `readxl::read_excel(col_types = "text")`, or when a column mixes numbers with dashes or stars. Code that counts digits then finds 17 decimals instead of 2. port's own count, used when `decimals` is left out for a table given as text, makes the same mistake.
+Excel stores .29 as `0.28999999999999998`, although the cell shows 0.29. The extra digits appear when the value is read as text, for example with `readxl::read_excel(col_types = "text")`, or when a column mixes numbers with dashes or stars. Code that counts digits then finds 17 decimals instead of 2. port rounds such values to 15 significant digits, with a warning, before it counts decimals in a table given as text, and stops if `decimals` is above 15, but your own code may not, and a value such as 9 would pass.
 
 ```r
 # Two subscales and their total: valid, and printed with two decimals
@@ -114,15 +114,17 @@ x <- sprintf("%.17g", R[upper.tri(R)])
 x
 #> [1] "0.29999999999999999" "0.81000000000000005" "0.81000000000000005"
 count_decimals <- function(x) max(nchar(sub("^[^.]*\\.?", "", x)))
-check_corr_psd(R, decimals = count_decimals(x))$verdict   # wrong
+count_decimals(x)   # wrong
+#> [1] 17
+check_corr_psd(R, decimals = 9)$verdict   # any number above 2 is wrong here
 #> [1] "inconsistent"
 
-# Drop the false digits before counting
+# Round the false digits away before counting
 count_decimals(as.character(signif(as.numeric(x), 15)))
 #> [1] 2
 ```
 
-There may be no warning, as in this example. To avoid the problem:
+There may be no warning. To avoid the problem:
 
 - **Take `decimals` from the article**, not from the file, and pass it explicitly: `decimals = 2`.
 - **If you must count digits**, round to 15 significant digits first, as above, and look at the result. More than three or four decimals is almost never what an article printed.
@@ -216,7 +218,7 @@ Non-PSDness is *often benign*:  a composite plus its subscores, or a full set of
 ```r
 # A composite ~ its subscores, nudged just past the rounding boundary:
 localize_psd_fault(Cn, decimals = 2)
-#>   Verdict: CELL_AMBIGUOUS - Attributable to a single cell, but several cells qualify
+#>   Verdict: CELL_AMBIGUOUS - If only one value is wrong, it is one of these cells
 #>   Structural: The matrix sits within rounding of a singular (boundary)
 #>     correlation matrix. The near-dependency has one variable opposite a cluster
 #>     of {1, 2, 3, 4}, consistent with a composite built from its subscores.

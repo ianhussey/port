@@ -119,7 +119,7 @@
       call. = FALSE
     )
   }
-  .stop_decimal_point(R)
+  .stop_misread_values(R)
   R <- (R + t(R)) / 2
   diag(R) <- 1
   R

@@ -40,12 +40,12 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
   }
   hl <- switch(
     v,
-    cell = "Attributable to a single cell",
-    cell_tentative = "Tentatively attributable to a single cell",
-    triad = "Attributable to an inconsistent triangle (three cells)",
-    cell_ambiguous = "Attributable to a single cell, but several cells qualify",
-    variable = "Attributable to a single variable",
-    joint = "Attributable to a joint set of cells (no single cell suffices)",
+    cell = "If only one value is wrong, it is this cell",
+    cell_tentative = "If only one value is wrong, it is probably this cell",
+    triad = "If only one value is wrong, it is one of these three cells (a triangle)",
+    cell_ambiguous = "If only one value is wrong, it is one of these cells",
+    variable = "If only one variable is wrong, it is this one",
+    joint = "No single cell explains it; these cells together could",
     diffuse = "Diffuse: no small explanation",
     v
   )
@@ -98,6 +98,14 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
       nt,
       paste(.var_label(x$evidence$lofo_restoring$restoring, x$vars), collapse = ", ")
     ))
+  }
+
+  if (!v %in% c("none", "diffuse")) {
+    cat(
+      "  With more errors than that, the cells or variable named here can be\n",
+      "  correct and the wrong ones elsewhere. Compare the whole table with its source.\n",
+      sep = ""
+    )
   }
 
   # Structural cause (benign explanations first).
@@ -174,8 +182,9 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
   # Benign-generator caution (before any inference of a reporting error).
   cat(
     "  Caution: rule out legitimate generators of non-PSD reported matrices\n",
-    "  first -- pairwise deletion (per-cell n), polychoric/tetrachoric\n",
-    "  estimation, meta-analytically assembled cells, upstream disattenuation.\n",
+    "  first -- pairwise deletion (per-cell n), combined samples, meta-analytic\n",
+    "  assembly, polychoric or partial correlations, corrections for unreliability\n",
+    "  or range restriction, and zeros entered for non-significant values.\n",
     sep = ""
   )
   if (
