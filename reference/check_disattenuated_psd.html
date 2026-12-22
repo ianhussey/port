@@ -19,7 +19,7 @@ correlations and the reliabilities is taken into account."><meta property="og:im
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,6 +126,20 @@ plausibly attain, used only for the narrative when <code>reliability = NULL</cod
     <p>With <code>reliability = NULL</code> the function instead reports the <em>critical
 reliability</em> thresholds (the reliability below which disattenuation is
 inconsistent / consistent but implausible) – useful when reliabilities were not reported.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="sampling-error">Sampling error<a class="anchor" aria-label="anchor" href="#sampling-error"></a></h2>
+
+
+<p>The verdict allows for rounding, not for sampling error. Corrected
+correlations vary more between samples than observed ones, and can go past 1,
+or stop fitting together, although nothing is wrong with the data or the
+reporting. This happens when constructs are close to redundant and samples
+are small: with five scales of four items, a true construct correlation of .9
+and n = 200, 40% of valid simulated tables were <code>inconsistent</code> (2% at .8,
+none at .6, and none at .9 with n = 1,000). <code>inconsistent</code> therefore says that
+the corrected matrix cannot be used as it stands (for example in a
+meta-analytic model). It is not by itself evidence of a reporting error.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

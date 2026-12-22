@@ -16,6 +16,9 @@ Is any positive semidefinite matrix consistent with the rounded values?
 
   Extract the inconsistency certificate from a `corr_psd_check`
 
+- [`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md)
+  : Check a witness vector against a reported correlation table
+
 - [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
   : Smallest reporting imprecision that could excuse a matrix
 

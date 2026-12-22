@@ -248,7 +248,7 @@ Two independent inconsistencies mean no single edit repairs the matrix:
 
 ``` r
 
-blk <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
+blk <- matrix(c(1, 0.92, 0.92, 0.92, 1, -0.92, 0.92, -0.92, 1), 3, 3)
 R_joint <- matrix(0, 6, 6); R_joint[1:3, 1:3] <- blk; R_joint[4:6, 4:6] <- blk
 diag(R_joint) <- 1
 localize_psd_fault(R_joint, decimals = 2)$verdict
@@ -368,9 +368,9 @@ R_miss <- round(rbind(cbind(Sig, r), c(r, 1)), 2)
 R_miss[1, 4] <- R_miss[4, 1] <- NA        # pretend this correlation was unreported
 implied_interval(R_miss)
 #> # A tibble: 1 × 8
-#>       i     j reported    lo    hi required_edit hold   status  
-#>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr>  <chr>   
-#> 1     1     4       NA 0.284 0.809            NA points feasible
+#>       i     j reported    lo    hi required_edit hold  status  
+#>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr> <chr>   
+#> 1     1     4       NA 0.255 0.825            NA box   feasible
 ```
 
 ## Rounding rules, mixed precision, and missing cells
@@ -407,7 +407,7 @@ R_na <- R_bad; R_na[1, 2] <- R_na[2, 1] <- NA
 check_corr_psd(R_na, decimals = 2)$verdict     # some value of (1,2) would work
 #> [1] "consistent"
 
-blk <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
+blk <- matrix(c(1, 0.92, 0.92, 0.92, 1, -0.92, 0.92, -0.92, 1), 3, 3)
 J <- matrix(0, 6, 6); J[1:3, 1:3] <- blk; J[4:6, 4:6] <- blk; diag(J) <- 1
 J[2, 3] <- J[3, 2] <- NA                        # free a cell of triangle 1
 check_corr_psd(J, decimals = 2)$verdict         # triangle 2 still inconsistent
@@ -438,6 +438,7 @@ check_disattenuated_psd(R_obs, reliability = 0.34, decimals = 2, max_plausible_r
 #>   Disattenuated (reliability = 0.34): INCONSISTENT.
 #>     Largest corrected correlation (at reported values): 1.76.
 #>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.76; (1,3) disattenuates to 1.62; (2,3) disattenuates to 1.47 -- an inconsistent correlation.
+#>     Sampling error alone can cause this when constructs correlate highly and n is small; see ?check_disattenuated_psd.
 #>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.34 falls 0.26 short of the inconsistency boundary.
 #>     (lambda_min(observed) = 0.392; max|r| = 0.600.)

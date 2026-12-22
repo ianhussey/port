@@ -360,11 +360,13 @@ verdict.
 
 [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
 gives the interval a cell could occupy for the matrix to be valid,
-holding the others at their reported points (a fast closed form, van
-Tilburg & van Tilburg 2023; `empty` when the other cells are themselves
-inconsistent) or letting them roam their boxes. Pointed at a genuinely
-missing (`NA`) entry, it imputes the interval that entry must have
-occupied.
+letting the others take any value that rounds to the reported one
+(`empty` when they are themselves inconsistent). `hold = "points"` holds
+them at their reported values instead (a fast closed form, van Tilburg &
+van Tilburg 2023). Use it only for exact values: a valid table is often
+not PSD as printed, for example when it contains a composite and its
+parts. Pointed at a genuinely missing (`NA`) entry, it imputes the
+interval that entry must have occupied.
 
 **Same engine, no solver.** The localizer reuses the base package’s
 primitives throughout: POCS as a *search* (finding feasible points,
@@ -405,8 +407,10 @@ the rigorous box witness): the certified statement “the disattenuation
 is inconsistent for any common reliability below X *even allowing for
 rounding*”, which is the number quoted in the print and used for the
 headroom. The inconsistency side reuses the same witness/Rump engine, so
-it carries the same floating-point guarantee. See the vignette for
-worked examples.
+it carries the same floating-point guarantee. It allows for rounding,
+not for sampling error: when constructs correlate highly and samples are
+small, a sound study can fail this check. See the vignette for worked
+examples.
 
 ## API
 
@@ -414,6 +418,7 @@ worked examples.
 |----|----|
 | `check_corr_psd(R, decimals = 2, delta = NULL, tau = NULL, rounding = "nearest")` | main entry point; `decimals`/`delta` may be per-cell matrices, `NA` cells are freed, asymmetric rounding rules supported; returns a `corr_psd_check` with a `certified` flag |
 | `certificate(x)` | extract the witness vector and margin |
+| `check_witness(R, witness, ...)` | check a given witness vector against a table, without any search → tibble |
 | `excusable_delta(R)` | smallest reporting imprecision that could excuse the matrix (verdict + severity in precision units) |
 | `check_corr_psd_batch(mats, ...)` | screen a list of matrices → tibble |
 | `localize_psd_fault(x, verify = TRUE, sparse_k = 3, ...)` | localize the fault in an inconsistent matrix; returns a `corr_psd_fault` |
@@ -552,6 +557,9 @@ Is any positive semidefinite matrix consistent with the rounded values?
   :
 
   Extract the inconsistency certificate from a `corr_psd_check`
+
+- [`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md)
+  : Check a witness vector against a reported correlation table
 
 - [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
   : Smallest reporting imprecision that could excuse a matrix

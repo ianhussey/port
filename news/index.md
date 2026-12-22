@@ -1,5 +1,47 @@
 # Changelog
 
+## port 0.10.0
+
+Fixes for valid tables that were flagged, and the parts of [PR
+1](https://github.com/ianhussey/port/pull/1) by Lukas Jung that were not
+in port yet.
+
+- [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  now lets the other cells vary within rounding by default
+  (`hold = "box"`). The old default, `"points"`, treats the printed
+  values as exact, and called about half of valid tables with a
+  composite impossible to complete. It is slower; `hold = "points"` is
+  still available for exact values.
+- [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  has a new status, `undecided`. A search that settled nothing was
+  reported as `empty`.
+- [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  and
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  warn when every reported value fits fewer decimals than declared. A
+  table printed to one decimal but tested at the default of two is often
+  flagged although it is valid.
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  now says, in its help page and printout, that it does not allow for
+  sampling error. With highly correlated constructs and small samples, a
+  sound study can be `inconsistent`.
+- [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md)
+  no longer flags valid triples that lie exactly on the boundary (from
+  PR 1).
+- Variables printed at a correlation of exactly 1 or -1 are merged
+  before the search, so tables with truncated values that contain them
+  get a certified verdict instead of `undecided` (from PR 1).
+- New
+  [`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md)
+  checks a given witness vector against a table, without any search
+  (from PR 1).
+- [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md),
+  [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  and
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  refuse invalid `decimals` and `delta`, such as `decimals = 1.5` or
+  `delta = -1` (from PR 1).
+
 ## port 0.9.0
 
 - [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)

@@ -74,9 +74,9 @@ are inconsistent on their own:
 
 implied_interval(haar, cells = cbind(9, 10), decimals = 2)
 #> # A tibble: 1 × 8
-#>       i     j reported     lo      hi required_edit hold   status  
-#>   <int> <int>    <dbl>  <dbl>   <dbl>         <dbl> <chr>  <chr>   
-#> 1     9    10     0.79 -0.940 -0.0249        -0.810 points feasible
+#>       i     j reported     lo      hi required_edit hold  status  
+#>   <int> <int>    <dbl>  <dbl>   <dbl>         <dbl> <chr> <chr>   
+#> 1     9    10     0.79 -0.950 0.00408        -0.781 box   feasible
 inconsistent_triples(haar, decimals = 2)
 #> # A tibble: 4 × 4
 #>       i     j     k box_max_det

@@ -15,7 +15,7 @@ must have occupied – van Tilburg &amp;amp; van Tilburg 2023, Use 3)."><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@ must have occupied – van Tilburg &amp; van Tilburg 2023, Use 3).</p>
 <span>  cells <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  decimals <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  delta <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  hold <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"points"</span>, <span class="st">"box"</span><span class="op">)</span>,</span>
+<span>  hold <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"box"</span>, <span class="st">"points"</span><span class="op">)</span>,</span>
 <span>  verify <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -92,10 +92,12 @@ the <code>required_edit</code> of reported cells and for the box path.</p></dd>
 
 
 <dt id="arg-hold">hold<a class="anchor" aria-label="anchor" href="#arg-hold"></a></dt>
-<dd><p><code>"points"</code> (default) holds the other cells at their reported
-values – a fast closed form and the cleanest partial-correlation reading;
-<code>"box"</code> lets the other cells roam their rounding boxes (rigorous, reuses the
-box feasibility oracle).</p></dd>
+<dd><p><code>"box"</code> (default) lets the other cells take any value that rounds
+to the reported one. <code>"points"</code> holds them at their reported values: a fast
+closed form and the cleanest partial-correlation reading, but the reported
+values are treated as exact. A valid table is often not PSD as printed (for
+example when it contains a composite and its parts), and <code>"points"</code> then
+returns <code>"empty"</code> or a needless correction. Use it only for exact values.</p></dd>
 
 
 <dt id="arg-verify">verify<a class="anchor" aria-label="anchor" href="#arg-verify"></a></dt>
@@ -106,11 +108,11 @@ box feasibility oracle).</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> with columns <code>i</code>, <code>j</code>, <code>reported</code>, <code>lo</code>,
 <code>hi</code>, <code>required_edit</code> (signed distance from the rounding box to <code>[lo, hi]</code>;
-<code>NA</code> for missing cells), <code>hold</code>, and <code>status</code>: <code>"feasible"</code>, or <code>"empty"</code>
-when no interval was found. With <code>hold = "points"</code>, <code>"empty"</code> means that no
-value of the cell makes the matrix PSD while the other cells keep their
-reported values (for example because the other cells are inconsistent among
-themselves).</p>
+<code>NA</code> for missing cells), <code>hold</code>, and <code>status</code>: <code>"feasible"</code>; <code>"empty"</code> when
+no value of the cell makes the matrix PSD given the other cells (for example
+because they are inconsistent among themselves); or <code>"undecided"</code> when the
+search settled neither (only with <code>hold = "box"</code>, near the boundary; Rcsdp
+usually settles these).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -126,9 +128,9 @@ themselves).</p>
 <span class="r-in"><span><span class="va">R</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">R</span><span class="op">[</span><span class="fl">4</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span>           <span class="co"># pretend this correlation was unreported</span></span></span>
 <span class="r-in"><span><span class="fu">implied_interval</span><span class="op">(</span><span class="va">R</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 8</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       i     j reported    lo    hi required_edit hold   status  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1     4       <span style="color: #BB0000;">NA</span> 0.284 0.809            <span style="color: #BB0000;">NA</span> points feasible</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       i     j reported    lo    hi required_edit hold  status  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1     4       <span style="color: #BB0000;">NA</span> 0.255 0.825            <span style="color: #BB0000;">NA</span> box   feasible</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

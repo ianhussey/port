@@ -14,7 +14,7 @@ implied_interval(
   cells = NULL,
   decimals = 2,
   delta = NULL,
-  hold = c("points", "box"),
+  hold = c("box", "points"),
   verify = TRUE
 )
 ```
@@ -40,10 +40,13 @@ implied_interval(
 
 - hold:
 
-  `"points"` (default) holds the other cells at their reported values –
-  a fast closed form and the cleanest partial-correlation reading;
-  `"box"` lets the other cells roam their rounding boxes (rigorous,
-  reuses the box feasibility oracle).
+  `"box"` (default) lets the other cells take any value that rounds to
+  the reported one. `"points"` holds them at their reported values: a
+  fast closed form and the cleanest partial-correlation reading, but the
+  reported values are treated as exact. A valid table is often not PSD
+  as printed (for example when it contains a composite and its parts),
+  and `"points"` then returns `"empty"` or a needless correction. Use it
+  only for exact values.
 
 - verify:
 
@@ -54,10 +57,11 @@ implied_interval(
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
 columns `i`, `j`, `reported`, `lo`, `hi`, `required_edit` (signed
 distance from the rounding box to `[lo, hi]`; `NA` for missing cells),
-`hold`, and `status`: `"feasible"`, or `"empty"` when no interval was
-found. With `hold = "points"`, `"empty"` means that no value of the cell
-makes the matrix PSD while the other cells keep their reported values
-(for example because the other cells are inconsistent among themselves).
+`hold`, and `status`: `"feasible"`; `"empty"` when no value of the cell
+makes the matrix PSD given the other cells (for example because they are
+inconsistent among themselves); or `"undecided"` when the search settled
+neither (only with `hold = "box"`, near the boundary; Rcsdp usually
+settles these).
 
 ## See also
 
@@ -73,7 +77,7 @@ R <- matrix(c(1, 0.5, 0.5, 0.82,
 R[1, 4] <- R[4, 1] <- NA           # pretend this correlation was unreported
 implied_interval(R)
 #> # A tibble: 1 × 8
-#>       i     j reported    lo    hi required_edit hold   status  
-#>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr>  <chr>   
-#> 1     1     4       NA 0.284 0.809            NA points feasible
+#>       i     j reported    lo    hi required_edit hold  status  
+#>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr> <chr>   
+#> 1     1     4       NA 0.255 0.825            NA box   feasible
 ```

@@ -17,7 +17,7 @@ delta = 0.5 * 10^(-decimals) unless a delta is supplied directly."><meta propert
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,7 +90,9 @@ stronger claim "inconsistent whatever the unreported values were").</p></dd>
 
 <dt id="arg-decimals">decimals<a class="anchor" aria-label="anchor" href="#arg-decimals"></a></dt>
 <dd><p>Decimal places the off-diagonals were rounded to: a single
-integer, or a <code>p x p</code> symmetric matrix for mixed-precision tables.</p></dd>
+integer, or a <code>p x p</code> symmetric matrix for mixed-precision tables. Declaring
+too many decimals makes the box too narrow and can flag a valid table, so a
+warning is given if every reported value fits fewer decimals.</p></dd>
 
 
 <dt id="arg-delta">delta<a class="anchor" aria-label="anchor" href="#arg-delta"></a></dt>
@@ -207,7 +209,7 @@ reported <code>inconsistent</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="certificate.html">certificate()</a></code>, <code><a href="check_corr_psd_batch.html">check_corr_psd_batch()</a></code></p></div>
+    <div class="dont-index"><p><code><a href="certificate.html">certificate()</a></code>, <code><a href="check_witness.html">check_witness()</a></code>, <code><a href="check_corr_psd_batch.html">check_corr_psd_batch()</a></code></p></div>
     </div>
 
     <div class="section level2">

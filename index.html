@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -284,7 +284,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level3">
 <h3 id="implied-intervals-and-single-cell-imputation">Implied intervals and single-cell imputation<a class="anchor" aria-label="anchor" href="#implied-intervals-and-single-cell-imputation"></a>
 </h3>
-<p><code><a href="reference/implied_interval.html">implied_interval()</a></code> gives the interval a cell could occupy for the matrix to be valid, holding the others at their reported points (a fast closed form, van Tilburg &amp; van Tilburg 2023; <code>empty</code> when the other cells are themselves inconsistent) or letting them roam their boxes. Pointed at a genuinely missing (<code>NA</code>) entry, it imputes the interval that entry must have occupied.</p>
+<p><code><a href="reference/implied_interval.html">implied_interval()</a></code> gives the interval a cell could occupy for the matrix to be valid, letting the others take any value that rounds to the reported one (<code>empty</code> when they are themselves inconsistent). <code>hold = "points"</code> holds them at their reported values instead (a fast closed form, van Tilburg &amp; van Tilburg 2023). Use it only for exact values: a valid table is often not PSD as printed, for example when it contains a composite and its parts. Pointed at a genuinely missing (<code>NA</code>) entry, it imputes the interval that entry must have occupied.</p>
 <p><strong>Same engine, no solver.</strong> The localizer reuses the base package’s primitives throughout: POCS as a <em>search</em> (finding feasible points, bisecting for intervals and severities) and the witness bound + Rump verification as the <em>certificates</em>. Inconsistency sub-claims (an empty per-cell interval; “removal still inconsistent”; an inconsistent triple; an over-determined variable) are sound; feasibility sub-claims exhibit a Rump-verified witnessing matrix. Pass <code>verify = FALSE</code> to skip the certification and run search-based only. No CVXR or other optimizer is required.</p>
 <p><strong>Scope.</strong> This is a <em>forensic, post-hoc, rounding-aware</em> tool: it interrogates only the cells actually present in a given reported matrix. It deliberately does not import van Tilburg &amp; van Tilburg’s design-time arguments, that a correlation structure is inconsistent because of <em>unmeasured population</em> variables, or the “add a variable and it becomes inconsistent” construction, which concern populations and hypotheses rather than a specific reported matrix.</p>
 </div>
@@ -292,7 +292,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level2">
 <h2 id="disattenuated-correlations">Disattenuated correlations<a class="anchor" aria-label="anchor" href="#disattenuated-correlations"></a>
 </h2>
-<p>Correlations corrected for measurement (un)reliability, <code>D_ij = R_ij / sqrt(rho_i·rho_j)</code>, are <em>inflated</em>, so a valid observed matrix can become an inconsistent construct matrix under the reliabilities the authors report. <code><a href="reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> decides whether the disattenuated matrix is inconsistent (no PSD matrix fits, or a corrected correlation exceeds 1), consistent but implausible (a corrected correlation exceeds a <code>max_plausible_r</code> cutoff, e.g. 0.9, but stays ≤ 1), or consistent, taking the rounding of both the correlations and the reliabilities into account. When reliabilities are unreported it returns the critical reliability <code>rho* = max(1 − lambda_min(R), max|R_ij|)</code>, how reliable the measures must have been, with an optional plausibility floor for a reachability statement. Alongside the point closed form, the tool reports a box-sound critical reliability (<code>rho_inconsistent_box</code>, located by bisection over the rigorous box witness): the certified statement “the disattenuation is inconsistent for any common reliability below X <em>even allowing for rounding</em>”, which is the number quoted in the print and used for the headroom. The inconsistency side reuses the same witness/Rump engine, so it carries the same floating-point guarantee. See the vignette for worked examples.</p>
+<p>Correlations corrected for measurement (un)reliability, <code>D_ij = R_ij / sqrt(rho_i·rho_j)</code>, are <em>inflated</em>, so a valid observed matrix can become an inconsistent construct matrix under the reliabilities the authors report. <code><a href="reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> decides whether the disattenuated matrix is inconsistent (no PSD matrix fits, or a corrected correlation exceeds 1), consistent but implausible (a corrected correlation exceeds a <code>max_plausible_r</code> cutoff, e.g. 0.9, but stays ≤ 1), or consistent, taking the rounding of both the correlations and the reliabilities into account. When reliabilities are unreported it returns the critical reliability <code>rho* = max(1 − lambda_min(R), max|R_ij|)</code>, how reliable the measures must have been, with an optional plausibility floor for a reachability statement. Alongside the point closed form, the tool reports a box-sound critical reliability (<code>rho_inconsistent_box</code>, located by bisection over the rigorous box witness): the certified statement “the disattenuation is inconsistent for any common reliability below X <em>even allowing for rounding</em>”, which is the number quoted in the print and used for the headroom. The inconsistency side reuses the same witness/Rump engine, so it carries the same floating-point guarantee. It allows for rounding, not for sampling error: when constructs correlate highly and samples are small, a sound study can fail this check. See the vignette for worked examples.</p>
 </div>
 <div class="section level2">
 <h2 id="api">API<a class="anchor" aria-label="anchor" href="#api"></a>
@@ -314,6 +314,10 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <tr>
 <td><code>certificate(x)</code></td>
 <td>extract the witness vector and margin</td>
+</tr>
+<tr>
+<td><code>check_witness(R, witness, ...)</code></td>
+<td>check a given witness vector against a table, without any search → tibble</td>
 </tr>
 <tr>
 <td><code>excusable_delta(R)</code></td>

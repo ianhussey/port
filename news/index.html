@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,24 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.10.0" id="port-0100">port 0.10.0<a class="anchor" aria-label="anchor" href="#port-0100"></a></h2>
+<p>Fixes for valid tables that were flagged, and the parts of <a href="https://github.com/ianhussey/port/pull/1" class="external-link">PR 1</a> by Lukas Jung that were not in port yet.</p>
+<ul><li>
+<code><a href="../reference/implied_interval.html">implied_interval()</a></code> now lets the other cells vary within rounding by default (<code>hold = "box"</code>). The old default, <code>"points"</code>, treats the printed values as exact, and called about half of valid tables with a composite impossible to complete. It is slower; <code>hold = "points"</code> is still available for exact values.</li>
+<li>
+<code><a href="../reference/implied_interval.html">implied_interval()</a></code> has a new status, <code>undecided</code>. A search that settled nothing was reported as <code>empty</code>.</li>
+<li>
+<code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> and <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> warn when every reported value fits fewer decimals than declared. A table printed to one decimal but tested at the default of two is often flagged although it is valid.</li>
+<li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> now says, in its help page and printout, that it does not allow for sampling error. With highly correlated constructs and small samples, a sound study can be <code>inconsistent</code>.</li>
+<li>
+<code><a href="../reference/inconsistent_triples.html">inconsistent_triples()</a></code> no longer flags valid triples that lie exactly on the boundary (from PR 1).</li>
+<li>Variables printed at a correlation of exactly 1 or -1 are merged before the search, so tables with truncated values that contain them get a certified verdict instead of <code>undecided</code> (from PR 1).</li>
+<li>New <code><a href="../reference/check_witness.html">check_witness()</a></code> checks a given witness vector against a table, without any search (from PR 1).</li>
+<li>
+<code><a href="../reference/inconsistent_triples.html">inconsistent_triples()</a></code>, <code><a href="../reference/implied_interval.html">implied_interval()</a></code> and <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> refuse invalid <code>decimals</code> and <code>delta</code>, such as <code>decimals = 1.5</code> or <code>delta = -1</code> (from PR 1).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.0" id="port-090">port 0.9.0<a class="anchor" aria-label="anchor" href="#port-090"></a></h2>
 <ul><li>

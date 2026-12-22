@@ -36,7 +36,9 @@ check_corr_psd(
 - decimals:
 
   Decimal places the off-diagonals were rounded to: a single integer, or
-  a `p x p` symmetric matrix for mixed-precision tables.
+  a `p x p` symmetric matrix for mixed-precision tables. Declaring too
+  many decimals makes the box too narrow and can flag a valid table, so
+  a warning is given if every reported value fits fewer decimals.
 
 - delta:
 
@@ -156,6 +158,7 @@ contains any PSD matrix can never be reported `inconsistent`.
 ## See also
 
 [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md),
+[`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md),
 [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
 
 ## Examples
