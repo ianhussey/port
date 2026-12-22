@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,11 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.15.0" id="port-0150">port 0.15.0<a class="anchor" aria-label="anchor" href="#port-0150"></a></h2>
+<ul><li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> is fast again for large tables. A table of 60 variables takes about 0.4 seconds instead of 78, and one of 80 about 1.3 seconds instead of 6 minutes. Since 0.11.0 it had called the interior-point solver up to 15 times, even for clear cases. The critical reliability now comes from a single search, and a quicker method settles the clear cases. Verdicts are the same, and critical reliabilities agree to within .0001.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.14.0" id="port-0140">port 0.14.0<a class="anchor" aria-label="anchor" href="#port-0140"></a></h2>
 <ul><li>
