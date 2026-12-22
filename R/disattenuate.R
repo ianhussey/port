@@ -40,14 +40,14 @@
 #' @seealso [check_disattenuated_psd()]
 #' @export
 disattenuate <- function(R, reliability) {
-  tab <- .read_table(R)
+  tab <- .numeric_table(R)
   if (identical(reliability, "diagonal")) {
     from <- .diagonal_reliability(tab$R)
     tab$R <- from$R
     reliability <- from$reliability
   }
-  R <- unname(.validate_corr_maybe_na(tab$R))
-  .report_input(tab$R, tab$decimals, reliability, tab$text)
+  R <- .validate_corr(tab$R)
+  .report_input(tab$R, reliability = reliability)
   D <- .disattenuate(R, reliability)
   dimnames(D) <- dimnames(tab$R)
   D
@@ -334,10 +334,10 @@ disattenuate <- function(R, reliability) {
 #'   verdict is returned but the `rho*` thresholds refer to the common-reliability
 #'   model.
 #' @param decimals Decimals the correlations were rounded to (sets the box on
-#'   R): one number, or a matrix with one per cell. Required unless `R` is text.
+#'   R): one number, or a matrix with one per cell. Required.
 #' @param reliability_decimals Decimals the reliabilities were rounded to (sets
 #'   the box on the reliabilities): one number, or one per variable. Required if
-#'   `reliability` is given, unless the reliabilities are text on the diagonal. Use `Inf` to treat reliabilities as exact.
+#'   `reliability` is given. Use `Inf` to treat reliabilities as exact.
 #' @param max_plausible_r Plausibility cutoff on corrected correlations. A
 #'   corrected `|D_ij|` above this (but at most 1) is flagged `consistent but implausible`.
 #'   Default `1` disables the plausibility level (only the mathematical bound of
@@ -392,20 +392,19 @@ check_disattenuated_psd <- function(
   rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
   rounding <- match.arg(rounding)
-  tab <- .read_table(R)
-  decimals <- .table_decimals(tab, decimals)
+  tab <- .numeric_table(R)
   uncorrected <- NULL
   if (identical(reliability, "diagonal")) {
     from <- .diagonal_reliability(tab$R)
     tab$R <- from$R
-    reliability_decimals <- reliability_decimals %||% tab$diagonal_decimals
     reliability <- from$reliability
     uncorrected <- from$uncorrected
   }
-  R <- unname(.validate_corr_maybe_na(tab$R))
+  R <- .validate_corr(tab$R)
   p <- nrow(R)
   .validate_reliability_precision(decimals, reliability, reliability_decimals, p)
   .validate_precision(decimals, NULL, rounding, p)
+  decimals <- .one_if_equal(decimals)
   if (!is.null(n)) {
     .validate_sampling_args(n, items, sampling_level, p)
   } else if (!is.null(items)) {
@@ -419,7 +418,7 @@ check_disattenuated_psd <- function(
   ) {
     stop("`max_plausible_r` must be a single number in (0, 1].", call. = FALSE)
   }
-  .report_input(tab$R, decimals, reliability, tab$text)
+  .report_input(tab$R, decimals, reliability)
   if (!is.null(reliability)) {
     .warn_total(R, tab$vars)
   }
@@ -467,6 +466,9 @@ check_disattenuated_psd <- function(
   }
 
   rel <- .check_reliability(reliability, p)
+  if (length(reliability) == p) {
+    uncorrected <- which(rel == 1)
+  }
   # Upper end of each reliability. `Inf` decimals have a step of 0: known exactly.
   step <- 10^(-reliability_decimals)
   rel_top <- pmin(rel + switch(rounding, nearest = step / 2, ceiling = 0, step), 1)

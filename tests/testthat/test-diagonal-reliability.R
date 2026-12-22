@@ -29,7 +29,7 @@ test_that("a 1 and an empty cell leave a variable uncorrected", {
   expect_equal(out$disattenuated, disattenuate(R_obs, rel))
   expect_identical(check(with_diagonal(R_obs, rel))$verdict, out$verdict)
   expect_output(print(out), "Not corrected.*variable\\(s\\) 3\\.")
-  expect_null(check(R_obs, rel)$uncorrected)
+  expect_identical(check(R_obs, rel)$uncorrected, 3L)
 })
 
 test_that("an unknown reliability cannot make a valid table inconsistent", {

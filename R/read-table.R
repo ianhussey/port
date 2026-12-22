@@ -1,152 +1,38 @@
 # -----------------------------------------------------------------------------
-# Reading a table as it is printed, for every function that tests one: numbers or
-# text, one triangle or both, with or without names and a filled diagonal.
+# Taking in a table of numbers, for every function that tests one, and naming its
+# variables. Text is refused here; parse_corr_table() turns it into numbers.
 # -----------------------------------------------------------------------------
 
-# Returns a list with
-#   R         the table as a numeric matrix, with its names
-#   text      the values as typed (a character matrix), or NULL for numbers. Its
-#             attribute "false_digits" marks the values .round_false_digits() changed
-#   vars      variable names for the output, or NULL
-#   decimals  the number of decimals typed, for text: one number, or a matrix if
-#             the cells differ; otherwise NULL
-#   diagonal_decimals  the same for reliabilities typed on the diagonal, `Inf` for
-#             variables without one
-# Input that is not a table is returned as it is, for the validation to refuse.
-.read_table <- function(R) {
-  typed_everywhere <- TRUE
+# Returns the table as a numeric matrix with its names, and the variable names for
+# the output (NULL if it has none).
+.numeric_table <- function(R) {
+  if (inherits(R, "corr_table")) {
+    stop("Give the correlations themselves: for `x <- parse_corr_table(...)`, use ",
+      "`x$R`, with `decimals = x$decimals`.", call. = FALSE)
+  }
+  text <- .text_problem(R)
+  if (!is.null(text)) {
+    stop(text$message, if (nzchar(text$cells)) sprintf(" Cells: %s.", text$cells),
+      call. = FALSE)
+  }
   if (is.data.frame(R)) {
-    is_text <- vapply(R, function(x) is.character(x) || is.factor(x), logical(1))
-    if (any(is_text)) {
-      # as.matrix() would pad the numeric columns with zeros
-      blank <- vapply(R, function(x) all(is.na(x)), logical(1))
-      typed_everywhere <- all(is_text | blank)
-      rows <- if (.row_names_info(R) > 0L) rownames(R)
-      R <- matrix(
-        unlist(lapply(R, as.character), use.names = FALSE), nrow(R), ncol(R),
-        dimnames = list(rows, names(R))
-      )
-    } else {
-      R <- as.matrix(R)
-    }
+    R <- as.matrix(R)
   }
-  out <- list(R = R, text = NULL, vars = NULL, decimals = NULL,
-    diagonal_decimals = NULL)
-  if (!is.matrix(R)) {
-    return(out)
-  }
-  text <- NULL
-  if (is.character(R)) {
-    R <- .names_column(R)
-    text <- .round_false_digits(.clean_text(R))
-    num <- suppressWarnings(as.numeric(text))
-    bad <- !is.na(text) & is.na(num)
-    if (any(bad)) {
-      stop(
-        sprintf("`R` contains a value that is not a number: \"%s\".",
-          R[bad][1L]),
-        call. = FALSE
-      )
-    }
-    R <- matrix(num, nrow(R), ncol(R), dimnames = dimnames(R))
-  } else if (all(is.na(R))) {
+  if (is.matrix(R) && is.logical(R) && all(is.na(R))) {
     storage.mode(R) <- "double"
   }
-  out$R <- R
-  if (!is.numeric(R) || nrow(R) != ncol(R) || nrow(R) < 2L) {
-    return(out)
-  }
-
-  if (!is.null(text) && typed_everywhere) {
-    out[c("decimals", "diagonal_decimals")] <- .decimals_from_text(text)
-  }
-  # One triangle is enough, and an empty diagonal means 1. NaN is not an empty cell.
-  empty <- is.na(R) & !is.nan(R)
-  up <- upper.tri(R)
-  low <- lower.tri(R)
-  fill <- if (all(empty[up]) && !all(empty[low])) {
-    up
-  } else if (all(empty[low]) && !all(empty[up])) {
-    low
-  }
-  if (!is.null(fill)) {
-    R[fill] <- t(R)[fill]
-    if (!is.null(text)) text[fill] <- t(text)[fill]
-  }
-  if (all(diag(empty))) {
-    diag(R) <- 1
-  }
-  out$R <- R
-  out$text <- text
-  out$vars <- .table_vars(R)
-  out
+  list(R = R, vars = if (is.matrix(R)) .table_vars(R))
 }
 
-# A first column with the variable names, as a table read from a file has it.
-.names_column <- function(R) {
-  if (ncol(R) != nrow(R) + 1L) {
-    return(R)
+# A constant matrix of decimals (or half-widths) is the same as one number, for
+# which there are quicker methods.
+.one_if_equal <- function(x) {
+  if (is.matrix(x) && is.numeric(x) && nrow(x) > 1L && !anyNA(x) &&
+    all(x == x[1L])) {
+    x[[1L]]
+  } else {
+    x
   }
-  first <- .clean_text(R[, 1L, drop = FALSE])
-  if (anyNA(first) || !all(is.na(suppressWarnings(as.numeric(first))))) {
-    return(R)
-  }
-  rows <- trimws(R[, 1L])
-  R <- R[, -1L, drop = FALSE]
-  rownames(R) <- rows
-  R
-}
-
-# Marks that printed tables put around numbers: a typographic minus sign,
-# significance stars, and a dash for an empty cell.
-.clean_text <- function(R) {
-  # Text read in a session without a UTF-8 locale does not say that it is UTF-8.
-  x <- as.vector(R)
-  utf8 <- !is.na(x) & validUTF8(x)
-  Encoding(x[utf8]) <- "UTF-8"
-  x <- enc2utf8(x)
-  x <- gsub("\u00a0", " ", x, fixed = TRUE)
-  for (dash in c("\u2212", "\u2013", "\u2014")) {
-    x <- gsub(dash, "-", x, fixed = TRUE)
-  }
-  x <- trimws(sub("[ *]+$", "", x))
-  x[x %in% c("", "-", "--", "NA")] <- NA
-  matrix(x, nrow(R), ncol(R))
-}
-
-# Spreadsheets store .29 as 0.28999999999999998, and that is what they pass on as
-# text. A double holds 15 decimal digits reliably, so digits beyond the 15th are
-# not part of what was typed, and counting them would give 17 decimals for .29. The
-# value is rounded, not cut off: cutting would turn .29 into .289999999999999.
-.round_false_digits <- function(text) {
-  digits <- gsub("[^0-9]", "", sub("e.*$", "", text, ignore.case = TRUE))
-  long <- !is.na(text) & nchar(sub("^0+", "", digits)) > 15L
-  num <- suppressWarnings(as.numeric(text[long]))
-  long[long] <- !is.na(num)
-  text[long] <- vapply(num[!is.na(num)], format, character(1),
-    digits = 15L, scientific = FALSE, decimal.mark = ".")
-  attr(text, "false_digits") <- if (any(long)) long
-  text
-}
-
-# Decimals per cell. If a value is typed in both triangles with a different number
-# of decimals, the smaller one is used: the wider range cannot flag a valid table.
-.decimals_from_text <- function(text) {
-  if (any(grepl("e", text, ignore.case = TRUE))) {
-    return(list(NULL, NULL))
-  }
-  D <- matrix(.typed_decimals(text), nrow(text))
-  D[is.na(text)] <- NA
-  on_diagonal <- diag(D)
-  on_diagonal[is.na(on_diagonal) | as.numeric(diag(text)) == 1] <- Inf
-  off <- upper.tri(D) | lower.tri(D)
-  D <- pmin(D, t(D), na.rm = TRUE)
-  used <- D[off & !is.na(D)]
-  if (!length(used)) {
-    return(list(NULL, on_diagonal))
-  }
-  D[!off | is.na(D)] <- max(used)
-  list(if (length(unique(used)) == 1L) used[1L] else D, on_diagonal)
 }
 
 # Names worth printing: the row names, usually the longer labels, or else the column
@@ -161,11 +47,6 @@
     }
   }
   NULL
-}
-
-# The precision to use: what the caller declared, or else what was typed.
-.table_decimals <- function(tab, decimals, delta = NULL) {
-  if (is.null(decimals) && is.null(delta)) tab$decimals else decimals
 }
 
 # "(1,2)", or "(1,2) age & income" for a table with names. `idx` has one cell per row.
@@ -236,15 +117,4 @@
       call. = FALSE)
   }
   out
-}
-
-# Without `decimals` and `delta` only tables given as text can be tested.
-.require_batch_decimals <- function(mats, decimals, delta) {
-  typed <- vapply(mats, function(R) {
-    is.character(R) || (is.data.frame(R) && !all(vapply(R, is.numeric, logical(1))))
-  }, logical(1))
-  if (!any(typed)) {
-    .require_decimals(decimals, delta)
-  }
-  invisible()
 }

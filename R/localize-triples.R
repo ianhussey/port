@@ -98,12 +98,11 @@
 #' arithmetic: no solver required. This is component B of [localize_psd_fault()]
 #' exposed on its own.
 #'
-#' @param R A correlation table, as numbers or text, as for [check_corr_psd()]. Missing
+#' @param R A correlation table, as for [check_corr_psd()]. Missing
 #'   (`NA`) cells are free in `[-1, 1]`, so a triple containing one is never
 #'   flagged.
 #' @param decimals,delta Rounding precision, one number or a matrix with one per
-#'   cell, as in [check_corr_psd()]. One of them is required
-#'   unless `R` is text.
+#'   cell, as in [check_corr_psd()]. One of them is required.
 #' @param rounding The rule that produced the reported values, as in
 #'   [check_corr_psd()].
 #' @return A [tibble][tibble::tibble] with one row per inconsistent triple: columns
@@ -122,11 +121,10 @@ inconsistent_triples <- function(
   rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
   rounding <- match.arg(rounding)
-  tab <- .read_table(R)
-  R <- unname(.validate_corr_maybe_na(tab$R))
-  decimals <- .table_decimals(tab, decimals, delta)
+  tab <- .numeric_table(R)
+  R <- .validate_corr(tab$R)
   .validate_precision(decimals, delta, rounding, nrow(R))
-  .report_input(tab$R, if (is.null(delta)) decimals, text = tab$text)
+  .report_input(tab$R, if (is.null(delta)) decimals)
   trs <- .scan_inconsistent_triples(.table_box(R, decimals, delta, rounding))
   if (length(trs) == 0L) {
     return(tibble::tibble(

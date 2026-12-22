@@ -41,13 +41,14 @@
 }
 
 # R: a square numeric matrix, possibly with NA, not yet validated. `decimals` is
-# NULL, a number or a matrix; `text` the values as typed, if known.
-.input_problems <- function(R, decimals = NULL, reliability = NULL, text = NULL) {
+# NULL, a number or a matrix.
+.input_problems <- function(R, decimals = NULL, reliability = NULL) {
   p <- nrow(R)
   vars <- .table_vars(R)
   out <- list(
     .names_order_problem(R, reliability),
     .diagonal_problem(R),
+    .one_sided_problem(R),
     .triangles_problem(R)
   )
   # The cells of the upper triangle, taken from the lower one where that is all
@@ -65,11 +66,6 @@
   if (!is.numeric(D) || anyNA(D)) {
     D <- NULL
   }
-  long <- attr(text, "false_digits")
-  if (!is.null(text)) {
-    text[low] <- t(text)[low]
-    text <- text[cells]
-  }
   # Used where the declared decimals are not known: the largest number shown.
   shown <- NULL
   if (is.null(D)) {
@@ -78,9 +74,7 @@
   }
   out <- c(out, list(
     .range_problem(r, cells),
-    .false_digits_problem(long, vars),
     .precision_problem(r, D %||% rep(shown, length(r)), cells, !is.null(D)),
-    .typed_decimals_problem(text, r, cells),
     .zeros_problem(r, D %||% rep(shown, length(r)), cells),
     .unit_problem(r, cells),
     .duplicate_problem(R, vars),
@@ -144,12 +138,64 @@
 }
 
 # A cell given in both triangles with different values.
-.triangle_differences <- function(R, tol = 1e-4) {
+.triangle_differences <- function(R, tol = 1e-8) {
   vars <- .table_vars(R)
   dimnames(R) <- NULL
   bad <- which(upper.tri(R) & !is.na(R) & !is.na(t(R)) & abs(R - t(R)) > tol,
     arr.ind = TRUE)
   .name_cells(bad, vars)
+}
+
+# A cell given in one triangle only.
+.one_sided_problem <- function(R) {
+  vars <- .table_vars(R)
+  dimnames(R) <- NULL
+  up <- upper.tri(R)
+  bad <- which(up & is.na(R) != is.na(t(R)), arr.ind = TRUE)
+  if (!nrow(bad)) {
+    return(NULL)
+  }
+  empty <- all(is.na(R[up])) || all(is.na(t(R)[up]))
+  .problem(
+    "one_sided", "error", .fmt_cells(.name_cells(bad, vars)),
+    paste0(
+      if (empty) {
+        "One triangle of the table is empty. "
+      } else {
+        "Some cells have a value in one triangle only. "
+      },
+      "The table must be symmetric; `parse_corr_table()` fills in the other triangle."
+    )
+  )
+}
+
+# Text instead of numbers. Returns NULL for numbers.
+.text_problem <- function(R) {
+  is_text <- function(x) is.character(x) || is.factor(x)
+  if (is.data.frame(R)) {
+    if (!any(vapply(R, is_text, logical(1)))) {
+      return(NULL)
+    }
+    R <- .as_text(R)$text
+  } else if (!is.matrix(R) || !is.character(R)) {
+    return(NULL)
+  }
+  bad <- !is.na(R) & is.na(suppressWarnings(as.numeric(R)))
+  at <- which(bad, arr.ind = TRUE)
+  first <- if (nrow(at)) R[at[1L, , drop = FALSE]]
+  .problem(
+    "not_numeric", "error", if (nrow(at)) .fmt_cells(unname(at)) else "",
+    paste0(
+      if (nrow(at)) {
+        sprintf("%d %s not a number, such as \"%s\".", nrow(at),
+          if (nrow(at) == 1L) "cell is" else "cells are", first)
+      } else {
+        "The values are text, not numbers."
+      },
+      " `parse_corr_table()` reads printed tables, with symbols and variable names, ",
+      "and lists what it changes."
+    )
+  )
 }
 
 .triangles_problem <- function(R) {
@@ -173,13 +219,15 @@
 
 # --- values ------------------------------------------------------------------
 
-.range_problem <- function(r, cells) {
-  big <- !is.na(r) & abs(r) > 1
+.range_problem <- function(r, cells, tol = 1e-8) {
+  big <- !is.na(r) & abs(r) > 1 + tol
   if (!any(big)) {
     return(NULL)
   }
   # 35 for .35, 5 for .05: a whole number of 2 or more.
   whole <- big & abs(r) >= 2 & .fits_decimals(r, 0)
+  minus <- .minus_as_2(r)
+  other <- big & !whole & !minus
   out <- NULL
   if (any(whole)) {
     out <- .problem(
@@ -187,17 +235,22 @@
       .decimal_point_message(r, whole)
     )
   }
-  minus <- .minus_as_2(r)
   if (any(minus)) {
     out <- rbind(out, .problem(
       "minus_sign", "error", .fmt_cells(cells[minus, , drop = FALSE]),
       .minus_sign_message(r, minus)
     ))
   }
-  if (any(big & !whole & !minus)) {
+  if (any(other)) {
     out <- rbind(out, .problem(
-      "range", "warning", .fmt_cells(cells[big & !whole & !minus, , drop = FALSE]),
-      "Correlations lie between -1 and 1."
+      "range", "error", .fmt_cells(cells[other, , drop = FALSE]),
+      sprintf(
+        paste0(
+          "%d of %d correlations lie outside -1 to 1, such as %s. No correlation ",
+          "can, so check the values in the article."
+        ),
+        sum(other), sum(!is.na(r)), format(r[other][1L])
+      )
     ))
   }
   out
@@ -238,44 +291,14 @@
   )
 }
 
-# More digits than a double holds reliably, rounded by .round_false_digits(). `long`
-# marks them in the whole table: the diagonal can hold reliabilities.
-.false_digits_problem <- function(long, vars) {
-  if (is.null(long) || !any(long)) {
-    return(NULL)
-  }
-  long <- long | t(long)
-  cells <- .name_cells(
-    which(long & upper.tri(long, diag = TRUE), arr.ind = TRUE), vars
-  )
-  .problem(
-    "false_digits", "warning", .fmt_cells(cells),
-    paste0(
-      "Values with more than 15 digits, as Excel stores them (0.28999999999999998 ",
-      "for .29). They were rounded to 15 digits. Excel also drops zeros at the end, ",
-      "so set `decimals` to the number printed in the article."
-    )
-  )
-}
-
-# Stop for whole numbers of 2 or more and for a minus sign read as a 2. Called
-# wherever a table is validated: "inconsistent" would present a typing error as a
-# finding.
-.stop_misread_values <- function(R) {
-  r <- R[upper.tri(R)]
-  whole <- !is.na(r) & abs(r) >= 2 & .fits_decimals(r, 0)
-  if (any(whole)) {
-    cells <- .name_cells(which(upper.tri(R), arr.ind = TRUE), .table_vars(R))
-    cells <- cells[whole, , drop = FALSE]
-    stop(.decimal_point_message(r, whole), " Cells: ", .fmt_cells(cells), ".",
-      call. = FALSE)
-  }
-  minus <- .minus_as_2(r)
-  if (any(minus)) {
-    cells <- .name_cells(which(upper.tri(R), arr.ind = TRUE), .table_vars(R))
-    cells <- cells[minus, , drop = FALSE]
-    stop(.minus_sign_message(r, minus), " Cells: ", .fmt_cells(cells), ".",
-      call. = FALSE)
+# Stop for values outside [-1, 1]. Called wherever a table is validated:
+# "inconsistent" would present a typing error as a finding.
+.stop_outside <- function(R, tol = 1e-8) {
+  cells <- .name_cells(which(upper.tri(R), arr.ind = TRUE), .table_vars(R))
+  dimnames(R) <- NULL
+  pr <- .range_problem(R[cells], cells, tol)
+  if (!is.null(pr)) {
+    stop(paste0(pr$message, " Cells: ", pr$cells, ".", collapse = " "), call. = FALSE)
   }
   invisible()
 }
@@ -337,63 +360,31 @@
   ))
 }
 
-# Values as typed: .5 among values with two decimals is .50 or .05.
-.typed_decimals_problem <- function(text, r, cells) {
-  if (is.null(text)) {
-    return(NULL)
-  }
-  d <- .typed_decimals(text)
-  use <- !is.na(r) & r != 0 & abs(r) != 1 & abs(r) < 2
-  if (sum(use) < 4L) {
-    return(NULL)
-  }
-  usual <- stats::median(d[use])
-  short <- use & d < usual
-  # Spreadsheets drop all zeros at the end. Only a table that keeps some of them
-  # shows that .5 was not meant as .50.
-  keeps_zeros <- any(use & d >= usual & grepl("0$", text))
-  if (!any(short) || !keeps_zeros) {
-    return(NULL)
-  }
-  .problem(
-    "typed_decimals", "warning", .fmt_cells(cells[short, , drop = FALSE]),
-    sprintf(
-      paste0(
-        "Values typed with fewer decimals than the others, such as %s. A zero may ",
-        "be missing at the end (.5 for .50) or after the point (.5 for .05)."
-      ),
-      text[short][1L]
-    )
-  )
-}
-
-# Number of decimals in values typed as text.
-.typed_decimals <- function(text) {
-  frac <- sub("^[^.]*\\.?", "", trimws(text))
-  nchar(frac)
-}
-
-# Many exact zeros, few values close to zero. The density of correlations is flat
-# over a few rounding steps, so a zero should be about as common as .01.
+# A correlation of exactly 0 can be real, or stand for a blank or non-significant
+# cell. Many of them with few values close to 0 are hardly real: the density of
+# correlations is flat over a few rounding steps, so a zero should be about as common
+# as .01.
 .zeros_problem <- function(r, D, cells, level = 0.001) {
+  zero <- !is.na(r) & r == 0
+  if (!any(zero)) {
+    return(NULL)
+  }
   use <- !is.na(r) & D >= 2 & D <= 6
-  if (!any(use)) {
-    return(NULL)
-  }
-  zero <- use & r == 0
   near <- use & r != 0 & abs(r) <= 5 * 10^-D + 1e-9
-  expected <- (sum(near) + 1) / 10
-  if (stats::ppois(sum(zero) - 1, expected, lower.tail = FALSE) >= level) {
-    return(NULL)
-  }
+  many <- any(zero & use) &&
+    stats::ppois(sum(zero & use) - 1, (sum(near) + 1) / 10, lower.tail = FALSE) < level
+  n <- sum(zero)
   .problem(
     "zeros", "warning", .fmt_cells(cells[zero, , drop = FALSE]),
-    sprintf(
-      paste0(
-        "%d correlations are exactly 0, but only %d are close to it. If the zeros ",
-        "stand for blank or non-significant cells, set them to NA."
-      ),
-      sum(zero), sum(near)
+    paste0(
+      sprintf("%d correlation%s exactly 0", n, if (n == 1L) " is" else "s are"),
+      if (many) {
+        sprintf(", but only %d %s close to it, so most are probably not real. ",
+          sum(near), if (sum(near) == 1L) "is" else "are")
+      } else {
+        ". "
+      },
+      "Values that stand for blank or non-significant cells must be NA."
     )
   )
 }
@@ -490,18 +481,17 @@
 # one warning that lists everything. The other errors are left to the validation,
 # which stops for them in every function. The warning has a class, so that it can
 # be muffled on its own.
-.report_input <- function(R, decimals = NULL, reliability = NULL, text = NULL) {
+.report_input <- function(R, decimals = NULL, reliability = NULL) {
   if (!is.matrix(R) || !is.numeric(R) || nrow(R) != ncol(R) || nrow(R) < 2L ||
     any(is.infinite(R))) {
     return(invisible())
   }
-  pr <- .input_problems(R, decimals, reliability, text)
+  pr <- .input_problems(R, decimals, reliability)
   order <- pr$check %in% c("names_order", "reliability_order")
   if (any(order)) {
     stop(paste(pr$message[order], collapse = " "), call. = FALSE)
   }
-  # Out-of-range values are the stated reason of the verdict already.
-  pr <- pr[pr$severity == "warning" & pr$check != "range", , drop = FALSE]
+  pr <- pr[pr$severity == "warning", , drop = FALSE]
   if (nrow(pr)) {
     msg <- paste0(pr$message, ifelse(pr$cells == "", "",
       sprintf(" Cells: %s.", pr$cells)))
@@ -570,37 +560,34 @@
 #' @section Checks:
 #' Problems with severity `"error"` have to be solved before the table can be
 #' tested:
+#' * `not_numeric`: the table has text. It is then the only problem listed. Use
+#'   [parse_corr_table()] first.
 #' * `names_order`, `reliability_order`: the rows, or the named reliabilities, are
 #'   in another order than the columns.
 #' * `diagonal`: the diagonal is not 1. It may hold reliabilities.
+#' * `one_sided`: cells with a value in one triangle only.
 #' * `triangles`: the two triangles differ.
 #' * `decimal_point`: whole numbers of 2 or more, such as 35 for .35 or 5 for .05.
 #' * `minus_sign`: values between 2 and 3, such as 2.12. The text of some PDFs has a 2
 #'   in place of a minus sign (2.12 for -.12).
+#' * `range`: other values beyond 1 or -1.
 #' * `reliability_range`: a reliability outside (0, 1].
 #'
 #' Problems with severity `"warning"`:
-#' * `range`: a correlation beyond 1 or -1. The table is then `inconsistent`.
-#' * `false_digits`: for tables given as text only, values with more than 15 digits, as
-#'   Excel stores them (0.28999999999999998 for .29). They are rounded to 15
-#'   significant digits.
 #' * `more_decimals`: values with more decimals than declared.
 #' * `fewer_decimals`: too many values end in zero for the declared decimals, or for
 #'   the largest number of decimals in the table if none are declared (binomial test
 #'   against one in ten, p < .001). Some cells probably have fewer decimals, which can
 #'   make a valid table look inconsistent.
-#' * `typed_decimals`: for tables given as text only, values typed with fewer
-#'   decimals than the others, such as .5, which may be .50 or .05. Only if other
-#'   values keep their zero at the end, because spreadsheets drop them all.
-#' * `zeros`: many correlations of exactly 0 but few close to it (Poisson test,
-#'   p < .001). They may stand for blank or non-significant cells.
+#' * `zeros`: correlations of exactly 0. They can be real, or stand for blank or
+#'   non-significant cells, which must be `NA`. The message says so if there are many of
+#'   them and few values close to 0 (Poisson test, p < .001).
 #' * `perfect`: a correlation of exactly 1 or -1 off the diagonal.
 #' * `duplicate`: two variables with the same correlations with all others (tables
 #'   with 6 or more variables).
 #' * `missing`: more than half of the correlations are missing.
 #'
-#' @param R A correlation table, as for [check_corr_psd()]. Text keeps the trailing
-#'   zeros that numbers lose, so it allows one more check.
+#' @param R A correlation table, as for [check_corr_psd()].
 #' @param decimals Number of decimals the table was printed with, one number or a
 #'   matrix with one per cell. `NULL` (default) skips the check for values with more
 #'   decimals.
@@ -612,18 +599,14 @@
 #' @examples
 #' R <- matrix(c(1, .35, .42, .35, 1, 28, .42, 28, 1), 3)
 #' check_corr_input(R, decimals = 2)
-#'
-#' # As text, .5 differs from .50
-#' R <- matrix(c("1", ".35", ".42", ".5",
-#'               ".35", "1", ".20", ".31",
-#'               ".42", ".20", "1", ".17",
-#'               ".5", ".31", ".17", "1"), 4)
-#' check_corr_input(R)
-#' @seealso [check_corr_psd()]
+#' @seealso [check_corr_psd()], [parse_corr_table()]
 #' @export
 check_corr_input <- function(R, decimals = NULL, reliability = NULL) {
-  tab <- .read_table(R)
-  R <- tab$R
+  problems <- .text_problem(R)
+  if (!is.null(problems)) {
+    return(.new_input_check(problems))
+  }
+  R <- .numeric_table(R)$R
   if (!is.matrix(R) || nrow(R) != ncol(R) || nrow(R) < 2L) {
     stop("`R` must be a square matrix with at least 2 variables.", call. = FALSE)
   }
@@ -631,7 +614,7 @@ check_corr_input <- function(R, decimals = NULL, reliability = NULL) {
     .validate_precision(decimals, NULL, "nearest", nrow(R))
   }
   if (!is.numeric(R) || any(is.infinite(R))) {
-    stop("`R` must be numeric, or numbers as text, without infinite values.",
+    stop("`R` must be numeric, without infinite values.",
       call. = FALSE)
   }
   if (identical(reliability, "diagonal")) {
@@ -639,7 +622,10 @@ check_corr_input <- function(R, decimals = NULL, reliability = NULL) {
     R <- from$R
     reliability <- from$reliability
   }
-  out <- .input_problems(R, decimals, reliability, tab$text)
+  .new_input_check(.input_problems(R, decimals, reliability))
+}
+
+.new_input_check <- function(out) {
   rownames(out) <- NULL
   class(out) <- c("corr_input_check", "data.frame")
   out

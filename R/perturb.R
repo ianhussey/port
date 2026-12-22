@@ -548,9 +548,8 @@ print.corr_perturbation <- function(x, digits = 3, ...) {
 
 # Internal helpers ---------------------------------------------------------
 
-# Same validation as check_corr_psd() (data frames accepted, NA cells
-# allowed if mirrored, tiny asymmetries symmetrized).
-check_perturb_R <- function(R) .validate_corr_na(R)
+# Same validation as check_corr_psd().
+check_perturb_R <- function(R) .validate_corr(.numeric_table(R)$R)
 
 check_decimals <- function(decimals) {
   if (!is.numeric(decimals) || length(decimals) != 1L || !is.finite(decimals) ||

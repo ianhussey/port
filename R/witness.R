@@ -71,28 +71,6 @@
   )
 }
 
-# Fast O(p^2) precheck: if any reported off-diagonal is out of range even at the
-# nearest box edge (|R_ij| - delta > 1), no in-box value can be a valid
-# correlation, so the matrix is inconsistent. Returns NULL, or a one-row summary.
-.precheck_range <- function(R, delta) {
-  p <- nrow(R)
-  off <- which(upper.tri(R), arr.ind = TRUE)
-  if (nrow(off) == 0L) {
-    return(NULL)
-  }
-  vals <- R[off]
-  viol <- abs(vals) - delta > 1
-  if (!any(viol)) {
-    return(NULL)
-  }
-  k <- which(viol)[1L]
-  list(
-    i = as.integer(off[k, 1L]),
-    j = as.integer(off[k, 2L]),
-    value = as.numeric(vals[k])
-  )
-}
-
 # Improve a witness direction by a fixed-point "polish": given v, form the most
 # PSD-favourable in-box matrix along v, X(v) = R + delta * sign(v v') off the
 # diagonal, and take the bottom eigenvector of X(v) as the next direction. Every
@@ -123,7 +101,7 @@
 # Directions:
 #   1. the bottom few eigenvectors of R (minimise v'Rv);
 #   2. all coordinate pairs v = (e_i - sign(R_ij) e_j)/sqrt(2), which reproduce
-#      the pairwise range condition and subsume the precheck;
+#      the pairwise range condition;
 #   3. for small p, the smallest eigenvector of every 3x3 principal submatrix
 #      (connects to the exact 3x3 determinant condition);
 #   4. the p regression-residual directions v = (M_{-i}^{-1} c_i ; -1), for which

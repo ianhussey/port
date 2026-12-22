@@ -57,7 +57,6 @@
   lo_raw[na_mask] <- -1
   hi_raw[na_mask] <- 1
 
-  empty <- off & !na_mask & (lo_raw > 1 | hi_raw < -1)
   lo <- pmax(lo_raw, -1)
   hi <- pmin(hi_raw, 1)
   diag(lo) <- 1
@@ -73,7 +72,6 @@
     hi_raw = hi_raw,
     off = off,
     na_mask = na_mask,
-    empty = empty,
     half_max = half_max
   )
 }
@@ -103,7 +101,7 @@
 
 # The same box without variable k.
 .drop_variable <- function(box, k) {
-  for (nm in c("lo", "hi", "lo_raw", "hi_raw", "off", "na_mask", "empty")) {
+  for (nm in c("lo", "hi", "lo_raw", "hi_raw", "off", "na_mask")) {
     box[[nm]] <- box[[nm]][-k, -k, drop = FALSE]
   }
   box

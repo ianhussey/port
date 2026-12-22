@@ -29,7 +29,7 @@
 #'   the attainable minimum eigenvalue, when the SDP tier ran), and `message`.
 #'
 #' @examples
-#' good <- diag(3)
+#' good <- matrix(c(1, 0.3, 0.2, 0.3, 1, 0.4, 0.2, 0.4, 1), 3, 3)
 #' bad  <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 #' check_corr_psd_batch(list(good = good, bad = bad), decimals = 2)
 #'
@@ -52,7 +52,7 @@ check_corr_psd_batch <- function(
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
   # Before the loop: on_error = "row" would turn this into one error per table.
-  .require_batch_decimals(mats, decimals, delta)
+  .require_decimals(decimals, delta)
   n <- length(mats)
   ids <- names(mats)
   if (is.null(ids)) {

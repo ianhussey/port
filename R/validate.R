@@ -1,54 +1,35 @@
 # -----------------------------------------------------------------------------
-# Input validation and symmetrization.
+# Input validation. Problems are reported, never repaired: tidying is the task of
+# parse_corr_table().
 # -----------------------------------------------------------------------------
 
-# Validate a reported correlation matrix and return a cleaned, symmetric copy.
+# Validate a reported correlation matrix and return it without names.
 #
 # Rules (see ?check_corr_psd):
-#   * must be a numeric, square matrix with p >= 2;
-#   * no NA / non-finite entries;
-#   * unit diagonal (within a tight tolerance);
-#   * non-symmetric input is symmetrized (with a warning) if the asymmetry is
-#     small, and errors if the asymmetry is large.
-#
-# Returns the symmetric numeric matrix.
-.validate_corr <- function(
-  R,
-  sym_warn = 1e-8,
-  sym_error = 1e-4,
-  diag_tol = 1e-8
-) {
-  if (is.data.frame(R)) {
-    R <- as.matrix(R)
-  }
+#   * a numeric, square matrix with p >= 2, without NaN or infinite values;
+#   * ones on the diagonal;
+#   * symmetric, also in its missing (NA) cells;
+#   * no value outside [-1, 1].
+# Differences below `tol` are errors of floating-point arithmetic, as cor() makes
+# them: such values are set to exactly 1 or -1, and to the mean of both triangles.
+.validate_corr <- function(R, tol = 1e-8) {
   if (!is.matrix(R) || !is.numeric(R)) {
-    stop(
-      "`R` must be a numeric matrix (or a data frame coercible to one).",
-      call. = FALSE
-    )
+    stop("`R` must be a numeric matrix (or a data frame with only numbers).",
+      call. = FALSE)
   }
   if (nrow(R) != ncol(R)) {
-    stop(
-      sprintf("`R` must be square; got %d x %d.", nrow(R), ncol(R)),
-      call. = FALSE
-    )
+    stop(sprintf("`R` must be square; got %d x %d.", nrow(R), ncol(R)), call. = FALSE)
   }
-  p <- nrow(R)
-  if (p < 2L) {
+  if (nrow(R) < 2L) {
     stop("`R` must have at least 2 variables (p >= 2).", call. = FALSE)
   }
-  if (anyNA(R) || any(!is.finite(R))) {
-    stop(
-      "`R` contains NA or non-finite entries; please supply a complete, ",
-      "finite matrix.",
-      call. = FALSE
-    )
+  if (any(is.nan(R)) || any(is.infinite(R))) {
+    stop("`R` contains NaN or infinite entries; use NA for unreported cells.",
+      call. = FALSE)
   }
-
-  # Diagonal must be (numerically) 1.
   d <- diag(R)
-  if (any(abs(d - 1) > diag_tol)) {
-    bad <- which(abs(d - 1) > diag_tol)
+  bad <- which(is.na(d) | abs(d - 1) > tol)
+  if (length(bad)) {
     stop(
       sprintf(
         "Diagonal entries must equal 1; entry/entries %s = %s.%s",
@@ -59,36 +40,20 @@
       call. = FALSE
     )
   }
-
-  # Symmetry.
-  asym <- max(abs(R - t(R)))
-  if (asym > sym_error) {
-    stop(
-      sprintf(
-        "`R` is not symmetric (max |R - t(R)| = %.3g > %.3g). %s",
-        asym,
-        sym_error,
-        .triangles_message(R)
-      ),
-      call. = FALSE
-    )
+  one_side <- .one_sided_problem(R)
+  if (!is.null(one_side)) {
+    stop(one_side$message, " Cells: ", one_side$cells, ".", call. = FALSE)
   }
-  if (asym > sym_warn) {
-    warning(
-      sprintf(
-        paste0(
-          "`R` is not exactly symmetric (max |R - t(R)| = %.3g); ",
-          "symmetrizing as (R + t(R)) / 2."
-        ),
-        asym
-      ),
-      call. = FALSE
-    )
+  differ <- .triangle_differences(R, tol)
+  if (nrow(differ)) {
+    stop("`R` is not symmetric. ", .triangles_message(R, differ), " Cells: ",
+      .fmt_cells(differ), ".", call. = FALSE)
   }
-  .stop_misread_values(R)
-  R <- (R + t(R)) / 2
-  diag(R) <- 1 # pin diagonal to exactly 1 after averaging
+  .stop_outside(R, tol)
   dimnames(R) <- NULL
+  R <- (R + t(R)) / 2
+  R[] <- pmin(pmax(R, -1), 1)
+  diag(R) <- 1
   R
 }
 

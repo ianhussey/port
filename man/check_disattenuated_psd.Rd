@@ -31,11 +31,11 @@ verdict is returned but the \verb{rho*} thresholds refer to the common-reliabili
 model.}
 
 \item{decimals}{Decimals the correlations were rounded to (sets the box on
-R): one number, or a matrix with one per cell. Required unless \code{R} is text.}
+R): one number, or a matrix with one per cell. Required.}
 
 \item{reliability_decimals}{Decimals the reliabilities were rounded to (sets
 the box on the reliabilities): one number, or one per variable. Required if
-\code{reliability} is given, unless the reliabilities are text on the diagonal. Use \code{Inf} to treat reliabilities as exact.}
+\code{reliability} is given. Use \code{Inf} to treat reliabilities as exact.}
 
 \item{max_plausible_r}{Plausibility cutoff on corrected correlations. A
 corrected \verb{|D_ij|} above this (but at most 1) is flagged \verb{consistent but implausible}.

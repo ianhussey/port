@@ -166,7 +166,7 @@ test_that("invalid precision is refused by every function", {
 
 test_that("a table printed to fewer decimals than declared gives a warning", {
   R <- diag(4)
-  R[upper.tri(R)] <- c(0.3, 0.2, -0.1, 0.4, 0.5, 0)
+  R[upper.tri(R)] <- c(0.3, 0.2, -0.1, 0.4, 0.5, 0.1)
   R <- R + t(R) - diag(4)
   expect_warning(check_corr_psd(R, decimals = 2), "fewer decimals")
   expect_warning(localize_psd_fault(R, decimals = 2), "fewer decimals")

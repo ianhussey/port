@@ -73,14 +73,36 @@ excusable_delta(R_bad)
 
 Here no conventional rounding could excuse the matrix: entries would have to be mis-stated by more than ±`r round(excusable_delta(R_bad), 2)` each.
 
-## Screening a corpus
+## From a printed table to numbers
 
-Typing errors often leave a table that is still possible. `check_corr_psd()` therefore also gives a warning if the values look mistyped, for example when two and three decimals are mixed or many cells are exactly 0. `check_corr_input()` lists these signs without testing the table.
+The functions that test a table take only numbers. `parse_corr_table()` turns a printed table into numbers and lists every change it makes:
+
+```{r}
+printed <- data.frame(
+  variable = c("1. Stress", "2. Mood", "3. Sleep"),
+  c1 = c("(.85)", "-.42***", ".05***"),
+  c2 = c("", "(.79)", ".25*"),
+  c3 = c("", "", "(.81)")
+)
+tab <- parse_corr_table(printed)
+tab
+check_corr_psd(tab$R, decimals = tab$decimals)$verdict
+```
+
+The table is possible, but it can still be wrong. Typing errors often leave a possible table, so there are two more checks. `check_corr_input()` lists signs that values were mistyped, for example when two and three decimals are mixed or a cell is exactly 0. `check_corr_psd()` gives the same list as a warning. `check_corr_stars()` compares the significance symbols with the correlations and the sample size:
+
+```{r}
+check_corr_stars(tab$R, tab$sig, n = 100, tails = 2, decimals = tab$decimals)
+```
+
+A correlation of .05 cannot have p < .001 with 100 people. The article may print .50.
+
+## Screening a corpus
 
 `check_corr_psd_batch()` runs the check over a list of matrices and returns a tidy table, useful for screening many reported matrices at once.
 
 ```{r}
-mats <- list(ok = R_ok, frustrated_triangle = R_bad, identity = diag(4))
+mats <- list(ok = R_ok, frustrated_triangle = R_bad)
 check_corr_psd_batch(mats, decimals = 2, quiet = TRUE)
 ```
 

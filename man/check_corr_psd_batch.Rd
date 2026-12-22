@@ -47,7 +47,7 @@ tidy table, for screening a corpus of reported correlation matrices. The
 insufficient.
 }
 \examples{
-good <- diag(3)
+good <- matrix(c(1, 0.3, 0.2, 0.3, 1, 0.4, 0.2, 0.4, 1), 3, 3)
 bad  <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 check_corr_psd_batch(list(good = good, bad = bad), decimals = 2)
 

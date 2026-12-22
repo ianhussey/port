@@ -15,7 +15,7 @@ implied_interval(
 )
 }
 \arguments{
-\item{R}{A correlation table, as numbers or text, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Up to one
+\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Up to one
 off-diagonal entry per interrogated cell may be \code{NA} (missing); all other
 off-diagonals must be finite.}
 
@@ -23,8 +23,7 @@ off-diagonals must be finite.}
 to interrogate, by position or by variable name. Defaults to the \code{NA} off-diagonal cell(s) if any.}
 
 \item{decimals, delta}{Rounding precision, one number or a matrix with one per
-cell (as in \code{\link[=check_corr_psd]{check_corr_psd()}}), one of which is required
-unless \code{R} is text. Used for the \code{required_edit} of reported cells and for the
+cell (as in \code{\link[=check_corr_psd]{check_corr_psd()}}), one of which is required. Used for the \code{required_edit} of reported cells and for the
 box path.}
 
 \item{hold}{\code{"box"} (default) lets the other cells take any value that rounds

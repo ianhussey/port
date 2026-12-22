@@ -26,6 +26,9 @@ order. Accepted shapes:
 - an optional leading column of variable names (column headers are used for the
   variable names when they are informative).
 
+The file is read with `parse_corr_table()`. Significance symbols are removed, since the
+app has no test that uses them, and the app shows what was changed.
+
 The diagonal is set to 1 whatever is supplied, and the app says so if it held
 other values. Signs of typing errors (`check_corr_input()`), such as mixed
 precision or zeros entered for blank cells, are listed above the verdict. Rows in

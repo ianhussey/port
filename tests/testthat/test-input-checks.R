@@ -1,7 +1,10 @@
 checks <- function(...) check_corr_input(...)$check
 
+# Without zeros, which always give a warning.
 table_10 <- function(seed = 1, decimals = 2) {
-  round(gen_clustered(10, n = 200, seed = seed), decimals)
+  R <- round(gen_clustered(10, n = 200, seed = seed), decimals)
+  R[R == 0] <- 0.01
+  R
 }
 
 test_that("a correct table has no problems and gives no warning", {
@@ -17,7 +20,8 @@ test_that("few correct tables are listed", {
   p <- rep(c(4, 8, 15), 100)
   listed <- vapply(seq_along(p), function(i) {
     d <- 2 + i %% 2
-    nrow(check_corr_input(round(gen_clustered(p[i], n = 200, seed = i), d), d)) > 0
+    out <- checks(round(gen_clustered(p[i], n = 200, seed = i), d), d)
+    any(out != "zeros")
   }, logical(1))
   expect_lte(sum(listed), 5)
 })
@@ -37,11 +41,6 @@ test_that("missing decimal points stop every test", {
   whole <- 100 * table_10()
   diag(whole) <- 1
   expect_error(check_corr_psd(whole, decimals = 2), "R / 100")
-  # An impossible value that is no such slip still gets a verdict.
-  R <- table_10()
-  R[1, 2] <- R[2, 1] <- 1.2
-  expect_identical(checks(R, decimals = 2), "range")
-  expect_identical(check_corr_psd(R, decimals = 2)$verdict, "inconsistent")
 })
 
 test_that("precision that does not fit the values is reported", {
@@ -63,7 +62,15 @@ test_that("zeros that stand for blank cells are reported", {
   R <- table_10(3)
   R[abs(R) < 0.14] <- 0
   expect_identical(checks(R, decimals = 2), "zeros")
-  expect_warning(check_corr_psd(R, decimals = 2), "set them to NA")
+  expect_warning(check_corr_psd(R, decimals = 2), "most are probably not real")
+  # A single zero may be real, and gives a milder warning.
+  one <- table_10()
+  one[1, 2] <- one[2, 1] <- 0
+  out <- check_corr_input(one, decimals = 2)
+  expect_identical(out$check, "zeros")
+  expect_identical(out$cells, "(1,2)")
+  expect_no_match(out$message, "probably")
+  expect_warning(check_corr_psd(one, decimals = 2), "must be NA")
 })
 
 test_that("repeated variables and perfect correlations are reported", {
@@ -114,26 +121,25 @@ test_that("problems with triangles, diagonal and reliabilities are explained", {
   )
   half <- R
   half[lower.tri(half)] <- NA
-  expect_identical(checks(half, decimals = 2), character())
+  expect_identical(checks(half, decimals = 2), "one_sided")
+  expect_error(check_corr_psd(half, decimals = 2), "One triangle.*parse_corr_table")
   R[abs(row(R) - col(R)) > 2] <- NA
   expect_identical(checks(R, decimals = 2), "missing")
 })
 
-test_that("text shows values typed with fewer decimals", {
+test_that("text is reported and refused, not read", {
   R <- table_10(8)
-  R[1, 2] <- R[2, 1] <- 0.5
-  R[1, 3] <- R[3, 1] <- 0.4
   text <- matrix(sprintf("%.2f", R), 10)
-  expect_identical(checks(text, decimals = 2), character())
-  text[1, 2] <- text[2, 1] <- ".5"
-  expect_identical(checks(text), "typed_decimals")
-  expect_identical(check_corr_input(text)$cells, "(1,2)")
-  # Without any zero at the end, a spreadsheet has dropped them all.
-  dropped <- sub("0+$", "", text)
-  diag(dropped) <- "1"
-  expect_false("typed_decimals" %in% checks(dropped))
-  text[1, 2] <- "n.s."
-  expect_error(check_corr_input(text), "n.s.")
+  expect_identical(checks(text), "not_numeric")
+  expect_error(check_corr_psd(text, decimals = 2), "text, not numbers.*parse_corr_table")
+  text[1, 2] <- ".50**"
+  out <- check_corr_input(text)
+  expect_identical(out$cells, "(1,2)")
+  expect_match(out$message, ".50**", fixed = TRUE)
+  df <- data.frame(name = c("a", "b"), a = c(1, 0.5), b = c(0.5, 1))
+  expect_error(localize_psd_fault(df, decimals = 2), "\\(1,1\\), \\(2,1\\)")
+  expect_error(excusable_delta(text), "not a number")
+  expect_error(disattenuate(text, 0.9), "not a number")
 })
 
 test_that("a total score with its subscales is reported before the correction", {

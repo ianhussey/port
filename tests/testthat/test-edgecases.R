@@ -34,16 +34,17 @@ test_that("non-unit diagonal errors", {
   expect_error(check_corr_psd(R, decimals = 2), "Diagonal")
 })
 
-test_that("small asymmetry warns and is symmetrized; large asymmetry errors", {
-  R <- matrix(c(1, 0.3, 0.2, 0.30005, 1, 0.25, 0.2, 0.25, 1), 3, 3) # asymmetry 5e-5: in the warn band
-  expect_warning(
-    res <- check_corr_psd(R, decimals = 2),
-    "not exactly symmetric"
-  )
+test_that("asymmetry is an error, apart from floating-point noise", {
+  R <- matrix(c(1, 0.3, 0.2, 0.30005, 1, 0.25, 0.2, 0.25, 1), 3, 3)
+  expect_error(check_corr_psd(R, decimals = 2), "not symmetric.*\\(1,2\\)")
+  R[1, 2] <- 0.3 + 1e-12
+  expect_no_warning(res <- check_corr_psd(R, decimals = 2))
   expect_equal(res$verdict, "consistent")
-
-  Rbig <- matrix(c(1, 0.3, 0.2, 0.9, 1, 0.25, 0.2, 0.25, 1), 3, 3)
-  expect_error(check_corr_psd(Rbig, decimals = 2), "not symmetric")
+  gap <- R
+  gap[1, 3] <- gap[3, 1] <- NA
+  expect_equal(check_corr_psd(gap, decimals = 2)$verdict, "consistent")
+  gap[1, 2] <- 0.31
+  expect_error(check_corr_psd(gap, decimals = 2), "not symmetric")
 })
 
 test_that("data frames are accepted", {

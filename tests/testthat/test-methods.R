@@ -30,16 +30,15 @@ test_that("corr_psd_fault print covers each localization verdict we can reach", 
   for (f in list(
     localize_psd_fault(bad3, decimals = 2),
     localize_psd_fault(R, decimals = 2),
-    localize_psd_fault(diag(3), decimals = 2),
-    localize_psd_fault(matrix(c(1, 1.2, 1.2, 1), 2, 2), decimals = 2)
+    localize_psd_fault(diag(3), decimals = 2)
   )) {
     expect_output(print(f), "corr_psd_fault")
     expect_type(fault_evidence(f), "list")
   }
 })
 
-test_that("corr_psd_check print covers precheck, undecided and NA notes", {
-  expect_output(print(check_corr_psd(matrix(c(1, 1.2, 1.2, 1), 2, 2), decimals = 2)), "INCONSISTENT")
+test_that("corr_psd_check print covers inconsistent, undecided and NA notes", {
+  expect_output(print(check_corr_psd(matrix(c(1, .9, .9, .9, 1, -.9, .9, -.9, 1), 3), decimals = 2)), "INCONSISTENT")
   und <- matrix(-0.5, 3, 3)
   diag(und) <- 1 # exactly singular; delta = 0 leaves only this matrix
   expect_output(print(check_corr_psd(und, delta = 0, tau = 0.01, sdp = "never")), "UNDECIDED")
@@ -47,13 +46,4 @@ test_that("corr_psd_check print covers precheck, undecided and NA notes", {
   R[1, 2] <- R[2, 1] <- NA
   expect_output(print(check_corr_psd(R, decimals = 2)), "missing")
   expect_output(print(check_corr_psd(diag(3), rounding = "truncate", decimals = 2)), "truncate")
-})
-
-test_that("heterogeneous boxes reject impossible reported values in the precheck", {
-  R <- diag(3)
-  R[1, 2] <- R[2, 1] <- 1.01
-  res <- check_corr_psd(R, decimals = 2, rounding = "truncate")
-  expect_identical(res$verdict, "inconsistent")
-  expect_identical(res$tier, "precheck")
-  expect_output(print(res), "INCONSISTENT")
 })

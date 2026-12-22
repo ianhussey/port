@@ -58,73 +58,6 @@
   c(lo = max(-1, g - rad), hi = min(1, g + rad))
 }
 
-# Validate with NA cells allowed only when there are any.
-.validate_corr_maybe_na <- function(R) {
-  if ((is.matrix(R) || is.data.frame(R)) && anyNA(R)) .validate_corr_na(R) else .validate_corr(R)
-}
-
-# Relaxed validation: like .validate_corr but permits NA off-diagonals.
-.validate_corr_na <- function(R) {
-  if (is.data.frame(R)) {
-    R <- as.matrix(R)
-  }
-  if (!is.matrix(R) || !is.numeric(R)) {
-    stop("`R` must be a numeric matrix.", call. = FALSE)
-  }
-  if (nrow(R) != ncol(R)) {
-    stop("`R` must be square.", call. = FALSE)
-  }
-  if (nrow(R) < 2L) {
-    stop("`R` must have at least 2 variables.", call. = FALSE)
-  }
-  if (any(is.nan(R)) || any(is.infinite(R))) {
-    stop(
-      "`R` contains NaN or infinite entries; use NA for unreported cells.",
-      call. = FALSE
-    )
-  }
-  d <- diag(R)
-  if (anyNA(d) || any(abs(d - 1) > 1e-8)) {
-    stop("Diagonal entries must equal 1 (and be non-missing).", .diagonal_hint(d),
-      call. = FALSE)
-  }
-  # NA must be mirrored across the diagonal
-  na_ok <- all(is.na(R) == is.na(t(R)))
-  if (!na_ok) {
-    stop("Missing (NA) entries must be symmetric.", call. = FALSE)
-  }
-  # Same symmetry rules as .validate_corr(): error on a large asymmetry,
-  # symmetrize a small one (the box and the witness bound assume symmetry).
-  asym <- max(abs(R - t(R)), na.rm = TRUE)
-  if (is.finite(asym) && asym > 1e-4) {
-    stop(
-      sprintf(
-        "`R` is not symmetric (max |R - t(R)| = %.3g > %.3g). %s",
-        asym,
-        1e-4,
-        .triangles_message(R)
-      ),
-      call. = FALSE
-    )
-  }
-  if (is.finite(asym) && asym > 1e-8) {
-    warning(
-      sprintf(
-        paste0(
-          "`R` is not exactly symmetric (max |R - t(R)| = %.3g); ",
-          "symmetrizing as (R + t(R)) / 2."
-        ),
-        asym
-      ),
-      call. = FALSE
-    )
-  }
-  .stop_misread_values(R)
-  R <- (R + t(R)) / 2
-  diag(R) <- 1
-  R
-}
-
 #' Implied interval for a correlation cell (and single-cell imputation)
 #'
 #' Compute the interval a correlation cell could occupy for the matrix to be a
@@ -133,14 +66,13 @@
 #' have to move), and imputing a genuinely *missing* (`NA`) cell (the interval it
 #' must have occupied -- van Tilburg & van Tilburg 2023, Use 3).
 #'
-#' @param R A correlation table, as numbers or text, as for [check_corr_psd()]. Up to one
+#' @param R A correlation table, as for [check_corr_psd()]. Up to one
 #'   off-diagonal entry per interrogated cell may be `NA` (missing); all other
 #'   off-diagonals must be finite.
 #' @param cells Optional 2-column matrix (or length-2 vector) of `(i, j)` cells
 #'   to interrogate, by position or by variable name. Defaults to the `NA` off-diagonal cell(s) if any.
 #' @param decimals,delta Rounding precision, one number or a matrix with one per
-#'   cell (as in [check_corr_psd()]), one of which is required
-#'   unless `R` is text. Used for the `required_edit` of reported cells and for the
+#'   cell (as in [check_corr_psd()]), one of which is required. Used for the `required_edit` of reported cells and for the
 #'   box path.
 #' @param hold `"box"` (default) lets the other cells take any value that rounds
 #'   to the reported one. `"points"` holds them at their reported values: a fast
@@ -181,12 +113,11 @@ implied_interval <- function(
 ) {
   hold <- match.arg(hold)
   rounding <- match.arg(rounding)
-  tab <- .read_table(R)
-  R <- unname(.validate_corr_na(tab$R))
-  decimals <- .table_decimals(tab, decimals, delta)
+  tab <- .numeric_table(R)
+  R <- .validate_corr(tab$R)
   p <- nrow(R)
   .validate_precision(decimals, delta, rounding, p)
-  .report_input(tab$R, if (is.null(delta)) decimals, text = tab$text)
+  .report_input(tab$R, if (is.null(delta)) decimals)
   cells <- .match_cells(cells, tab$R)
   box <- .table_box(R, decimals, delta, rounding)
 

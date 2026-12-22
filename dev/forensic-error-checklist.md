@@ -141,7 +141,7 @@ A user who has learned one function expects the next one to work the same way. W
 - [ ] **No argument is ignored without a message.** Look for combinations in which one argument makes another irrelevant, and stop with an error.
   **port:** `localize_psd_fault()` ignored `decimals` and `rounding` when it was given the result of a check instead of a table (0.17.0).
 - [ ] **All functions accept the table as it is printed.** Articles print one triangle, names, blank cells, and sometimes reliabilities on the diagonal. If one function can read this, so should the rest.
-  **port:** a table with only one triangle filled in, or typed as text, worked in `check_corr_input()` but stopped with an error in the tests (0.17.0).
+  **port:** a table with only one triangle filled in, or typed as text, worked in `check_corr_input()` but stopped with an error in the tests (0.17.0). Since 0.19.0 all tests take only numbers, and one parser reads every other form.
 - [ ] **The same problem gives the same warning,** whichever function the user calls first.
   **port:** one-decimal tables tested at two decimals gave a warning in the main check, but not in `inconsistent_triples()` or `implied_interval()` (0.17.0).
 - [ ] **Results use the names of the user's variables,** not only their positions. A wrong position in a report accuses the wrong correlation.

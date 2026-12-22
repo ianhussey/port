@@ -35,7 +35,7 @@ read_uploaded <- function(path, name) {
       check.names = FALSE,
       stringsAsFactors = FALSE,
       colClasses = "character",
-      na.strings = c("NA", "na", "", ".", "-")
+      na.strings = character()
     )
   } else if (ext %in% c("xlsx", "xls")) {
     if (!requireNamespace("readxl", quietly = TRUE)) {
@@ -50,163 +50,58 @@ read_uploaded <- function(path, name) {
   }
 }
 
-# Coerce a data frame into a symmetric correlation matrix with unit diagonal.
-# Accepts a full matrix or either triangle (the empty half left blank / NA), and
-# an optional leading column of variable names. Off-diagonal cells that are
-# missing in BOTH triangles stay NA: port frees those to [-1, 1], so verdicts
-# then hold whatever the unreported values were.
+# Read the table with port's parser. Significance symbols are removed: no test in this
+# app uses them. Cells that are missing in both triangles stay NA: port frees those to
+# [-1, 1], so verdicts then hold whatever the unreported values were.
 #
-# Returns the matrix `R` and, for check_corr_input(), the upper triangle as typed
-# (`typed`, NULL if the file had numbers rather than text), the diagonal as read
-# (`diagonal`), and a `note` if it held something other than 1.
+# Returns the matrix `R`, the diagonal as read (`diagonal`, NULL if it holds only
+# ones) with its decimals, and `notes`: what the parser changed and what to check.
 parse_corr_matrix <- function(df) {
-  df <- as.data.frame(df, check.names = FALSE)
   if (nrow(df) == 0L || ncol(df) == 0L) {
     stop("The file contains no data.", call. = FALSE)
   }
-
-  # A leading column of variable names, if there is one. An all-empty first
-  # column is the omitted half of a triangular table, not a label column.
-  labels <- NULL
-  first <- df[[1L]]
-  words <- !is.na(first) & trimws(as.character(first)) != "" &
-    is.na(suppressWarnings(as.numeric(as.character(first))))
-  if (any(words) || (ncol(df) == nrow(df) + 1L && !all(is.na(first)))) {
-    labels <- trimws(as.character(first))
-    df <- df[, -1L, drop = FALSE]
-  }
-
-  p <- ncol(df)
-  if (p < 2L) {
-    stop("At least two variables are needed.", call. = FALSE)
-  }
-  if (nrow(df) != p) {
-    stop(
-      sprintf(
-        paste0(
-          "Expected a square table: found %d rows and %d correlation columns. ",
-          "Supply one row per variable, in the same order as the columns."
-        ),
-        nrow(df),
-        p
-      ),
-      call. = FALSE
-    )
-  }
-
-  # The same names in another order would pair every value with the wrong variables.
-  heads <- trimws(names(df))
-  if (!is.null(labels) && !anyNA(labels) && !anyDuplicated(labels) &&
-    setequal(labels, heads) && !identical(labels, heads)) {
-    stop(
-      "The rows are in another order than the columns. Use the same order for both.",
-      call. = FALSE
-    )
-  }
-
-  m <- matrix(NA_real_, p, p)
-  typed <- matrix(NA_character_, p, p)
-  is_text <- any(vapply(df, is.character, logical(1)))
-  for (k in seq_len(p)) {
-    col <- df[[k]]
-    num <- suppressWarnings(as.numeric(as.character(col)))
-    bad <- !is.na(col) & is.na(num) & trimws(as.character(col)) != ""
-    if (any(bad)) {
-      stop(
-        sprintf(
-          "Column %d contains a value that is not a number: '%s'.",
-          k,
-          as.character(col)[which(bad)[1L]]
-        ),
-        call. = FALSE
-      )
-    }
-    m[, k] <- num
-    typed[, k] <- as.character(col)
-  }
-  d <- diag(m)
-  note <- if (any(abs(d - 1) > 1e-8, na.rm = TRUE)) {
-    paste(
-      "The diagonal of the file is not 1, and was replaced by 1. If it holds",
-      "reliabilities, see the tab 'Corrected for reliability'."
-    )
-  }
-
-  # Fold the two triangles together.
-  R <- matrix(NA_real_, p, p)
-  diag(R) <- 1
-  for (i in seq_len(p - 1L)) {
-    for (j in seq(i + 1L, p)) {
-      a <- m[i, j]
-      b <- m[j, i]
-      v <- if (is.na(a) && is.na(b)) {
-        NA_real_
-      } else if (is.na(a)) {
-        b
-      } else if (is.na(b)) {
-        a
-      } else {
-        if (abs(a - b) > 1e-8) {
-          stop(
-            sprintf(
-              paste0(
-                "Cell (%d,%d) disagrees across the two triangles: %s vs %s. ",
-                "Supply one triangle, or a symmetric matrix."
-              ),
-              i,
-              j,
-              format(a),
-              format(b)
-            ),
-            call. = FALSE
-          )
-        }
-        (a + b) / 2
-      }
-      R[i, j] <- R[j, i] <- v
-    }
-  }
-
-  off <- R[upper.tri(R)]
-  if (all(is.na(off))) {
-    stop("No correlations were found off the diagonal.", call. = FALSE)
-  }
-  if (any(abs(off) >= 2 & off == round(off), na.rm = TRUE)) {
-    stop(
-      "Some entries are whole numbers of 2 or more. Was the decimal point left out ",
-      "(35 for .35, 5 for .05)?",
-      call. = FALSE
-    )
-  }
-  if (any(abs(off) > 1, na.rm = TRUE)) {
-    stop(
-      "Some entries lie outside [-1, 1]; these are not correlations.",
-      call. = FALSE
-    )
+  tab <- withCallingHandlers(
+    parse_corr_table(df, key = "ignore"),
+    corr_input_warning = function(w) invokeRestart("muffleWarning") # in tab$notes
+  )
+  R <- tab$R
+  problems <- check_corr_input(R)
+  errors <- problems[problems$severity == "error", ]
+  if (nrow(errors)) {
+    stop(paste0(errors$message, " Cells: ", errors$cells, ".", collapse = " "),
+      call. = FALSE)
   }
 
   # Variable names: the column headers, unless they are placeholders.
-  nm <- colnames(df)
-  placeholder <- is.null(nm) ||
-    any(is.na(nm) | trimws(nm) == "") ||
-    all(grepl("^(V|X)[0-9]+$", nm))
-  if (placeholder) {
-    nm <- if (!is.null(labels) && length(labels) == p) {
-      labels
-    } else {
-      paste0("V", seq_len(p))
-    }
+  nm <- colnames(R)
+  if (is.null(nm) || any(is.na(nm) | trimws(nm) == "") ||
+    all(grepl("^(V|X)?[0-9]+$", nm))) {
+    nm <- if (is.null(rownames(R))) paste0("V", seq_len(nrow(R))) else rownames(R)
   }
   dimnames(R) <- list(make.unique(nm), make.unique(nm))
-  if (is_text) {
-    typed[is.na(m)] <- NA
-    typed <- ifelse(is.na(typed), t(typed), typed)
-    diag(typed) <- "1"
-    typed[lower.tri(typed)] <- t(typed)[lower.tri(typed)]
-  } else {
-    typed <- NULL
+  notes <- c(
+    if (!is.null(tab$diagonal)) {
+      paste(
+        "The diagonal of the file is not 1, and was replaced by 1. If it holds",
+        "reliabilities, see the tab 'Corrected for reliability'."
+      )
+    },
+    changes_text(tab$changes),
+    tab$notes
+  )
+  list(R = R, diagonal = tab$diagonal, notes = notes)
+}
+
+# One line for the changes to single cells, such as removed stars.
+changes_text <- function(changes) {
+  # The diagonal and the empty triangle are not worth a line.
+  cells <- changes[!is.na(changes$row) & changes$row != changes$col, ]
+  if (!nrow(cells)) {
+    return(NULL)
   }
-  list(R = R, typed = typed, diagonal = d, note = note)
+  n <- table(cells$change)
+  paste0("Changed while reading the file: ",
+    paste(sprintf("%s (%d)", names(n), as.integer(n)), collapse = "; "), ".")
 }
 
 # ---- presentation -----------------------------------------------------------
@@ -216,8 +111,8 @@ fmt <- function(x, digits = 3) {
 }
 
 # Signs that the table was typed or read wrongly (check_corr_input()).
-input_problems_ui <- function(problems, note = NULL) {
-  items <- c(note, sprintf(
+input_problems_ui <- function(problems, notes = NULL) {
+  items <- c(notes, sprintf(
     "%s%s", problems$message,
     ifelse(problems$cells == "", "", paste0(" Cells: ", problems$cells, "."))
   ))
@@ -763,10 +658,7 @@ server <- function(input, output, session) {
         "Could not read the file"
       ), div(class = "port-gloss", p$error)))
     }
-    input_problems_ui(
-      check_corr_input(if (is.null(p$typed)) p$R else p$typed, decimals()),
-      p$note
-    )
+    input_problems_ui(check_corr_input(p$R, decimals()), p$notes)
   })
 
   # Signs of typing errors are shown above the results, not as R warnings.
@@ -813,7 +705,7 @@ server <- function(input, output, session) {
     validate(need(is.null(p$error), p$error))
     d <- p$diagonal
     validate(need(
-      any(!is.na(d) & abs(d - 1) > 1e-8),
+      !is.null(d),
       "The diagonal of the file holds no reliabilities, only ones or empty cells."
     ))
     validate(need(
@@ -823,13 +715,11 @@ server <- function(input, output, session) {
     ))
     given <- function(x) if (is.numeric(x) && !is.na(x)) x else NULL
     n <- given(input$rel_n)
-    R <- p$R
-    diag(R) <- d
     tryCatch(
       withCallingHandlers(
         check_disattenuated_psd(
-          R,
-          reliability = "diagonal",
+          p$R,
+          reliability = d,
           decimals = decimals(),
           reliability_decimals = input$rel_decimals,
           n = n,
