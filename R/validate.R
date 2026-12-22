@@ -64,12 +64,10 @@
   if (asym > sym_error) {
     stop(
       sprintf(
-        paste0(
-          "`R` is not symmetric (max |R - t(R)| = %.3g > %.3g). ",
-          "Refusing to symmetrize a strongly asymmetric matrix."
-        ),
+        "`R` is not symmetric (max |R - t(R)| = %.3g > %.3g). %s",
         asym,
-        sym_error
+        sym_error,
+        .triangles_message(R)
       ),
       call. = FALSE
     )
@@ -86,6 +84,7 @@
       call. = FALSE
     )
   }
+  .stop_decimal_point(R)
   R <- (R + t(R)) / 2
   diag(R) <- 1 # pin diagonal to exactly 1 after averaging
   dimnames(R) <- NULL
@@ -214,34 +213,15 @@
         call. = FALSE
       )
     }
-  }
-  invisible()
-}
-
-# Warn if every reported value fits one decimal place fewer than declared: the
-# table was then probably printed to fewer decimals, and a box that is too
-# narrow can flag a valid table. Zeros and ones say nothing about precision.
-# With four other values, this happens by chance once in 10,000 tables.
-.warn_coarser_values <- function(R, decimals, min_values = 4L) {
-  r <- R[upper.tri(R)]
-  r <- r[!is.na(r) & r != 0 & abs(r) != 1]
-  if (decimals < 1 || length(r) < min_values) {
-    return(invisible())
-  }
-  x <- r * 10^(decimals - 1)
-  if (all(abs(x - round(x)) < 1e-8)) {
-    warning(
-      sprintf(
-        paste0(
-          "Every reported value fits %d decimal place(s), but `decimals = %d`. If ",
-          "the table was printed to fewer decimals, set `decimals` accordingly: a ",
-          "box that is too narrow can flag a valid table."
-        ),
-        as.integer(decimals - 1),
-        as.integer(decimals)
-      ),
-      call. = FALSE
-    )
+    # `delta` is in units of r; 2 is a likely slip for `decimals = 2`.
+    if (any(delta >= 0.5)) {
+      warning(
+        "`delta` is half the rounding step in correlation units, so 0.005 for two ",
+        "decimals. With 0.5 or more almost any table is consistent. Did you mean ",
+        "`decimals`?",
+        call. = FALSE
+      )
+    }
   }
   invisible()
 }

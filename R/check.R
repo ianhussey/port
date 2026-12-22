@@ -198,14 +198,13 @@ check_corr_psd <- function(
     R <- as.matrix(R)
   }
   has_na <- is.matrix(R) && is.numeric(R) && anyNA(R)
+  reported <- R
   R <- if (has_na) .validate_corr_na(R) else .validate_corr(R)
   p <- nrow(R)
 
   # --- precision arguments ---------------------------------------------------
   .validate_precision(decimals, delta, rounding, p)
-  if (is.null(delta) && !is.matrix(decimals)) {
-    .warn_coarser_values(R, decimals)
-  }
+  .report_input(reported, if (is.null(delta)) decimals)
   chk_tau <- function(tau) {
     if (!is.numeric(tau) || length(tau) != 1L || !is.finite(tau) || tau < 0) {
       stop("`tau` must be a single non-negative finite number.", call. = FALSE)

@@ -24,7 +24,8 @@ port_citation <- paste0(
 
 # ---- input handling ---------------------------------------------------------
 
-# Read an uploaded csv/xlsx into a data frame, without mangling column names.
+# Read an uploaded csv/xlsx into a data frame, without mangling column names. Values
+# of a csv stay text, so that .50 keeps its zero and can be told from .5.
 read_uploaded <- function(path, name) {
   ext <- tolower(tools::file_ext(name))
   if (ext %in% c("csv", "txt")) {
@@ -33,6 +34,7 @@ read_uploaded <- function(path, name) {
       header = TRUE,
       check.names = FALSE,
       stringsAsFactors = FALSE,
+      colClasses = "character",
       na.strings = c("NA", "na", "", ".", "-")
     )
   } else if (ext %in% c("xlsx", "xls")) {
@@ -53,6 +55,10 @@ read_uploaded <- function(path, name) {
 # an optional leading column of variable names. Off-diagonal cells that are
 # missing in BOTH triangles stay NA: port frees those to [-1, 1], so verdicts
 # then hold whatever the unreported values were.
+#
+# Returns the matrix `R` and, for check_corr_input(), the upper triangle as typed
+# (`typed`, NULL if the file had numbers rather than text), and a `note` if the
+# diagonal held something other than 1.
 parse_corr_matrix <- function(df) {
   df <- as.data.frame(df, check.names = FALSE)
   if (nrow(df) == 0L || ncol(df) == 0L) {
@@ -63,7 +69,9 @@ parse_corr_matrix <- function(df) {
   # column is the omitted half of a triangular table, not a label column.
   labels <- NULL
   first <- df[[1L]]
-  if ((is.character(first) || is.factor(first)) && !all(is.na(first))) {
+  words <- !is.na(first) & trimws(as.character(first)) != "" &
+    is.na(suppressWarnings(as.numeric(as.character(first))))
+  if (any(words) || (ncol(df) == nrow(df) + 1L && !all(is.na(first)))) {
     labels <- trimws(as.character(first))
     df <- df[, -1L, drop = FALSE]
   }
@@ -86,7 +94,19 @@ parse_corr_matrix <- function(df) {
     )
   }
 
+  # The same names in another order would pair every value with the wrong variables.
+  heads <- trimws(names(df))
+  if (!is.null(labels) && !anyNA(labels) && !anyDuplicated(labels) &&
+    setequal(labels, heads) && !identical(labels, heads)) {
+    stop(
+      "The rows are in another order than the columns. Use the same order for both.",
+      call. = FALSE
+    )
+  }
+
   m <- matrix(NA_real_, p, p)
+  typed <- matrix(NA_character_, p, p)
+  is_text <- any(vapply(df, is.character, logical(1)))
   for (k in seq_len(p)) {
     col <- df[[k]]
     num <- suppressWarnings(as.numeric(as.character(col)))
@@ -102,6 +122,14 @@ parse_corr_matrix <- function(df) {
       )
     }
     m[, k] <- num
+    typed[, k] <- as.character(col)
+  }
+  d <- diag(m)
+  note <- if (any(abs(d - 1) > 1e-8, na.rm = TRUE)) {
+    paste(
+      "The diagonal of the file is not 1, and was replaced by 1. If it holds",
+      "reliabilities, they are not used here."
+    )
   }
 
   # Fold the two triangles together.
@@ -143,6 +171,13 @@ parse_corr_matrix <- function(df) {
   if (all(is.na(off))) {
     stop("No correlations were found off the diagonal.", call. = FALSE)
   }
+  if (any(abs(off) >= 2 & off == round(off), na.rm = TRUE)) {
+    stop(
+      "Some entries are whole numbers of 2 or more. Was the decimal point left out ",
+      "(35 for .35, 5 for .05)?",
+      call. = FALSE
+    )
+  }
   if (any(abs(off) > 1, na.rm = TRUE)) {
     stop(
       "Some entries lie outside [-1, 1]; these are not correlations.",
@@ -163,13 +198,37 @@ parse_corr_matrix <- function(df) {
     }
   }
   dimnames(R) <- list(make.unique(nm), make.unique(nm))
-  R
+  if (is_text) {
+    typed[is.na(m)] <- NA
+    typed <- ifelse(is.na(typed), t(typed), typed)
+    diag(typed) <- "1"
+    typed[lower.tri(typed)] <- t(typed)[lower.tri(typed)]
+  } else {
+    typed <- NULL
+  }
+  list(R = R, typed = typed, note = note)
 }
 
 # ---- presentation -----------------------------------------------------------
 
 fmt <- function(x, digits = 3) {
   ifelse(is.na(x), "—", formatC(x, digits = digits, format = "g"))
+}
+
+# Signs that the table was typed or read wrongly (check_corr_input()).
+input_problems_ui <- function(problems, note = NULL) {
+  items <- c(note, sprintf(
+    "%s%s", problems$message,
+    ifelse(problems$cells == "", "", paste0(" Cells: ", problems$cells, "."))
+  ))
+  if (!length(items)) {
+    return(NULL)
+  }
+  div(
+    class = "port-banner port-warn",
+    div(class = "port-verdict", "Check the input"),
+    tags$ul(class = "port-gloss", lapply(items, tags$li))
+  )
 }
 
 # The matrix as a display-ready data frame (blank upper triangle: it is a mirror
@@ -649,10 +708,7 @@ server <- function(input, output, session) {
   parsed <- reactive({
     req(input$file)
     tryCatch(
-      list(R = parse_corr_matrix(read_uploaded(
-        input$file$datapath,
-        input$file$name
-      ))),
+      parse_corr_matrix(read_uploaded(input$file$datapath, input$file$name)),
       error = function(e) list(error = conditionMessage(e))
     )
   })
@@ -679,12 +735,19 @@ server <- function(input, output, session) {
         "Could not read the file"
       ), div(class = "port-gloss", p$error)))
     }
-    NULL
+    input_problems_ui(
+      check_corr_input(if (is.null(p$typed)) p$R else p$typed, decimals()),
+      p$note
+    )
   })
 
+  # Signs of typing errors are shown above the results, not as R warnings.
   check <- reactive({
     R <- R_mat()
-    check_corr_psd(R, decimals = decimals(), rounding = input$rounding)
+    withCallingHandlers(
+      check_corr_psd(R, decimals = decimals(), rounding = input$rounding),
+      corr_input_warning = function(w) invokeRestart("muffleWarning")
+    )
   })
 
   excusable <- reactive({

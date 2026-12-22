@@ -177,7 +177,11 @@ test_that("a table printed to fewer decimals than declared gives a warning", {
   expect_identical(out$verdict, "consistent")
   expect_no_warning(check_corr_psd(R, decimals = 1))
   expect_no_warning(check_corr_psd(R, delta = 0.005))
+  # One value with two decimals does not explain four without.
   R[1, 2] <- R[2, 1] <- 0.31
+  expect_warning(check_corr_psd(R, decimals = 2), "fewer decimals")
+  R[1, 3] <- R[3, 1] <- 0.23
+  R[2, 3] <- R[3, 2] <- -0.12
   expect_no_warning(check_corr_psd(R, decimals = 2))
   # Too few values to tell.
   expect_no_warning(check_corr_psd(R[2:4, 2:4], decimals = 2))

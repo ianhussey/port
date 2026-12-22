@@ -77,9 +77,10 @@ print.corr_psd_check <- function(x, digits = 3, ...) {
       }
     }
     cat(
-      "  caution : pairwise deletion, polychoric estimation, meta-analytic\n",
-      "            assembly, or upstream disattenuation can legitimately\n",
-      "            produce non-PSD reported matrices; see README.\n",
+      "  caution : pairwise deletion, combined samples, meta-analytic assembly,\n",
+      "            polychoric or partial correlations, corrections for\n",
+      "            unreliability or range restriction, and zeros entered for\n",
+      "            non-significant values can also produce this; see README.\n",
       sep = ""
     )
   } else {

@@ -25,7 +25,10 @@ order. Accepted shapes:
 - an optional leading column of variable names (column headers are used for the
   variable names when they are informative).
 
-The diagonal is set to 1 whatever is supplied. A cell left blank in *both*
+The diagonal is set to 1 whatever is supplied, and the app says so if it held
+other values. Signs of typing errors (`check_corr_input()`), such as mixed
+precision or zeros entered for blank cells, are listed above the verdict. Rows in
+another order than the columns, and values without a decimal point, are refused. A cell left blank in *both*
 triangles is treated as unreported: port frees it to `[-1, 1]`, so a verdict
 then holds whatever the unreported value was. `example_correlation_matrix.csv`
 is a worked example (it is inconsistent at 2 decimal places).
