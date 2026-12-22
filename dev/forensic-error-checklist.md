@@ -93,6 +93,8 @@ Outputs shown as `# result` were run in R 4.3.3.
 ## 7. Reading the data
 
 - [ ] **Number formats.** Test a Unicode minus sign, a decimal comma, a thousands separator, `.35**`, `<.001`, a dash for missing, and a missing leading zero. `as.numeric()` turns most of these into `NA`, and `suppressWarnings()` hides it.
+- [ ] **Excel adds false digits.** Excel can store .29 as `0.28999999999999998`, although the cell shows 0.29. Read as text, that looks like 17 decimals, so the rounding range almost disappears and correct results are flagged. Look for every step that counts decimals, in the package and in the scripts that prepare its input. Drop the false digits first, for example `as.character(signif(as.numeric(x), 15))  # "0.29"`, and warn when a count is implausible. Excel also drops zeros at the end (.50 becomes 0.5), so a count can be too low as well.
+  **port:** its own count for tables given as text takes the false digits as real (known, described in the README). **recalc:** it does not count digits itself, but with digits counted this way its t-test check flagged 43 of 60 correct p-values.
 - [ ] **Inequalities.** p < .05 is a range, not .05. F < 1 is not F = 1.
 - [ ] **Inequalities keep their full range.** p < .001 reaches down to 0. If the code cuts it off at a smallest value, for example to turn it into a z, very strong effects fall outside the range.
   **recalc:** the cut limited z to about 8.2, and 7 of 400 correct mediation results were flagged (0.10.0).
