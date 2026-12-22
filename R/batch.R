@@ -13,7 +13,10 @@
 #' @param mats A list of matrices (each a candidate correlation matrix). May be
 #'   named; names become the `id` column (otherwise a positional index is used).
 #' @param decimals,delta,tau,rounding,sdp,boundary_tol Passed through to
-#'   [check_corr_psd()].
+#'   [check_corr_psd()]. `decimals`, `delta` and `rounding` can be one
+#'   value for all tables, or a vector or list with one per table, in the order of
+#'   `mats` or with its names. A matrix with decimals per cell for each table goes
+#'   in a list.
 #' @param on_error How to handle a matrix that fails validation: `"row"`
 #'   (default) records a verdict of `"error"` with the message; `"stop"`
 #'   re-raises the error.
@@ -45,18 +48,20 @@ check_corr_psd_batch <- function(
 ) {
   on_error <- match.arg(on_error)
   sdp <- match.arg(sdp)
-  rounding <- match.arg(rounding)
   if (!is.list(mats)) {
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
   # Before the loop: on_error = "row" would turn this into one error per table.
-  .require_decimals(decimals, delta)
+  .require_batch_decimals(mats, decimals, delta)
   n <- length(mats)
   ids <- names(mats)
   if (is.null(ids)) {
     ids <- as.character(seq_len(n))
   }
   ids[ids == "" | is.na(ids)] <- as.character(which(ids == "" | is.na(ids)))
+  decimals <- .per_table(decimals, ids, "decimals")
+  delta <- .per_table(delta, ids, "delta")
+  rounding <- .rounding_per_table(if (missing(rounding)) "nearest" else rounding, ids)
 
   verdict <- character(n)
   tier <- character(n)
@@ -78,10 +83,10 @@ check_corr_psd_batch <- function(
       .warn_with_id(
         check_corr_psd(
           mats[[i]],
-          decimals = decimals,
-          delta = delta,
+          decimals = decimals[[i]],
+          delta = delta[[i]],
           tau = tau,
-          rounding = rounding,
+          rounding = rounding[[i]],
           sdp = sdp,
           boundary_tol = boundary_tol
         ),

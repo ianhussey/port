@@ -85,7 +85,8 @@
   }
   d <- diag(R)
   if (anyNA(d) || any(abs(d - 1) > 1e-8)) {
-    stop("Diagonal entries must equal 1 (and be non-missing).", call. = FALSE)
+    stop("Diagonal entries must equal 1 (and be non-missing).", .diagonal_hint(d),
+      call. = FALSE)
   }
   # NA must be mirrored across the diagonal
   na_ok <- all(is.na(R) == is.na(t(R)))
@@ -132,13 +133,15 @@
 #' have to move), and imputing a genuinely *missing* (`NA`) cell (the interval it
 #' must have occupied -- van Tilburg & van Tilburg 2023, Use 3).
 #'
-#' @param R A symmetric numeric correlation matrix with unit diagonal. Up to one
+#' @param R A correlation table, as numbers or text, as for [check_corr_psd()]. Up to one
 #'   off-diagonal entry per interrogated cell may be `NA` (missing); all other
 #'   off-diagonals must be finite.
 #' @param cells Optional 2-column matrix (or length-2 vector) of `(i, j)` cells
-#'   to interrogate. Defaults to the `NA` off-diagonal cell(s) if any.
-#' @param decimals,delta Rounding precision (as in [check_corr_psd()]), one of
-#'   which is required. Used for the `required_edit` of reported cells and for the box path.
+#'   to interrogate, by position or by variable name. Defaults to the `NA` off-diagonal cell(s) if any.
+#' @param decimals,delta Rounding precision, one number or a matrix with one per
+#'   cell (as in [check_corr_psd()]), one of which is required
+#'   unless `R` is text. Used for the `required_edit` of reported cells and for the
+#'   box path.
 #' @param hold `"box"` (default) lets the other cells take any value that rounds
 #'   to the reported one. `"points"` holds them at their reported values: a fast
 #'   closed form and the cleanest partial-correlation reading, but the reported
@@ -156,7 +159,8 @@
 #'   no value of the cell makes the matrix PSD given the other cells (for example
 #'   because they are inconsistent among themselves); or `"undecided"` when the
 #'   search settled neither (only with `hold = "box"`, within
-#'   numerical resolution of the boundary; rare).
+#'   numerical resolution of the boundary; rare). `var_i` and `var_j` are the
+#'   variable names, `NA` for a table without names.
 #' @examples
 #' R <- matrix(c(1, 0.5, 0.5, 0.82,
 #'               0.5, 1, 0.5, 0.82,
@@ -177,8 +181,13 @@ implied_interval <- function(
 ) {
   hold <- match.arg(hold)
   rounding <- match.arg(rounding)
-  R <- .validate_corr_na(R)
+  tab <- .read_table(R)
+  R <- unname(.validate_corr_na(tab$R))
+  decimals <- .table_decimals(tab, decimals, delta)
   p <- nrow(R)
+  .validate_precision(decimals, delta, rounding, p)
+  .report_input(tab$R, if (is.null(delta)) decimals, text = tab$text)
+  cells <- .match_cells(cells, tab$R)
   box <- .table_box(R, decimals, delta, rounding)
 
   if (is.null(cells)) {
@@ -219,9 +228,8 @@ implied_interval <- function(
     if (anyNA(Rtest)) {
       stop(
         sprintf(
-          "Interrogating cell (%d,%d) requires all other cells to be ",
-          i,
-          j
+          "Interrogating cell %s requires all other cells to be ",
+          .cell_label(cbind(i, j), tab$vars)
         ),
         "non-missing.",
         call. = FALSE
@@ -270,6 +278,8 @@ implied_interval <- function(
       required_edit = unname(edit),
       hold = hold,
       status = status,
+      var_i = .var_names(i, tab$vars),
+      var_j = .var_names(j, tab$vars),
       stringsAsFactors = FALSE
     )
   }

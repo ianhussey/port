@@ -236,6 +236,14 @@ check_disattenuated_psd(R_two, reliability = 0.7, decimals = 2,
                         reliability_decimals = 2, n = 80, items = 4)
 ```
 
+Many tables print the reliabilities on the diagonal. Leave them there and use `reliability = "diagonal"`. Variables with a 1 or an empty cell on the diagonal, such as age, are not corrected. Check the note under the table first: some tables print the square root of the average variance extracted (AVE) there, which is not a reliability.
+
+```{r}
+R_alpha <- matrix(c(.81, .60, .20, .60, .74, .15, .20, .15, NA), 3, 3)
+check_disattenuated_psd(R_alpha, reliability = "diagonal", decimals = 2,
+                        reliability_decimals = 2)
+```
+
 When reliabilities are not reported, pass `reliability = NULL` to get the critical reliability: how reliable the measures would have had to be for the disattenuation to be valid. An optional `plausible_floor` turns that into a reachability statement against what the measures could realistically attain:
 
 ```{r}

@@ -2,14 +2,6 @@
 
 Planned work for `port`. Not part of the built package (listed in `.Rbuildignore`).
 
-## Use the diagonal for disattenuation
-
-Tables often have the reliabilities on the diagonal. `check_disattenuated_psd()` should be able to take them from there instead of requiring `reliability`, and the app should do the same.
-
-- Now the package stops with "Diagonal entries must equal 1", and the app overwrites the diagonal with 1 without saying so.
-- Decide what a 1, a blank or a dash on the diagonal means (single-item variables such as age), and refuse square roots of the AVE, which are also printed there.
-- The diagonal needs its own `reliability_decimals`.
-
 ## Refit models from a reported correlation matrix
 
 Add functions that refit regression, path and SEM models from a reported correlation matrix (plus the reported N, and SDs where unstandardised estimates are needed). They would return standardised betas, SEs, test statistics, p values and R², which could then be compared with the estimates the article reports.

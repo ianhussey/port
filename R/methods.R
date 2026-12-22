@@ -20,7 +20,10 @@ print.corr_psd_check <- function(x, digits = 3, ...) {
   cat("<corr_psd_check>\n")
   cat(sprintf("  verdict : %s\n", head))
   cat(sprintf("  tier    : %s\n", x$tier))
-  cat(sprintf("  p       : %d      delta : %g", x$p, x$delta))
+  mixed <- isTRUE(attr(x, "table_box")$mixed)
+  cat(sprintf(
+    "  p       : %d      delta : %s%g", x$p, if (mixed) "up to " else "", x$delta
+  ))
   if (!identical(x$rounding %||% "nearest", "nearest")) {
     cat(sprintf("      rounding : %s", x$rounding))
   }
@@ -65,7 +68,7 @@ print.corr_psd_check <- function(x, digits = 3, ...) {
         digits,
         x$b_upper
       ))
-      cat("  witness : v =", .fmt_vec(v, digits), "\n")
+      cat("  witness : v =", .fmt_vec(v, digits, attr(x, "vars")), "\n")
       cat(sprintf(
         "  certificate: v'Rv + delta*(||v||_1^2 - ||v||_2^2) = %.*g < 0\n",
         digits,
@@ -119,10 +122,11 @@ print.corr_psd_check <- function(x, digits = 3, ...) {
 }
 
 # Compact vector formatter for printing certificates.
-.fmt_vec <- function(v, digits = 4) {
+.fmt_vec <- function(v, digits = 4, vars = NULL) {
   paste0(
     "(",
-    paste(formatC(v, digits = digits, format = "g"), collapse = ", "),
+    paste(vars %||% character(length(v)), formatC(v, digits = digits, format = "g"),
+      sep = if (is.null(vars)) "" else " ", collapse = ", "),
     ")"
   )
 }
@@ -148,6 +152,11 @@ certificate <- function(x) {
 
 #' @export
 certificate.corr_psd_check <- function(x) {
+  vars <- attr(x, "vars")
+  if (!is.null(vars)) {
+    if (!is.null(x$witness)) names(x$witness) <- vars
+    if (!is.null(x$witness_matrix)) rownames(x$witness_matrix) <- vars
+  }
   list(
     witness = x$witness,
     witness_matrix = x$witness_matrix,

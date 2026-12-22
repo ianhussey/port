@@ -109,15 +109,18 @@
 #' over-estimate, a rounding box that contains any PSD matrix can never be
 #' reported `inconsistent`.
 #'
-#' @param R A symmetric numeric `p x p` matrix with unit diagonal (the reported
-#'   correlation matrix). Small asymmetries are symmetrized with a warning;
+#' @param R The reported correlation table: a square matrix or data frame with ones
+#'   on the diagonal. One triangle is enough, and an empty diagonal means 1. The
+#'   values can also be text, as printed (`".50"`, `"-.12**"`, a dash for an empty
+#'   cell), with the variable names as row names or in a first column. Text keeps
+#'   trailing zeros, so `decimals` can then be left out. Small asymmetries are symmetrized with a warning;
 #'   large ones error. `p >= 2` is required. Off-diagonal `NA` entries
 #'   (symmetric) are allowed and are freed to `[-1, 1]`: verdicts then hold for
 #'   *every* possible value of the missing cells (an `inconsistent` is the
 #'   stronger claim "inconsistent whatever the unreported values were").
 #' @param decimals Decimal places the off-diagonals were rounded to: a single
 #'   integer, or a `p x p` symmetric matrix for mixed-precision tables. Required
-#'   unless `delta` is given. There is no default, because R drops trailing zeros
+#'   unless `delta` is given or `R` is text, where it is counted in each cell. There is no default, because R drops trailing zeros
 #'   (.50 becomes 0.5), so only the article can tell. Declaring too many decimals makes the box too narrow and can flag a valid table, so a
 #'   warning is given if every reported value fits fewer decimals.
 #' @param delta Optional absolute half-width(s) of the rounding box: a scalar or
@@ -194,17 +197,15 @@ check_corr_psd <- function(
   ) {
     stop("`boundary_tol` must be a single non-negative finite number.", call. = FALSE)
   }
-  if (is.data.frame(R)) {
-    R <- as.matrix(R)
-  }
-  has_na <- is.matrix(R) && is.numeric(R) && anyNA(R)
-  reported <- R
-  R <- if (has_na) .validate_corr_na(R) else .validate_corr(R)
+  tab <- .read_table(R)
+  R <- unname(.validate_corr_maybe_na(tab$R))
+  has_na <- anyNA(R)
+  decimals <- .table_decimals(tab, decimals, delta)
   p <- nrow(R)
 
   # --- precision arguments ---------------------------------------------------
   .validate_precision(decimals, delta, rounding, p)
-  .report_input(reported, if (is.null(delta)) decimals)
+  .report_input(tab$R, if (is.null(delta)) decimals, text = tab$text)
   chk_tau <- function(tau) {
     if (!is.numeric(tau) || length(tau) != 1L || !is.finite(tau) || tau < 0) {
       stop("`tau` must be a single non-negative finite number.", call. = FALSE)
@@ -223,11 +224,8 @@ check_corr_psd <- function(
     res[c("r_min", "r_max", "r_mean", "r_sd")] <- .offdiag_stats(R)
     attr(res, "R") <- R
     attr(res, "uniform_box") <- FALSE
-    # The localizer needs one precision for the whole table.
-    if (!is.matrix(decimals) && !is.matrix(delta)) {
-      attr(res, "table_box") <- .table_box(R, decimals, delta, rounding)
-    }
-    return(res)
+    attr(res, "table_box") <- .table_box(R, decimals, delta, rounding)
+    return(.name_check(res, tab$vars))
   }
 
   if (is.null(delta)) {
@@ -380,6 +378,20 @@ check_corr_psd <- function(
   res[c("r_min", "r_max", "r_mean", "r_sd")] <- .offdiag_stats(R)
   attr(res, "R") <- R
   attr(res, "uniform_box") <- TRUE
+  .name_check(res, tab$vars)
+}
+
+# Keep the variable names with the result, and add them to the note about an
+# impossible cell.
+.name_check <- function(res, vars) {
+  if (is.null(vars)) {
+    return(res)
+  }
+  attr(res, "vars") <- vars
+  if (identical(res$tier, "precheck")) {
+    cell <- cbind(res$detail$i, res$detail$j)
+    res$note <- c(res$note, sprintf("Cell: %s.", .cell_label(cell, vars)))
+  }
   res
 }
 
@@ -662,8 +674,9 @@ check_corr_psd <- function(
 #' @inheritParams check_corr_psd
 #' @param witness A numeric vector of length `p` with finite entries, not all
 #'   zero, whose largest absolute entry lies between `1e-100` and `1e100`.
-#' @return A one-row tibble with columns `inconsistent` (`TRUE` if the witness
-#'   proves the table inconsistent), `b_upper` (the rigorous upper bound;
+#' @return A one-row tibble with columns `verdict` (`"inconsistent"` if the witness
+#'   proves it, otherwise `"undecided"`, since one witness cannot show that a table
+#'   is consistent), `b_upper` (the rigorous upper bound;
 #'   negative proves inconsistency) and `margin` (the same maximum without the
 #'   floating-point allowance).
 #' @examples
@@ -686,13 +699,13 @@ check_witness <- function(
   rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
   rounding <- match.arg(rounding)
-  if (is.data.frame(R)) {
-    R <- as.matrix(R)
-  }
-  has_na <- is.matrix(R) && is.numeric(R) && anyNA(R)
-  R <- if (has_na) .validate_corr_na(R) else .validate_corr(R)
+  tab <- .read_table(R)
+  R <- unname(.validate_corr_maybe_na(tab$R))
+  has_na <- anyNA(R)
+  decimals <- .table_decimals(tab, decimals, delta)
   p <- nrow(R)
   .validate_precision(decimals, delta, rounding, p)
+  .report_input(tab$R, if (is.null(delta)) decimals, text = tab$text)
   if (
     !is.numeric(witness) ||
       length(witness) != p ||
@@ -730,7 +743,7 @@ check_witness <- function(
     .witness_box_bound(box$lo, box$hi, box$off, witness)
   }
   tibble::tibble(
-    inconsistent = bound$B_upper < 0,
+    verdict = if (bound$B_upper < 0) "inconsistent" else "undecided",
     b_upper = bound$B_upper,
     margin = bound$M_hat
   )

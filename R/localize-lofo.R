@@ -23,8 +23,8 @@
       restoring <- c(restoring, k)
       next
     }
-    res <- if (identical(box$rounding, "nearest")) {
-      check_corr_psd(sub, delta = box$delta)
+    res <- if (identical(box$rounding, "nearest") && !box$mixed) {
+      .muffle_input_warnings(check_corr_psd(sub, delta = box$delta))
     } else {
       .check_general_box(sub, .drop_variable(box, k), box$rounding)
     }

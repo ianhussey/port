@@ -15,8 +15,11 @@ check_corr_psd(
 )
 }
 \arguments{
-\item{R}{A symmetric numeric \verb{p x p} matrix with unit diagonal (the reported
-correlation matrix). Small asymmetries are symmetrized with a warning;
+\item{R}{The reported correlation table: a square matrix or data frame with ones
+on the diagonal. One triangle is enough, and an empty diagonal means 1. The
+values can also be text, as printed (\code{".50"}, \code{"-.12**"}, a dash for an empty
+cell), with the variable names as row names or in a first column. Text keeps
+trailing zeros, so \code{decimals} can then be left out. Small asymmetries are symmetrized with a warning;
 large ones error. \code{p >= 2} is required. Off-diagonal \code{NA} entries
 (symmetric) are allowed and are freed to \verb{[-1, 1]}: verdicts then hold for
 \emph{every} possible value of the missing cells (an \code{inconsistent} is the
@@ -24,7 +27,7 @@ stronger claim "inconsistent whatever the unreported values were").}
 
 \item{decimals}{Decimal places the off-diagonals were rounded to: a single
 integer, or a \verb{p x p} symmetric matrix for mixed-precision tables. Required
-unless \code{delta} is given. There is no default, because R drops trailing zeros
+unless \code{delta} is given or \code{R} is text, where it is counted in each cell. There is no default, because R drops trailing zeros
 (.50 becomes 0.5), so only the article can tell. Declaring too many decimals makes the box too narrow and can flag a valid table, so a
 warning is given if every reported value fits fewer decimals.}
 

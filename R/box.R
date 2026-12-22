@@ -78,17 +78,26 @@
   )
 }
 
-# The box of a table with one precision for every cell, as the localizer,
-# inconsistent_triples() and implied_interval() use it: .reported_box() plus the
-# rounding rule and `delta`, half the rounding step. For nearest rounding `delta`
-# is the half-width of every interval. Under the other rules it is not an offset
+# The box of a table as the localizer, inconsistent_triples() and
+# implied_interval() use it: .reported_box() plus the rounding rule and `delta`,
+# half the rounding step. If the cells differ in precision, `mixed` is TRUE and
+# `delta` is the largest step among the reported cells, a summary only. For nearest
+# rounding and one precision `delta` is the half-width of every interval. Under the other rules it is not an offset
 # from the reported value (a truncated .50 means [.50, .51]): use the bounds.
 .table_box <- function(R, decimals = NULL, delta = NULL, rounding = "nearest") {
-  half_step <- .single_half_step(decimals, delta, rounding, nrow(R))
+  half_step <- .half_step(decimals, delta, rounding, nrow(R))
+  if (is.matrix(half_step)) {
+    steps <- half_step[upper.tri(R) & !is.na(R)]
+    half_step <- if (length(steps)) max(steps) else 0
+    mixed <- length(unique(steps)) > 1L
+  } else {
+    mixed <- FALSE
+  }
   # Without names, so that values taken from the box carry none either.
   box <- .reported_box(unname(R), decimals, delta, rounding)
   box$rounding <- rounding
   box$delta <- half_step
+  box$mixed <- mixed
   box
 }
 
@@ -100,14 +109,15 @@
   box
 }
 
-# Off-diagonal bounds for the uniform rounding box around R.
+# Off-diagonal bounds of the rounding box around R. `delta` is one number or a
+# matrix with one per cell.
 .box_bounds <- function(R, delta) {
   p <- nrow(R)
   off <- upper.tri(R) | lower.tri(R)
   lo <- matrix(0, p, p)
   hi <- matrix(0, p, p)
-  lo[off] <- pmax(R[off] - delta, -1)
-  hi[off] <- pmin(R[off] + delta, 1)
+  lo[off] <- pmax((R - delta)[off], -1)
+  hi[off] <- pmin((R + delta)[off], 1)
   # Missing (NA) cells are unreported: free in [-1, 1].
   miss <- off & is.na(R)
   lo[miss] <- -1

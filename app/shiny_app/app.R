@@ -57,8 +57,8 @@ read_uploaded <- function(path, name) {
 # then hold whatever the unreported values were.
 #
 # Returns the matrix `R` and, for check_corr_input(), the upper triangle as typed
-# (`typed`, NULL if the file had numbers rather than text), and a `note` if the
-# diagonal held something other than 1.
+# (`typed`, NULL if the file had numbers rather than text), the diagonal as read
+# (`diagonal`), and a `note` if it held something other than 1.
 parse_corr_matrix <- function(df) {
   df <- as.data.frame(df, check.names = FALSE)
   if (nrow(df) == 0L || ncol(df) == 0L) {
@@ -128,7 +128,7 @@ parse_corr_matrix <- function(df) {
   note <- if (any(abs(d - 1) > 1e-8, na.rm = TRUE)) {
     paste(
       "The diagonal of the file is not 1, and was replaced by 1. If it holds",
-      "reliabilities, they are not used here."
+      "reliabilities, see the tab 'Corrected for reliability'."
     )
   }
 
@@ -206,7 +206,7 @@ parse_corr_matrix <- function(df) {
   } else {
     typed <- NULL
   }
-  list(R = R, typed = typed, note = note)
+  list(R = R, typed = typed, diagonal = d, note = note)
 }
 
 # ---- presentation -----------------------------------------------------------
@@ -544,6 +544,34 @@ matrix_panel <- nav_panel(
           "interval bound on the determinant: no solver involved."
         ),
         tableOutput("triples_table")
+      ),
+      nav_panel(
+        "Corrected for reliability",
+        tags$p(
+          class = "port-note",
+          "Tests the correlations corrected for measurement error, with the",
+          "reliabilities on the diagonal of your file. A 1 or an empty cell there",
+          "means that the variable is not corrected. Check the note under the",
+          "published table first: some tables print the square root of the average",
+          "variance extracted (AVE) on the diagonal. That is not a reliability, and",
+          "the result would be wrong."
+        ),
+        layout_columns(
+          numericInput(
+            "rel_decimals", "Decimal places of the reliabilities",
+            value = 2, min = 0, max = 8, step = 1
+          ),
+          numericInput("rel_n", "Sample size (optional)", value = NA, min = 4),
+          numericInput(
+            "rel_items", "Items per scale (optional)", value = NA, min = 2
+          )
+        ),
+        tags$p(
+          class = "port-note",
+          "With a sample size, port also checks whether sampling error can explain",
+          "an impossible result."
+        ),
+        verbatimTextOutput("corrected_print")
       )
     )
   )
@@ -779,6 +807,53 @@ server <- function(input, output, session) {
     na = "",
     rownames = FALSE
   )
+
+  corrected <- reactive({
+    p <- parsed()
+    validate(need(is.null(p$error), p$error))
+    d <- p$diagonal
+    validate(need(
+      any(!is.na(d) & abs(d - 1) > 1e-8),
+      "The diagonal of the file holds no reliabilities, only ones or empty cells."
+    ))
+    validate(need(
+      is.numeric(input$rel_decimals) && !is.na(input$rel_decimals) &&
+        input$rel_decimals >= 0 && input$rel_decimals == round(input$rel_decimals),
+      "The decimal places of the reliabilities must be a whole number."
+    ))
+    given <- function(x) if (is.numeric(x) && !is.na(x)) x else NULL
+    n <- given(input$rel_n)
+    R <- p$R
+    diag(R) <- d
+    tryCatch(
+      withCallingHandlers(
+        check_disattenuated_psd(
+          R,
+          reliability = "diagonal",
+          decimals = decimals(),
+          reliability_decimals = input$rel_decimals,
+          n = n,
+          items = if (!is.null(n)) given(input$rel_items),
+          rounding = input$rounding
+        ),
+        # Signs of typing errors are shown above already.
+        corr_input_warning = function(w) {
+          if (!grepl("total score", conditionMessage(w))) {
+            invokeRestart("muffleWarning")
+          }
+        },
+        warning = function(w) {
+          showNotification(conditionMessage(w), type = "warning", duration = NULL)
+          invokeRestart("muffleWarning")
+        }
+      ),
+      error = function(e) validate(need(FALSE, conditionMessage(e)))
+    )
+  })
+
+  output$corrected_print <- renderPrint({
+    print(corrected())
+  })
 
   fault <- eventReactive(input$localize, {
     R <- R_mat()

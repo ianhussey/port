@@ -12,20 +12,22 @@ inconsistent_triples(
 )
 }
 \arguments{
-\item{R}{A symmetric numeric correlation matrix with unit diagonal. Missing
+\item{R}{A correlation table, as numbers or text, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Missing
 (\code{NA}) cells are free in \verb{[-1, 1]}, so a triple containing one is never
 flagged.}
 
-\item{decimals, delta}{Rounding precision, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of
-them is required.}
+\item{decimals, delta}{Rounding precision, one number or a matrix with one per
+cell, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of them is required
+unless \code{R} is text.}
 
 \item{rounding}{The rule that produced the reported values, as in
 \code{\link[=check_corr_psd]{check_corr_psd()}}.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with one row per inconsistent triple: columns
-\code{i}, \code{j}, \code{k}, and \code{box_max_det} (the sound upper bound on the box-max
-determinant; negative means inconsistent). Empty if none.
+\code{i}, \code{j}, \code{k}, \code{box_max_det} (the sound upper bound on the box-max
+determinant; negative means inconsistent), and \code{var_i}, \code{var_j}, \code{var_k} (the
+variable names, \code{NA} for a table without names). Empty if none.
 }
 \description{
 For every triple of variables, test whether the induced 3x3 correlation

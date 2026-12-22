@@ -13,26 +13,29 @@ check_disattenuated_psd(
   plausible_floor = NULL,
   n = NULL,
   items = NULL,
-  sampling_level = 0.01
+  sampling_level = 0.01,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 )
 }
 \arguments{
-\item{R}{A reported correlation matrix (rounded), symmetric, unit diagonal.
+\item{R}{A reported correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}, or with the
+reliabilities on the diagonal if \code{reliability = "diagonal"}.
 Missing (\code{NA}) cells are free in \verb{[-1, 1]}, as in \code{\link[=check_corr_psd]{check_corr_psd()}}; the
 point (closed-form) thresholds then use a completion of them.}
 
 \item{reliability}{A single common reliability, a length-\code{p} vector of
-per-variable reliabilities, or \code{NULL} to report only the critical thresholds.
+per-variable reliabilities, \code{"diagonal"} to take them from the diagonal of \code{R}
+(see that section), or \code{NULL} to report only the critical thresholds.
 Per-variable thresholds are a later addition; with a vector, the forward
 verdict is returned but the \verb{rho*} thresholds refer to the common-reliability
 model.}
 
 \item{decimals}{Decimals the correlations were rounded to (sets the box on
-R). Required.}
+R): one number, or a matrix with one per cell. Required unless \code{R} is text.}
 
 \item{reliability_decimals}{Decimals the reliabilities were rounded to (sets
-the box on the reliabilities). Required if \code{reliability} is given. Use \code{Inf}
-to treat reliabilities as exact.}
+the box on the reliabilities): one number, or one per variable. Required if
+\code{reliability} is given, unless the reliabilities are text on the diagonal. Use \code{Inf} to treat reliabilities as exact.}
 
 \item{max_plausible_r}{Plausibility cutoff on corrected correlations. A
 corrected \verb{|D_ij|} above this (but at most 1) is flagged \verb{consistent but implausible}.
@@ -53,6 +56,9 @@ the most sampling error.}
 
 \item{sampling_level}{Smallest p-value at which sampling error still counts as
 an explanation (default .01).}
+
+\item{rounding}{The rule that produced the reported correlations and
+reliabilities, as in \code{\link[=check_corr_psd]{check_corr_psd()}}.}
 }
 \value{
 An S3 \code{corr_disattenuation_check} object; see the print method. With \code{n}
@@ -104,6 +110,19 @@ as it stands (for example in a meta-analytic model). It is then not by itself
 evidence of a reporting error.
 }
 
+\section{Reliabilities on the diagonal}{
+
+Many tables print the reliabilities on the diagonal. Leave them there and use
+\code{reliability = "diagonal"}. Variables with a 1 or an empty cell (\code{NA}) on the
+diagonal, such as age, are not corrected. If such a reliability was only left
+out, this can hide a problem but not create one.
+
+Check what the diagonal holds before you use it. Some tables print the square
+root of the average variance extracted (AVE) there, which is not a reliability
+and gives a wrong correction. The numbers look alike, so port cannot tell them
+apart. The note under the table usually says which it is.
+}
+
 \examples{
 R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 # reported reliabilities:
@@ -113,6 +132,10 @@ check_disattenuated_psd(R, reliability = 0.6, decimals = 2,
 R80 <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
 check_disattenuated_psd(R80, reliability = 0.7, decimals = 2,
                         reliability_decimals = 2, n = 80, items = 4)
+# reliabilities on the diagonal, and a single-item variable without one:
+R_alpha <- matrix(c(.81, .60, .20, .60, .74, .15, .20, .15, NA), 3, 3)
+check_disattenuated_psd(R_alpha, reliability = "diagonal", decimals = 2,
+                        reliability_decimals = 2)
 # reliabilities not reported -> critical thresholds:
 check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
 }

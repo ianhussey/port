@@ -3,7 +3,7 @@
 #
 # Most such errors leave a table that is still possible, so the verdict alone does
 # not reveal them. .input_problems() lists them all; check_corr_input() returns the
-# list, and check_corr_psd() and check_disattenuated_psd() report it as one warning
+# list, and the functions that test a table report it as one warning
 # (or error). Every check has to stay quiet on nearly all correct tables.
 # -----------------------------------------------------------------------------
 
@@ -19,11 +19,21 @@
 # "(1,2), (1,5), (3,4) and 7 more", or variable names / numbers.
 .fmt_cells <- function(idx, max = 5L) {
   if (is.matrix(idx)) {
-    idx <- sprintf("(%d,%d)", idx[, 1L], idx[, 2L])
+    names_idx <- rownames(idx)
+    idx <- .cell_label(idx)
+    if (!is.null(names_idx)) idx <- paste(idx, names_idx)
   }
   n <- length(idx)
   out <- paste(idx[seq_len(min(n, max))], collapse = ", ")
   if (n > max) sprintf("%s and %d more", out, n - max) else out
+}
+
+# Row names that .fmt_cells() adds to the positions. They survive taking a subset.
+.name_cells <- function(idx, vars) {
+  rownames(idx) <- if (!is.null(vars) && nrow(idx)) {
+    paste(vars[idx[, 1L]], "&", vars[idx[, 2L]])
+  }
+  idx
 }
 
 .fits_decimals <- function(x, d) {
@@ -34,6 +44,7 @@
 # NULL, a number or a matrix; `text` the values as typed, if known.
 .input_problems <- function(R, decimals = NULL, reliability = NULL, text = NULL) {
   p <- nrow(R)
+  vars <- .table_vars(R)
   out <- list(
     .names_order_problem(R, reliability),
     .diagonal_problem(R),
@@ -41,11 +52,10 @@
   )
   # The cells of the upper triangle, taken from the lower one where that is all
   # there is.
-  names_R <- colnames(R)
   dimnames(R) <- NULL
   low <- is.na(R) & !is.na(t(R))
   R[low] <- t(R)[low]
-  cells <- which(upper.tri(R), arr.ind = TRUE)
+  cells <- .name_cells(which(upper.tri(R), arr.ind = TRUE), vars)
   r <- R[cells]
   D <- if (is.matrix(decimals)) {
     if (all(dim(decimals) == p)) decimals[cells] else NULL
@@ -71,9 +81,9 @@
     .typed_decimals_problem(text, r, cells),
     .zeros_problem(r, D %||% rep(shown, length(r)), cells),
     .unit_problem(r, cells),
-    .duplicate_problem(R, names_R),
+    .duplicate_problem(R, vars),
     .missing_problem(r),
-    .reliability_problem(reliability)
+    .reliability_problem(reliability, vars)
   ))
   do.call(rbind, c(list(.problem(
     character(), character(), character(), character()
@@ -121,28 +131,23 @@
   if (!length(bad)) {
     return(NULL)
   }
-  has <- !is.na(d) & d > 0 & d < 1
   .problem(
-    "diagonal", "error", .fmt_cells(bad),
+    "diagonal", "error", .fmt_cells(.var_label(bad, .table_vars(R))),
     paste0(
       "The diagonal is not 1.",
-      if (mean(has) >= 0.5) {
-        paste0(
-          " It may hold reliabilities (or square roots of the AVE): set it to 1, ",
-          "and give reliabilities to `check_disattenuated_psd()`."
-        )
-      } else if (anyNA(d)) {
-        " Set empty diagonal cells to 1."
-      }
+      .diagonal_hint(d),
+      if (anyNA(d)) " Set empty diagonal cells to 1."
     )
   )
 }
 
 # A cell given in both triangles with different values.
 .triangle_differences <- function(R, tol = 1e-4) {
+  vars <- .table_vars(R)
   dimnames(R) <- NULL
-  which(upper.tri(R) & !is.na(R) & !is.na(t(R)) & abs(R - t(R)) > tol,
+  bad <- which(upper.tri(R) & !is.na(R) & !is.na(t(R)) & abs(R - t(R)) > tol,
     arr.ind = TRUE)
+  .name_cells(bad, vars)
 }
 
 .triangles_problem <- function(R) {
@@ -213,7 +218,8 @@
   r <- R[upper.tri(R)]
   whole <- !is.na(r) & abs(r) >= 2 & .fits_decimals(r, 0)
   if (any(whole)) {
-    cells <- which(upper.tri(R), arr.ind = TRUE)[whole, , drop = FALSE]
+    cells <- .name_cells(which(upper.tri(R), arr.ind = TRUE), .table_vars(R))
+    cells <- cells[whole, , drop = FALSE]
     stop(.decimal_point_message(r, whole), " Cells: ", .fmt_cells(cells), ".",
       call. = FALSE)
   }
@@ -375,7 +381,7 @@
     return(NULL)
   }
   .problem(
-    "duplicate", "warning", .fmt_cells(found),
+    "duplicate", "warning", .fmt_cells(.name_cells(found, vars)),
     paste0(
       "Two variables have the same correlations with all others. Check that a row ",
       "was not entered twice."
@@ -400,7 +406,7 @@
   )
 }
 
-.reliability_problem <- function(reliability) {
+.reliability_problem <- function(reliability, vars = NULL) {
   if (!is.numeric(reliability)) {
     return(NULL)
   }
@@ -409,7 +415,8 @@
     return(NULL)
   }
   .problem(
-    "reliability_range", "error", .fmt_cells(bad),
+    "reliability_range", "error",
+    .fmt_cells(.var_label(bad, if (length(reliability) > 1L) vars)),
     .reliability_range_message(reliability)
   )
 }
@@ -429,15 +436,12 @@
 # one warning that lists everything. The other errors are left to the validation,
 # which stops for them in every function. The warning has a class, so that it can
 # be muffled on its own.
-.report_input <- function(R, decimals = NULL, reliability = NULL) {
-  if (is.data.frame(R)) {
-    R <- as.matrix(R)
-  }
+.report_input <- function(R, decimals = NULL, reliability = NULL, text = NULL) {
   if (!is.matrix(R) || !is.numeric(R) || nrow(R) != ncol(R) || nrow(R) < 2L ||
     any(is.infinite(R))) {
     return(invisible())
   }
-  pr <- .input_problems(R, decimals, reliability)
+  pr <- .input_problems(R, decimals, reliability, text)
   order <- pr$check %in% c("names_order", "reliability_order")
   if (any(order)) {
     stop(paste(pr$message[order], collapse = " "), call. = FALSE)
@@ -468,7 +472,7 @@
 # its subscales. Their measurement errors are then shared, so the correction for
 # attenuation does not hold. Rounding can make such a table slightly non-PSD, so the
 # smallest eigenvalue is first raised to `floor`.
-.warn_total <- function(R, max_r2 = 0.98, floor = 1e-3) {
+.warn_total <- function(R, vars = NULL, max_r2 = 0.98, floor = 1e-3) {
   p <- nrow(R)
   if (p < 3L || anyNA(R)) {
     return(invisible())
@@ -485,12 +489,12 @@
       list(
         message = sprintf(
           paste0(
-            "Check the input. Variable %d is almost fully predicted by the others ",
+            "Check the input. Variable %s is almost fully predicted by the others ",
             "(R squared %.2f). If the table has a total score with its subscales, ",
             "remove the total: their measurement errors are shared, and the ",
             "correction for attenuation then gives invalid matrices."
           ),
-          which.max(r2), max(r2)
+          .var_label(which.max(r2), vars), max(r2)
         ),
         call = NULL
       )
@@ -503,8 +507,8 @@
 #'
 #' Lists signs that a table was typed or read wrongly, whether or not they make it
 #' inconsistent. Most such errors leave a table that is still possible, so
-#' [check_corr_psd()] alone does not reveal them. [check_corr_psd()] and
-#' [check_disattenuated_psd()] run the same checks and give one warning; use this
+#' [check_corr_psd()] alone does not reveal them. All functions that test a table
+#' run the same checks and give one warning; use this
 #' function to see the list, or to check a table before testing it.
 #'
 #' A listed problem is a reason to look at the source again, not proof of an error.
@@ -536,16 +540,15 @@
 #'   with 6 or more variables).
 #' * `missing`: more than half of the correlations are missing.
 #'
-#' @param R A correlation table: a square numeric matrix or data frame, or a
-#'   character matrix with the values as printed. Text keeps the trailing zeros that
-#'   numbers lose, so it allows one more check. Missing cells are `NA`; one triangle
-#'   is enough.
+#' @param R A correlation table, as for [check_corr_psd()]. Text keeps the trailing
+#'   zeros that numbers lose, so it allows one more check.
 #' @param decimals Number of decimals the table was printed with, one number or a
 #'   matrix with one per cell. `NULL` (default) skips the check for values with more
 #'   decimals.
-#' @param reliability Optional reliabilities, one or one per variable.
+#' @param reliability Optional reliabilities, one or one per variable, or
+#'   `"diagonal"` if they are on the diagonal of `R`.
 #' @return A data frame of class `corr_input_check` with one row per problem and
-#'   the columns `check`, `severity`, `cells` (row and column numbers, or variables)
+#'   the columns `check`, `severity`, `cells` (row and column numbers, with the names if there are any)
 #'   and `message`. It has no rows if nothing was found.
 #' @examples
 #' R <- matrix(c(1, .35, .42, .35, 1, 28, .42, 28, 1), 3)
@@ -560,38 +563,24 @@
 #' @seealso [check_corr_psd()]
 #' @export
 check_corr_input <- function(R, decimals = NULL, reliability = NULL) {
-  if (is.data.frame(R)) {
-    R <- as.matrix(R)
-  }
+  tab <- .read_table(R)
+  R <- tab$R
   if (!is.matrix(R) || nrow(R) != ncol(R) || nrow(R) < 2L) {
     stop("`R` must be a square matrix with at least 2 variables.", call. = FALSE)
   }
   if (!is.null(decimals)) {
     .validate_precision(decimals, NULL, "nearest", nrow(R))
   }
-  text <- NULL
-  if (is.character(R)) {
-    text <- trimws(R)
-    text[text == ""] <- NA
-    num <- suppressWarnings(as.numeric(text))
-    bad <- !is.na(text) & is.na(num)
-    if (any(bad)) {
-      stop(
-        sprintf("`R` contains a value that is not a number: \"%s\".",
-          text[bad][1L]),
-        call. = FALSE
-      )
-    }
-    R <- matrix(num, nrow(R), dimnames = dimnames(R))
-  }
-  if (all(is.na(R))) {
-    storage.mode(R) <- "double"
-  }
   if (!is.numeric(R) || any(is.infinite(R))) {
     stop("`R` must be numeric, or numbers as text, without infinite values.",
       call. = FALSE)
   }
-  out <- .input_problems(R, decimals, reliability, text)
+  if (identical(reliability, "diagonal")) {
+    from <- .split_diagonal(R)
+    R <- from$R
+    reliability <- from$reliability
+  }
+  out <- .input_problems(R, decimals, reliability, tab$text)
   rownames(out) <- NULL
   class(out) <- c("corr_input_check", "data.frame")
   out

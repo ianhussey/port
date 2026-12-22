@@ -220,7 +220,9 @@ test_that("reliabilities are treated jointly, not cell by cell", {
     s <- 1 / sqrt(pmin(rel + 0.005, 1))
     if (identical(fwd$verdict, "inconsistent")) {
       n_inc <- n_inc + 1L
-      D <- port:::.disattenuated_box(R, rel, 0.005, 0.005)
+      D <- port:::.disattenuated_box(
+        R, rel, port:::.reported_box(R, 2, NULL, "nearest"), pmin(rel + 0.005, 1)
+      )
       expect_equal(D$lo[1, 2], max((R[1, 2] - 0.005) * s[1] * s[2], -1), tolerance = 1e-10)
       for (k in 1:20) {
         rk <- pmin(rel + runif(p, -0.005, 0.005), 1)

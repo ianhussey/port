@@ -18,7 +18,11 @@ localize_psd_fault_batch(
 \arguments{
 \item{mats}{A (optionally named) list of correlation matrices.}
 
-\item{decimals, delta, verify, sparse_k, rounding}{Passed to \code{\link[=localize_psd_fault]{localize_psd_fault()}}.}
+\item{decimals, delta, verify, sparse_k, rounding}{Passed to
+\code{\link[=localize_psd_fault]{localize_psd_fault()}}. \code{decimals}, \code{delta} and \code{rounding} can be one
+value for all tables, or a vector or list with one per table, in the order of
+\code{mats} or with its names. A matrix with decimals per cell for each table goes
+in a list.}
 
 \item{on_error}{How to handle a matrix that fails: \code{"row"} (default)
 records a verdict of \code{"error"} with the message; \code{"stop"} re-raises the

@@ -1,3 +1,20 @@
+# port 0.17.0
+
+* `check_disattenuated_psd()`, `disattenuate()` and `check_corr_input()` can take the reliabilities from the diagonal of the table, where many articles print them: `reliability = "diagonal"`. Variables with a 1 or an empty cell there, such as age, are not corrected. Some tables print the square root of the average variance extracted on the diagonal instead. port cannot tell the two apart, so check the note under the table.
+* The error for a diagonal that is not 1 mentions this option if the values look like reliabilities.
+* The Shiny app has a new tab that tests the corrected correlations if the diagonal of the file holds reliabilities. It no longer drops them.
+* All functions that test a table now accept `decimals` (or `delta`) as a matrix with one number per cell, for tables that mix two and three decimals. New for `localize_psd_fault()` and its batch version, `inconsistent_triples()`, `implied_interval()` and `check_disattenuated_psd()`. `localize_psd_fault()` also accepts such results of `check_corr_psd()`.
+* `reliability_decimals` can be one number per variable.
+* Fixed: `check_disattenuated_psd()` accepted a matrix of `decimals` although it was not documented, and then used the wrong rounding ranges for the critical reliability. The verdict itself was right.
+* All functions that test a table read it as it is printed: one triangle is enough, an empty diagonal means 1, and the values can be text, with significance stars, typographic minus signs, dashes for empty cells, and the variable names in the first column. Text keeps trailing zeros, so `decimals` can be left out and is counted in each cell. The same holds for reliabilities given as text on the diagonal.
+* `check_corr_psd_batch()` and `localize_psd_fault_batch()` accept `decimals`, `delta` and `rounding` per table, as a vector or list.
+* Results name the variables if the table has names: in the printed output, in warnings and errors, in `certificate()`, and in the new columns `var_i`, `var_j` (and `var_k`) of `inconsistent_triples()` and `implied_interval()`. `implied_interval()` accepts names in `cells`, and `disattenuate()` keeps them.
+* `inconsistent_triples()`, `implied_interval()`, `check_witness()`, `excusable_delta()` and `disattenuate()` give the same warning about signs of typing errors as `check_corr_psd()`.
+* `check_disattenuated_psd()` has the argument `rounding`, for the correlations and the reliabilities. The app uses it too.
+* Fixed: `localize_psd_fault()` repeated the warning about typing errors for every variable.
+* Breaking: `localize_psd_fault()` stops if it gets `decimals`, `delta` or `rounding` together with the result of a check. It ignored them before.
+* Breaking: `check_witness()` returns a `verdict` (`"inconsistent"` or `"undecided"`) instead of the column `inconsistent`.
+
 # port 0.16.0
 
 * New function `check_corr_input()` lists signs that a table was typed or read wrongly, also when the table is still possible: mixed precision, more decimals than declared, a missing decimal point (35 for .35), correlations beyond 1, many exact zeros but few values near zero (blank or non-significant cells entered as 0), correlations of exactly 1 or -1, two variables with the same correlations, rows or named reliabilities in another order than the columns, triangles that differ, a diagonal that is not 1, and many missing cells. Given text instead of numbers, it also finds values typed with fewer decimals (.5 among .35 and .20).

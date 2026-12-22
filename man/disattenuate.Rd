@@ -7,11 +7,14 @@
 disattenuate(R, reliability)
 }
 \arguments{
-\item{R}{A symmetric correlation matrix with unit diagonal. Missing (\code{NA})
+\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}, or with the
+reliabilities on the diagonal if \code{reliability = "diagonal"}. Missing (\code{NA})
 cells stay missing.}
 
-\item{reliability}{A single reliability applied to all variables, or a
-length-\code{p} vector of per-variable reliabilities. Each must be in \verb{(0, 1]}.}
+\item{reliability}{A single reliability applied to all variables, a
+length-\code{p} vector of per-variable reliabilities, or \code{"diagonal"} to take them
+from the diagonal of \code{R} (see \code{\link[=check_disattenuated_psd]{check_disattenuated_psd()}}). Each must be in
+\verb{(0, 1]}.}
 }
 \value{
 The disattenuated matrix (unit diagonal). Off-diagonals may exceed 1

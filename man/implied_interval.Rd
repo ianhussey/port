@@ -15,15 +15,17 @@ implied_interval(
 )
 }
 \arguments{
-\item{R}{A symmetric numeric correlation matrix with unit diagonal. Up to one
+\item{R}{A correlation table, as numbers or text, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Up to one
 off-diagonal entry per interrogated cell may be \code{NA} (missing); all other
 off-diagonals must be finite.}
 
 \item{cells}{Optional 2-column matrix (or length-2 vector) of \verb{(i, j)} cells
-to interrogate. Defaults to the \code{NA} off-diagonal cell(s) if any.}
+to interrogate, by position or by variable name. Defaults to the \code{NA} off-diagonal cell(s) if any.}
 
-\item{decimals, delta}{Rounding precision (as in \code{\link[=check_corr_psd]{check_corr_psd()}}), one of
-which is required. Used for the \code{required_edit} of reported cells and for the box path.}
+\item{decimals, delta}{Rounding precision, one number or a matrix with one per
+cell (as in \code{\link[=check_corr_psd]{check_corr_psd()}}), one of which is required
+unless \code{R} is text. Used for the \code{required_edit} of reported cells and for the
+box path.}
 
 \item{hold}{\code{"box"} (default) lets the other cells take any value that rounds
 to the reported one. \code{"points"} holds them at their reported values: a fast
@@ -45,7 +47,8 @@ are \code{NA} for missing cells), \code{hold}, and \code{status}: \code{"feasibl
 no value of the cell makes the matrix PSD given the other cells (for example
 because they are inconsistent among themselves); or \code{"undecided"} when the
 search settled neither (only with \code{hold = "box"}, within
-numerical resolution of the boundary; rare).
+numerical resolution of the boundary; rare). \code{var_i} and \code{var_j} are the
+variable names, \code{NA} for a table without names.
 }
 \description{
 Compute the interval a correlation cell could occupy for the matrix to be a

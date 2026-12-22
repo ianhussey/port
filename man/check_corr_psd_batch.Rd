@@ -21,7 +21,10 @@ check_corr_psd_batch(
 named; names become the \code{id} column (otherwise a positional index is used).}
 
 \item{decimals, delta, tau, rounding, sdp, boundary_tol}{Passed through to
-\code{\link[=check_corr_psd]{check_corr_psd()}}.}
+\code{\link[=check_corr_psd]{check_corr_psd()}}. \code{decimals}, \code{delta} and \code{rounding} can be one
+value for all tables, or a vector or list with one per table, in the order of
+\code{mats} or with its names. A matrix with decimals per cell for each table goes
+in a list.}
 
 \item{on_error}{How to handle a matrix that fails validation: \code{"row"}
 (default) records a verdict of \code{"error"} with the message; \code{"stop"}
