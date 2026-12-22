@@ -124,6 +124,26 @@ Outputs shown as `# result` were run in R 4.3.3.
 - [ ] **Stale results.** Saved results and rendered reports must come from the current version.
   **port:** a cached MetaBUS screen from an older version left 10 tables undecided that the current version settles.
 
+## 9. Consistency between functions
+
+A user who has learned one function expects the next one to work the same way. Where it does not, they get a wrong result without a message, or give up on a table that could be tested. Make a table of all exported functions against their arguments, defaults, accepted inputs, warnings and outputs, and explain every gap.
+
+- [ ] **The same argument accepts the same values everywhere,** and means the same thing. Try each form that one function accepts (a single number, one per variable, one per cell, `Inf`) in all others.
+  **port:** `decimals` could differ by cell in the main check, but not in the functions that look for the wrong cell. `check_disattenuated_psd()` took such input with only a recycling warning from R, and gave a wrong critical reliability (0.17.0).
+- [ ] **Batch versions can do what the single version can.** Published tables differ in decimals, sample size and rounding, so each table needs its own settings.
+  **port:** `check_corr_psd_batch()` takes one `decimals` for all tables, so the MetaBUS report has to call it once per table (open).
+- [ ] **No argument is ignored without a message.** Look for combinations in which one argument makes another irrelevant, and stop with an error.
+  **port:** `localize_psd_fault()` ignores `decimals` and `rounding` when it is given the result of a check instead of a table (open).
+- [ ] **All functions accept the table as it is printed.** Articles print one triangle, names, blank cells, and sometimes reliabilities on the diagonal. If one function can read this, so should the rest.
+  **port:** a table with only one triangle filled in, or typed as text, works in `check_corr_input()` but stops with an error in the tests (open).
+- [ ] **The same problem gives the same warning,** whichever function the user calls first.
+  **port:** one-decimal tables tested at two decimals give a warning in the main check, but not in `inconsistent_triples()` or `implied_interval()` (open).
+- [ ] **Results use the names of the user's variables,** not only their positions. A wrong position in a report accuses the wrong correlation.
+  **port:** cells are reported as (1,2) even if the table has names (open).
+- [ ] **One idea, one name.** Verdicts, units and columns have the same name and the same wording in every output, including batch tables and plots. Compare `verdict`, `status` and `TRUE`/`FALSE` for the same question.
+  **port:** `check_witness()` returns `inconsistent = TRUE` where other functions return a `verdict` (open).
+- [ ] **Differences that are intended are explained** in the help page. A simulation function may have a default that a test of published numbers must not have.
+
 ## Tests that catch most of this
 
 1. **Start from valid data.** Generate raw data, calculate the statistics, round them with each rule and at 1, 2 and 3 decimals, and run the test. An exact test must never flag these. Include singular data, small samples and values near 0 and ±1.
@@ -132,3 +152,4 @@ Outputs shown as `# result` were run in R 4.3.3.
 4. **Move in one direction.** Wider rounding ranges must never turn `consistent` into `inconsistent`.
 5. **Check with a second method:** exact whole-number arithmetic, a full search on small cases, or another package. For small samples, list every possible dataset and compare all verdicts, under every rounding rule. scrutiny and strait both do this.
 6. **Test at the boundary,** exactly on it and just to either side.
+7. **Give every function the same inputs.** Run one table in every form (one triangle, names, text, blank cells, decimals per cell) through all functions and compare the verdicts, warnings and errors.
