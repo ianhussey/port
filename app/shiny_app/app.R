@@ -431,7 +431,7 @@ matrix_panel <- nav_panel(
       actionButton("localize", "Localize the fault", class = "btn-primary"),
       tags$p(
         class = "port-note",
-        "Fault localization is the slow step (seconds to tens of seconds)."
+        "Fault localization takes a few seconds for large tables."
       ),
       tags$hr(),
       uiOutput("download_ui")

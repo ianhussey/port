@@ -115,7 +115,7 @@ disattenuate <- function(R, reliability) {
   impl_rows <- ut[ma > cutoff & ma <= 1, , drop = FALSE]
 
   range_inconsistent <- nrow(imp_rows) > 0L
-  fe <- .box_feasible(iv$lo, iv$hi, off)
+  fe <- .box_status(iv$lo, iv$hi, off)
   psd_inconsistent <- identical(fe$status, "infeasible")
   inconsistent <- range_inconsistent || psd_inconsistent
 
@@ -175,7 +175,7 @@ disattenuate <- function(R, reliability) {
 # Box-sound critical reliability: the largest common rho at which the
 # disattenuated BOX (correlations rounded to delta_R; reliabilities treated as
 # exact, since rho is the variable being solved for) is still certifiably
-# inconsistent via the rigorous witness bounds. The claim "the disattenuation is
+# inconsistent via a rigorous witness bound. The claim "the disattenuation is
 # inconsistent for any common reliability <= rho*_box" is therefore sound even
 # allowing for rounding of the reported correlations -- unlike the point closed
 # form, which ignores the rounding box. Located by bisection (the certified-
@@ -198,8 +198,7 @@ disattenuate <- function(R, reliability) {
     if (any(iv$min_abs[upper.tri(iv$min_abs)] > 1)) {
       return(TRUE)
     } # range precheck
-    isTRUE(.box_inconsistent(iv$lo, iv$hi, iv$off)$inconsistent) ||
-      !is.null(.projection_witness(iv$lo, iv$hi, iv$off, max_iter = 500L))
+    identical(.box_status(iv$lo, iv$hi, iv$off)$status, "infeasible")
   }
   if (!cert_imp(floor_rho)) {
     return(0)
@@ -222,7 +221,8 @@ disattenuate <- function(R, reliability) {
 #' decide whether the reliability-disattenuated construct matrix is
 #' `inconsistent` (no PSD matrix fits, or a corrected correlation exceeds 1),
 #' `consistent but implausible` (valid, but a corrected correlation exceeds `max_plausible_r`),
-#' `consistent`, or `undecided`. The inconsistency side is rigorous and box-aware
+#' `consistent`, or `undecided`. With a sample size `n`, an invalid matrix that
+#' sampling error can explain is `within sampling error`. The inconsistency side is rigorous and box-aware
 #' (it reuses the package's witness / Rump machinery); rounding of both the
 #' correlations and the reliabilities is taken into account.
 #'
@@ -231,15 +231,32 @@ disattenuate <- function(R, reliability) {
 #' inconsistent / consistent but implausible) -- useful when reliabilities were not reported.
 #'
 #' @section Sampling error:
-#' The verdict allows for rounding, not for sampling error. Corrected
-#' correlations vary more between samples than observed ones, and can go past 1,
-#' or stop fitting together, although nothing is wrong with the data or the
-#' reporting. This happens when constructs are close to redundant and samples
+#' Corrected correlations vary more between samples than observed ones. They can
+#' go past 1, or stop fitting together, although nothing is wrong with the data or
+#' the reporting. This happens when constructs are close to redundant and samples
 #' are small: with five scales of four items, a true construct correlation of .9
-#' and n = 200, 40% of valid simulated tables were `inconsistent` (2% at .8,
-#' none at .6, and none at .9 with n = 1,000). `inconsistent` therefore says that
-#' the corrected matrix cannot be used as it stands (for example in a
-#' meta-analytic model). It is not by itself evidence of a reporting error.
+#' and n = 200, 40% of valid simulated tables were `inconsistent`.
+#'
+#' Give the sample size `n` to allow for this. If the corrected matrix is invalid,
+#' the function then simulates 1,999 samples of that size from the nearest valid
+#' population and counts how often the corrected matrix is at least as far from
+#' valid as the reported one. If that share, the p-value, is above
+#' `sampling_level`, the verdict is `within sampling error` instead of
+#' `inconsistent`. In simulations, at most about 2% of valid tables were still
+#' `inconsistent` at the default level of .01, also when all constructs were
+#' identical.
+#'
+#' The simulation assumes normal data, reliabilities that are coefficient alpha
+#' from the same sample, and items that measure their construct equally well. Alpha
+#' underestimates reliability when item loadings differ a lot, so the correction
+#' is then too strong in every sample, whatever its size. With loadings from .3 to
+#' .9, redundant constructs and n = 1,000, half of valid tables were still
+#' `inconsistent`. An observed matrix that is itself inconsistent stays so:
+#' correlations from one complete sample are always PSD.
+#'
+#' Without `n`, `inconsistent` says only that the corrected matrix cannot be used
+#' as it stands (for example in a meta-analytic model). It is then not by itself
+#' evidence of a reporting error.
 #'
 #' @param R A reported correlation matrix (rounded), symmetric, unit diagonal.
 #'   Missing (`NA`) cells are free in `[-1, 1]`, as in [check_corr_psd()]; the
@@ -259,12 +276,28 @@ disattenuate <- function(R, reliability) {
 #' @param plausible_floor Optional lowest reliability the measures could
 #'   plausibly attain, used only for the narrative when `reliability = NULL`
 #'   (a reachability note, never a filter; no default).
+#' @param n Sample size, to allow for sampling error (see that section). `NULL`
+#'   (default) allows for rounding only. If the correlations have different sample
+#'   sizes, use the smallest.
+#' @param items Number of items per scale: one number, or one per variable. More
+#'   items make alpha more precise. `NULL` (default) assumes two, which allows for
+#'   the most sampling error.
+#' @param sampling_level Smallest p-value at which sampling error still counts as
+#'   an explanation (default .01).
 #'
-#' @return An S3 `corr_disattenuation_check` object; see the print method.
+#' @return An S3 `corr_disattenuation_check` object; see the print method. With `n`
+#'   and an invalid corrected matrix, `sampling` holds the p-value and the settings
+#'   of the sampling-error check.
+#' @references
+#' Feldt, L. S. (1965). The approximate sampling distribution of Kuder-Richardson
+#'   reliability coefficient twenty. *Psychometrika, 30*(3), 357-370.
 #' @examples
 #' R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 #' # reported reliabilities:
 #' check_disattenuated_psd(R, reliability = 0.6, decimals = 2, max_plausible_r = 0.9)
+#' # corrected correlations that are too high, but not for a sample of 80:
+#' R80 <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
+#' check_disattenuated_psd(R80, reliability = 0.7, n = 80, items = 4)
 #' # reliabilities not reported -> critical thresholds:
 #' check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
 #' @seealso [disattenuate()], [check_corr_psd()]
@@ -275,10 +308,18 @@ check_disattenuated_psd <- function(
   decimals = 2,
   reliability_decimals = 2,
   max_plausible_r = 1,
-  plausible_floor = NULL
+  plausible_floor = NULL,
+  n = NULL,
+  items = NULL,
+  sampling_level = 0.01
 ) {
   R <- .validate_corr_maybe_na(R)
   p <- nrow(R)
+  if (!is.null(n)) {
+    .validate_sampling_args(n, items, sampling_level, p)
+  } else if (!is.null(items)) {
+    stop("`items` is only used together with the sample size `n`.", call. = FALSE)
+  }
   if (
     !is.numeric(max_plausible_r) ||
       length(max_plausible_r) != 1L ||
@@ -324,6 +365,7 @@ check_disattenuated_psd <- function(
           verdict = NA_character_,
           disattenuated = NULL,
           forward = NULL,
+          sampling = NULL,
           headroom = NA_real_
         ),
         common
@@ -334,6 +376,19 @@ check_disattenuated_psd <- function(
   rel <- .check_reliability(reliability, p)
   iv <- .disattenuated_box(R, rel, delta_R, delta_rel)
   fwd <- .disatten_forward(iv, cutoff)
+  sampling <- NULL
+  if (
+    !is.null(n) &&
+      identical(fwd$verdict, "inconsistent") &&
+      !identical(observed, "inconsistent")
+  ) {
+    sampling <- .sampling_check(
+      R, rel, delta_R, delta_rel, n, items %||% 2, sampling_level
+    )
+    if (sampling$explains) {
+      fwd$verdict <- "within sampling error"
+    }
+  }
   reported_rho <- if (length(reliability) == 1L) reliability else NA_real_
   # headroom is measured against the box-sound boundary (falls back to the point
   # closed form only when the box bisection is unavailable)
@@ -357,6 +412,7 @@ check_disattenuated_psd <- function(
         verdict = fwd$verdict,
         disattenuated = iv$center,
         forward = fwd,
+        sampling = sampling,
         headroom = headroom,
         max_disattenuated = max_disattenuated,
         reported_rho = reported_rho

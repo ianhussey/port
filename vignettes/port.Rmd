@@ -224,6 +224,13 @@ check_disattenuated_psd(R_obs, reliability = 0.62, decimals = 2, max_plausible_r
 
 The inconsistency can also bind on positive semidefiniteness rather than on any single correlation exceeding 1, the subtler failure only this tool catches.
 
+These verdicts allow for rounding, not for sampling error. Corrected correlations vary a lot between small samples, so a sound study of closely related constructs can end up past 1. Give the sample size `n`, and if possible the number of `items` per scale, to check whether sampling error alone could explain an invalid matrix:
+
+```{r}
+R_two <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
+check_disattenuated_psd(R_two, reliability = 0.7, n = 80, items = 4)
+```
+
 When reliabilities are not reported, pass `reliability = NULL` to get the critical reliability: how reliable the measures would have had to be for the disattenuation to be valid. An optional `plausible_floor` turns that into a reachability statement against what the measures could realistically attain:
 
 ```{r}
@@ -235,7 +242,7 @@ The critical reliability is governed by the observed matrix's smallest eigenvalu
 
 ## A note on the engine
 
-Everything above uses one self-contained numerical engine: a verified witness-vector bound and a one-sided Cholesky test (Rump 2006) for the rigorous sides, projections onto convex sets (POCS) as the search for both, and interval arithmetic for the triple scan. No external solver is required. If the suggested package Rcsdp is installed, matrices the engine leaves undecided go to a semidefinite program, but its solutions are only accepted after the same rigorous checks. See the package README for the full method provenance and references.
+Everything above uses one self-contained numerical engine: a verified witness-vector bound and a one-sided Cholesky test (Rump 2006) for the rigorous sides, projections onto convex sets (POCS) and, for fault localization, a small interior-point solver as the search for both, and interval arithmetic for the triple scan. No external solver is required. If the suggested package Rcsdp is installed, matrices the engine leaves undecided go to a semidefinite program, but its solutions are only accepted after the same rigorous checks. See the package README for the full method provenance and references.
 
 ```{r, include = FALSE}
 options(old_options)
