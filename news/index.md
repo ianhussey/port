@@ -1,5 +1,31 @@
 # Changelog
 
+## port 0.13.0
+
+- Breaking change: the functions that test a table no longer assume two
+  decimals. State how many decimal places the correlations were printed
+  with, for example `check_corr_psd(R, decimals = 2)`. R drops trailing
+  zeros (.50 becomes 0.5), so port cannot tell, and a table printed to
+  one decimal but tested at two is often flagged although it is valid. A
+  call without `decimals` stops with an error that explains this. As
+  before, `delta` can be given instead where a function has it.
+  - Affected:
+    [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
+    [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md),
+    [`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md),
+    [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md),
+    [`localize_psd_fault_batch()`](https://ianhussey.github.io/port/reference/localize_psd_fault_batch.md),
+    [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md),
+    [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+    and
+    [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md).
+    [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+    does not need it for the result of
+    [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  - [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+    also requires `reliability_decimals` when `reliability` is given.
+  - The `perturb_*()` functions keep their default of two decimals.
+
 ## port 0.12.0
 
 - port no longer uses Rcsdp. The SDP fallback of

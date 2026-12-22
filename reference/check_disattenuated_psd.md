@@ -17,8 +17,8 @@ account.
 check_disattenuated_psd(
   R,
   reliability = NULL,
-  decimals = 2,
-  reliability_decimals = 2,
+  decimals = NULL,
+  reliability_decimals = NULL,
   max_plausible_r = 1,
   plausible_floor = NULL,
   n = NULL,
@@ -47,11 +47,13 @@ check_disattenuated_psd(
 - decimals:
 
   Decimals the correlations were rounded to (sets the box on R).
+  Required.
 
 - reliability_decimals:
 
   Decimals the reliabilities were rounded to (sets the box on the
-  reliabilities). Use `Inf` to treat reliabilities as exact.
+  reliabilities). Required if `reliability` is given. Use `Inf` to treat
+  reliabilities as exact.
 
 - max_plausible_r:
 
@@ -143,7 +145,8 @@ Kuder-Richardson reliability coefficient twenty. *Psychometrika, 30*(3),
 ``` r
 R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 # reported reliabilities:
-check_disattenuated_psd(R, reliability = 0.6, decimals = 2, max_plausible_r = 0.9)
+check_disattenuated_psd(R, reliability = 0.6, decimals = 2,
+                        reliability_decimals = 2, max_plausible_r = 0.9)
 #> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.60): CONSISTENT BUT IMPLAUSIBLE.
@@ -154,7 +157,8 @@ check_disattenuated_psd(R, reliability = 0.6, decimals = 2, max_plausible_r = 0.
 #>     (lambda_min(observed) = 0.392; max|r| = 0.600.)
 # corrected correlations that are too high, but not for a sample of 80:
 R80 <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
-check_disattenuated_psd(R80, reliability = 0.7, n = 80, items = 4)
+check_disattenuated_psd(R80, reliability = 0.7, decimals = 2,
+                        reliability_decimals = 2, n = 80, items = 4)
 #> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.

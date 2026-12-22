@@ -11,7 +11,7 @@ message.
 ``` r
 localize_psd_fault_batch(
   mats,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L,
@@ -55,7 +55,7 @@ and `message`.
 
 ``` r
 triad <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
-localize_psd_fault_batch(list(triad = triad, ok = diag(3)))
+localize_psd_fault_batch(list(triad = triad, ok = diag(3)), decimals = 2)
 #> Localization verdict classes: none=1, triad=1
 #> # A tibble: 2 × 6
 #>   id    verdict implicated        severity_max severity_frob message            

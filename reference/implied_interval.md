@@ -12,7 +12,7 @@ interval it must have occupied – van Tilburg & van Tilburg 2023, Use 3).
 implied_interval(
   R,
   cells = NULL,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   hold = c("box", "points"),
   verify = TRUE
@@ -35,8 +35,9 @@ implied_interval(
 - decimals, delta:
 
   Rounding precision (as in
-  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md));
-  used for the `required_edit` of reported cells and for the box path.
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)),
+  one of which is required. Used for the `required_edit` of reported
+  cells and for the box path.
 
 - hold:
 
@@ -75,7 +76,7 @@ R <- matrix(c(1, 0.5, 0.5, 0.82,
               0.5, 0.5, 1, 0.82,
               0.82, 0.82, 0.82, 1), 4, 4)
 R[1, 4] <- R[4, 1] <- NA           # pretend this correlation was unreported
-implied_interval(R)
+implied_interval(R, decimals = 2)
 #> # A tibble: 1 × 8
 #>       i     j reported    lo    hi required_edit hold  status  
 #>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr> <chr>   

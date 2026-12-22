@@ -13,7 +13,7 @@ a witness from another source, or one constructed by hand.
 check_witness(
   R,
   witness,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   rounding = c("nearest", "truncate", "floor", "ceiling")
 )
@@ -39,9 +39,11 @@ check_witness(
 - decimals:
 
   Decimal places the off-diagonals were rounded to: a single integer, or
-  a `p x p` symmetric matrix for mixed-precision tables. Declaring too
-  many decimals makes the box too narrow and can flag a valid table, so
-  a warning is given if every reported value fits fewer decimals.
+  a `p x p` symmetric matrix for mixed-precision tables. Required unless
+  `delta` is given. There is no default, because R drops trailing zeros
+  (.50 becomes 0.5), so only the article can tell. Declaring too many
+  decimals makes the box too narrow and can flag a valid table, so a
+  warning is given if every reported value fits fewer decimals.
 
 - delta:
 

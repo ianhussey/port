@@ -366,7 +366,7 @@ interval that entry must have occupied, a forensic “impute and check”:
 
 R_miss <- round(rbind(cbind(Sig, r), c(r, 1)), 2)
 R_miss[1, 4] <- R_miss[4, 1] <- NA        # pretend this correlation was unreported
-implied_interval(R_miss)
+implied_interval(R_miss, decimals = 2)
 #> # A tibble: 1 × 8
 #>       i     j reported    lo    hi required_edit hold  status  
 #>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr> <chr>   
@@ -432,7 +432,8 @@ With a low reliability, the correction easily pushes correlations past
 ``` r
 
 R_obs <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
-check_disattenuated_psd(R_obs, reliability = 0.34, decimals = 2, max_plausible_r = 0.9)
+check_disattenuated_psd(R_obs, reliability = 0.34, decimals = 2,
+                        reliability_decimals = 2, max_plausible_r = 0.9)
 #> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.34): INCONSISTENT.
@@ -452,7 +453,8 @@ mathematical contradiction:
 
 ``` r
 
-check_disattenuated_psd(R_obs, reliability = 0.62, decimals = 2, max_plausible_r = 0.9)
+check_disattenuated_psd(R_obs, reliability = 0.62, decimals = 2,
+                        reliability_decimals = 2, max_plausible_r = 0.9)
 #> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.62): CONSISTENT BUT IMPLAUSIBLE.
@@ -476,7 +478,8 @@ sampling error alone could explain an invalid matrix:
 ``` r
 
 R_two <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
-check_disattenuated_psd(R_two, reliability = 0.7, n = 80, items = 4)
+check_disattenuated_psd(R_two, reliability = 0.7, decimals = 2,
+                        reliability_decimals = 2, n = 80, items = 4)
 #> <corr_disattenuation_check>  mode: common 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.

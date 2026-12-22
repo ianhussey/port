@@ -13,7 +13,7 @@ source, or one constructed by hand."><meta property="og:image" content="https://
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,7 @@ source, or one constructed by hand.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">check_witness</span><span class="op">(</span></span>
 <span>  <span class="va">R</span>,</span>
 <span>  <span class="va">witness</span>,</span>
-<span>  decimals <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  decimals <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  delta <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  rounding <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nearest"</span>, <span class="st">"truncate"</span>, <span class="st">"floor"</span>, <span class="st">"ceiling"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -87,8 +87,9 @@ zero, whose largest absolute entry lies between <code>1e-100</code> and <code>1e
 
 <dt id="arg-decimals">decimals<a class="anchor" aria-label="anchor" href="#arg-decimals"></a></dt>
 <dd><p>Decimal places the off-diagonals were rounded to: a single
-integer, or a <code>p x p</code> symmetric matrix for mixed-precision tables. Declaring
-too many decimals makes the box too narrow and can flag a valid table, so a
+integer, or a <code>p x p</code> symmetric matrix for mixed-precision tables. Required
+unless <code>delta</code> is given. There is no default, because R drops trailing zeros
+(.50 becomes 0.5), so only the article can tell. Declaring too many decimals makes the box too narrow and can flag a valid table, so a
 warning is given if every reported value fits fewer decimals.</p></dd>
 
 

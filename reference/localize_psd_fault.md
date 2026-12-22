@@ -12,7 +12,13 @@ evidence only supports a set.
 ## Usage
 
 ``` r
-localize_psd_fault(x, decimals = 2, delta = NULL, verify = TRUE, sparse_k = 3L)
+localize_psd_fault(
+  x,
+  decimals = NULL,
+  delta = NULL,
+  verify = TRUE,
+  sparse_k = 3L
+)
 ```
 
 ## Arguments
@@ -23,8 +29,10 @@ localize_psd_fault(x, decimals = 2, delta = NULL, verify = TRUE, sparse_k = 3L)
 
 - decimals, delta:
 
-  Rounding precision when `x` is a matrix (as in
+  Rounding precision, one of which is required when `x` is a matrix (as
+  in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)).
+  A `corr_psd_check` object already has it.
 
 - verify:
 
