@@ -104,16 +104,14 @@
 
 # Compute per-cell intervals for every off-diagonal. Returns a list of per-cell
 # records; sole-culprit cells have empty = FALSE and an interval + required_edit.
-.cell_intervals <- function(R, delta, verify = TRUE) {
-  p <- nrow(R)
-  bnd <- .box_bounds(R, delta)
+.cell_intervals <- function(R, box, verify = TRUE) {
   cells <- which(upper.tri(R) & !is.na(R), arr.ind = TRUE) # NA cells are already free
   out <- vector("list", nrow(cells))
   pool <- list() # witnesses of the cells refuted so far
   for (r in seq_len(nrow(cells))) {
     i <- cells[r, 1]
     j <- cells[r, 2]
-    fb <- .cell_free_box(bnd, i, j)
+    fb <- .cell_free_box(box, i, j)
     # A witness that refuted another freed cell often refutes this one too.
     known <- FALSE
     for (W in pool) {
@@ -147,12 +145,10 @@
     }
 
     # Feasible: the interval is nonempty. Locate its endpoints.
-    lo_ij <- .cell_endpoint(bnd, i, j, -1, fo$X, verify)
-    hi_ij <- .cell_endpoint(bnd, i, j, 1, fo$X, verify)
+    lo_ij <- .cell_endpoint(box, i, j, -1, fo$X, verify)
+    hi_ij <- .cell_endpoint(box, i, j, 1, fo$X, verify)
 
-    box_lo <- R[i, j] - delta
-    box_hi <- R[i, j] + delta
-    edit <- .signed_gap(box_lo, box_hi, lo_ij, hi_ij)
+    edit <- .signed_gap(box$lo_raw[i, j], box$hi_raw[i, j], lo_ij, hi_ij)
     implied <- min(max(R[i, j], lo_ij), hi_ij)
     out[[r]] <- list(
       i = i,

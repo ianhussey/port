@@ -102,6 +102,7 @@ Outputs shown as `# result` were run in R 4.3.3.
 - [ ] **No silent default for anything that only the article can tell.** This covers decimals, number of items, type of data and what the "SD" is. Require it, and let the error message explain how to find it.
   **scrutiny:** decimals, `items_averaged` and `data_type` have no default since 1.0.0. The old default of one item silently tested scale means as single items (#94). **port:** the checks assumed two decimals, and flagged valid tables printed to one (0.13.0 requires `decimals`).
 - [ ] **Settings reach every function.** Follow `decimals`, the rounding rule and tolerances from the user's call to the last helper, the batch version, the app and the scripts. Look for a second function that quietly uses its own default. Results should record the settings they were made with.
+  **port:** the app passed the rounding rule only to the main check. The localizer, triples and intervals assumed ordinary rounding (0.14.0).
   **scrutiny:** `audit()` tested again without the original rounding settings, which could reverse a result (1.0.0).
 - [ ] **Argument names.** R accepts shortened names, so an outdated or wrong name can silently match another argument. Putting `...` before optional arguments prevents this.
 - [ ] **Invalid settings stop with an error:** negative or fractional decimals, negative widths, `NA`.

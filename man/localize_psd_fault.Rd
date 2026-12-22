@@ -9,7 +9,8 @@ localize_psd_fault(
   decimals = NULL,
   delta = NULL,
   verify = TRUE,
-  sparse_k = 3L
+  sparse_k = 3L,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 )
 }
 \arguments{
@@ -22,9 +23,14 @@ a matrix (as in \code{\link[=check_corr_psd]{check_corr_psd()}}). A \code{corr_p
 witness + Rump machinery rather than trusting the search.}
 
 \item{sparse_k}{Maximum cardinality for the sparse-support / joint search.}
+
+\item{rounding}{The rule that produced the reported values, as in
+\code{\link[=check_corr_psd]{check_corr_psd()}}. Used when \code{x} is a matrix; a \code{corr_psd_check} object
+already has it.}
 }
 \value{
-An S3 \code{corr_psd_fault} object; see the print method and \code{\link[=fault_evidence]{fault_evidence()}}.
+An S3 \code{corr_psd_fault} object, in which \code{delta} is half the rounding
+step; see the print method and \code{\link[=fault_evidence]{fault_evidence()}}.
 }
 \description{
 When \code{\link[=check_corr_psd]{check_corr_psd()}} reports \code{inconsistent}, this runs a box-aware
@@ -37,7 +43,9 @@ only supports a set.
 \details{
 All feasibility computations respect the rounding BOX, never point values:
 \code{X_ii = 1}; for cells not being interrogated, \code{X_ij} in
-\verb{[R_ij - delta, R_ij + delta]} intersected with \verb{[-1, 1]}; \code{X} symmetric.
+\verb{[R_ij - delta, R_ij + delta]} intersected with \verb{[-1, 1]}; \code{X} symmetric. For
+truncated or always rounded down or up values the range runs to one side instead, as
+in \code{\link[=check_corr_psd]{check_corr_psd()}}.
 }
 \section{Evidence (all box-aware)}{
 

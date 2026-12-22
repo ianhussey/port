@@ -62,7 +62,7 @@ test_that("the residual-witness identity v'Rv = 1 - R^2 holds", {
 })
 
 test_that("R^2 localizer cleanly blames the over-connected variable", {
-  rsq <- port:::.rsquared_evidence(variable_R, 0.005)
+  rsq <- port:::.rsquared_evidence(variable_R, port:::.table_box(variable_R, delta = 0.005))
   blamed <- which(port:::.rsquared_blamed(rsq))
   expect_equal(blamed, 4L)
   expect_true(rsq[[4]]$r2 > 1)
@@ -72,7 +72,7 @@ test_that("R^2 localizer cleanly blames the over-connected variable", {
 test_that("R^2 blame requires a PD complement (V6 under-identification)", {
   # In the variable fixture, variables 1-3 have a non-PD complement (it contains
   # the bad structure), so they are NOT cleanly blamed even if their direction fires.
-  rsq <- port:::.rsquared_evidence(variable_R, 0.005)
+  rsq <- port:::.rsquared_evidence(variable_R, port:::.table_box(variable_R, delta = 0.005))
   for (k in 1:3) {
     expect_false(port:::.rsquared_blamed(rsq)[k])
   }

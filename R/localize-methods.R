@@ -26,7 +26,12 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
     return(invisible(x))
   }
 
-  cat(sprintf("  Inconsistent given rounding (delta = %g).\n", d))
+  nearest <- identical(x$rounding %||% "nearest", "nearest")
+  cat(sprintf(
+    "  Inconsistent given rounding (%sdelta = %g).\n",
+    if (nearest) "" else sprintf("rule: %s, ", x$rounding),
+    d
+  ))
 
   sole <- Filter(function(c) isTRUE(c$sole), x$evidence$sole_culprit_cells)
   find_rec <- function(i, j) {
@@ -151,6 +156,12 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
     } else {
       cat(".\n")
     }
+  } else if (is.finite(w) && !nearest) {
+    cat(
+      "  Not inconsistent if the values were rounded to the nearest instead:\n",
+      "  check which rounding rule the authors used.\n",
+      sep = ""
+    )
   }
 
   # Benign-generator caution (before any inference of a reporting error).

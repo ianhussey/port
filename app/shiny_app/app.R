@@ -266,10 +266,11 @@ stat_row <- function(chk, excusable = NA_real_) {
   )
 }
 
-# Feasible interval per cell, against the reported point and its rounding box.
+# Feasible interval per cell, against the reported point and the range of values
+# that round to it.
 # A row with no feasible interval at all (the cell cannot be rescued on its own)
 # is shaded rather than labelled, so the reported point stays readable.
-plot_intervals <- function(iv, delta, labels = NULL) {
+plot_intervals <- function(iv, labels = NULL) {
   n <- nrow(iv)
   lab <- if (!is.null(labels)) {
     paste(labels[iv$i], labels[iv$j], sep = " – ")
@@ -305,7 +306,7 @@ plot_intervals <- function(iv, delta, labels = NULL) {
     r <- iv$reported[k]
     if (!is.na(r)) {
       inside <- feasible && r >= iv$lo[k] && r <= iv$hi[k]
-      segments(r - delta, y[k], r + delta, y[k], col = "black", lwd = 2)
+      segments(iv$box_lo[k], y[k], iv$box_hi[k], y[k], col = "black", lwd = 2)
       points(
         r,
         y[k],
@@ -723,7 +724,11 @@ server <- function(input, output, session) {
       detail = "per-cell intervals, triples, leave-one-out, sparse correction",
       value = 0.5,
       tryCatch(
-        localize_psd_fault(R, decimals = decimals()),
+        localize_psd_fault(
+          R,
+          decimals = decimals(),
+          rounding = input$rounding
+        ),
         error = function(e) list(error = conditionMessage(e))
       )
     )
@@ -789,7 +794,8 @@ server <- function(input, output, session) {
         R,
         cells = ic$cells,
         decimals = decimals(),
-        hold = hold
+        hold = hold,
+        rounding = input$rounding
       )
     }
     if (identical(hold, "box")) {
@@ -838,7 +844,6 @@ server <- function(input, output, session) {
     {
       plot_intervals(
         interval_plot_data()$iv,
-        delta = check()$delta,
         labels = colnames(R_mat())
       )
     },
@@ -871,7 +876,11 @@ server <- function(input, output, session) {
   output$triples_table <- renderTable(
     {
       R <- R_mat()
-      tr <- inconsistent_triples(R, decimals = decimals())
+      tr <- inconsistent_triples(
+        R,
+        decimals = decimals(),
+        rounding = input$rounding
+      )
       nm <- colnames(R)
       if (nrow(tr) == 0L) {
         return(data.frame(
@@ -965,7 +974,11 @@ server <- function(input, output, session) {
         )
       }
 
-      tr <- inconsistent_triples(R, decimals = decimals())
+      tr <- inconsistent_triples(
+        R,
+        decimals = decimals(),
+        rounding = input$rounding
+      )
       triples_df <- if (nrow(tr) == 0L) {
         data.frame(note = "no inconsistent triples")
       } else {
@@ -991,6 +1004,7 @@ server <- function(input, output, session) {
           sheets$localization <- data.frame(
             field = c(
               "localization verdict",
+              "rounding rule",
               "severity (largest single edit)",
               "severity (Frobenius)",
               "best achievable lambda_min",
@@ -999,6 +1013,7 @@ server <- function(input, output, session) {
             ),
             value = c(
               f$verdict,
+              f$rounding,
               fmt(f$severity$severity_max, 6),
               fmt(f$severity$severity_frob, 6),
               fmt(f$severity$best_lambda_min, 6),
@@ -1072,7 +1087,6 @@ server <- function(input, output, session) {
   output$trio_plot <- renderPlot({
     plot_intervals(
       trio_intervals(),
-      delta = trio_check()$delta,
       labels = colnames(trio_R())
     )
   })

@@ -1,3 +1,10 @@
+# port 0.14.0
+
+* `localize_psd_fault()`, `localize_psd_fault_batch()`, `inconsistent_triples()` and `implied_interval()` have a new `rounding` argument, for tables whose values were truncated or always rounded down or up. Before, only `check_corr_psd()`, its batch version and `check_witness()` had it, and `localize_psd_fault()` refused such results.
+* The Shiny app now uses the chosen rounding rule everywhere. It reached only the main verdict: localization, cell intervals and triples always assumed rounding to the nearest. Some tables that are impossible only under truncation were therefore called inconsistent, while the localizer found nothing wrong.
+* When a table is inconsistent under the chosen rule but not under ordinary rounding, the localizer's printout says so.
+* `implied_interval()` also returns `box_lo` and `box_hi`, the range of values that round to the reported one.
+
 # port 0.13.0
 
 * Breaking change: the functions that test a table no longer assume two decimals. State how many decimal places the correlations were printed with, for example `check_corr_psd(R, decimals = 2)`. R drops trailing zeros (.50 becomes 0.5), so port cannot tell, and a table printed to one decimal but tested at two is often flagged although it is valid. A call without `decimals` stops with an error that explains this. As before, `delta` can be given instead where a function has it.

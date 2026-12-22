@@ -30,7 +30,7 @@
 #' occurs is logged as a message.
 #'
 #' @param mats A (optionally named) list of correlation matrices.
-#' @param decimals,delta,verify,sparse_k Passed to [localize_psd_fault()].
+#' @param decimals,delta,verify,sparse_k,rounding Passed to [localize_psd_fault()].
 #' @param on_error How to handle a matrix that fails: `"row"` (default)
 #'   records a verdict of `"error"` with the message; `"stop"` re-raises the
 #'   error. As in [check_corr_psd_batch()].
@@ -49,10 +49,12 @@ localize_psd_fault_batch <- function(
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L,
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
   on_error = c("row", "stop"),
   quiet = FALSE
 ) {
   on_error <- match.arg(on_error)
+  rounding <- match.arg(rounding)
   if (!is.list(mats)) {
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
@@ -79,7 +81,8 @@ localize_psd_fault_batch <- function(
           decimals = decimals,
           delta = delta,
           verify = verify,
-          sparse_k = sparse_k
+          sparse_k = sparse_k,
+          rounding = rounding
         ),
         ids[i]
       ),

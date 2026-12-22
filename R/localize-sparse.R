@@ -57,25 +57,19 @@
   X
 }
 
-# excess_ij(X) = distance of X_ij from the rounding interval [R_ij +/- delta]
+# excess_ij(X) = distance of X_ij from its rounding interval
 # (0 for NA cells, which are free).
-.excess_offdiag <- function(X, R, delta) {
-  p <- nrow(R)
-  idx <- which(upper.tri(R), arr.ind = TRUE)
-  ex <- numeric(nrow(idx))
-  for (r in seq_len(nrow(idx))) {
-    i <- idx[r, 1]
-    j <- idx[r, 2]
-    ex[r] <- if (is.na(R[i, j])) 0 else
-      max(0, X[i, j] - (R[i, j] + delta), (R[i, j] - delta) - X[i, j])
-  }
+.excess_offdiag <- function(X, box) {
+  idx <- which(upper.tri(X), arr.ind = TRUE)
+  ex <- pmax(0, X[idx] - box$hi_raw[idx], box$lo_raw[idx] - X[idx])
+  ex[box$na_mask[idx]] <- 0
   list(idx = idx, excess = ex)
 }
 
 # severity_frob (D3): achievable total beyond-rounding mass (Frobenius).
-.severity_frob <- function(R, delta, R_pt = R) {
+.severity_frob <- function(R_pt, box) {
   Xnc <- .nearcorr(R_pt)
-  ex <- .excess_offdiag(Xnc, R, delta)$excess
+  ex <- .excess_offdiag(Xnc, box)$excess
   sqrt(sum(ex^2))
 }
 
@@ -84,15 +78,15 @@
 # result never exceeds the truth because a search failed: a box that
 # check_corr_psd() does not call inconsistent gets eps = 0. Missing (NA) cells
 # are free in [-1, 1] at every eps.
-.severity_max <- function(R, delta, verify = TRUE, tol = 1e-6, max_it = 40L) {
-  p <- nrow(R)
-  off <- upper.tri(R) | lower.tri(R)
-  miss <- off & is.na(R)
+.severity_max <- function(box, verify = TRUE, tol = 1e-6, max_it = 40L) {
+  p <- nrow(box$lo)
+  off <- box$off
+  miss <- box$na_mask
   feas <- function(eps) {
     lo <- matrix(0, p, p)
     hi <- matrix(0, p, p)
-    lo[off] <- pmax(R[off] - delta - eps, -1)
-    hi[off] <- pmin(R[off] + delta + eps, 1)
+    lo[off] <- pmax(box$lo_raw[off] - eps, -1)
+    hi[off] <- pmin(box$hi_raw[off] + eps, 1)
     lo[miss] <- -1
     hi[miss] <- 1
     !identical(.box_status(lo, hi, off, verify = verify)$status, "infeasible")
@@ -114,9 +108,8 @@
 
 # Largest smallest eigenvalue that any matrix in the box has (see
 # .ipm_margin()), at most 0. Reported as a secondary, less-intuitive severity.
-.best_lambda_min <- function(R, delta) {
-  bnd <- .box_bounds(R, delta)
-  min(.ipm_margin(bnd$lo, bnd$hi, bnd$off, sign_only = FALSE, tol = 1e-7)$t, 0)
+.best_lambda_min <- function(box) {
+  min(.ipm_margin(box$lo, box$hi, box$off, sign_only = FALSE, tol = 1e-7)$t, 0)
 }
 
 # The box with the given cells freed to [-1, 1].
@@ -159,7 +152,7 @@
 # or `max_calls` oracle calls per size.
 .sparse_support <- function(
   R,
-  delta,
+  box,
   sole_cells,
   sole_edits,
   verify = TRUE,
@@ -169,14 +162,11 @@
   max_calls = 200L,
   max_sets = 2e5
 ) {
-  bnd <- .box_bounds(R, delta)
   allcells <- which(upper.tri(R) & !is.na(R), arr.ind = TRUE) # NA cells are already free
   m <- nrow(allcells)
 
   movement <- function(cells, X) {
-    x <- X[cells]
-    r <- R[cells]
-    pmax(0, x - (r + delta), (r - delta) - x)
+    pmax(0, X[cells] - box$hi_raw[cells], box$lo_raw[cells] - X[cells])
   }
 
   # Cardinality 1: use the sole culprits found in A (avoid recomputation).
@@ -197,8 +187,8 @@
     max_restoring <- Inf
     max_calls <- Inf
   }
-  first <- .box_inconsistent(bnd$lo, bnd$hi, bnd$off)
-  pool <- list(.witness_gains(bnd, allcells, first$witness))
+  first <- .box_inconsistent(box$lo, box$hi, box$off)
+  pool <- list(.witness_gains(box, allcells, first$witness))
   minimal <- TRUE
 
   for (kk in 2:sparse_k) {
@@ -235,7 +225,7 @@
       }
       cells <- allcells[sets[, 1L], , drop = FALSE]
       sets <- sets[, -1L, drop = FALSE]
-      b <- .free_set_box(bnd, cells)
+      b <- .free_set_box(box, cells)
       fo <- .box_status(b$lo, b$hi, b$off, verify = verify)
       n_calls <- n_calls + 1L
       if (identical(fo$status, "feasible")) {
@@ -252,7 +242,7 @@
       } else if (identical(fo$status, "infeasible")) {
         wit <- fo$witness
         if (is.null(wit)) wit <- fo$witness_matrix
-        w <- .witness_gains(bnd, allcells, wit)
+        w <- .witness_gains(box, allcells, wit)
         pool[[length(pool) + 1L]] <- w
         sets <- sets[, viable(w, sets), drop = FALSE]
       } else {

@@ -10,7 +10,8 @@ implied_interval(
   decimals = NULL,
   delta = NULL,
   hold = c("box", "points"),
-  verify = TRUE
+  verify = TRUE,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 )
 }
 \arguments{
@@ -32,11 +33,15 @@ example when it contains a composite and its parts), and \code{"points"} then
 returns \code{"empty"} or a needless correction. Use it only for exact values.}
 
 \item{verify}{Passed to the box oracle when \code{hold = "box"}.}
+
+\item{rounding}{The rule that produced the reported values, as in
+\code{\link[=check_corr_psd]{check_corr_psd()}}.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with columns \code{i}, \code{j}, \code{reported}, \code{lo},
-\code{hi}, \code{required_edit} (signed distance from the rounding box to \verb{[lo, hi]};
-\code{NA} for missing cells), \code{hold}, and \code{status}: \code{"feasible"}; \code{"empty"} when
+\code{hi}, \code{box_lo} and \code{box_hi} (the values that round to the reported one),
+\code{required_edit} (signed distance from that range to \verb{[lo, hi]}; these three
+are \code{NA} for missing cells), \code{hold}, and \code{status}: \code{"feasible"}; \code{"empty"} when
 no value of the cell makes the matrix PSD given the other cells (for example
 because they are inconsistent among themselves); or \code{"undecided"} when the
 search settled neither (only with \code{hold = "box"}, within
