@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -99,15 +99,15 @@ Sampling error is optional.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gen_clustered.html">gen_clustered</a></span><span class="op">(</span><span class="fl">8</span>, n <span class="op">=</span> <span class="st">"metabus"</span><span class="op">)</span>   <span class="co"># n drawn like the published tables'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">R</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]</span></span>
-<span><span class="co">#&gt; [1,] 1.00 0.41 0.14 0.14 0.21 0.47 0.53 0.53</span></span>
-<span><span class="co">#&gt; [2,] 0.41 1.00 0.16 0.15 0.16 0.37 0.42 0.46</span></span>
-<span><span class="co">#&gt; [3,] 0.14 0.16 1.00 0.06 0.13 0.13 0.23 0.19</span></span>
-<span><span class="co">#&gt; [4,] 0.14 0.15 0.06 1.00 0.74 0.08 0.16 0.04</span></span>
-<span><span class="co">#&gt; [5,] 0.21 0.16 0.13 0.74 1.00 0.09 0.17 0.05</span></span>
-<span><span class="co">#&gt; [6,] 0.47 0.37 0.13 0.08 0.09 1.00 0.52 0.54</span></span>
-<span><span class="co">#&gt; [7,] 0.53 0.42 0.23 0.16 0.17 0.52 1.00 0.54</span></span>
-<span><span class="co">#&gt; [8,] 0.53 0.46 0.19 0.04 0.05 0.54 0.54 1.00</span></span></code></pre></div>
+<span><span class="co">#&gt;      [,1] [,2] [,3]  [,4]  [,5]  [,6] [,7]  [,8]</span></span>
+<span><span class="co">#&gt; [1,] 1.00 0.26 0.40  0.02  0.09  0.20 0.23  0.18</span></span>
+<span><span class="co">#&gt; [2,] 0.26 1.00 0.57  0.06  0.01  0.22 0.27  0.27</span></span>
+<span><span class="co">#&gt; [3,] 0.40 0.57 1.00  0.07  0.12  0.37 0.50  0.41</span></span>
+<span><span class="co">#&gt; [4,] 0.02 0.06 0.07  1.00  0.02 -0.04 0.06 -0.11</span></span>
+<span><span class="co">#&gt; [5,] 0.09 0.01 0.12  0.02  1.00 -0.01 0.03 -0.04</span></span>
+<span><span class="co">#&gt; [6,] 0.20 0.22 0.37 -0.04 -0.01  1.00 0.22  0.19</span></span>
+<span><span class="co">#&gt; [7,] 0.23 0.27 0.50  0.06  0.03  0.22 1.00  0.21</span></span>
+<span><span class="co">#&gt; [8,] 0.18 0.27 0.41 -0.11 -0.04  0.19 0.21  1.00</span></span></code></pre></div>
 <p>With <code>details = TRUE</code>, you also get everything behind the
 draw: the number of constructs, which variable measures which construct,
 the loadings, the construct correlations Φ, the table-level levels ρⱼ
@@ -120,12 +120,12 @@ needed to reproduce it.</p>
 <span><span class="va">d</span><span class="op">$</span><span class="va">cluster</span></span>
 <span><span class="co">#&gt; [1] 2 2 1 3 3 1 1 2</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">loadings</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  0.86 -0.48  0.84 -0.09  0.52  0.14  0.22  0.25</span></span>
+<span><span class="co">#&gt; [1]  0.88 -0.45  0.86 -0.06  0.50  0.10  0.18  0.20</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Phi</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      [,1] [,2] [,3]</span></span>
-<span><span class="co">#&gt; [1,] 1.00 0.12 0.31</span></span>
-<span><span class="co">#&gt; [2,] 0.12 1.00 0.21</span></span>
-<span><span class="co">#&gt; [3,] 0.31 0.21 1.00</span></span>
+<span><span class="co">#&gt; [1,] 1.00 0.20 0.39</span></span>
+<span><span class="co">#&gt; [2,] 0.20 1.00 0.28</span></span>
+<span><span class="co">#&gt; [3,] 0.39 0.28 1.00</span></span>
 <span><span class="va">d</span><span class="op">$</span><span class="va">n</span></span>
 <span><span class="co">#&gt; [1] 159</span></span></code></pre></div>
 <p><code><a href="../reference/gen_clustered.html">gen_clustered_high_loadings()</a></code> and
@@ -177,28 +177,28 @@ calibrated on data:</p>
 <td align="left">U(.3, .7): mean .50, SD .12</td>
 <td align="left">.8, .7, .6, .5 / .4 to .8</td>
 <td align="left">none (no factor structure)</td>
-<td align="left">Beta: mean 0.58, SD 0.26</td>
+<td align="left">Beta: mean 0.56, SD 0.29</td>
 </tr>
 <tr class="even">
 <td align="left">Reverse-keyed variables</td>
 <td align="left">none</td>
 <td align="left">none</td>
 <td align="left">n/a</td>
-<td align="left">8%</td>
+<td align="left">6%</td>
 </tr>
 <tr class="odd">
 <td align="left">Variables per construct</td>
 <td align="left">3</td>
 <td align="left">4 / 3</td>
 <td align="left">n/a</td>
-<td align="left">3.9 on average, varying with p</td>
+<td align="left">3.2 on average, varying with p</td>
 </tr>
 <tr class="even">
 <td align="left">Construct (factor) correlations</td>
 <td align="left">0 (orthogonal); oblique option bounded |φ| ≤ .5</td>
 <td align="left">1 factor / .56 to .72</td>
 <td align="left">n/a</td>
-<td align="left">median 0.15; 90% between -0.38 and 0.67</td>
+<td align="left">median 0.17; 90% between -0.44 and 0.74</td>
 </tr>
 <tr class="odd">
 <td align="left">Off-diagonal correlations</td>
@@ -209,8 +209,8 @@ calibrated on data:</p>
 </tr>
 </tbody>
 </table>
-<p>The calibrated loadings are about twice as variable as simFA’s
-default, about one variable in twelve is reverse-keyed, and construct
+<p>The calibrated loadings are more than twice as variable as simFA’s
+default, about one variable in sixteen is reverse-keyed, and construct
 correlations range from negative to strong rather than being zero or
 tightly bounded. These are the features that give real tables their
 shape: a right tail of strong within-construct correlations, a
@@ -267,12 +267,12 @@ smallest eigenvalue (0 = identical, 1 = no overlap).</caption>
 </tr>
 <tr class="even">
 <td align="left">port: gen_clustered()</td>
-<td align="right">0.13</td>
+<td align="right">0.12</td>
 <td align="right">0.13</td>
 <td align="right">0.23</td>
-<td align="right">31.1</td>
-<td align="right">0.25</td>
-<td align="right">0.32</td>
+<td align="right">32.0</td>
+<td align="right">0.23</td>
+<td align="right">0.34</td>
 <td align="right">0.05</td>
 </tr>
 <tr class="odd">
@@ -378,7 +378,7 @@ level.</li>
 <strong>The calibrated generator matches all four features</strong>,
 including the smallest eigenvalue, which was not a calibration target.
 Its remaining misfit is in large tables with a high mean correlation,
-where real tables are a little more variable.</li>
+which are more common in MetaBUS than in the generator.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -395,17 +395,16 @@ generator’s own relationship with the mean.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gen_clustered.html">gen_clustered</a></span><span class="op">(</span><span class="fl">12</span>, mean_r <span class="op">=</span> <span class="fl">0.20</span>, n <span class="op">=</span> <span class="fl">300</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">R</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>   <span class="co"># .20 in the population, plus sampling error</span></span>
-<span><span class="co">#&gt; [1] 0.195</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.18</span></span></code></pre></div>
 <p>To check this, every held-out port-consistent MetaBUS table (3,464
 tables from the 30% of articles not used for calibration) got a partner
 from each of three generators. Each partner had the same p and the same
 MetaBUS-like sample size. The three generators were
 <code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> conditioned on that table’s own mean,
 <code>Ravgr()</code> given that same mean, and the unconditional
-<code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> for reference. 2 targets could not be
-reached (a negative mean in a large table) and are left out. For 6% of
-the tables, the target was outside the generator’s central 98% for that
-p, which gave a warning.</p>
+<code><a href="../reference/gen_clustered.html">gen_clustered()</a></code> for reference. Every target could be
+reached. For 7% of the tables, the target was outside the generator’s
+central 98% for that p, which gave a warning.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ok</span>  <span class="op">&lt;-</span> <span class="op">!</span><span class="va">mr</span><span class="op">$</span><span class="va">failed</span></span>
 <span><span class="va">bin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">mr</span><span class="op">$</span><span class="va">target</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">.05</span>, <span class="fl">.15</span>, <span class="fl">.30</span>, <span class="fl">1</span><span class="op">)</span>,</span>
@@ -459,30 +458,30 @@ p, which gave a warning.</p>
 <tbody>
 <tr class="odd">
 <td align="left">gen_clustered(mean_r = )</td>
-<td align="right">0.028</td>
-<td align="right">0.018</td>
-<td align="right">0.094</td>
-<td align="right">0.087</td>
-<td align="right">0.150</td>
-<td align="right">0.075</td>
+<td align="right">0.044</td>
+<td align="right">0.020</td>
+<td align="right">0.182</td>
+<td align="right">0.093</td>
+<td align="right">0.071</td>
+<td align="right">0.082</td>
 </tr>
 <tr class="even">
 <td align="left">Ravgr (same mean r)</td>
-<td align="right">0.485</td>
-<td align="right">0.166</td>
-<td align="right">0.514</td>
-<td align="right">0.226</td>
-<td align="right">0.323</td>
+<td align="right">0.489</td>
+<td align="right">0.173</td>
+<td align="right">0.511</td>
+<td align="right">0.223</td>
+<td align="right">0.318</td>
 <td align="right">0.343</td>
 </tr>
 <tr class="odd">
 <td align="left">gen_clustered() (unconditional)</td>
-<td align="right">0.025</td>
-<td align="right">0.035</td>
-<td align="right">0.111</td>
-<td align="right">0.087</td>
-<td align="right">0.143</td>
-<td align="right">0.080</td>
+<td align="right">0.040</td>
+<td align="right">0.029</td>
+<td align="right">0.163</td>
+<td align="right">0.085</td>
+<td align="right">0.061</td>
+<td align="right">0.076</td>
 </tr>
 </tbody>
 </table>
@@ -493,8 +492,7 @@ tables.</strong> The share of negative correlations falls from about
 half in tables with a mean near zero to almost none in tables with a
 mean above .30. The conditioned generator reproduces this closely,
 although that relationship was never a calibration target. Up to a mean
-of .30, its spread within tables and its smallest eigenvalues match
-too.</li>
+of .30, its spread within tables matches too.</li>
 <li>
 <strong><code>Ravgr()</code> gets the mean right and the shape
 wrong.</strong> At the same means, its tables have a little over half
@@ -503,12 +501,13 @@ smallest eigenvalues are too far from zero. The table’s mean alone does
 not tell <code>Ravgr()</code> how correlations are distributed in a real
 table.</li>
 <li>
-<strong>Remaining misfit.</strong> In tables with a high mean (above
-.30), the conditioned generator’s spread and largest correlation are
-somewhat too high, and its smallest eigenvalue is too low: it reaches a
-high mean with tables that have fewer, more tightly related constructs
-than real tables do. This is the same misfit as in the unconditional
-comparison above.</li>
+<strong>Remaining misfit.</strong> The conditioned generator’s
+largest correlation is somewhat too high once the mean exceeds about
+.05, and its smallest eigenvalue somewhat too low once it exceeds about
+.15. Both gaps, and the spread within tables, are largest in tables with
+a mean above .30: it reaches a high mean with tables that have fewer,
+more tightly related constructs than real tables do. This is the same
+misfit as in the unconditional comparison above.</li>
 <li>
 <strong>Conditioning costs little realism.</strong> Its average
 distance from MetaBUS is about the same as the unconditional
@@ -551,11 +550,11 @@ It needs the suggested package fungible.</li>
 <h2 id="reproducing-this-article">Reproducing this article<a class="anchor" aria-label="anchor" href="#reproducing-this-article"></a>
 </h2>
 <p>The numbers above were computed by <a href="https://github.com/ianhussey/port/blob/main/vignettes/articles/generator-comparison/compute.R" class="external-link"><code>vignettes/articles/generator-comparison/compute.R</code></a>
-(run on 2026-12-21, port 0.3.0, fungible 2.4.8, clusterGeneration
+(run on 2026-12-22, port 0.8.0, fungible 2.4.8, clusterGeneration
 1.3.8), which needs the MetaBUS data in the repository’s
 <code>application/metabus/</code> folder. The section on a given mean
 correlation was computed by <a href="https://github.com/ianhussey/port/blob/main/vignettes/articles/mean-r/compute.R" class="external-link"><code>vignettes/articles/mean-r/compute.R</code></a>
-(run on 2026-12-21, port 0.3.0).</p>
+(run on 2026-12-22, port 0.8.0).</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>

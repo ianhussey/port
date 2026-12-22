@@ -7,24 +7,22 @@ optionally sampling error. The defaults were calibrated against the
 MetaBUS corpus of published correlation tables: only the tables that
 [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
 finds consistent with rounding were used, and only a training set of 70%
-of the articles; the other 30% were held out and used once, to test the
-final values. The calibration is documented in
-`simulations/00_dgp_justification.qmd` in the package's source
-repository.
+of the articles; the other 30% were held out of all tuning. The
+calibration is documented in `simulations/00_dgp_justification.qmd` in
+the package's source repository.
 
 ## Usage
 
 ``` r
 gen_clustered(
   p,
-  m = 4.5,
-  mu = 0.57,
-  phi = 2.8,
-  pi_rev = 0.08,
-  rho = 0.56,
-  w = 0.73,
-  s_rho = 0.54,
-  s_mu = 0.28,
+  m = 3.6,
+  mu = 0.56,
+  phi = 2.1,
+  pi_rev = 0.06,
+  rho = 0.15,
+  s_rho = 0.55,
+  s_mu = 0.33,
   n = NULL,
   seed = NULL,
   details = FALSE,
@@ -61,12 +59,8 @@ gen_clustered_composite(p, n = "metabus", seed = NULL, details = FALSE, ...)
 
 - rho:
 
-  Across-table typical construct-correlation level (the table-level
-  \\\rho_j\\ is centered on it on the logit scale).
-
-- w:
-
-  Weight of the onion component in \\\Phi\\.
+  Across-table typical construct correlation (the table-level \\\rho_j\\
+  is centered on it on the logit scale).
 
 - s_rho, s_mu:
 
@@ -202,10 +196,13 @@ The data-generating process for one table, with \\p\\ variables:
     \mu_j)\phi)\\, capped at .99; each variable is reverse-keyed (its
     loading made negative) with probability `pi_rev`.
 
-4.  **Construct correlations.** \\\Phi = (1 - w) J(\rho_j) + w
-    R\_{onion}(K, \eta = 1)\\, where \\J(\rho_j)\\ has unit diagonal and
-    every off-diagonal at \\\rho_j\\, and \\R\_{onion}\\ is drawn by
+4.  **Construct correlations.** \\\Phi = \rho_j J + (1 - \rho_j)
+    R\_{onion}(K, \eta = 1)\\, where every element of \\J\\ is 1 and
+    \\R\_{onion}\\ is drawn by
     [`gen_onion()`](https://ianhussey.github.io/port/reference/gen_onion.md).
+    Because the onion's correlations are centered on 0, \\\rho_j\\ is
+    the table's expected construct correlation; the lower it is, the
+    more the construct correlations vary around it.
 
 5.  **Population matrix.** \\R = \Lambda\Phi\Lambda' + \mathrm{diag}(1 -
     \lambda^2)\\, which is positive definite by construction.
@@ -291,15 +288,15 @@ for the test these generators were built to study.
 set.seed(1)
 R <- gen_clustered(8, n = "metabus")
 round(R, 2)
-#>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]
-#> [1,] 1.00 0.41 0.14 0.14 0.21 0.47 0.53 0.53
-#> [2,] 0.41 1.00 0.16 0.15 0.16 0.37 0.42 0.46
-#> [3,] 0.14 0.16 1.00 0.06 0.13 0.13 0.23 0.19
-#> [4,] 0.14 0.15 0.06 1.00 0.74 0.08 0.16 0.04
-#> [5,] 0.21 0.16 0.13 0.74 1.00 0.09 0.17 0.05
-#> [6,] 0.47 0.37 0.13 0.08 0.09 1.00 0.52 0.54
-#> [7,] 0.53 0.42 0.23 0.16 0.17 0.52 1.00 0.54
-#> [8,] 0.53 0.46 0.19 0.04 0.05 0.54 0.54 1.00
+#>      [,1] [,2] [,3]  [,4]  [,5]  [,6] [,7]  [,8]
+#> [1,] 1.00 0.26 0.40  0.02  0.09  0.20 0.23  0.18
+#> [2,] 0.26 1.00 0.57  0.06  0.01  0.22 0.27  0.27
+#> [3,] 0.40 0.57 1.00  0.07  0.12  0.37 0.50  0.41
+#> [4,] 0.02 0.06 0.07  1.00  0.02 -0.04 0.06 -0.11
+#> [5,] 0.09 0.01 0.12  0.02  1.00 -0.01 0.03 -0.04
+#> [6,] 0.20 0.22 0.37 -0.04 -0.01  1.00 0.22  0.19
+#> [7,] 0.23 0.27 0.50  0.06  0.03  0.22 1.00  0.21
+#> [8,] 0.18 0.27 0.41 -0.11 -0.04  0.19 0.21  1.00
 
 # Everything behind the draw
 d <- gen_clustered(8, n = 250, seed = 42, details = TRUE)
@@ -309,9 +306,9 @@ d$cluster
 #> [1] 2 2 1 3 3 1 1 2
 round(d$Phi, 2)
 #>      [,1] [,2] [,3]
-#> [1,] 1.00 0.12 0.31
-#> [2,] 0.12 1.00 0.21
-#> [3,] 0.31 0.21 1.00
+#> [1,] 1.00 0.20 0.39
+#> [2,] 0.20 1.00 0.28
+#> [3,] 0.39 0.28 1.00
 identical(d$R, gen_clustered(8, n = 250, seed = 42))
 #> [1] TRUE
 
@@ -320,13 +317,13 @@ d <- gen_clustered(12, mean_r = 0.20, n = 300, seed = 1, details = TRUE)
 d$mean_r_pop
 #> [1] 0.2
 mean(d$R[upper.tri(d$R)])   # differs by sampling error
-#> [1] 0.1951157
+#> [1] 0.1801247
 sd(d$R_pop[upper.tri(d$R_pop)])
-#> [1] 0.1599934
+#> [1] 0.419617
 
 # Stress-test variants
 R_high <- gen_clustered_high_loadings(8)
 R_comp <- gen_clustered_composite(8)
 min(eigen(R_comp, only.values = TRUE)$values)
-#> [1] -3.832998e-16
+#> [1] 2.775536e-17
 ```

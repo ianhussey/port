@@ -5,8 +5,8 @@ with moderate and varying loadings, some reverse-keyed variables, and
 optionally sampling error. The defaults were calibrated against the
 MetaBUS corpus of published correlation tables: only the tables that
 check_corr_psd() finds consistent with rounding were used, and only a
-training set of 70% of the articles; the other 30% were held out and used
-once, to test the final values. The calibration is documented in
+training set of 70% of the articles; the other 30% were held out of all
+tuning. The calibration is documented in
 simulations/00_dgp_justification.qmd in the package's source
 repository."><meta property="og:description" content="gen_clustered() draws one correlation matrix of the kind reported in
 published research: variables that measure a few correlated constructs,
@@ -14,8 +14,8 @@ with moderate and varying loadings, some reverse-keyed variables, and
 optionally sampling error. The defaults were calibrated against the
 MetaBUS corpus of published correlation tables: only the tables that
 check_corr_psd() finds consistent with rounding were used, and only a
-training set of 70% of the articles; the other 30% were held out and used
-once, to test the final values. The calibration is documented in
+training set of 70% of the articles; the other 30% were held out of all
+tuning. The calibration is documented in
 simulations/00_dgp_justification.qmd in the package's source
 repository."><meta property="og:image" content="https://ianhussey.github.io/port/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -25,7 +25,7 @@ repository."><meta property="og:image" content="https://ianhussey.github.io/port
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,8 +68,8 @@ with moderate and varying loadings, some reverse-keyed variables, and
 optionally sampling error. The defaults were calibrated against the
 MetaBUS corpus of published correlation tables: only the tables that
 <code><a href="check_corr_psd.html">check_corr_psd()</a></code> finds consistent with rounding were used, and only a
-training set of 70% of the articles; the other 30% were held out and used
-once, to test the final values. The calibration is documented in
+training set of 70% of the articles; the other 30% were held out of all
+tuning. The calibration is documented in
 <code>simulations/00_dgp_justification.qmd</code> in the package's source
 repository.</p>
     </div>
@@ -78,14 +78,13 @@ repository.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gen_clustered</span><span class="op">(</span></span>
 <span>  <span class="va">p</span>,</span>
-<span>  m <span class="op">=</span> <span class="fl">4.5</span>,</span>
-<span>  mu <span class="op">=</span> <span class="fl">0.57</span>,</span>
-<span>  phi <span class="op">=</span> <span class="fl">2.8</span>,</span>
-<span>  pi_rev <span class="op">=</span> <span class="fl">0.08</span>,</span>
-<span>  rho <span class="op">=</span> <span class="fl">0.56</span>,</span>
-<span>  w <span class="op">=</span> <span class="fl">0.73</span>,</span>
-<span>  s_rho <span class="op">=</span> <span class="fl">0.54</span>,</span>
-<span>  s_mu <span class="op">=</span> <span class="fl">0.28</span>,</span>
+<span>  m <span class="op">=</span> <span class="fl">3.6</span>,</span>
+<span>  mu <span class="op">=</span> <span class="fl">0.56</span>,</span>
+<span>  phi <span class="op">=</span> <span class="fl">2.1</span>,</span>
+<span>  pi_rev <span class="op">=</span> <span class="fl">0.06</span>,</span>
+<span>  rho <span class="op">=</span> <span class="fl">0.15</span>,</span>
+<span>  s_rho <span class="op">=</span> <span class="fl">0.55</span>,</span>
+<span>  s_mu <span class="op">=</span> <span class="fl">0.33</span>,</span>
 <span>  n <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  details <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -124,12 +123,8 @@ loadings (<code>mu</code> is the across-table mean of the table-level mean loadi
 
 
 <dt id="arg-rho">rho<a class="anchor" aria-label="anchor" href="#arg-rho"></a></dt>
-<dd><p>Across-table typical construct-correlation level (the
-table-level \(\rho_j\) is centered on it on the logit scale).</p></dd>
-
-
-<dt id="arg-w">w<a class="anchor" aria-label="anchor" href="#arg-w"></a></dt>
-<dd><p>Weight of the onion component in \(\Phi\).</p></dd>
+<dd><p>Across-table typical construct correlation (the table-level
+\(\rho_j\) is centered on it on the logit scale).</p></dd>
 
 
 <dt id="arg-s-rho-s-mu">s_rho, s_mu<a class="anchor" aria-label="anchor" href="#arg-s-rho-s-mu"></a></dt>
@@ -250,10 +245,12 @@ assigned to one of them at random.</p></li>
 <li><p><strong>Loadings.</strong> \(|\lambda_i| \sim \mathrm{Beta}(\mu_j\phi,
    (1 - \mu_j)\phi)\), capped at .99; each variable is reverse-keyed
 (its loading made negative) with probability <code>pi_rev</code>.</p></li>
-<li><p><strong>Construct correlations.</strong> \(\Phi = (1 - w) J(\rho_j) +
-   w R_{onion}(K, \eta = 1)\), where \(J(\rho_j)\) has unit diagonal
-and every off-diagonal at \(\rho_j\), and \(R_{onion}\) is drawn by
-<code><a href="gen_onion.html">gen_onion()</a></code>.</p></li>
+<li><p><strong>Construct correlations.</strong> \(\Phi = \rho_j J +
+   (1 - \rho_j) R_{onion}(K, \eta = 1)\), where every element of \(J\) is
+1 and \(R_{onion}\) is drawn by <code><a href="gen_onion.html">gen_onion()</a></code>. Because the onion's
+correlations are centered on 0, \(\rho_j\) is the table's expected
+construct correlation; the lower it is, the more the construct
+correlations vary around it.</p></li>
 <li><p><strong>Population matrix.</strong> \(R = \Lambda\Phi\Lambda' +
    \mathrm{diag}(1 - \lambda^2)\), which is positive definite by
 construction.</p></li>
@@ -330,15 +327,15 @@ American Statistician, 79</em>(1), 23–29.
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered</span><span class="op">(</span><span class="fl">8</span>, n <span class="op">=</span> <span class="st">"metabus"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">R</span>, <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 1.00 0.41 0.14 0.14 0.21 0.47 0.53 0.53</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 0.41 1.00 0.16 0.15 0.16 0.37 0.42 0.46</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 0.14 0.16 1.00 0.06 0.13 0.13 0.23 0.19</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 0.14 0.15 0.06 1.00 0.74 0.08 0.16 0.04</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 0.21 0.16 0.13 0.74 1.00 0.09 0.17 0.05</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] 0.47 0.37 0.13 0.08 0.09 1.00 0.52 0.54</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [7,] 0.53 0.42 0.23 0.16 0.17 0.52 1.00 0.54</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [8,] 0.53 0.46 0.19 0.04 0.05 0.54 0.54 1.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      [,1] [,2] [,3]  [,4]  [,5]  [,6] [,7]  [,8]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 1.00 0.26 0.40  0.02  0.09  0.20 0.23  0.18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 0.26 1.00 0.57  0.06  0.01  0.22 0.27  0.27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 0.40 0.57 1.00  0.07  0.12  0.37 0.50  0.41</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 0.02 0.06 0.07  1.00  0.02 -0.04 0.06 -0.11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 0.09 0.01 0.12  0.02  1.00 -0.01 0.03 -0.04</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] 0.20 0.22 0.37 -0.04 -0.01  1.00 0.22  0.19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [7,] 0.23 0.27 0.50  0.06  0.03  0.22 1.00  0.21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [8,] 0.18 0.27 0.41 -0.11 -0.04  0.19 0.21  1.00</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Everything behind the draw</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered</span><span class="op">(</span><span class="fl">8</span>, n <span class="op">=</span> <span class="fl">250</span>, seed <span class="op">=</span> <span class="fl">42</span>, details <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -348,9 +345,9 @@ American Statistician, 79</em>(1), 23–29.
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 2 1 3 3 1 1 2</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Phi</span>, <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      [,1] [,2] [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 1.00 0.12 0.31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 0.12 1.00 0.21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 0.31 0.21 1.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 1.00 0.20 0.39</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 0.20 1.00 0.28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 0.39 0.28 1.00</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R</span>, <span class="fu">gen_clustered</span><span class="op">(</span><span class="fl">8</span>, n <span class="op">=</span> <span class="fl">250</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span></span></span>
@@ -359,15 +356,15 @@ American Statistician, 79</em>(1), 23–29.
 <span class="r-in"><span><span class="va">d</span><span class="op">$</span><span class="va">mean_r_pop</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>   <span class="co"># differs by sampling error</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1951157</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1801247</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R_pop</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">R_pop</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.1599934</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.419617</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Stress-test variants</span></span></span>
 <span class="r-in"><span><span class="va">R_high</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered_high_loadings</span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">R_comp</span> <span class="op">&lt;-</span> <span class="fu">gen_clustered_composite</span><span class="op">(</span><span class="fl">8</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/eigen.html" class="external-link">eigen</a></span><span class="op">(</span><span class="va">R_comp</span>, only.values <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">values</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -3.832998e-16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2.775536e-17</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

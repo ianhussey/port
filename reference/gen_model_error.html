@@ -27,7 +27,7 @@ Browne (CB) or Wu and Browne (WB) methods."><meta property="og:image" content="h
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -203,21 +203,21 @@ covariance structure as a random effect. <em>Psychometrika, 80</em>(3), 571–60
 <span class="r-in"><span><span class="va">R_me</span> <span class="op">&lt;-</span> <span class="fu">gen_model_error</span><span class="op">(</span><span class="va">d</span>, target_rmsea <span class="op">=</span> <span class="fl">0.05</span>, seed <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">R_me</span> <span class="op">-</span> <span class="va">d</span><span class="op">$</span><span class="va">R_pop</span>, <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        V1     V2     V3     V4     V5     V6     V7     V8     V9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V1  0.000 -0.006 -0.016 -0.047 -0.010 -0.008 -0.091  0.011 -0.005</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V2 -0.006  0.000  0.031 -0.009  0.017  0.002  0.021 -0.024 -0.019</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V3 -0.016  0.031  0.000 -0.053 -0.025  0.022  0.015  0.006 -0.012</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V4 -0.047 -0.009 -0.053  0.000  0.061 -0.004  0.046  0.013  0.025</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V5 -0.010  0.017 -0.025  0.061  0.000 -0.002  0.083 -0.033  0.025</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V6 -0.008  0.002  0.022 -0.004 -0.002  0.000  0.000 -0.002 -0.003</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V7 -0.091  0.021  0.015  0.046  0.083  0.000  0.000 -0.057  0.041</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V8  0.011 -0.024  0.006  0.013 -0.033 -0.002 -0.057  0.000 -0.025</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V9 -0.005 -0.019 -0.012  0.025  0.025 -0.003  0.041 -0.025  0.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V1  0.000 -0.004 -0.002 -0.017 -0.007 -0.009 -0.037  0.005 -0.001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V2 -0.004  0.000  0.009 -0.007  0.026  0.006  0.018 -0.026 -0.011</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V3 -0.002  0.009  0.000 -0.009 -0.008  0.011  0.003  0.001 -0.002</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V4 -0.017 -0.007 -0.009  0.000  0.058 -0.006  0.025  0.008  0.009</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V5 -0.007  0.026 -0.008  0.058  0.000 -0.005  0.088 -0.042  0.018</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V6 -0.009  0.006  0.011 -0.006 -0.005  0.000  0.000 -0.004 -0.003</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V7 -0.037  0.018  0.003  0.025  0.088  0.000  0.000 -0.041  0.017</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V8  0.005 -0.026  0.001  0.008 -0.042 -0.004 -0.041  0.000 -0.012</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V9 -0.001 -0.011 -0.002  0.009  0.018 -0.003  0.017 -0.012  0.000</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># With sampling error, and everything behind the draw</span></span></span>
 <span class="r-in"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu">gen_model_error</span><span class="op">(</span><span class="va">d</span>, target_rmsea <span class="op">=</span> <span class="fl">0.05</span>, n <span class="op">=</span> <span class="fl">300</span>, seed <span class="op">=</span> <span class="fl">2</span>, details <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>rmsea <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">rmsea</span>, cfi <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">cfi</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     rmsea       cfi </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0500000 0.9738173 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0500000 0.9908784 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

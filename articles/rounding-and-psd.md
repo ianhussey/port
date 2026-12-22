@@ -33,14 +33,14 @@ exactly 0. Round it to two decimals, as a journal would print it:
 R <- round(gen_clustered_composite(6, n = 200, seed = 3), 2)
 R
 #>       [,1]  [,2]  [,3]  [,4]  [,5]  [,6]
-#> [1,]  1.00 -0.34 -0.02 -0.20  0.17  0.25
-#> [2,] -0.34  1.00 -0.01  0.08 -0.12  0.38
-#> [3,] -0.02 -0.01  1.00  0.24 -0.09  0.66
-#> [4,] -0.20  0.08  0.24  1.00 -0.02  0.57
-#> [5,]  0.17 -0.12 -0.09 -0.02  1.00 -0.03
-#> [6,]  0.25  0.38  0.66  0.57 -0.03  1.00
+#> [1,]  1.00 -0.37 -0.20 -0.08  0.57  0.21
+#> [2,] -0.37  1.00  0.18 -0.04 -0.55  0.42
+#> [3,] -0.20  0.18  1.00  0.18 -0.40  0.64
+#> [4,] -0.08 -0.04  0.18  1.00 -0.02  0.56
+#> [5,]  0.57 -0.55 -0.40 -0.02  1.00 -0.22
+#> [6,]  0.21  0.42  0.64  0.56 -0.22  1.00
 min(eigen(R, symmetric = TRUE, only.values = TRUE)$values)
-#> [1] 0.00477
+#> [1] -0.00163
 ```
 
 The printed table has a negative eigenvalue, so a strict PSD check calls
@@ -57,9 +57,9 @@ check_corr_psd(R, decimals = 2)
 #>   verdict : CONSISTENT    (certified: in-box PSD matrix exhibited)
 #>   tier    : witness
 #>   p       : 6      delta : 0.005
-#>   corr    : min -0.34  max 0.66  mean 0.101  sd 0.279  (off-diagonal)
-#>   margin  : B_upper = 0.0227  (>= 0: no inconsistency certificate)
-#>   evidence: the reported matrix itself is PSD
+#>   corr    : min -0.55  max 0.64  mean 0.0587  sd 0.376  (off-diagonal)
+#>   margin  : B_upper = 0.0166  (>= 0: no inconsistency certificate)
+#>   evidence: an in-box matrix shrunk toward the diagonal is PSD
 ```
 
 ## How far can rounding move the smallest eigenvalue?
@@ -74,22 +74,22 @@ two or three decimals moved the smallest eigenvalue by:
 
 | Percentile | Shift in smallest eigenvalue (units of δ) |
 |:-----------|------------------------------------------:|
-| 0.1%       |                                     -2.46 |
+| 0.1%       |                                     -2.45 |
 | 0.5%       |                                     -1.95 |
 | 2.5%       |                                     -1.40 |
 | 50%        |                                     -0.10 |
-| 97.5%      |                                      1.09 |
+| 97.5%      |                                      1.08 |
 | 99.5%      |                                      1.45 |
-| 99.9%      |                                      1.80 |
+| 99.9%      |                                      1.79 |
 
 So 99% of shifts lie within ±2δ, far from the worst case of (p − 1)δ,
-which is 39δ at p = 40. Rounding alone moved the smallest eigenvalue
-below −3.5δ in only 15 of 525,000 tables rounded to two decimals (and
-none at three), and the 0.1th percentile stayed above −3.5δ in every
-condition studied but one: very reliable measures at p = 40 with n = 50,
-an extreme ratio of variables to cases (−3.6δ). That gives a rule of
-thumb, but only for tables like the simulated ones. port’s verdict needs
-no such assumption.
+which is 39δ at p = 40. What matters for a check is where the rounded
+table ends up. Only 3 of the 525,000 valid tables rounded to two
+decimals had a smallest eigenvalue below −3.5δ, and none of those
+rounded to three. Even in the hardest condition (very reliable measures,
+40 variables, 50 cases) it was 0.04%. That gives a rule of thumb, but
+only for tables like the simulated ones, with two or three decimals.
+port’s verdict needs no such assumption.
 
 ![Middle 98% (bars) and median (points) of the shift in the smallest
 eigenvalue caused by rounding half away from zero, in units of δ, by
@@ -120,7 +120,7 @@ In simulation 04, every one of these rounded valid tables was also
 checked with port. port flagged none of them as inconsistent. It cannot:
 the true matrix is always inside its own rounding box, and port only
 says `inconsistent` with a proof that no PSD matrix fits. The strict
-check flagged 35% of the tables with a composite.
+check flagged 37% of the tables with a composite.
 
 | Method | Realistic (gen_clustered) | Composite next to its items | High loadings |
 |:---|---:|---:|---:|
@@ -129,7 +129,7 @@ check flagged 35% of the tables with a composite.
 | Weyl bound, (p − 1)δ | 0.0% | 0.0% | 0.0% |
 | Frobenius bound | 0.0% | 0.0% | 0.0% |
 | Smallest eigenvalue \< −3.5δ | 0.0% | 0.0% | 0.0% |
-| Strict PSD (any negative eigenvalue) | 0.1% | 35.0% | 0.6% |
+| Strict PSD (any negative eigenvalue) | 0.1% | 37.3% | 0.3% |
 
 False alarms on rounded valid tables (simulation 04). {.table}
 
@@ -143,11 +143,11 @@ strict check, without the strict check’s false alarms:
 
 | Error | Weak PSD (port) | Eigenvector bound | Weyl bound, (p − 1)δ | Frobenius bound | Smallest eigenvalue \< −3.5δ | Strict PSD (any negative eigenvalue) |
 |:---|:---|:---|:---|:---|:---|:---|
-| digit misread (.7x as .3x) | 16% | 15% | 5% | 4% | 17% | 22% |
-| sign flip (largest \|r\|) | 79% | 79% | 78% | 78% | 79% | 80% |
-| sign flip (random cell) | 17% | 16% | 15% | 15% | 18% | 20% |
-| two sign flips | 31% | 31% | 27% | 27% | 33% | 35% |
-| All error types | 36% | 36% | 32% | 32% | 37% | 40% |
+| digit misread (.7x as .3x) | 22% | 21% | 8% | 8% | 24% | 26% |
+| sign flip (largest \|r\|) | 80% | 80% | 78% | 78% | 80% | 80% |
+| sign flip (random cell) | 18% | 18% | 15% | 15% | 19% | 21% |
+| two sign flips | 32% | 32% | 28% | 28% | 33% | 35% |
+| All error types | 38% | 38% | 33% | 33% | 39% | 41% |
 
 Proportion of tables with an injected error flagged, by method
 (simulation 04). {.table}

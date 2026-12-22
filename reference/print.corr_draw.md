@@ -40,6 +40,6 @@ gen_clustered(8, n = 200, seed = 1, details = TRUE)
 #> <corr_draw: gen_clustered>
 #> 8 variables; sampled with n = 200.
 #> Constructs: 2.
-#> Mean r 0.302 (SD 0.157); smallest eigenvalue 0.298.
+#> Mean r 0.174 (SD 0.182); smallest eigenvalue 0.255.
 #> Elements: R, R_pop, n, seed, rng_state, K, cluster, loadings, L, Phi, rho_j, mu_j, params 
 ```

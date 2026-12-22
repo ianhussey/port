@@ -30,15 +30,15 @@ Sampling error is optional.
 set.seed(1)
 R <- gen_clustered(8, n = "metabus")   # n drawn like the published tables'
 round(R, 2)
-#>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]
-#> [1,] 1.00 0.41 0.14 0.14 0.21 0.47 0.53 0.53
-#> [2,] 0.41 1.00 0.16 0.15 0.16 0.37 0.42 0.46
-#> [3,] 0.14 0.16 1.00 0.06 0.13 0.13 0.23 0.19
-#> [4,] 0.14 0.15 0.06 1.00 0.74 0.08 0.16 0.04
-#> [5,] 0.21 0.16 0.13 0.74 1.00 0.09 0.17 0.05
-#> [6,] 0.47 0.37 0.13 0.08 0.09 1.00 0.52 0.54
-#> [7,] 0.53 0.42 0.23 0.16 0.17 0.52 1.00 0.54
-#> [8,] 0.53 0.46 0.19 0.04 0.05 0.54 0.54 1.00
+#>      [,1] [,2] [,3]  [,4]  [,5]  [,6] [,7]  [,8]
+#> [1,] 1.00 0.26 0.40  0.02  0.09  0.20 0.23  0.18
+#> [2,] 0.26 1.00 0.57  0.06  0.01  0.22 0.27  0.27
+#> [3,] 0.40 0.57 1.00  0.07  0.12  0.37 0.50  0.41
+#> [4,] 0.02 0.06 0.07  1.00  0.02 -0.04 0.06 -0.11
+#> [5,] 0.09 0.01 0.12  0.02  1.00 -0.01 0.03 -0.04
+#> [6,] 0.20 0.22 0.37 -0.04 -0.01  1.00 0.22  0.19
+#> [7,] 0.23 0.27 0.50  0.06  0.03  0.22 1.00  0.21
+#> [8,] 0.18 0.27 0.41 -0.11 -0.04  0.19 0.21  1.00
 ```
 
 With `details = TRUE`, you also get everything behind the draw: the
@@ -55,12 +55,12 @@ d$K
 d$cluster
 #> [1] 2 2 1 3 3 1 1 2
 round(d$loadings, 2)
-#> [1]  0.86 -0.48  0.84 -0.09  0.52  0.14  0.22  0.25
+#> [1]  0.88 -0.45  0.86 -0.06  0.50  0.10  0.18  0.20
 round(d$Phi, 2)
 #>      [,1] [,2] [,3]
-#> [1,] 1.00 0.12 0.31
-#> [2,] 0.12 1.00 0.21
-#> [3,] 0.31 0.21 1.00
+#> [1,] 1.00 0.20 0.39
+#> [2,] 0.20 1.00 0.28
+#> [3,] 0.39 0.28 1.00
 d$n
 #> [1] 159
 ```
@@ -98,14 +98,14 @@ data:
 
 | Feature | fungible::simFA() | psych::sim.congeneric() / sim.hierarchical() | Onion / LKJ, clusterGeneration | port calibrated (MetaBUS) |
 |:---|:---|:---|:---|:---|
-| Absolute loadings | U(.3, .7): mean .50, SD .12 | .8, .7, .6, .5 / .4 to .8 | none (no factor structure) | Beta: mean 0.58, SD 0.26 |
-| Reverse-keyed variables | none | none | n/a | 8% |
-| Variables per construct | 3 | 4 / 3 | n/a | 3.9 on average, varying with p |
-| Construct (factor) correlations | 0 (orthogonal); oblique option bounded \|φ\| ≤ .5 | 1 factor / .56 to .72 | n/a | median 0.15; 90% between -0.38 and 0.67 |
+| Absolute loadings | U(.3, .7): mean .50, SD .12 | .8, .7, .6, .5 / .4 to .8 | none (no factor structure) | Beta: mean 0.56, SD 0.29 |
+| Reverse-keyed variables | none | none | n/a | 6% |
+| Variables per construct | 3 | 4 / 3 | n/a | 3.2 on average, varying with p |
+| Construct (factor) correlations | 0 (orthogonal); oblique option bounded \|φ\| ≤ .5 | 1 factor / .56 to .72 | n/a | median 0.17; 90% between -0.44 and 0.74 |
 | Off-diagonal correlations | implied | implied | symmetric around 0: half negative | 32% negative (MetaBUS) |
 
-The calibrated loadings are about twice as variable as simFA’s default,
-about one variable in twelve is reverse-keyed, and construct
+The calibrated loadings are more than twice as variable as simFA’s
+default, about one variable in sixteen is reverse-keyed, and construct
 correlations range from negative to strong rather than being zero or
 tightly bounded. These are the features that give real tables their
 shape: a right tail of strong within-construct correlations, a
@@ -129,7 +129,7 @@ achieve, each table’s own mean.
 | Generator | Mean r | SD of table means | Within-table SD | % negative | Median λmin | Eigenvalues \> 1 (share) | Distance from MetaBUS (KS, mean of 4) |
 |:---|---:|---:|---:|---:|---:|---:|---:|
 | MetaBUS | 0.13 | 0.15 | 0.23 | 31.6 | 0.25 | 0.35 | NA |
-| port: gen_clustered() | 0.13 | 0.13 | 0.23 | 31.1 | 0.25 | 0.32 | 0.05 |
+| port: gen_clustered() | 0.12 | 0.13 | 0.23 | 32.0 | 0.23 | 0.34 | 0.05 |
 | Onion / LKJ (eta = 1) | 0.00 | 0.09 | 0.33 | 50.1 | 0.02 | 0.42 | 0.56 |
 | clusterGeneration eigen (defaults) | 0.01 | 0.07 | 0.13 | 48.7 | 0.42 | 0.47 | 0.44 |
 | fungible simFA (defaults: orthogonal) | 0.07 | 0.05 | 0.13 | 37.3 | 0.54 | 0.40 | 0.43 |
@@ -175,8 +175,8 @@ of negative correlations, and smallest eigenvalue. Grey area: MetaBUS.
   shape of a table, not only its level.
 - **The calibrated generator matches all four features**, including the
   smallest eigenvalue, which was not a calibration target. Its remaining
-  misfit is in large tables with a high mean correlation, where real
-  tables are a little more variable.
+  misfit is in large tables with a high mean correlation, which are more
+  common in MetaBUS than in the generator.
 
 ## Tables with a given mean correlation
 
@@ -193,7 +193,7 @@ with the mean.
 
 R <- gen_clustered(12, mean_r = 0.20, n = 300, seed = 1)
 mean(R[upper.tri(R)])   # .20 in the population, plus sampling error
-#> [1] 0.195
+#> [1] 0.18
 ```
 
 To check this, every held-out port-consistent MetaBUS table (3,464
@@ -204,9 +204,9 @@ MetaBUS-like sample size. The three generators were
 conditioned on that table’s own mean, `Ravgr()` given that same mean,
 and the unconditional
 [`gen_clustered()`](https://ianhussey.github.io/port/reference/gen_clustered.md)
-for reference. 2 targets could not be reached (a negative mean in a
-large table) and are left out. For 6% of the tables, the target was
-outside the generator’s central 98% for that p, which gave a warning.
+for reference. Every target could be reached. For 7% of the tables, the
+target was outside the generator’s central 98% for that p, which gave a
+warning.
 
 ``` r
 
@@ -246,9 +246,9 @@ knitr::kable(ks_tab, digits = 3,
 
 |  | SD of r | % negative | Largest r | Smallest eigenvalue | Kaiser share | Average |
 |:---|---:|---:|---:|---:|---:|---:|
-| gen_clustered(mean_r = ) | 0.028 | 0.018 | 0.094 | 0.087 | 0.150 | 0.075 |
-| Ravgr (same mean r) | 0.485 | 0.166 | 0.514 | 0.226 | 0.323 | 0.343 |
-| gen_clustered() (unconditional) | 0.025 | 0.035 | 0.111 | 0.087 | 0.143 | 0.080 |
+| gen_clustered(mean_r = ) | 0.044 | 0.020 | 0.182 | 0.093 | 0.071 | 0.082 |
+| Ravgr (same mean r) | 0.489 | 0.173 | 0.511 | 0.223 | 0.318 | 0.343 |
+| gen_clustered() (unconditional) | 0.040 | 0.029 | 0.163 | 0.085 | 0.061 | 0.076 |
 
 Kolmogorov-Smirnov distance from the held-out MetaBUS tables (0 = same
 distribution). {.table}
@@ -258,18 +258,19 @@ distribution). {.table}
   zero to almost none in tables with a mean above .30. The conditioned
   generator reproduces this closely, although that relationship was
   never a calibration target. Up to a mean of .30, its spread within
-  tables and its smallest eigenvalues match too.
+  tables matches too.
 - **`Ravgr()` gets the mean right and the shape wrong.** At the same
   means, its tables have a little over half the real spread and a
   largest correlation that is far too small. Their smallest eigenvalues
   are too far from zero. The table’s mean alone does not tell `Ravgr()`
   how correlations are distributed in a real table.
-- **Remaining misfit.** In tables with a high mean (above .30), the
-  conditioned generator’s spread and largest correlation are somewhat
-  too high, and its smallest eigenvalue is too low: it reaches a high
-  mean with tables that have fewer, more tightly related constructs than
-  real tables do. This is the same misfit as in the unconditional
-  comparison above.
+- **Remaining misfit.** The conditioned generator’s largest correlation
+  is somewhat too high once the mean exceeds about .05, and its smallest
+  eigenvalue somewhat too low once it exceeds about .15. Both gaps, and
+  the spread within tables, are largest in tables with a mean above .30:
+  it reaches a high mean with tables that have fewer, more tightly
+  related constructs than real tables do. This is the same misfit as in
+  the unconditional comparison above.
 - **Conditioning costs little realism.** Its average distance from
   MetaBUS is about the same as the unconditional generator’s, but every
   table now has the requested mean.
@@ -308,12 +309,12 @@ distribution). {.table}
 
 The numbers above were computed by
 [`vignettes/articles/generator-comparison/compute.R`](https://github.com/ianhussey/port/blob/main/vignettes/articles/generator-comparison/compute.R)
-(run on 2026-12-21, port 0.3.0, fungible 2.4.8, clusterGeneration
+(run on 2026-12-22, port 0.8.0, fungible 2.4.8, clusterGeneration
 1.3.8), which needs the MetaBUS data in the repository’s
 `application/metabus/` folder. The section on a given mean correlation
 was computed by
 [`vignettes/articles/mean-r/compute.R`](https://github.com/ianhussey/port/blob/main/vignettes/articles/mean-r/compute.R)
-(run on 2026-12-21, port 0.3.0).
+(run on 2026-12-22, port 0.8.0).
 
 ## References
 

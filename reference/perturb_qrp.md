@@ -199,32 +199,32 @@ x$changes
 #> # A tibble: 3 × 7
 #>       i     j before after p_before p_target p_after
 #>   <int> <int>  <dbl> <dbl>    <dbl>    <dbl>   <dbl>
-#> 1     1     5  -0.09 -0.22    0.328   0.0161  0.0158
-#> 2     1     9   0.02  0.19    0.828   0.0370  0.0377
-#> 3     6     7  -0.11 -0.19    0.232   0.0372  0.0377
+#> 1     1     3   0.05  0.19    0.588   0.0383  0.0377
+#> 2     1     4   0.05  0.2     0.588   0.0298  0.0285
+#> 3     1     6   0.12  0.19    0.192   0.0370  0.0377
 
 med <- perturb_mediation(R, n = 120, full = TRUE, seed = 2)
 med$mediation
 #> # A tibble: 2 × 8
-#>   when       a        b  c_prime  indirect z_indirect p_indirect p_direct
-#>   <chr>  <dbl>    <dbl>    <dbl>     <dbl>      <dbl>      <dbl>    <dbl>
-#> 1 before  0.07 -0.00935 -0.00935 -0.000654    -0.1000     0.920     0.920
-#> 2 after   0.3  -0.3      0       -0.09        -2.35       0.0186    1    
+#>   when       a      b c_prime indirect z_indirect p_indirect p_direct
+#>   <chr>  <dbl>  <dbl>   <dbl>    <dbl>      <dbl>      <dbl>    <dbl>
+#> 1 before  0.15 -0.116   0.107  -0.0174     -0.999     0.318     0.248
+#> 2 after   0.3  -0.3     0      -0.09       -2.35      0.0186    1    
 
 fab <- perturb_fabricate(R, scope = "variable", dist = "uniform", seed = 3)
 fab$changes
 #> # A tibble: 9 × 4
 #>       i     j before after
 #>   <int> <int>  <dbl> <dbl>
-#> 1     1     5  -0.09  0.16
-#> 2     2     5   0.03 -0.03
-#> 3     3     5  -0.2  -0.05
-#> 4     4     5   0.11  0.07
-#> 5     5     6   0.1   0.07
-#> 6     5     7   0.04 -0.14
-#> 7     5     8   0.22 -0.07
-#> 8     5     9   0.25  0.06
-#> 9     5    10   0.06  0.08
+#> 1     1     5  -0.12  0.14
+#> 2     2     5   0.16  0   
+#> 3     3     5  -0.01 -0.02
+#> 4     4     5   0.12  0.07
+#> 5     5     6  -0.03  0.07
+#> 6     5     7   0.13 -0.09
+#> 7     5     8  -0.13 -0.03
+#> 8     5     9   0.2   0.06
+#> 9     5    10  -0.02  0.08
 check_corr_psd(fab$R, decimals = 2)$verdict
 #> [1] "consistent"
 ```

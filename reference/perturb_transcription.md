@@ -199,8 +199,8 @@ x$changes
 #> # A tibble: 2 × 4
 #>       i     j before after
 #>   <int> <int>  <dbl> <dbl>
-#> 1     3     5   0.06 -0.06
-#> 2     4     7   0.18 -0.18
+#> 1     3     5  -0.03  0.03
+#> 2     4     7   0.05 -0.05
 check_corr_psd(x$R, decimals = 2)$verdict
 #> [1] "consistent"
 
@@ -208,14 +208,14 @@ perturb_decimal_shift(R, k = 1, direction = "add_zero", seed = 3)$changes
 #> # A tibble: 1 × 4
 #>       i     j before after
 #>   <int> <int>  <dbl> <dbl>
-#> 1     1     6   0.45 0.045
+#> 1     1     8   0.15 0.015
 perturb_shift_cells(R, variables = 6)$changes
 #> # A tibble: 5 × 4
 #>       i     j before after
 #>   <int> <int>  <dbl> <dbl>
-#> 1     1     6   0.45  0.48
-#> 2     2     6   0.48  0.26
-#> 3     3     6   0.26  0.17
-#> 4     4     6   0.17  0.11
-#> 5     5     6   0.11  0.73
+#> 1     1     6   0.2   0.35
+#> 2     2     6   0.35  0.51
+#> 3     3     6   0.51  0.04
+#> 4     4     6   0.04 -0.07
+#> 5     5     6  -0.07  0.73
 ```
