@@ -35,10 +35,6 @@ Tables often have the reliabilities on the diagonal. `check_disattenuated_psd()`
 - Decide what a 1, a blank or a dash on the diagonal means (single-item variables such as age), and refuse square roots of the AVE, which are also printed there.
 - The diagonal needs its own `reliability_decimals`.
 
-## Recount the MetaBUS tables with mixed precision
-
-The count of 871 inconsistent tables gives every cell the largest number of decimals found in its table. At least 35 of them are clearly mixed and are consistent once each cell gets its own precision; one has two decimals in 1,025 of 1,035 cells. Repeat the screen with a `decimals` matrix, and update simulations 00, 01 and 04 and `application/metabus`.
-
 ## Refit models from a reported correlation matrix
 
 Add functions that refit regression, path and SEM models from a reported correlation matrix (plus the reported N, and SDs where unstandardised estimates are needed). They would return standardised betas, SEs, test statistics, p values and R², which could then be compared with the estimates the article reports.

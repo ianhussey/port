@@ -3143,22 +3143,23 @@ vertical-align: -.125em;
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(purrr)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(port)        <span class="co"># gen_onion(), gen_clustered(), stress variants</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>n_matrices <span class="ot">&lt;-</span> <span class="dv">2000</span>          <span class="co"># matrices per cell</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>etas       <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>ps         <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>offdiag <span class="ot">&lt;-</span> <span class="cf">function</span>(R) R[<span class="fu">upper.tri</span>(R)]</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># gen_onion() is port&#39;s: the same draws as</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># cov2cor(genPositiveDefMat(dim = p, covMethod = &quot;onion&quot;, eta = eta)$Sigma)</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>gen_eigen <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># package defaults: eigenvalues ~ U(lambdaLow = 1, lambdaLow * ratioLambda = 10)</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cov2cor</span>(<span class="fu">genPositiveDefMat</span>(<span class="at">dim =</span> p, <span class="at">covMethod =</span> <span class="st">&quot;eigen&quot;</span>)<span class="sc">$</span>Sigma)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;functions/helpers.R&quot;</span>)  <span class="co"># offdiag(), cell_decimals(), half_widths()</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>n_matrices <span class="ot">&lt;-</span> <span class="dv">2000</span>          <span class="co"># matrices per cell</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>etas       <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ps         <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>offdiag <span class="ot">&lt;-</span> <span class="cf">function</span>(R) R[<span class="fu">upper.tri</span>(R)]</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># gen_onion() is port&#39;s: the same draws as</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># cov2cor(genPositiveDefMat(dim = p, covMethod = &quot;onion&quot;, eta = eta)$Sigma)</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>gen_eigen <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># package defaults: eigenvalues ~ U(lambdaLow = 1, lambdaLow * ratioLambda = 10)</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cov2cor</span>(<span class="fu">genPositiveDefMat</span>(<span class="at">dim =</span> p, <span class="at">covMethod =</span> <span class="st">&quot;eigen&quot;</span>)<span class="sc">$</span>Sigma)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="simulate" class="level2">
@@ -3866,7 +3867,7 @@ Figure 2: Marginal distribution of off-diagonal correlations for three generato
     }
     new_corr_draw(out, &quot;gen_clustered&quot;)
 }
-&lt;bytecode: 0x56387412a3b8&gt;
+&lt;bytecode: 0x55cc25eb4aa8&gt;
 &lt;environment: namespace:port&gt;</code></pre>
 </div>
 </div>
@@ -4511,7 +4512,7 @@ Figure 8: Distribution across matrices of each matrix’s own mean r, SD of r a
 <p>MetaBUS is not ground truth for this check. Its matrices have already been through rounding in the article, any typos or reporting errors there, pairwise deletion, and extraction into MetaBUS. They therefore look like matrices <em>after</em> the processes we want to simulate, not before. The comparison below keeps that in view in two ways:</p>
 <ul>
 <li>The simulated twins are shown before and after rounding to the same number of decimals as their real counterpart. Rounded twins are the fairer comparison for MetaBUS.</li>
-<li>Each MetaBUS matrix is checked against what rounding alone could do. If every entry is rounded to d decimals, each entry moves by at most δ = 0.5 × 10^−d, so the smallest eigenvalue moves by at most (p − 1)·δ (a bound on the spectral norm of the rounding error matrix). A reported matrix whose smallest eigenvalue is below −(p − 1)·δ cannot have come from a PD matrix by rounding alone. Something else happened, either in the article or in extraction.</li>
+<li>Each MetaBUS matrix is checked against what rounding alone could do. If every entry is rounded to d decimals, each entry moves by at most δ = 0.5 × 10^−d, so the smallest eigenvalue moves by at most (p − 1)·δ (a bound on the spectral norm of the rounding error matrix). A reported matrix whose smallest eigenvalue is below −(p − 1)·δ cannot have come from a PD matrix by rounding alone. Something else happened, either in the article or in extraction. For tables that mix two and three decimals, each cell gets its own δ and the bound is the largest row sum of the δs, which is (p − 1)·δ when they are all equal.</li>
 </ul>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>min_eig <span class="ot">&lt;-</span> <span class="cf">function</span>(R) <span class="fu">min</span>(<span class="fu">eigen</span>(R, <span class="at">symmetric =</span> <span class="cn">TRUE</span>, <span class="at">only.values =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values)</span>
@@ -4519,7 +4520,7 @@ Figure 8: Distribution across matrices of each matrix’s own mean r, SD of r a
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  ev <span class="ot">&lt;-</span> <span class="fu">eigen</span>(R, <span class="at">symmetric =</span> <span class="cn">TRUE</span>, <span class="at">only.values =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">min</span>(ev) <span class="sc">&lt;=</span> <span class="dv">0</span>) <span class="cn">NA_real_</span> <span class="cf">else</span> <span class="fu">max</span>(ev) <span class="sc">/</span> <span class="fu">min</span>(ev)</span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co"># number of decimals the reported correlations use</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co"># largest number of decimals the reported correlations use (some tables mix two and three)</span></span>
 <span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>n_decimals <span class="ot">&lt;-</span> <span class="cf">function</span>(R) {</span>
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> R[<span class="fu">upper.tri</span>(R)]</span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (d <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>) <span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">abs</span>(<span class="fu">round</span>(x, d) <span class="sc">-</span> x) <span class="sc">&lt;</span> <span class="fl">1e-9</span>)) <span class="fu">return</span>(d)</span>
@@ -4531,39 +4532,41 @@ Figure 8: Distribution across matrices of each matrix’s own mean r, SD of r a
 <span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">decimals   =</span> <span class="fu">map_int</span>(matrixList, n_decimals),</span>
 <span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>         <span class="at">min_eigen  =</span> <span class="fu">map_dbl</span>(matrixList, min_eig),</span>
 <span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>         <span class="at">cond       =</span> <span class="fu">map_dbl</span>(matrixList, cond_num),</span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">round_bound =</span> (p <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="dv">10</span><span class="sc">^-</span>decimals,</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>         <span class="at">beyond_rounding =</span> min_eigen <span class="sc">&lt;</span> <span class="sc">-</span>round_bound)</span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a><span class="co"># simulated twins: population, with sampling error, and with sampling error then rounded</span></span>
-<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="co"># to the same number of decimals as the matching MetaBUS matrix (2 if unknown)</span></span>
-<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>twin_eig <span class="ot">&lt;-</span> twins <span class="sc">|&gt;</span></span>
-<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">decimals =</span> <span class="fu">coalesce</span>(metabus_eig<span class="sc">$</span>decimals, <span class="dv">2</span>L),</span>
-<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>         <span class="at">rounded  =</span> <span class="fu">map2</span>(sampled, decimals, \(R, d) <span class="fu">round</span>(R, d))) <span class="sc">|&gt;</span></span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix_id, p, population, sampled, rounded) <span class="sc">|&gt;</span></span>
-<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(population, sampled, rounded), <span class="at">names_to =</span> <span class="st">&quot;version&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;R&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">min_eigen =</span> <span class="fu">map_dbl</span>(R, min_eig),</span>
-<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>         <span class="at">cond      =</span> <span class="fu">map_dbl</span>(R, cond_num),</span>
-<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>         <span class="at">source    =</span> <span class="fu">recode</span>(version,</span>
-<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>                            <span class="at">population =</span> <span class="st">&quot;Clustered constructs (population)&quot;</span>,</span>
-<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>                            <span class="at">sampled    =</span> <span class="st">&quot;Clustered constructs (with sampling error)&quot;</span>,</span>
-<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>                            <span class="at">rounded    =</span> <span class="st">&quot;Clustered constructs (sampling error + rounded)&quot;</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix_id, p, source, min_eigen, cond)</span>
-<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>eig_long <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(metabus_eig <span class="sc">|&gt;</span> <span class="fu">transmute</span>(matrix_id, p, <span class="at">source =</span> <span class="st">&quot;MetaBUS&quot;</span>, min_eigen, cond),</span>
-<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a>                      twin_eig) <span class="sc">|&gt;</span></span>
-<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">source =</span> <span class="fu">factor</span>(source, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;MetaBUS&quot;</span>,</span>
-<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">&quot;Clustered constructs (population)&quot;</span>,</span>
-<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">&quot;Clustered constructs (with sampling error)&quot;</span>,</span>
-<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">&quot;Clustered constructs (sampling error + rounded)&quot;</span>)),</span>
-<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a>         <span class="at">p_bin  =</span> <span class="fu">cut</span>(p, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="cn">Inf</span>),</span>
-<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a>                      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;p = 3–5&quot;</span>, <span class="st">&quot;p = 6–8&quot;</span>, <span class="st">&quot;p = 9–12&quot;</span>, <span class="st">&quot;p = 13–20&quot;</span>, <span class="st">&quot;p = 21+&quot;</span>)))</span>
-<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a><span class="co"># saved for 02_rounding_simulation.qmd</span></span>
-<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a>metabus_eig <span class="sc">|&gt;</span></span>
-<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix_id, article, table, N, p, decimals, min_eigen) <span class="sc">|&gt;</span></span>
-<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.csv</span>(<span class="st">&quot;data/metabus_min_eigen.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a>pal_eig <span class="ot">&lt;-</span> <span class="fu">c</span>(pal_twin, <span class="st">&quot;Clustered constructs (sampling error + rounded)&quot;</span> <span class="ot">=</span> <span class="st">&quot;#e67e22&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">half_width =</span> <span class="fu">map</span>(matrixList, half_widths),</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>         <span class="at">delta       =</span> <span class="fu">map_dbl</span>(half_width, <span class="st">&quot;rms&quot;</span>),</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>         <span class="at">round_bound =</span> <span class="fu">map_dbl</span>(half_width, <span class="st">&quot;sum&quot;</span>),</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>         <span class="at">beyond_rounding =</span> min_eigen <span class="sc">&lt;</span> <span class="sc">-</span>round_bound)</span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a><span class="co"># simulated twins: population, with sampling error, and with sampling error then rounded</span></span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a><span class="co"># to the same number of decimals as the matching MetaBUS matrix (2 if unknown)</span></span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>twin_eig <span class="ot">&lt;-</span> twins <span class="sc">|&gt;</span></span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">decimals =</span> <span class="fu">coalesce</span>(metabus_eig<span class="sc">$</span>decimals, <span class="dv">2</span>L),</span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>         <span class="at">rounded  =</span> <span class="fu">map2</span>(sampled, decimals, \(R, d) <span class="fu">round</span>(R, d))) <span class="sc">|&gt;</span></span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix_id, p, population, sampled, rounded) <span class="sc">|&gt;</span></span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(population, sampled, rounded), <span class="at">names_to =</span> <span class="st">&quot;version&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;R&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">min_eigen =</span> <span class="fu">map_dbl</span>(R, min_eig),</span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>         <span class="at">cond      =</span> <span class="fu">map_dbl</span>(R, cond_num),</span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>         <span class="at">source    =</span> <span class="fu">recode</span>(version,</span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>                            <span class="at">population =</span> <span class="st">&quot;Clustered constructs (population)&quot;</span>,</span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>                            <span class="at">sampled    =</span> <span class="st">&quot;Clustered constructs (with sampling error)&quot;</span>,</span>
+<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>                            <span class="at">rounded    =</span> <span class="st">&quot;Clustered constructs (sampling error + rounded)&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix_id, p, source, min_eigen, cond)</span>
+<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>eig_long <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(metabus_eig <span class="sc">|&gt;</span> <span class="fu">transmute</span>(matrix_id, p, <span class="at">source =</span> <span class="st">&quot;MetaBUS&quot;</span>, min_eigen, cond),</span>
+<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>                      twin_eig) <span class="sc">|&gt;</span></span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">source =</span> <span class="fu">factor</span>(source, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;MetaBUS&quot;</span>,</span>
+<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">&quot;Clustered constructs (population)&quot;</span>,</span>
+<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">&quot;Clustered constructs (with sampling error)&quot;</span>,</span>
+<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">&quot;Clustered constructs (sampling error + rounded)&quot;</span>)),</span>
+<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>         <span class="at">p_bin  =</span> <span class="fu">cut</span>(p, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="cn">Inf</span>),</span>
+<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a>                      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;p = 3–5&quot;</span>, <span class="st">&quot;p = 6–8&quot;</span>, <span class="st">&quot;p = 9–12&quot;</span>, <span class="st">&quot;p = 13–20&quot;</span>, <span class="st">&quot;p = 21+&quot;</span>)))</span>
+<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a><span class="co"># saved for 00, 02 and 04; delta is the root mean square of the cells&#39; half-widths</span></span>
+<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a>metabus_eig <span class="sc">|&gt;</span></span>
+<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix_id, article, table, N, p, decimals, min_eigen, delta) <span class="sc">|&gt;</span></span>
+<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.csv</span>(<span class="st">&quot;data/metabus_min_eigen.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a>pal_eig <span class="ot">&lt;-</span> <span class="fu">c</span>(pal_twin, <span class="st">&quot;Clustered constructs (sampling error + rounded)&quot;</span> <span class="ot">=</span> <span class="st">&quot;#e67e22&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(eig_long, <span class="fu">aes</span>(min_eigen, <span class="at">colour =</span> source)) <span class="sc">+</span></span>
@@ -4696,7 +4699,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">-0.002</td>
 <td style="text-align: right;">0.281</td>
 <td style="text-align: right;">8.821</td>
-<td style="text-align: right;">0.033</td>
+<td style="text-align: right;">0.031</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">p = 6–8</td>
@@ -4732,7 +4735,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">-0.052</td>
 <td style="text-align: right;">0.217</td>
 <td style="text-align: right;">12.710</td>
-<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.053</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">p = 9–12</td>
@@ -4768,7 +4771,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">-0.239</td>
 <td style="text-align: right;">0.139</td>
 <td style="text-align: right;">20.487</td>
-<td style="text-align: right;">0.105</td>
+<td style="text-align: right;">0.101</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">p = 13–20</td>
@@ -4804,7 +4807,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">-0.606</td>
 <td style="text-align: right;">0.031</td>
 <td style="text-align: right;">45.323</td>
-<td style="text-align: right;">0.226</td>
+<td style="text-align: right;">0.207</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">p = 21+</td>
@@ -4840,7 +4843,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 </section>
 <section id="metabus-tables-to-check-against-the-original-articles" class="level3">
 <h3 class="anchored" data-anchor-id="metabus-tables-to-check-against-the-original-articles">MetaBUS tables to check against the original articles</h3>
-<p>The tables below are non-PD by more than rounding to their reported number of decimals could explain. Each is either an error in the article (typo, pairwise deletion across very different samples, a table stitched from several studies) or an error in extracting it into MetaBUS. Checking the worst of them against the original articles would show which, and so how far the MetaBUS eigenvalues reflect real reporting rather than the database.</p>
+<p>The tables below are non-PD by more than rounding to their reported decimals could explain. Each is either an error in the article (typo, pairwise deletion across very different samples, a table stitched from several studies) or an error in extracting it into MetaBUS. Checking the worst of them against the original articles would show which, and so how far the MetaBUS eigenvalues reflect real reporting rather than the database.</p>
 <p><code>excess</code> is how far the smallest eigenvalue is below the rounding bound. The ID is the article code, the matrix number within the article, and N. The full list is written to <code>data/metabus_beyond_rounding.csv</code>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>to_check <span class="ot">&lt;-</span> metabus_eig <span class="sc">|&gt;</span></span>
@@ -4854,7 +4857,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">nrow</span>(to_check), <span class="st">&quot;of&quot;</span>, <span class="fu">nrow</span>(metabus_eig), <span class="st">&quot;MetaBUS matrices are beyond what rounding can explain.</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>717 of 12547 MetaBUS matrices are beyond what rounding can explain.</code></pre>
+<pre><code>678 of 12547 MetaBUS matrices are beyond what rounding can explain.</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>to_check <span class="sc">|&gt;</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">25</span>) <span class="sc">|&gt;</span></span>
@@ -4910,8 +4913,8 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">22</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">-1.706</td>
-<td style="text-align: right;">0.011</td>
-<td style="text-align: right;">1.696</td>
+<td style="text-align: right;">0.105</td>
+<td style="text-align: right;">1.601</td>
 <td style="text-align: right;">0.890</td>
 </tr>
 <tr class="odd">
@@ -5059,30 +5062,6 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">0.760</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">JMP-27-3-216|1|146</td>
-<td style="text-align: left;">JMP-27-3-216</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">146.0</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">-0.968</td>
-<td style="text-align: right;">0.005</td>
-<td style="text-align: right;">0.963</td>
-<td style="text-align: right;">0.612</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">JOHP-18-3-241|1|187.5</td>
-<td style="text-align: left;">JOHP-18-3-241</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">187.5</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">-0.961</td>
-<td style="text-align: right;">0.009</td>
-<td style="text-align: right;">0.952</td>
-<td style="text-align: right;">0.930</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">JASP-41-9-2200|2|1245</td>
 <td style="text-align: left;">JASP-41-9-2200</td>
 <td style="text-align: right;">2</td>
@@ -5095,6 +5074,18 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">0.800</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">JMP-27-3-216|1|146</td>
+<td style="text-align: left;">JMP-27-3-216</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">146.0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.968</td>
+<td style="text-align: right;">0.018</td>
+<td style="text-align: right;">0.949</td>
+<td style="text-align: right;">0.612</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">JOHP-19-4-413|1|221</td>
 <td style="text-align: left;">JOHP-19-4-413</td>
 <td style="text-align: right;">1</td>
@@ -5106,7 +5097,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">0.932</td>
 <td style="text-align: right;">0.940</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">JASP-33-7-1457|1|104</td>
 <td style="text-align: left;">JASP-33-7-1457</td>
 <td style="text-align: right;">1</td>
@@ -5118,7 +5109,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">0.929</td>
 <td style="text-align: right;">0.990</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">JASP-42-4-834|1|10</td>
 <td style="text-align: left;">JASP-42-4-834</td>
 <td style="text-align: right;">1</td>
@@ -5130,7 +5121,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">0.918</td>
 <td style="text-align: right;">0.940</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">LQ-6-4-529|1|86</td>
 <td style="text-align: left;">LQ-6-4-529</td>
 <td style="text-align: right;">1</td>
@@ -5142,7 +5133,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">0.916</td>
 <td style="text-align: right;">0.890</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">JOB-22-7-759|1|124</td>
 <td style="text-align: left;">JOB-22-7-759</td>
 <td style="text-align: right;">1</td>
@@ -5153,6 +5144,18 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 <td style="text-align: right;">0.040</td>
 <td style="text-align: right;">0.889</td>
 <td style="text-align: right;">0.860</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">JOHP-18-3-241|1|187.5</td>
+<td style="text-align: left;">JOHP-18-3-241</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">187.5</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.961</td>
+<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">0.876</td>
+<td style="text-align: right;">0.930</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">PID-44-7-1562|1|1038</td>
@@ -5227,7 +5230,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
 {
     gen_clustered(p, mu = 0.83, phi = 7.2, n = n, ...)
 }
-&lt;bytecode: 0x5638737ef6c8&gt;
+&lt;bytecode: 0x55cc37e50280&gt;
 &lt;environment: namespace:port&gt;</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>gen_clustered_composite</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -5262,7 +5265,7 @@ Figure 10: Condition number (largest / smallest eigenvalue) of the positive def
     new_corr_draw(list(R = R, n = n, seed = seed, rng_state = rng_state, 
         composite_of = which(wt == 1), items = items), &quot;gen_clustered_composite&quot;)
 }
-&lt;bytecode: 0x5638737c7ff0&gt;
+&lt;bytecode: 0x55cc1da61df0&gt;
 &lt;environment: namespace:port&gt;</code></pre>
 </div>
 </div>

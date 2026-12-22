@@ -23,6 +23,7 @@ library(tidyr)
 library(purrr)
 library(ggplot2)
 library(port)        # gen_onion(), gen_clustered(), stress variants
+source("functions/helpers.R")  # offdiag(), cell_decimals(), half_widths()
 
 set.seed(42)
 
@@ -591,7 +592,7 @@ Whether rounding or perturbation makes a matrix non-positive-definite depends ma
 MetaBUS is not ground truth for this check. Its matrices have already been through rounding in the article, any typos or reporting errors there, pairwise deletion, and extraction into MetaBUS. They therefore look like matrices *after* the processes we want to simulate, not before. The comparison below keeps that in view in two ways:
 
 - The simulated twins are shown before and after rounding to the same number of decimals as their real counterpart. Rounded twins are the fairer comparison for MetaBUS.
-- Each MetaBUS matrix is checked against what rounding alone could do. If every entry is rounded to d decimals, each entry moves by at most δ = 0.5 × 10^−d, so the smallest eigenvalue moves by at most (p − 1)·δ (a bound on the spectral norm of the rounding error matrix). A reported matrix whose smallest eigenvalue is below −(p − 1)·δ cannot have come from a PD matrix by rounding alone. Something else happened, either in the article or in extraction.
+- Each MetaBUS matrix is checked against what rounding alone could do. If every entry is rounded to d decimals, each entry moves by at most δ = 0.5 × 10^−d, so the smallest eigenvalue moves by at most (p − 1)·δ (a bound on the spectral norm of the rounding error matrix). A reported matrix whose smallest eigenvalue is below −(p − 1)·δ cannot have come from a PD matrix by rounding alone. Something else happened, either in the article or in extraction. For tables that mix two and three decimals, each cell gets its own δ and the bound is the largest row sum of the δs, which is (p − 1)·δ when they are all equal.
 
 ```{r}
 #| label: eigen-compute
@@ -600,7 +601,7 @@ cond_num <- function(R) {
   ev <- eigen(R, symmetric = TRUE, only.values = TRUE)$values
   if (min(ev) <= 0) NA_real_ else max(ev) / min(ev)
 }
-# number of decimals the reported correlations use
+# largest number of decimals the reported correlations use (some tables mix two and three)
 n_decimals <- function(R) {
   x <- R[upper.tri(R)]
   for (d in 0:4) if (all(abs(round(x, d) - x) < 1e-9)) return(d)
@@ -612,7 +613,9 @@ metabus_eig <- tibble(matrix_id = names(matrixList), p = map_int(matrixList, nco
   mutate(decimals   = map_int(matrixList, n_decimals),
          min_eigen  = map_dbl(matrixList, min_eig),
          cond       = map_dbl(matrixList, cond_num),
-         round_bound = (p - 1) * 0.5 * 10^-decimals,
+         half_width = map(matrixList, half_widths),
+         delta       = map_dbl(half_width, "rms"),
+         round_bound = map_dbl(half_width, "sum"),
          beyond_rounding = min_eigen < -round_bound)
 
 # simulated twins: population, with sampling error, and with sampling error then rounded
@@ -639,9 +642,9 @@ eig_long <- bind_rows(metabus_eig |> transmute(matrix_id, p, source = "MetaBUS",
          p_bin  = cut(p, c(2, 5, 8, 12, 20, Inf),
                       labels = c("p = 3–5", "p = 6–8", "p = 9–12", "p = 13–20", "p = 21+")))
 
-# saved for 02_rounding_simulation.qmd
+# saved for 00, 02 and 04; delta is the root mean square of the cells' half-widths
 metabus_eig |>
-  select(matrix_id, article, table, N, p, decimals, min_eigen) |>
+  select(matrix_id, article, table, N, p, decimals, min_eigen, delta) |>
   write.csv("data/metabus_min_eigen.csv", row.names = FALSE)
 
 pal_eig <- c(pal_twin, "Clustered constructs (sampling error + rounded)" = "#e67e22")
@@ -702,7 +705,7 @@ eig_long |>
 
 ### MetaBUS tables to check against the original articles
 
-The tables below are non-PD by more than rounding to their reported number of decimals could explain. Each is either an error in the article (typo, pairwise deletion across very different samples, a table stitched from several studies) or an error in extracting it into MetaBUS. Checking the worst of them against the original articles would show which, and so how far the MetaBUS eigenvalues reflect real reporting rather than the database.
+The tables below are non-PD by more than rounding to their reported decimals could explain. Each is either an error in the article (typo, pairwise deletion across very different samples, a table stitched from several studies) or an error in extracting it into MetaBUS. Checking the worst of them against the original articles would show which, and so how far the MetaBUS eigenvalues reflect real reporting rather than the database.
 
 `excess` is how far the smallest eigenvalue is below the rounding bound. The ID is the article code, the matrix number within the article, and N. The full list is written to `data/metabus_beyond_rounding.csv`.
 
@@ -730,7 +733,7 @@ to_check |>
 - **The bulk of the matrices.** Up to 20 variables, the generator with sampling error has median smallest eigenvalues and condition numbers close to MetaBUS (for example .20 against .22 at 9 to 12 variables, and .14 against .14 at 13 to 20). At 21+ variables there is a gap: a median smallest eigenvalue of .09 simulated against .03 in MetaBUS.
 - **The lower tail.** The generator never produces a non-PD matrix before rounding. After sampling error and rounding to the reported decimals, it produces almost none (none in these twin sets, at any table size). MetaBUS has 2.5% non-PD matrices at 3 to 5 variables, rising to 41% at 21+.
 - **Rounding alone does little to these matrices.** Rounding to 2 or 3 decimals barely moves the smallest eigenvalue of a matrix that is not already almost singular. So, under this generator, most PD failures need something more than rounding. `02_rounding_simulation.qmd` quantifies this.
-- **About half of the non-PD MetaBUS matrices are beyond the rounding bound** (5.7% of all matrices, 23% at 21+ variables). Rounding cannot explain these, whatever the true matrix was. The other half are within the bound, so rounding of a nearly singular matrix could in principle explain them. The generator makes almost no matrices that close to the boundary.
+- **Just under half (46%) of the non-PD MetaBUS matrices are beyond the rounding bound** (5.4% of all matrices, 21% at 21+ variables). Rounding cannot explain these, whatever the true matrix was. The other half are within the bound, so rounding of a nearly singular matrix could in principle explain them. The generator makes almost no matrices that close to the boundary.
 - **A spike at zero.** 61 MetaBUS matrices contain an r of ±1 and about 180 have a smallest eigenvalue within .001 of zero. A correlation of 1 usually means a duplicated variable, a composite reported next to an identical score, or a transcription error. Real data rarely produce it.
 
 What this means for simulating rounding and perturbation:

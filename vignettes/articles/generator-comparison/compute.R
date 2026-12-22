@@ -15,9 +15,8 @@ out_file <- "vignettes/articles/generator-comparison/results.rds"
 
 # ---- MetaBUS: port-consistent tables only -----------------------------------
 load("application/metabus/data/raw/matrixList.RData")            # matrixList
-screen <- read.csv("simulations/data/metabus_port_screen.csv")   # port verdict per table
-keep   <- screen$matrix_id[screen$verdict != "inconsistent"]
-metabus <- matrixList[names(matrixList) %in% keep]
+split <- read.csv("simulations/data/metabus_split.csv")          # the port-consistent tables used for calibration
+metabus <- matrixList[split$matrix_id]
 ps <- vapply(metabus, ncol, integer(1))
 n_tables <- length(metabus)
 

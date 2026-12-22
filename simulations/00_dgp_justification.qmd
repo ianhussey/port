@@ -65,29 +65,28 @@ load("../application/metabus/data/raw/matrixList.RData")                        
 meta <- read.csv("data/metabus_min_eigen.csv")        # matrix_id, article, N, p, decimals, min_eigen
 stopifnot(identical(meta$matrix_id, names(matrixList)))
 meta_all <- meta
+# tables that an earlier screen wrongly excluded, and that the locked split therefore lacks
+metabus_reinstated <- read.csv("data/metabus_reinstated.csv")
 ```
 
 ## Only tables that port finds consistent
 
 MetaBUS is the reference the generator is calibrated and tested against, so tables that cannot be a rounded valid correlation matrix should not be part of the reference. A table is kept if port finds it **weakly PSD**: some valid correlation matrix (PSD, unit diagonal) rounds to the table as printed. Tables that port certifies as inconsistent are excluded. They are errors of some kind (in the article or in the extraction), and the checks of the worst MetaBUS tables against their source articles found exactly that. Errors are not what the generator is meant to reproduce: the later simulations add rounding, pairwise deletion and errors to the generator's matrices themselves.
 
-Every table with a non-negative smallest eigenvalue is PSD as printed and so trivially consistent. Each table with a negative smallest eigenvalue is checked with `check_corr_psd()` at its reported number of decimals (rounding to nearest, with the SDP fallback). For the `r sum(is.na(meta$decimals))` tables whose number of decimals MetaBUS does not record, the number of decimals is read off the values themselves (the fewest decimals that reproduce every cell, and 4 if the stored values have more).
+Every table with a non-negative smallest eigenvalue is PSD as printed and so trivially consistent. Each table with a negative smallest eigenvalue is checked with `check_corr_psd()` (rounding to nearest, with the SDP fallback). The number of decimals is read off the values, for every cell separately (`cell_decimals()` in `functions/helpers.R`), because many tables mix two and three decimals: in a table with three or more decimals, each cell gets the fewest decimals that show its value, but at least two. A trailing zero is lost in the stored values, so a cell printed as .350 is read as .35 and gets too wide a range. This can miss an error, but it cannot flag a valid table.
+
+Earlier versions of this document gave every cell the largest number of decimals found in its table. That made the ranges of two-decimal cells in mixed tables ten times too narrow, and called `r nrow(metabus_reinstated)` tables inconsistent that are not.
 
 ```{r}
 #| label: port-screen
 screen_file <- "data/metabus_port_screen.csv"
 if (rerun_simulation || !file.exists(screen_file)) {
-  shown_decimals <- function(R) {
-    x <- offdiag(R)
-    fits <- vapply(0:4, \(k) all(abs(x * 10^k - round(x * 10^k)) < 1e-6), TRUE)
-    if (any(fits)) which(fits)[1] - 1 else 4
-  }
   todo <- which(meta$min_eigen < 0)
   res <- mclapply(todo, function(i) {
     R <- matrixList[[i]]
-    d <- if (is.na(meta$decimals[i])) shown_decimals(R) else meta$decimals[i]
-    r <- port::check_corr_psd(R, decimals = d)
-    tibble(matrix_id = meta$matrix_id[i], decimals_used = d, verdict = r$verdict, tier = r$tier,
+    D <- cell_decimals(R)
+    r <- port::check_corr_psd(R, decimals = D)
+    tibble(matrix_id = meta$matrix_id[i], decimals_used = max(offdiag(D)), verdict = r$verdict, tier = r$tier,
            certified = r$certified, boundary = isTRUE(r$boundary))
   }, mc.cores = cores) |> bind_rows()
   screen <- meta |>
@@ -98,7 +97,7 @@ if (rerun_simulation || !file.exists(screen_file)) {
            tier = coalesce(tier, "eigenvalue"),
            certified = coalesce(certified, TRUE),
            boundary = coalesce(boundary, FALSE)) |>
-    select(-decimals)
+    select(matrix_id, decimals_used, verdict, tier, certified, boundary)
   write.csv(screen, screen_file, row.names = FALSE)
 }
 screen <- read.csv(screen_file)
@@ -108,7 +107,7 @@ meta <- meta |> mutate(screen = screen$verdict)
 
 ```{r}
 #| label: tbl-screen
-#| tbl-cap: "MetaBUS tables by number of variables: PSD as printed, not PSD but consistent with rounding (weakly PSD), and certified inconsistent (excluded). The last two columns give the tables and articles retained for calibration and testing."
+#| tbl-cap: "MetaBUS tables by number of variables: PSD as printed, not PSD but consistent with rounding (weakly PSD), and certified inconsistent (excluded). The last two columns give the eligible tables and their articles."
 screen_tab <- function(d) {
   d |>
     summarise(Tables = n(),
@@ -117,8 +116,8 @@ screen_tab <- function(d) {
               `Undecided` = sum(screen == "undecided"),
               `Inconsistent (excluded)` = sum(screen == "inconsistent"),
               `% excluded` = 100 * mean(screen == "inconsistent"),
-              `Retained` = sum(screen != "inconsistent"),
-              `Articles retained` = n_distinct(article[screen != "inconsistent"]))
+              `Eligible` = sum(screen != "inconsistent"),
+              `Articles eligible` = n_distinct(article[screen != "inconsistent"]))
 }
 screen_by_p <- bind_rows(
   meta |> mutate(bin = p_bins(p)) |> group_by(bin) |> screen_tab() |> mutate(bin = as.character(bin)),
@@ -131,11 +130,15 @@ art_lost <- n_distinct(meta$article) - n_distinct(meta$article[meta$screen != "i
 
 Of the `r format(nrow(meta), big.mark = ",")` MetaBUS tables, `r format(sum(meta$min_eigen < 0), big.mark = ",")` are not PSD as printed. Of those, port finds `r format(sum(meta$screen == "consistent"), big.mark = ",")` consistent with rounding and certifies `r format(n_excl, big.mark = ",")` (`r round(100 * n_excl / nrow(meta), 1)`% of all tables) as inconsistent; `r sum(meta$screen == "undecided")` are undecided and kept. `r format(sum(meta$screen == "consistent" & screen$boundary), big.mark = ",")` of the consistent tables sit on the boundary (consistent, but not certified). The exclusion is strongly size-selective: `r round(screen_by_p[["% excluded"]][1], 1)`% of tables with 3–5 variables are excluded against `r round(screen_by_p[["% excluded"]][4], 1)`% of tables with 16 or more, as expected, since a large table has more cells that can be wrong. So the targets for large tables change most: the retained tables with 16 or more variables have slightly fewer extreme correlations (1st and 99th percentiles of r −.42 and .76, against −.45 and .78 in all tables) and a slightly smaller SD of r within each table. The changes are small. The exclusion takes `r format(art_lost, big.mark = ",")` articles out of the data entirely (articles whose only tables are inconsistent).
 
-All calibration targets, the fit of N, the calibration and validation samples of (p, N) and the article bootstrap below use only the `r format(sum(meta$screen != "inconsistent"), big.mark = ",")` retained tables. There is no sensitivity analysis on the full set: the excluded tables are known to be wrong, and a generator that reproduced them would be worse, not better.
+All calibration targets, the fit of N, the calibration and validation samples of (p, N) and the article bootstrap below use only tables that port finds consistent. The `r nrow(metabus_reinstated)` tables that were wrongly excluded before are also left out: the train/test split below was drawn without them and is locked, and the calibration was run on it. That leaves `r format(sum(meta$screen != "inconsistent") - nrow(metabus_reinstated), big.mark = ",")` tables. Adding the `r nrow(metabus_reinstated)` to the training tables would hardly change what the generator is calibrated to (@tbl-reinstated). There is no sensitivity analysis on the full set: the excluded tables are known to be wrong, and a generator that reproduced them would be worse, not better.
 
 ```{r}
 #| label: data-retained
-keep <- meta$screen != "inconsistent"
+# Consistent tables that the locked split does not contain (see above).
+reinstated <- meta$matrix_id %in% metabus_reinstated$matrix_id
+stopifnot(all(meta$screen[reinstated] == "consistent"))
+matrices_reinstated <- matrixList[reinstated]
+keep <- meta$screen != "inconsistent" & !reinstated
 meta$decimals_used <- screen$decimals_used
 meta <- meta[keep, ]
 matrixList <- matrixList[keep]
@@ -180,6 +183,15 @@ matrixList <- matrixList[meta$matrix_id]      # training matrices only; test mat
 
 real <- summarise_matrices(matrixList)
 real_per <- per_matrix_stats(matrixList) |> mutate(source = "MetaBUS")
+```
+
+```{r}
+#| label: tbl-reinstated
+#| tbl-cap: "Effect of adding the wrongly excluded tables to the training tables: distance (loss) between the calibration targets with and without them. The final generator itself has a loss of about .11 on the training tables, and that of the training tables against the test tables is about .05."
+loss_parts(summarise_matrices(c(matrixList, matrices_reinstated)), real) |>
+  as.list() |> as_tibble() |>
+  mutate(Total = rowSums(across(everything())), .before = 1) |>
+  kable(digits = 4)
 ```
 
 ```{r}

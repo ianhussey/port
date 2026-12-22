@@ -485,7 +485,7 @@ low_tail |>
 
 ## Applying the cutoff to MetaBUS
 
-`01_correlation_generators.qmd` writes the smallest eigenvalue, p and number of decimals of every MetaBUS matrix to `data/metabus_min_eigen.csv`. Here each non-PD MetaBUS matrix is classified by whether its smallest eigenvalue is above −3.5δ for its number of decimals.
+`01_correlation_generators.qmd` writes the smallest eigenvalue, p and number of decimals of every MetaBUS matrix to `data/metabus_min_eigen.csv`. Here each non-PD MetaBUS matrix is classified by whether its smallest eigenvalue is above −3.5δ. In tables that mix two and three decimals each cell has its own δ, and the root mean square of these is used (the shift is roughly a weighted sum of the cells' rounding errors, so its size follows their root mean square).
 
 This classification assumes that the matrix as originally computed was valid. A matrix above the cutoff is *consistent with* rounding alone. It is not proof that nothing else went wrong.
 
@@ -497,7 +497,7 @@ metabus_class <- metabus |>
   filter(!is.na(decimals), decimals %in% 1:3) |>
   mutate(status = case_when(
     min_eigen >= 0                            ~ "PD",
-    min_eigen >= -3.5 * 0.5 * 10^-decimals    ~ "Non-PD, consistent with rounding",
+    min_eigen >= -3.5 * delta                 ~ "Non-PD, consistent with rounding",
     TRUE                                      ~ "Non-PD, beyond rounding"),
     status = factor(status, levels = c("PD", "Non-PD, consistent with rounding", "Non-PD, beyond rounding")),
     p_bin = cut(p, c(2, 5, 8, 12, 20, Inf),
@@ -537,7 +537,7 @@ Numbers below are from the run rendered here (K = 5000 per cell, saved in `data/
    What matters for a rule is where the rounded matrix ends up, not how far it moved. An earlier version of this document set the cutoff from the lowest percentiles of the *shift*. That is stricter than needed, because a matrix that moves far usually did not start at zero.
 5. **Half up and half away from zero give identical results.** The smallest eigenvalues are equal in every matrix, because correlations computed from data never sit exactly halfway. The distinction would matter only under double rounding.
 6. **Truncation is not like rounding to the nearest value.** It moves every correlation towards zero, which pulls the matrix towards the identity and usually *raises* the smallest eigenvalue. Its lower tail is shorter (0.5th percentile no lower than −2.2δ at 2 decimals, and that only at p/n near 1), so truncation causes fewer violations. Results for truncation should not be pooled with rounding to the nearest value.
-7. **In MetaBUS**, 563 non-PD matrices (39%) are above −3.5δ for their number of decimals, so rounding alone could plausibly explain them, and 876 (61%) are below it (tables with 1 to 3 decimals). port's certified test, which needs no simulation, proves 840 of the 876, and 10 of the 563, impossible under rounding.
+7. **In MetaBUS**, 602 non-PD matrices (42%) are above −3.5δ for their number of decimals, so rounding alone could plausibly explain them, and 837 (58%) are below it (tables with 1 to 3 decimals). port's certified test, which needs no simulation, proves 802 of the 837, and 12 of the 602, impossible under rounding.
 
 # Limitations
 
