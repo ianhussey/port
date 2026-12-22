@@ -73,14 +73,17 @@ check_corr_psd_batch <- function(
 
   for (i in seq_len(n)) {
     res <- tryCatch(
-      check_corr_psd(
-        mats[[i]],
-        decimals = decimals,
-        delta = delta,
-        tau = tau,
-        rounding = rounding,
-        sdp = sdp,
-        boundary_tol = boundary_tol
+      .warn_with_id(
+        check_corr_psd(
+          mats[[i]],
+          decimals = decimals,
+          delta = delta,
+          tau = tau,
+          rounding = rounding,
+          sdp = sdp,
+          boundary_tol = boundary_tol
+        ),
+        ids[i]
       ),
       error = function(e) e
     )

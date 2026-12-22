@@ -91,3 +91,119 @@
   dimnames(R) <- NULL
   R
 }
+
+# Validate a single `decimals` or `delta` for the functions that support only
+# a uniform nearest-rounding box, and return the half-width.
+.uniform_delta <- function(decimals, delta, p) {
+  if (is.matrix(decimals) || is.matrix(delta)) {
+    stop(
+      "Only a single `decimals` or `delta` is supported here (no per-cell ",
+      "precision).",
+      call. = FALSE
+    )
+  }
+  .validate_precision(decimals, delta, "nearest", p)
+  if (is.null(delta)) 0.5 * 10^(-decimals) else delta
+}
+
+# Validate the precision arguments shared by check_corr_psd() and
+# check_witness(): `decimals` or `delta` (scalar or p x p matrix) and the
+# rounding rule. Errors on invalid input; returns nothing.
+.validate_precision <- function(decimals, delta, rounding, p) {
+  dec_ok <- function(x) {
+    is.numeric(x) &&
+      !anyNA(x) &&
+      all(is.finite(x)) &&
+      all(x >= 0) &&
+      all(x == round(x))
+  }
+  if (is.null(delta)) {
+    if (is.matrix(decimals)) {
+      if (
+        !all(dim(decimals) == p) ||
+          !dec_ok(decimals) ||
+          max(abs(decimals - t(decimals))) > 0
+      ) {
+        stop(
+          "A `decimals` matrix must be p x p, symmetric, with non-negative ",
+          "integer entries.",
+          call. = FALSE
+        )
+      }
+    } else if (!(length(decimals) == 1L && dec_ok(decimals))) {
+      stop(
+        "`decimals` must be a single non-negative integer (or a p x p matrix).",
+        call. = FALSE
+      )
+    }
+  } else {
+    if (!identical(rounding, "nearest")) {
+      stop(
+        "Supply `decimals` (not `delta`) when `rounding` is not \"nearest\": ",
+        "asymmetric boxes are derived from the decimal width.",
+        call. = FALSE
+      )
+    }
+    if (is.matrix(delta)) {
+      if (
+        !all(dim(delta) == p) ||
+          anyNA(delta) ||
+          any(!is.finite(delta)) ||
+          any(delta < 0) ||
+          max(abs(delta - t(delta))) > 0
+      ) {
+        stop(
+          "A `delta` matrix must be p x p, symmetric, non-negative and finite.",
+          call. = FALSE
+        )
+      }
+    } else if (
+      !(is.numeric(delta) &&
+        length(delta) == 1L &&
+        is.finite(delta) &&
+        delta >= 0)
+    ) {
+      stop(
+        "`delta` must be a single non-negative finite number (or a p x p matrix).",
+        call. = FALSE
+      )
+    }
+  }
+  invisible()
+}
+
+# Warn if every reported value fits one decimal place fewer than declared: the
+# table was then probably printed to fewer decimals, and a box that is too
+# narrow can flag a valid table. Zeros and ones say nothing about precision.
+# With four other values, this happens by chance once in 10,000 tables.
+.warn_coarser_values <- function(R, decimals, min_values = 4L) {
+  r <- R[upper.tri(R)]
+  r <- r[!is.na(r) & r != 0 & abs(r) != 1]
+  if (decimals < 1 || length(r) < min_values) {
+    return(invisible())
+  }
+  x <- r * 10^(decimals - 1)
+  if (all(abs(x - round(x)) < 1e-8)) {
+    warning(
+      sprintf(
+        paste0(
+          "Every reported value fits %d decimal place(s), but `decimals = %d`. If ",
+          "the table was printed to fewer decimals, set `decimals` accordingly: a ",
+          "box that is too narrow can flag a valid table."
+        ),
+        as.integer(decimals - 1),
+        as.integer(decimals)
+      ),
+      call. = FALSE
+    )
+  }
+  invisible()
+}
+
+# Prefix warnings raised for one table of a batch with that table's id.
+.warn_with_id <- function(expr, id) {
+  withCallingHandlers(expr, warning = function(w) {
+    warning(sprintf("Table %s: %s", id, conditionMessage(w)), call. = FALSE)
+    invokeRestart("muffleWarning")
+  })
+}

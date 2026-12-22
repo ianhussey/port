@@ -71,12 +71,15 @@ localize_psd_fault_batch <- function(
 
   for (i in seq_len(n)) {
     lf <- tryCatch(
-      localize_psd_fault(
-        mats[[i]],
-        decimals = decimals,
-        delta = delta,
-        verify = verify,
-        sparse_k = sparse_k
+      .warn_with_id(
+        localize_psd_fault(
+          mats[[i]],
+          decimals = decimals,
+          delta = delta,
+          verify = verify,
+          sparse_k = sparse_k
+        ),
+        ids[i]
       ),
       error = function(e) e
     )

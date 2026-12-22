@@ -34,7 +34,7 @@ test_that("a larger clearly-indefinite matrix is inconsistent", {
   R <- matrix(0.8, 5, 5)
   diag(R) <- 1
   R[1, 2] <- R[2, 1] <- -0.8
-  res <- check_corr_psd(R, decimals = 2)
+  res <- check_corr_psd(R, delta = 0.005)
   expect_equal(res$verdict, "inconsistent")
   expect_true(res$b_upper < 0)
 })

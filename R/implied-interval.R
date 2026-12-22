@@ -140,19 +140,21 @@
 #'   to interrogate. Defaults to the `NA` off-diagonal cell(s) if any.
 #' @param decimals,delta Rounding precision (as in [check_corr_psd()]); used for
 #'   the `required_edit` of reported cells and for the box path.
-#' @param hold `"points"` (default) holds the other cells at their reported
-#'   values -- a fast closed form and the cleanest partial-correlation reading;
-#'   `"box"` lets the other cells roam their rounding boxes (rigorous, reuses the
-#'   box feasibility oracle).
+#' @param hold `"box"` (default) lets the other cells take any value that rounds
+#'   to the reported one. `"points"` holds them at their reported values: a fast
+#'   closed form and the cleanest partial-correlation reading, but the reported
+#'   values are treated as exact. A valid table is often not PSD as printed (for
+#'   example when it contains a composite and its parts), and `"points"` then
+#'   returns `"empty"` or a needless correction. Use it only for exact values.
 #' @param verify Passed to the box oracle when `hold = "box"`.
 #'
 #' @return A [tibble][tibble::tibble] with columns `i`, `j`, `reported`, `lo`,
 #'   `hi`, `required_edit` (signed distance from the rounding box to `[lo, hi]`;
-#'   `NA` for missing cells), `hold`, and `status`: `"feasible"`, or `"empty"`
-#'   when no interval was found. With `hold = "points"`, `"empty"` means that no
-#'   value of the cell makes the matrix PSD while the other cells keep their
-#'   reported values (for example because the other cells are inconsistent among
-#'   themselves).
+#'   `NA` for missing cells), `hold`, and `status`: `"feasible"`; `"empty"` when
+#'   no value of the cell makes the matrix PSD given the other cells (for example
+#'   because they are inconsistent among themselves); or `"undecided"` when the
+#'   search settled neither (only with `hold = "box"`, near the boundary; Rcsdp
+#'   usually settles these).
 #' @examples
 #' R <- matrix(c(1, 0.5, 0.5, 0.82,
 #'               0.5, 1, 0.5, 0.82,
@@ -167,15 +169,13 @@ implied_interval <- function(
   cells = NULL,
   decimals = 2,
   delta = NULL,
-  hold = c("points", "box"),
+  hold = c("box", "points"),
   verify = TRUE
 ) {
   hold <- match.arg(hold)
   R <- .validate_corr_na(R)
   p <- nrow(R)
-  if (is.null(delta)) {
-    delta <- 0.5 * 10^(-decimals)
-  }
+  delta <- .uniform_delta(decimals, delta, p)
 
   if (is.null(cells)) {
     na_idx <- which(is.na(R) & upper.tri(R), arr.ind = TRUE)
@@ -224,6 +224,7 @@ implied_interval <- function(
       )
     }
     reported <- R[i, j]
+    undecided <- FALSE
     if (identical(hold, "points")) {
       iv <- .implied_interval_points(R, i, j)
     } else {
@@ -249,12 +250,18 @@ implied_interval <- function(
         iv <- c(lo = lo_ij, hi = hi_ij)
       } else {
         iv <- c(lo = NA_real_, hi = NA_real_)
+        undecided <- !identical(fo$status, "infeasible")
       }
     }
-    status <- if (any(is.na(iv))) "empty" else "feasible"
+    status <- if (undecided) {
+      "undecided"
+    } else if (any(is.na(iv))) {
+      "empty"
+    } else {
+      "feasible"
+    }
     if (is.na(reported)) {
-      edit <- NA_real_
-      if (status == "feasible") status <- "feasible" # imputation
+      edit <- NA_real_ # imputation
     } else {
       edit <- if (status == "feasible") {
         .signed_gap(reported - delta, reported + delta, iv["lo"], iv["hi"])

@@ -74,13 +74,13 @@ test_that("single bad cell yields verdict 'cell'", {
 })
 
 test_that("bad variable column yields verdict 'variable'", {
-  lf <- localize_psd_fault(variable_R, decimals = 2)
+  lf <- localize_psd_fault(variable_R, delta = 0.005)
   expect_equal(lf$verdict, "variable")
   expect_equal(lf$implicated$variable, 4L)
 })
 
 test_that("two-cell joint fault yields verdict 'joint'", {
-  lf <- localize_psd_fault(joint_R, decimals = 2)
+  lf <- localize_psd_fault(joint_R, delta = 0.005)
   expect_equal(lf$verdict, "joint")
   expect_gte(nrow(lf$implicated$cells), 2L)
   expect_true(is.null(lf$implicated$variable))

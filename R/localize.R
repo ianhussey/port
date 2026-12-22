@@ -138,9 +138,11 @@ localize_psd_fault <- function(
     }
   } else {
     R <- if (is.matrix(x) && is.numeric(x) && anyNA(x)) .validate_corr_na(x) else .validate_corr(x)
-    if (is.null(delta)) {
-      delta <- 0.5 * 10^(-decimals)
+    if (is.null(delta) && !is.matrix(decimals)) {
+      .validate_precision(decimals, delta, "nearest", nrow(R))
+      .warn_coarser_values(R, decimals)
     }
+    delta <- .uniform_delta(decimals, delta, nrow(R))
     chk <- check_corr_psd(R, delta = delta)
   }
   p <- nrow(R)

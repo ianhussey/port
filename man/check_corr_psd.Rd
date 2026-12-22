@@ -23,7 +23,9 @@ large ones error. \code{p >= 2} is required. Off-diagonal \code{NA} entries
 stronger claim "inconsistent whatever the unreported values were").}
 
 \item{decimals}{Decimal places the off-diagonals were rounded to: a single
-integer, or a \verb{p x p} symmetric matrix for mixed-precision tables.}
+integer, or a \verb{p x p} symmetric matrix for mixed-precision tables. Declaring
+too many decimals makes the box too narrow and can flag a valid table, so a
+warning is given if every reported value fits fewer decimals.}
 
 \item{delta}{Optional absolute half-width(s) of the rounding box: a scalar or
 a \verb{p x p} symmetric matrix. Overrides \code{decimals}; requires
@@ -139,5 +141,5 @@ check_corr_psd(G, decimals = 2)
 
 }
 \seealso{
-\code{\link[=certificate]{certificate()}}, \code{\link[=check_corr_psd_batch]{check_corr_psd_batch()}}
+\code{\link[=certificate]{certificate()}}, \code{\link[=check_witness]{check_witness()}}, \code{\link[=check_corr_psd_batch]{check_corr_psd_batch()}}
 }
