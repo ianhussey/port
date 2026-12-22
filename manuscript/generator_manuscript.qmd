@@ -14,7 +14,8 @@ overfitting checks), simulations/01_correlation_generators.qmd (comparison with 
 generators and MetaBUS), simulations/functions/generators.R (gen_clustered()).
 Decisions already taken (Ian, Dec 2026):
 - Calibrate and test only on the MetaBUS tables that port finds consistent with rounding
-  (871 of 12,547 excluded). No full-set sensitivity analysis; quantify what is excluded.
+  (830 of 12,547 excluded, plus 41 set aside because an earlier screen wrongly excluded them
+  before the train/test split was locked). No full-set sensitivity analysis; quantify what is excluded.
 - MetaBUS is a reference, not ground truth.
 - Every parameter needs an explicit justification from a plausible DGP.
 - The onion/LKJ method is not a realistic generator of observed-variable matrices
@@ -182,7 +183,7 @@ The **domain of interest** is scale-level correlation tables reported in quantit
 
 **Database.** MetaBUS (Bosco, Steel, Oswald, Uggerslev & Field, 2015; Bosco et al., 2017 (check)) is a curated database of correlation tables extracted from applied psychology and management journals. Our extraction holds 12,547 matrices from 10,221 articles in 28 journals (version and years: check), each with N and, for all but 15, the number of reported decimals. Tables have 3 to 46 variables (median 9).
 
-**Eligibility.** We required at least three variables and a reported N, and excluded tables that are certified to be inconsistent with rounding. A table printed to d decimals is consistent if at least one valid correlation matrix rounds to it cell by cell; if none does, it cannot have come from any DGM and must contain an error, in the article or in the extraction. We tested this with `check_corr_psd()` in the R package port (Hussey, 2026 (check)), a certified weak-PSD test of the box of matrices within ±½·10^−d of the printed values (Hladík, 2018). The screen has no threshold chosen from the data, so it cannot favour any generator, and it is conservative: errors that leave a table consistent stay in. It excluded 871 tables (6.9%), from 1.1% of tables with 3 to 5 variables to 21.1% of tables with 16 or more, leaving 11,676 tables (Table S2). The screen was added after an earlier calibration on all tables, whose values we report for comparison (Table S7).
+**Eligibility.** We required at least three variables and a reported N, and excluded tables that are certified to be inconsistent with rounding. A table printed to d decimals is consistent if at least one valid correlation matrix rounds to it cell by cell; if none does, it cannot have come from any DGM and must contain an error, in the article or in the extraction. We tested this with `check_corr_psd()` in the R package port (Hussey, 2026 (check)), a certified weak-PSD test of the box of matrices within ±½·10^−d of the printed values (Hladík, 2018), with d read off each cell, because many tables mix two and three decimals. The screen has no threshold chosen from the data, so it cannot favour any generator, and it is conservative: errors that leave a table consistent stay in. It excluded 830 tables (6.6%), from 1.1% of tables with 3 to 5 variables to 20.1% of tables with 16 or more. A further 41 consistent tables were set aside: an earlier screen, which gave all cells of a table the same number of decimals, had wrongly excluded them before the train/test split was drawn and locked. This left 11,676 tables (Table S2). The screen was added after an earlier calibration on all tables, whose values we report for comparison (Table S7).
 
 **Train/test split.** Because tables from one article share authors, samples and coding, we split by article: 30% of articles, stratified by the size of each article's largest table, went to a test set (3,464 tables from 2,863 articles) and the rest to a training set (8,212 tables from 6,684 articles). The split was drawn once with a fixed seed, saved, and never redrawn. All tuning used the training set; the test set was scored once at the end. The split protects the parameter values and the final choice between candidates, but not the generator's form, which was chosen in earlier rounds of this work that saw all of MetaBUS.
 
@@ -294,19 +295,19 @@ Conditioning on each test table's mean reproduced how a table's shape changes wi
 | Onion η | 1 | Researcher-specified, of convenience | Makes no material difference |
 | Rounding | 2 or 3 decimals | Researcher-specified, of interest (optional) | Where a comparison or use requires it |
 
-**Eligibility details.** Criteria: p ≥ 3 and N reported (D3); consistency with rounding (D2), assessed by port's certified test with a semidefinite-programming fallback. 1,461 tables (11.6%) were not PSD as printed; 590 were consistent with rounding and 871 inconsistent, none undecided. For the 15 tables without recorded decimals, the fewest decimals reproducing every value were used (11,170 tables had two decimals, 1,241 three, 118 four, 3 one). A check of 21 of the worst non-PD tables against their sources (application/metabus/source_checks/) found about half were extraction errors, mostly dropped minus signs. No sensitivity analysis restores the excluded tables: they are known to be wrong. All eligible tables were used, so no maximum was needed.
+**Eligibility details.** Criteria: p ≥ 3 and N reported (D3); consistency with rounding (D2), assessed by port's certified test with a semidefinite-programming fallback. 1,461 tables (11.6%) were not PSD as printed; 631 were consistent with rounding and 830 inconsistent, none undecided. The largest number of decimals in a table was two in 11,170 tables, three in 1,241, four in 118, one in 3, and more than four in 15. In tables with three or more decimals, each cell was tested with the fewest decimals that show its value, at least two and at most four. Trailing zeros are lost in the database, so this can miss an error but cannot exclude a valid table. An earlier screen used the largest number of decimals for every cell and excluded 871 tables. The 41 that are consistent were not added back, because the split was locked and the calibration run without them; adding them to the training tables moves the calibration targets by only .005 in the calibration loss, against .114 for the generator itself. A check of 21 of the worst non-PD tables against their sources (application/metabus/source_checks/) found about half were extraction errors, mostly dropped minus signs. No sensitivity analysis restores the excluded tables: they are known to be wrong. All eligible tables were used, so no maximum was needed.
 
-: Table S2. Eligibility and screening by p. "Consistent": not PSD as printed but consistent with rounding.
+: Table S2. Eligibility and screening by p. "Consistent": not PSD as printed but consistent with rounding. "Set aside": consistent tables that an earlier screen wrongly excluded.
 
-| p | Tables | PSD as printed | Consistent | Excluded | % excluded | Retained | Train tables | Test tables |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3–5 | 2,105 | 2,053 | 28 | 24 | 1.1 | 2,081 | 1,473 | 608 |
-| 6–10 | 5,953 | 5,473 | 214 | 266 | 4.5 | 5,687 | 4,002 | 1,685 |
-| 11–15 | 3,063 | 2,580 | 203 | 280 | 9.1 | 2,783 | 1,946 | 837 |
-| 16+ | 1,426 | 980 | 145 | 301 | 21.1 | 1,125 | 791 | 334 |
-| All | 12,547 | 11,086 | 590 | 871 | 6.9 | 11,676 | 8,212 | 3,464 |
+| p | Tables | PSD as printed | Consistent | Excluded | % excluded | Set aside | Retained | Train tables | Test tables |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3–5 | 2,105 | 2,053 | 29 | 23 | 1.1 | 1 | 2,081 | 1,473 | 608 |
+| 6–10 | 5,953 | 5,473 | 225 | 255 | 4.3 | 11 | 5,687 | 4,002 | 1,685 |
+| 11–15 | 3,063 | 2,580 | 218 | 265 | 8.7 | 15 | 2,783 | 1,946 | 837 |
+| 16+ | 1,426 | 980 | 159 | 287 | 20.1 | 14 | 1,125 | 791 | 334 |
+| All | 12,547 | 11,086 | 631 | 830 | 6.6 | 41 | 11,676 | 8,212 | 3,464 |
 
-**Split.** Articles were assigned to the p bin of their largest eligible table and 30% per bin drawn for the test set (seed 20261221; 29.2% to 30.1% of tables per bin). 674 articles had no eligible table.
+**Split.** Articles were assigned to the p bin of their largest eligible table and 30% per bin drawn for the test set (seed 20261221; 29.2% to 30.1% of tables per bin). 674 articles had no retained table.
 
 **Sample size.** Fitted by maximum likelihood to the 8,212 training values of N: log-normal, log-logistic, gamma, Weibull and negative binomial. None fitted the whole range (N up to 1.6 million); the log-logistic had the best likelihood. The quartile-matched log-normal was kept because it is closest in the lower tail (1st and 5th percentiles 26 and 47, against 24 and 50), which is what matters for sampling error, and is easy to vary. Spearman's ρ between p and log N is .17; N is drawn independently of p.
 

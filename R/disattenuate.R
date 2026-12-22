@@ -57,7 +57,7 @@ disattenuate <- function(R, reliability) {
     )
   }
   if (any(reliability <= 0) || any(reliability > 1)) {
-    stop("`reliability` values must lie in (0, 1].", call. = FALSE)
+    stop(.reliability_range_message(reliability), call. = FALSE)
   }
   if (length(reliability) == 1L) rep(reliability, p) else reliability
 }
@@ -311,6 +311,7 @@ check_disattenuated_psd <- function(
   items = NULL,
   sampling_level = 0.01
 ) {
+  reported <- R
   R <- .validate_corr_maybe_na(R)
   p <- nrow(R)
   .validate_reliability_precision(decimals, reliability, reliability_decimals)
@@ -327,6 +328,10 @@ check_disattenuated_psd <- function(
   ) {
     stop("`max_plausible_r` must be a single number in (0, 1].", call. = FALSE)
   }
+  .report_input(reported, decimals, reliability)
+  if (!is.null(reliability)) {
+    .warn_total(R)
+  }
   delta_R <- 0.5 * 10^(-decimals)
   delta_rel <- if (is.null(reliability) || is.infinite(reliability_decimals)) {
     0
@@ -335,7 +340,7 @@ check_disattenuated_psd <- function(
   }
   cutoff <- max_plausible_r
 
-  observed <- check_corr_psd(R, decimals = decimals)$verdict
+  observed <- .muffle_input_warnings(check_corr_psd(R, decimals = decimals))$verdict
   thr <- .rho_thresholds(R, cutoff)
   thr$rho_inconsistent_box <- .rho_inconsistent_box(
     R,

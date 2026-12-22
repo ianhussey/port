@@ -13,7 +13,7 @@ Outputs shown as `# result` were run in R 4.3.3.
 - [ ] **All inputs are rounded, not only the main one.** Means, SDs, test statistics, reliabilities and percentages each need their range. If several cells share one rounded input, they must share the same value of it.
   **port:** each corrected correlation was treated separately although cells share a reliability, so some impossible tables passed (0.8.0).
 - [ ] **The number of decimals is a claim.** Reading `.50` as a number loses the trailing zero (`as.character(0.50)  # "0.5"`). Read reported values as text, or ask for the decimals and warn when they do not fit the values. Allow for decimals that differ within a table.
-  **port:** one-decimal tables were tested at the default of two (warning since 0.10.0).
+  **port:** one-decimal tables were tested at the default of two (warning since 0.10.0). Its MetaBUS count gave every cell the largest number of decimals in its table, and called 41 valid tables with mixed decimals inconsistent.
 - [ ] **Several true values can lie behind one printed value.** Test all of them, not only the nearest.
   **scrutiny:** GRIMMER tried only the sum nearest to mean × n and flagged consistent results (#80).
 - [ ] **What must hold together, and what need not.** One candidate has to meet all conditions at once. Ties are different: the mean may have been rounded up and the SD down.
@@ -122,7 +122,7 @@ Outputs shown as `# result` were run in R 4.3.3.
 - [ ] **Borrowed code and dependencies.** A published algorithm or another package can contain the bug. Test it like your own, and follow its issues.
   **scrutiny:** the GRIMMER bug in #80 was in every released version of the algorithm.
 - [ ] **Stale results.** Saved results and rendered reports must come from the current version.
-  **port:** a cached MetaBUS screen assumed two decimals everywhere: 811 inconsistent tables instead of 871.
+  **port:** a cached MetaBUS screen from an older version left 10 tables undecided that the current version settles.
 
 ## Tests that catch most of this
 

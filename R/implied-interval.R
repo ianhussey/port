@@ -98,12 +98,10 @@
   if (is.finite(asym) && asym > 1e-4) {
     stop(
       sprintf(
-        paste0(
-          "`R` is not symmetric (max |R - t(R)| = %.3g > %.3g). ",
-          "Refusing to symmetrize a strongly asymmetric matrix."
-        ),
+        "`R` is not symmetric (max |R - t(R)| = %.3g > %.3g). %s",
         asym,
-        1e-4
+        1e-4,
+        .triangles_message(R)
       ),
       call. = FALSE
     )
@@ -120,6 +118,7 @@
       call. = FALSE
     )
   }
+  .stop_decimal_point(R)
   R <- (R + t(R)) / 2
   diag(R) <- 1
   R

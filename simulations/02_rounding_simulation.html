@@ -4537,7 +4537,7 @@ Figure 7: 0.1th percentile of the smallest eigenvalue after rounding, in units 
 </section>
 <section id="applying-the-cutoff-to-metabus" class="level2" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="applying-the-cutoff-to-metabus"><span class="header-section-number">9.5</span> Applying the cutoff to MetaBUS</h2>
-<p><code>01_correlation_generators.qmd</code> writes the smallest eigenvalue, p and number of decimals of every MetaBUS matrix to <code>data/metabus_min_eigen.csv</code>. Here each non-PD MetaBUS matrix is classified by whether its smallest eigenvalue is above −3.5δ for its number of decimals.</p>
+<p><code>01_correlation_generators.qmd</code> writes the smallest eigenvalue, p and number of decimals of every MetaBUS matrix to <code>data/metabus_min_eigen.csv</code>. Here each non-PD MetaBUS matrix is classified by whether its smallest eigenvalue is above −3.5δ. In tables that mix two and three decimals each cell has its own δ, and the root mean square of these is used (the shift is roughly a weighted sum of the cells’ rounding errors, so its size follows their root mean square).</p>
 <p>This classification assumes that the matrix as originally computed was valid. A matrix above the cutoff is <em>consistent with</em> rounding alone. It is not proof that nothing else went wrong.</p>
 <div class="cell">
 <details open class="code-fold">
@@ -4548,7 +4548,7 @@ Figure 7: 0.1th percentile of the smallest eigenvalue after rounding, in units 
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(decimals), decimals <span class="sc">%in%</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">status =</span> <span class="fu">case_when</span>(</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    min_eigen <span class="sc">&gt;=</span> <span class="dv">0</span>                            <span class="sc">~</span> <span class="st">&quot;PD&quot;</span>,</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    min_eigen <span class="sc">&gt;=</span> <span class="sc">-</span><span class="fl">3.5</span> <span class="sc">*</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="dv">10</span><span class="sc">^-</span>decimals    <span class="sc">~</span> <span class="st">&quot;Non-PD, consistent with rounding&quot;</span>,</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    min_eigen <span class="sc">&gt;=</span> <span class="sc">-</span><span class="fl">3.5</span> <span class="sc">*</span> delta                 <span class="sc">~</span> <span class="st">&quot;Non-PD, consistent with rounding&quot;</span>,</span>
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span>                                      <span class="sc">~</span> <span class="st">&quot;Non-PD, beyond rounding&quot;</span>),</span>
 <span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">status =</span> <span class="fu">factor</span>(status, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;PD&quot;</span>, <span class="st">&quot;Non-PD, consistent with rounding&quot;</span>, <span class="st">&quot;Non-PD, beyond rounding&quot;</span>)),</span>
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_bin =</span> <span class="fu">cut</span>(p, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="cn">Inf</span>),</span>
@@ -4588,47 +4588,47 @@ Figure 7: 0.1th percentile of the smallest eigenvalue after rounding, in units 
 <tr class="odd">
 <td style="text-align: left;">p = 3–5</td>
 <td style="text-align: right;">2028</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">21</td>
 <td style="text-align: right;">0.975</td>
-<td style="text-align: right;">0.014</td>
-<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.010</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">p = 6–8</td>
 <td style="text-align: right;">3451</td>
-<td style="text-align: right;">104</td>
-<td style="text-align: right;">127</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">122</td>
 <td style="text-align: right;">0.937</td>
-<td style="text-align: right;">0.028</td>
-<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">0.033</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">p = 9–12</td>
 <td style="text-align: right;">3388</td>
-<td style="text-align: right;">184</td>
-<td style="text-align: right;">259</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">242</td>
 <td style="text-align: right;">0.884</td>
-<td style="text-align: right;">0.048</td>
-<td style="text-align: right;">0.068</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">0.063</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">p = 13–20</td>
 <td style="text-align: right;">1852</td>
-<td style="text-align: right;">207</td>
-<td style="text-align: right;">323</td>
+<td style="text-align: right;">217</td>
+<td style="text-align: right;">313</td>
 <td style="text-align: right;">0.777</td>
-<td style="text-align: right;">0.087</td>
-<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">0.091</td>
+<td style="text-align: right;">0.131</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">p = 21+</td>
 <td style="text-align: right;">256</td>
-<td style="text-align: right;">38</td>
-<td style="text-align: right;">145</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">139</td>
 <td style="text-align: right;">0.583</td>
-<td style="text-align: right;">0.087</td>
-<td style="text-align: right;">0.330</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.317</td>
 </tr>
 </tbody>
 </table>
@@ -4656,13 +4656,13 @@ Figure 7: 0.1th percentile of the smallest eigenvalue after rounding, in units 
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Non-PD, consistent with rounding</td>
-<td style="text-align: right;">563</td>
-<td style="text-align: right;">0.391</td>
+<td style="text-align: right;">602</td>
+<td style="text-align: right;">0.418</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Non-PD, beyond rounding</td>
-<td style="text-align: right;">876</td>
-<td style="text-align: right;">0.609</td>
+<td style="text-align: right;">837</td>
+<td style="text-align: right;">0.582</td>
 </tr>
 </tbody>
 </table>
@@ -4687,7 +4687,7 @@ Figure 7: 0.1th percentile of the smallest eigenvalue after rounding, in units 
 <p>What matters for a rule is where the rounded matrix ends up, not how far it moved. An earlier version of this document set the cutoff from the lowest percentiles of the <em>shift</em>. That is stricter than needed, because a matrix that moves far usually did not start at zero.</p></li>
 <li><p><strong>Half up and half away from zero give identical results.</strong> The smallest eigenvalues are equal in every matrix, because correlations computed from data never sit exactly halfway. The distinction would matter only under double rounding.</p></li>
 <li><p><strong>Truncation is not like rounding to the nearest value.</strong> It moves every correlation towards zero, which pulls the matrix towards the identity and usually <em>raises</em> the smallest eigenvalue. Its lower tail is shorter (0.5th percentile no lower than −2.2δ at 2 decimals, and that only at p/n near 1), so truncation causes fewer violations. Results for truncation should not be pooled with rounding to the nearest value.</p></li>
-<li><p><strong>In MetaBUS</strong>, 563 non-PD matrices (39%) are above −3.5δ for their number of decimals, so rounding alone could plausibly explain them, and 876 (61%) are below it (tables with 1 to 3 decimals). port’s certified test, which needs no simulation, proves 840 of the 876, and 10 of the 563, impossible under rounding.</p></li>
+<li><p><strong>In MetaBUS</strong>, 602 non-PD matrices (42%) are above −3.5δ for their number of decimals, so rounding alone could plausibly explain them, and 837 (58%) are below it (tables with 1 to 3 decimals). port’s certified test, which needs no simulation, proves 802 of the 837, and 12 of the 602, impossible under rounding.</p></li>
 </ol>
 </section>
 <section id="limitations" class="level1" data-number="11">

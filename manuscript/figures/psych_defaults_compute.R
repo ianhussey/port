@@ -11,9 +11,8 @@ library(port)
 library(psych)
 
 load("application/metabus/data/raw/matrixList.RData")          # matrixList
-screen <- read.csv("simulations/data/metabus_port_screen.csv")
-stopifnot(identical(screen$matrix_id, names(matrixList)))
-metabus <- matrixList[screen$verdict != "inconsistent"]
+split <- read.csv("simulations/data/metabus_split.csv")     # the port-consistent tables used for calibration
+metabus <- matrixList[split$matrix_id]
 p_all   <- vapply(metabus, ncol, integer(1))
 
 offdiag <- function(R) R[upper.tri(R)]

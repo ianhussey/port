@@ -40,7 +40,7 @@ library(purrr)
 library(ggplot2)
 library(knitr)
 library(port)                             # check_corr_psd(), excusable_delta(), localize_psd_fault(), generators
-
+source("functions/helpers.R")             # cell_decimals()
 
 checks_dir <- "../application/metabus/source_checks"  # tables transcribed from the source articles
 options(scipen = 999)
@@ -53,13 +53,15 @@ n_decimals <- function(R) {
   NA_integer_
 }
 
-# Closed-form upper bounds on t* (see below). h = rounding half-width.
+# Closed-form upper bounds on t* (see below). h = rounding half-width, one number or
+# one per cell (a matrix).
 eig_bounds <- function(R, h) {
   e <- eigen(R, symmetric = TRUE)
   lam <- e$values[ncol(R)]; v <- e$vectors[, ncol(R)]
-  p <- ncol(R); V <- abs(outer(v, v)); diag(V) <- 0
-  c(eigenvector = lam + h * sum(V), weyl = lam + (p - 1) * h,
-    frobenius = lam + h * sqrt(p * (p - 1)))
+  p <- ncol(R); V <- abs(outer(v, v))
+  H <- matrix(h, p, p); diag(H) <- 0
+  c(eigenvector = lam + sum(H * V), weyl = lam + max(rowSums(H)),
+    frobenius = lam + sqrt(sum(H^2)))
 }
 
 # port's verdict plus the SDP estimate of t* (sdp = "always" attaches t_hat).
@@ -455,21 +457,21 @@ scans |>
 
 # MetaBUS {#sec-metabus}
 
-Every MetaBUS matrix with a negative smallest eigenvalue and known decimals is tested with its own number of decimals.
+Every MetaBUS matrix with a negative smallest eigenvalue is tested. The number of decimals is read off each cell (`cell_decimals()`), because many tables mix two and three decimals. For the −3.5δ rule, δ is then the root mean square of the cells' half-widths.
 
 ```{r}
 #| label: metabus
 mb_path <- "data/simulation_4_metabus.rds"
 load("../application/metabus/data/raw/matrixList.RData")   # object: matrixList
 metabus_eig <- read.csv("data/metabus_min_eigen.csv")
-nonpd <- metabus_eig |> filter(min_eigen < 0, !is.na(decimals))
+nonpd <- metabus_eig |> filter(min_eigen < 0)
 if (file.exists(mb_path) && !rerun_simulation) {
   mb <- readRDS(mb_path)
 } else {
   mb <- parallel::mclapply(seq_len(nrow(nonpd)), \(i) {
-    R <- matrixList[[nonpd$matrix_id[i]]]; d <- nonpd$decimals[i]
-    r <- check_corr_psd(R, decimals = d)
-    b <- eig_bounds(R, 0.5 * 10^-d)
+    R <- matrixList[[nonpd$matrix_id[i]]]; D <- cell_decimals(R)
+    r <- check_corr_psd(R, decimals = D)
+    b <- eig_bounds(R, 0.5 * 10^-D)
     tibble(matrix_id = nonpd$matrix_id[i], verdict = r$verdict, tier = r$tier,
            certified = r$certified, boundary = isTRUE(r$boundary),
            eigenvector = b[["eigenvector"]], weyl = b[["weyl"]], frobenius = b[["frobenius"]])
@@ -477,8 +479,7 @@ if (file.exists(mb_path) && !rerun_simulation) {
   saveRDS(mb, mb_path)
 }
 mb <- nonpd |> left_join(mb, by = "matrix_id") |>
-  mutate(delta = 0.5 * 10^-decimals,
-         exact = verdict,
+  mutate(exact = verdict,
          rule = if_else(min_eigen >= -3.5 * delta, "above −3.5δ", "below −3.5δ"),
          class = case_when(exact == "consistent" & rule == "above −3.5δ" ~ "consistent with rounding",
                            exact == "consistent" ~ "possible but implausible",
@@ -493,7 +494,7 @@ mb |>
   count(class) |>
   mutate(`% of non-PD` = sprintf("%.1f%%", 100 * n / sum(n)),
          `% of all matrices` = sprintf("%.1f%%", 100 * n / n_all)) |>
-  kable(caption = paste0("Non-PD MetaBUS matrices with known decimals (", nrow(mb),
+  kable(caption = paste0("Non-PD MetaBUS matrices (", nrow(mb),
                          " of ", n_all, " matrices) by the exact test and the 02 rule."))
 ```
 
@@ -561,7 +562,7 @@ cnt; fp_rule; pw
 - Only errors that break positive semidefiniteness are detectable. Most single typos in a well-conditioned table leave it valid.
 - The test assumes that every correlation was computed on the same cases and then rounded. Pairwise deletion, correlations pooled from different samples, or country-level variables assigned to individuals can legitimately produce inconsistent tables. Those are reporting problems of a different kind, not necessarily errors.
 - Latent or disattenuated correlations, polychoric correlations and meta-analytic pooled matrices do not have to come from one sample. Latent correlations from a single model should still be PSD.
-- The number of decimals is inferred from the values. A table printed with "decimals omitted" or with a stray extra decimal (as found in two articles) needs the precision set by hand.
+- The number of decimals is inferred from the values. Trailing zeros are lost when MetaBUS stores a value as a number, so a cell printed as .350 is tested as .35, which can miss an error but not raise a false alarm. A table printed with "decimals omitted" or with a stray extra decimal (as found in two articles) needs the precision set by hand.
 - Tables whose box only touches singular matrices are reported as `consistent` with a `boundary` flag rather than certified: their consistency depends on the true matrix being exactly singular, as with a composite reported next to its components.
 - s\* and τ\* are not reported here for the one table with unreported cells. `excusable_delta()` accepts such tables and treats those cells as free.
 

@@ -30,6 +30,8 @@ theme_set(theme_minimal(base_size = 12))
 # simulations' furrr setup.
 plan(multisession)
 
+source("../../../simulations/functions/helpers.R")   # cell_decimals()
+
 `%||%` <- function(a, b) if (is.null(a)) b else a   # port's helper is internal
 
 # Small on-disk cache so the expensive screens run once and re-renders are fast.
@@ -44,11 +46,11 @@ cache <- function(file, expr) {
 
 ## What this is
 
-[metaBUS](http://metabus.org) is a curated database of correlations harvested from the applied-psychology literature. The object `matrixList` holds **`r format(12547L, big.mark = ",")` reported correlation matrices**, one per source, with the variables named and every off-diagonal rounded to the two decimals that are the field's reporting convention.
+[metaBUS](http://metabus.org) is a curated database of correlations harvested from the applied-psychology literature. The object `matrixList` holds **`r format(12547L, big.mark = ",")` reported correlation matrices**, one per source, with the variables named and most off-diagonals rounded to two decimals, the field's reporting convention.
 
 A correlation matrix is a genuine (complete-data, single-sample) Pearson matrix only if it is **positive semidefinite** (PSD). But the numbers we see are *rounded*, so the honest question is the **box** question that `port` answers:
 
-> given that every off-diagonal was rounded to two decimals, does **any** PSD matrix exist inside the rounding box around the reported values?
+> given how many decimals every off-diagonal was rounded to, does **any** PSD matrix exist inside the rounding box around the reported values?
 
 `port` returns one of three verdicts per matrix:
 
@@ -74,7 +76,9 @@ tibble(matrices = length(matrixList),
 
 ### The precision assumption
 
-Nearly all cells are reported to two decimals, so we screen at `decimals = 2` (`delta = 0.005`). This is **sound** for any cell reported to two *or more* decimals: assuming two decimals gives a box at least as wide as the true rounding, so a genuinely valid matrix is never falsely flagged. The only cells it could mishandle are ones truly reported at *one* decimal (a handful of matrices); those we would, if anything, under-flag, never over-flag.
+Most tables have two decimals, about 11% have three or more, and many of those mix two and three. So every cell gets its own precision (`cell_decimals()` in `simulations/functions/helpers.R`): in a table with three or more decimals, the fewest decimals that show the cell's value, but at least two; in the other tables, the largest number of decimals found. Trailing zeros are lost in the stored values, so a cell printed as .350 is tested as .35. Its box is then too wide, which can miss an error but never flags a valid table.
+
+One precision for the whole table does not work here. The largest number of decimals makes the boxes of the two-decimal cells ten times too narrow and flags valid tables. Two decimals everywhere, as in earlier versions of this report, flags no valid table with two or more decimals, but misses 19 inconsistent ones.
 
 ```{r precision}
 dp <- function(x) { x <- abs(x[!is.na(x)]); k <- 0L
@@ -90,11 +94,15 @@ tibble(`finest decimal place used` = maxdp) |>
 
 ## Screening the whole corpus
 
-`check_corr_psd_batch()` runs the rigorous check over every matrix and returns a tidy table (`id`, `verdict`, `certified`, `margin`, `delta`, `p`, ...). This is the one step that touches all `r format(length(matrixList), big.mark = ",")` matrices; it takes a couple of minutes and is cached.
+`check_corr_psd_batch()` runs the rigorous check and returns a tidy table (`id`, `verdict`, `certified`, `margin`, `delta`, `p`, ...). It takes one `decimals` for all its matrices, so it is called once per matrix here. This is the one step that touches all `r format(length(matrixList), big.mark = ",")` matrices; it takes a couple of minutes and is cached.
 
 ```{r screen}
 screen <- cache("../data/processed/metabus_screen.rds",
-                check_corr_psd_batch(matrixList, decimals = 2, quiet = TRUE))
+                future_map(names(matrixList), \(id)
+                  check_corr_psd_batch(matrixList[id], quiet = TRUE,
+                                       decimals = cell_decimals(matrixList[[id]])),
+                  .options = furrr_options(packages = "port")) |>
+                  bind_rows())
 
 screen |>
   count(verdict) |>
@@ -130,7 +138,7 @@ screen |>
 
 ## How clear-cut are the inconsistencies?
 
-Every inconsistent verdict from the witness tier carries a **margin** — the value `B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)` of the certificate direction `v`. It is already in the screen table, at no extra cost, and its sign is the certificate: `B < 0` proves no in-box matrix is PSD. The *more* negative it is, the further the box sits inside the infeasible region, so its distribution gives a corpus-wide read on how marginal the violations are (it is a certificate value, not a per-cell size, so read it qualitatively rather than comparing exact magnitudes across matrices of different `p`). The distribution is not concentrated at zero: a minority of matrices sit within a decimal place of consistency, but most lie clearly past the boundary, with a heavy tail of deeply inconsistent tables.
+Every inconsistent verdict from the witness tier carries a **margin** — the value `B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)` of the certificate direction `v`. It is already in the screen table, at no extra cost, and its sign is the certificate: `B < 0` proves no in-box matrix is PSD. The *more* negative it is, the further the box sits inside the infeasible region, so its distribution gives a corpus-wide read on how marginal the violations are (it is a certificate value, not a per-cell size, so read it qualitatively rather than comparing exact magnitudes across matrices of different `p`). The distribution is not concentrated at zero: many matrices lie just past the boundary, with a heavy tail of deeply inconsistent tables.
 
 ```{r margin, echo=FALSE}
 incon <- filter(screen, verdict == "inconsistent", is.finite(margin), margin < 0)
@@ -238,7 +246,7 @@ The table quantifies which features carry the most weight. Geometrically, more v
 
 ## Severity and localization (resumable, batched deep dive)
 
-The interpretable severity number is `excusable_delta()`: the smallest per-cell reporting imprecision that would make a matrix consistent, in the same units as `delta`. And `localize_psd_fault()` says *where* the violation lives and whether it is structurally benign. Both are far heavier than the screen (seconds per matrix), so the deep dive processes the inconsistent matrices **in parallel batches (via `furrr`/`future`), writing each completed batch to disk**. Each batch is analysed across worker processes; a run then resumes from what is already saved and works only on the matrices still outstanding, so the full set can be completed across several renders — or survive an interruption — without repeating any work. `MAX_PER_RUN` bounds how many *new* matrices a single render processes (the full set is large; at a few seconds each a complete pass takes a while, so cap it and re-render to continue).
+The interpretable severity number is `excusable_delta()`: the smallest per-cell reporting imprecision that would make a matrix consistent, in the same units as `delta`. And `localize_psd_fault()` says *where* the violation lives and whether it is structurally benign. Both are far heavier than the screen (seconds per matrix), so the deep dive processes the inconsistent matrices **in parallel batches (via `furrr`/`future`), writing each completed batch to disk**. Each batch is analysed across worker processes; a run then resumes from what is already saved and works only on the matrices still outstanding, so the full set can be completed across several renders — or survive an interruption — without repeating any work. `localize_psd_fault()` needs one precision for the whole table, so it gets the smallest number of decimals found in the table. For the few tables that are inconsistent only because of their three-decimal cells, it then finds no fault at two decimals (localization `none`). `MAX_PER_RUN` bounds how many *new* matrices a single render processes (the full set is large; at a few seconds each a complete pass takes a while, so cap it and re-render to continue).
 
 ```{r deep-setup}
 DEEP_FILE   <- "../data/processed/metabus_deep.rds"
@@ -255,7 +263,7 @@ target_ids <- screen$id[screen$verdict == "inconsistent"]
 # they must occupy) captured as a nested tibble for the cell-level export below.
 # Takes the matrix explicitly so only a batch's matrices ship to the workers.
 analyse_one <- function(id, M) {
-  lf   <- localize_psd_fault(M, decimals = 2)
+  lf   <- localize_psd_fault(M, decimals = min(cell_decimals(M)))
   sev  <- lf$severity
   st   <- lf$structural
   recs <- lf$evidence$sole_culprit_cells               # component A: sole culprits
@@ -272,7 +280,9 @@ analyse_one <- function(id, M) {
     id = id, p = nrow(M),
     min_eig = min(eigen(M, symmetric = TRUE, only.values = TRUE)$values),
     margin = sev$witness_margin,
-    excusable_delta = sev$excusable_delta,
+    # not part of the localizer's result if it finds no fault at its precision
+    excusable_delta = if (is.null(sev$excusable_delta) || is.na(sev$excusable_delta))
+      excusable_delta(M) else sev$excusable_delta,
     severity_max = sev$severity_max,
     severity_frob = sev$severity_frob,
     best_lambda_min = sev$best_lambda_min,
@@ -380,7 +390,6 @@ To support manual checking of the worst-offending articles (e.g. for data-extrac
 
 ```{r export, message=FALSE}
 OUT_DIR <- dirname(DEEP_FILE)
-DELTA   <- 0.005                          # nearest-rounding half-width at 2 dp
 
 # 1. Offender triage table (one row per inconsistent matrix, worst first).
 offenders <- deep |>
@@ -409,6 +418,7 @@ add_cell_context <- function(id, tbl) {
   if (is.null(tbl) || nrow(tbl) == 0L) return(NULL)
   M  <- matrixList[[id]]
   vn <- rownames(M); if (is.null(vn)) vn <- as.character(seq_len(nrow(M)))
+  DELTA <- 0.5 * 10^-min(cell_decimals(M))   # half-width used by the localizer
   tibble(
     id = id, i = tbl$i, j = tbl$j, var_i = vn[tbl$i], var_j = vn[tbl$j],
     reported_r = tbl$reported,
@@ -477,11 +487,11 @@ marginal_id <- compact$id[nrow(compact)]
 ```{r ex-worst}
 worst <- matrixList[[worst_id]]
 cat("source id:", worst_id, "  variables:", nrow(worst), "\n")
-check_corr_psd(worst, decimals = 2)
+check_corr_psd(worst, decimals = cell_decimals(worst))
 ```
 
 ```{r ex-worst-localize}
-localize_psd_fault(worst, decimals = 2)
+localize_psd_fault(worst, decimals = min(cell_decimals(worst)))
 ```
 
 ### A marginal inconsistency
@@ -492,7 +502,7 @@ Just past the boundary — the kind of thing rounding of an assembled table read
 marginal <- matrixList[[marginal_id]]
 cat("source id:", marginal_id, "  variables:", nrow(marginal),
     "  excusable_delta:", round(compact$excusable_delta[nrow(compact)], 4), "\n")
-check_corr_psd(marginal, decimals = 2)
+check_corr_psd(marginal, decimals = cell_decimals(marginal))
 ```
 
 ### A consistent matrix
@@ -502,7 +512,7 @@ For contrast, a matrix the screen clears:
 ```{r ex-ok}
 ok_id <- screen$id[screen$verdict == "consistent"][1]
 
-check_corr_psd(matrixList[[ok_id]], decimals = 2)
+check_corr_psd(matrixList[[ok_id]], decimals = cell_decimals(matrixList[[ok_id]]))
 ```
 
 ## Summary
@@ -532,9 +542,9 @@ tibble(
 
 **Reading it.** 
 
-A non-trivial share (~6.5%) of metaBUS matrices are not positive semidefinite even allowing for rounding — unsurprising for an assembled corpus, where cells come from different samples. But the violations are *graded*, not uniform: a minority sit within about one decimal place of consistency (the benign signature of assembly and rounding), while the majority lie clearly past the boundary and a heavy tail is inconsistent by an amount no rounding can explain. `port` turns the blunt non-PSD fact into that gradient, and for each flagged matrix localizes the offending cells, states the interval they should have occupied, and certifies the verdict without any solver tolerance — so a reviewer can triage from the deep tail down.
+A non-trivial share (6.6%) of metaBUS matrices are not positive semidefinite even allowing for rounding — unsurprising for an assembled corpus, where cells come from different samples. But the violations are *graded*, not uniform: a little over half (56%) would be excused if the tables had been printed to one decimal, the benign signature of assembly and rounding, while the others need more than that, up to .43 per cell. `port` turns the blunt non-PSD fact into that gradient, and for each flagged matrix localizes the offending cells, states the interval they should have occupied, and certifies the verdict without any solver tolerance — so a reviewer can triage from the deep tail down.
 
-The screen assumed two-decimal reporting; matrices in the substantive tail are worth re-checking against their original sources for transcription error, pairwise deletion, or disattenuation before inferring a mistake.
+Matrices in the substantive tail are worth re-checking against their original sources for transcription error, pairwise deletion, or disattenuation before inferring a mistake.
 
 ## Session info
 

@@ -75,6 +75,8 @@ Here no conventional rounding could excuse the matrix: entries would have to be 
 
 ## Screening a corpus
 
+Typing errors often leave a table that is still possible. `check_corr_psd()` therefore also gives a warning if the values look mistyped, for example when two and three decimals are mixed or many cells are exactly 0. `check_corr_input()` lists these signs without testing the table.
+
 `check_corr_psd_batch()` runs the check over a list of matrices and returns a tidy table, useful for screening many reported matrices at once.
 
 ```{r}
