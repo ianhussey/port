@@ -6,7 +6,7 @@
 \usage{
 check_corr_psd(
   R,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   tau = NULL,
   rounding = c("nearest", "truncate", "floor", "ceiling"),
@@ -23,8 +23,9 @@ large ones error. \code{p >= 2} is required. Off-diagonal \code{NA} entries
 stronger claim "inconsistent whatever the unreported values were").}
 
 \item{decimals}{Decimal places the off-diagonals were rounded to: a single
-integer, or a \verb{p x p} symmetric matrix for mixed-precision tables. Declaring
-too many decimals makes the box too narrow and can flag a valid table, so a
+integer, or a \verb{p x p} symmetric matrix for mixed-precision tables. Required
+unless \code{delta} is given. There is no default, because R drops trailing zeros
+(.50 becomes 0.5), so only the article can tell. Declaring too many decimals makes the box too narrow and can flag a valid table, so a
 warning is given if every reported value fits fewer decimals.}
 
 \item{delta}{Optional absolute half-width(s) of the rounding box: a scalar or

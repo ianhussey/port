@@ -34,7 +34,7 @@
 #' @export
 check_corr_psd_batch <- function(
   mats,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   tau = NULL,
   rounding = c("nearest", "truncate", "floor", "ceiling"),
@@ -49,6 +49,8 @@ check_corr_psd_batch <- function(
   if (!is.list(mats)) {
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
+  # Before the loop: on_error = "row" would turn this into one error per table.
+  .require_decimals(decimals, delta)
   n <- length(mats)
   ids <- names(mats)
   if (is.null(ids)) {

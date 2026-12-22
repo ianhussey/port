@@ -94,8 +94,8 @@
 #' labelled search-based.
 #'
 #' @param x A `corr_psd_check` object, or a numeric correlation matrix.
-#' @param decimals,delta Rounding precision when `x` is a matrix (as in
-#'   [check_corr_psd()]).
+#' @param decimals,delta Rounding precision, one of which is required when `x` is
+#'   a matrix (as in [check_corr_psd()]). A `corr_psd_check` object already has it.
 #' @param verify If `TRUE` (default), certify inconsistency sub-claims with the
 #'   witness + Rump machinery rather than trusting the search.
 #' @param sparse_k Maximum cardinality for the sparse-support / joint search.
@@ -108,7 +108,7 @@
 #' @export
 localize_psd_fault <- function(
   x,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L

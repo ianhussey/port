@@ -18,7 +18,7 @@ test_that("batch helper returns a tidy tibble with one row per matrix", {
 })
 
 test_that("batch helper indexes unnamed lists positionally", {
-  out <- check_corr_psd_batch(list(diag(2), diag(3)), quiet = TRUE)
+  out <- check_corr_psd_batch(list(diag(2), diag(3)), quiet = TRUE, decimals = 2)
   expect_equal(out$id, c("1", "2"))
   expect_equal(out$p, c(2L, 3L))
 })
@@ -26,7 +26,8 @@ test_that("batch helper indexes unnamed lists positionally", {
 test_that("batch helper records validation errors as rows by default", {
   out <- check_corr_psd_batch(
     list(ok = diag(3), broken = matrix(1, 2, 3)),
-    quiet = TRUE
+    quiet = TRUE,
+    decimals = 2
   )
   expect_equal(out$verdict, c("consistent", "error"))
   expect_true(!is.na(out$message[2]))
@@ -37,7 +38,8 @@ test_that("batch helper can re-raise errors when asked", {
     check_corr_psd_batch(
       list(matrix(1, 2, 3)),
       on_error = "stop",
-      quiet = TRUE
+      quiet = TRUE,
+      decimals = 2
     ),
     "square"
   )

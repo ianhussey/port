@@ -7,7 +7,7 @@
 implied_interval(
   R,
   cells = NULL,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   hold = c("box", "points"),
   verify = TRUE
@@ -21,8 +21,8 @@ off-diagonals must be finite.}
 \item{cells}{Optional 2-column matrix (or length-2 vector) of \verb{(i, j)} cells
 to interrogate. Defaults to the \code{NA} off-diagonal cell(s) if any.}
 
-\item{decimals, delta}{Rounding precision (as in \code{\link[=check_corr_psd]{check_corr_psd()}}); used for
-the \code{required_edit} of reported cells and for the box path.}
+\item{decimals, delta}{Rounding precision (as in \code{\link[=check_corr_psd]{check_corr_psd()}}), one of
+which is required. Used for the \code{required_edit} of reported cells and for the box path.}
 
 \item{hold}{\code{"box"} (default) lets the other cells take any value that rounds
 to the reported one. \code{"points"} holds them at their reported values: a fast
@@ -55,7 +55,7 @@ R <- matrix(c(1, 0.5, 0.5, 0.82,
               0.5, 0.5, 1, 0.82,
               0.82, 0.82, 0.82, 1), 4, 4)
 R[1, 4] <- R[4, 1] <- NA           # pretend this correlation was unreported
-implied_interval(R)
+implied_interval(R, decimals = 2)
 }
 \seealso{
 \code{\link[=localize_psd_fault]{localize_psd_fault()}}

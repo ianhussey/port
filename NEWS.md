@@ -1,3 +1,10 @@
+# port 0.13.0
+
+* Breaking change: the functions that test a table no longer assume two decimals. State how many decimal places the correlations were printed with, for example `check_corr_psd(R, decimals = 2)`. R drops trailing zeros (.50 becomes 0.5), so port cannot tell, and a table printed to one decimal but tested at two is often flagged although it is valid. A call without `decimals` stops with an error that explains this. As before, `delta` can be given instead where a function has it.
+  * Affected: `check_corr_psd()`, `check_corr_psd_batch()`, `check_witness()`, `localize_psd_fault()`, `localize_psd_fault_batch()`, `inconsistent_triples()`, `implied_interval()` and `check_disattenuated_psd()`. `localize_psd_fault()` does not need it for the result of `check_corr_psd()`.
+  * `check_disattenuated_psd()` also requires `reliability_decimals` when `reliability` is given.
+  * The `perturb_*()` functions keep their default of two decimals.
+
 # port 0.12.0
 
 * port no longer uses Rcsdp. The SDP fallback of `check_corr_psd()` now runs on port's own interior-point solver, which the localizer got in 0.11.0, so every installation has it. Tables that were left `undecided` without Rcsdp are now usually settled.

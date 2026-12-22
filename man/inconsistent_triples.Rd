@@ -4,14 +4,15 @@
 \alias{inconsistent_triples}
 \title{Scan for rounding-robust inconsistent triples}
 \usage{
-inconsistent_triples(R, decimals = 2, delta = NULL)
+inconsistent_triples(R, decimals = NULL, delta = NULL)
 }
 \arguments{
 \item{R}{A symmetric numeric correlation matrix with unit diagonal. Missing
 (\code{NA}) cells are free in \verb{[-1, 1]}, so a triple containing one is never
 flagged.}
 
-\item{decimals, delta}{Rounding precision, as in \code{\link[=check_corr_psd]{check_corr_psd()}}.}
+\item{decimals, delta}{Rounding precision, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of
+them is required.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with one row per inconsistent triple: columns

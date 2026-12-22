@@ -3,31 +3,31 @@
 two <- function(r) matrix(c(1, r, r, 1), 2, 2)
 
 test_that("a small excess is within sampling error in a small sample only", {
-  small <- check_disattenuated_psd(two(0.72), reliability = 0.7, n = 80, items = 4)
+  small <- check_disattenuated_psd(two(0.72), reliability = 0.7, n = 80, items = 4, decimals = 2, reliability_decimals = 2)
   expect_identical(small$verdict, "within sampling error")
   expect_true(small$sampling$explains)
   expect_true(small$forward$range_inconsistent) # still invalid as such
-  large <- check_disattenuated_psd(two(0.72), reliability = 0.7, n = 50000, items = 4)
+  large <- check_disattenuated_psd(two(0.72), reliability = 0.7, n = 50000, items = 4, decimals = 2, reliability_decimals = 2)
   expect_identical(large$verdict, "inconsistent")
   expect_lt(large$sampling$p_value, 0.01)
 })
 
 test_that("a large excess is not within sampling error", {
-  o <- check_disattenuated_psd(two(0.9), reliability = 0.5, n = 200)
+  o <- check_disattenuated_psd(two(0.9), reliability = 0.5, n = 200, decimals = 2, reliability_decimals = 2)
   expect_identical(o$verdict, "inconsistent")
 })
 
 test_that("without n, or with a valid matrix, nothing changes", {
-  expect_identical(check_disattenuated_psd(two(0.72), 0.7)$verdict, "inconsistent")
-  expect_null(check_disattenuated_psd(two(0.72), 0.7)$sampling)
-  o <- check_disattenuated_psd(two(0.3), 0.7, n = 100)
+  expect_identical(check_disattenuated_psd(two(0.72), 0.7, decimals = 2, reliability_decimals = 2)$verdict, "inconsistent")
+  expect_null(check_disattenuated_psd(two(0.72), 0.7, decimals = 2, reliability_decimals = 2)$sampling)
+  o <- check_disattenuated_psd(two(0.3), 0.7, n = 100, decimals = 2, reliability_decimals = 2)
   expect_identical(o$verdict, "consistent")
   expect_null(o$sampling)
 })
 
 test_that("an inconsistent observed matrix is never excused", {
   R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
-  o <- check_disattenuated_psd(R, 0.9, n = 10)
+  o <- check_disattenuated_psd(R, 0.9, n = 10, decimals = 2, reliability_decimals = 2)
   expect_identical(o$verdict, "inconsistent")
   expect_null(o$sampling)
 })
@@ -68,7 +68,7 @@ test_that("valid samples are rarely called inconsistent", {
     S <- crossprod(matrix(rnorm(n * 4), n) %*% U) / n
     df <- (n - 1) * 3
     a <- 1 - (1 - rel) * rchisq(4, df) / df / diag(S)
-    o <- check_disattenuated_psd(round(cov2cor(S), 2), round(a, 2), n = n, items = 4)
+    o <- check_disattenuated_psd(round(cov2cor(S), 2), round(a, 2), n = n, items = 4, decimals = 2, reliability_decimals = 2)
     c(o$forward$psd_inconsistent, o$verdict == "inconsistent")
   })
   expect_gt(mean(bad[1, ]), 0.5) # most are invalid as they stand
@@ -80,15 +80,15 @@ test_that("the caller's random numbers and results are reproducible", {
   a <- runif(2)
   set.seed(1)
   x <- runif(1)
-  o1 <- check_disattenuated_psd(two(0.72), 0.7, n = 80)
+  o1 <- check_disattenuated_psd(two(0.72), 0.7, n = 80, decimals = 2, reliability_decimals = 2)
   expect_identical(c(x, runif(1)), a)
-  o2 <- check_disattenuated_psd(two(0.72), 0.7, n = 80)
+  o2 <- check_disattenuated_psd(two(0.72), 0.7, n = 80, decimals = 2, reliability_decimals = 2)
   expect_identical(o1$sampling$p_value, o2$sampling$p_value)
 })
 
 test_that("two items allow for more sampling error than ten", {
-  p2 <- check_disattenuated_psd(two(0.8), 0.7, n = 100, items = 2)$sampling$p_value
-  p10 <- check_disattenuated_psd(two(0.8), 0.7, n = 100, items = 10)$sampling$p_value
+  p2 <- check_disattenuated_psd(two(0.8), 0.7, n = 100, items = 2, decimals = 2, reliability_decimals = 2)$sampling$p_value
+  p10 <- check_disattenuated_psd(two(0.8), 0.7, n = 100, items = 10, decimals = 2, reliability_decimals = 2)$sampling$p_value
   expect_gt(p2, p10)
 })
 
@@ -96,25 +96,25 @@ test_that("missing cells and per-variable settings are accepted", {
   R <- matrix(0.75, 4, 4)
   diag(R) <- 1
   R[1, 4] <- R[4, 1] <- NA
-  o <- check_disattenuated_psd(R, c(0.7, 0.7, 0.75, 0.7), n = 60, items = c(3, 4, 5, 6))
+  o <- check_disattenuated_psd(R, c(0.7, 0.7, 0.75, 0.7), n = 60, items = c(3, 4, 5, 6), decimals = 2, reliability_decimals = 2)
   expect_identical(o$verdict, "within sampling error")
 })
 
 test_that("the settings are validated", {
-  expect_error(check_disattenuated_psd(two(0.5), 0.7, n = 2), "larger than the number")
-  expect_error(check_disattenuated_psd(two(0.5), 0.7, n = c(50, 60)), "single sample size")
-  expect_error(check_disattenuated_psd(two(0.5), 0.7, n = 50, items = 1), "at least 2")
-  expect_error(check_disattenuated_psd(two(0.5), 0.7, items = 4), "together with")
+  expect_error(check_disattenuated_psd(two(0.5), 0.7, n = 2, decimals = 2, reliability_decimals = 2), "larger than the number")
+  expect_error(check_disattenuated_psd(two(0.5), 0.7, n = c(50, 60), decimals = 2, reliability_decimals = 2), "single sample size")
+  expect_error(check_disattenuated_psd(two(0.5), 0.7, n = 50, items = 1, decimals = 2, reliability_decimals = 2), "at least 2")
+  expect_error(check_disattenuated_psd(two(0.5), 0.7, items = 4, decimals = 2, reliability_decimals = 2), "together with")
   expect_error(
-    check_disattenuated_psd(two(0.5), 0.7, n = 50, sampling_level = 2),
+    check_disattenuated_psd(two(0.5), 0.7, n = 50, sampling_level = 2, decimals = 2, reliability_decimals = 2),
     "sampling_level"
   )
 })
 
 test_that("the print method reports the sampling check", {
   expect_output(
-    print(check_disattenuated_psd(two(0.72), 0.7, n = 80, items = 4)),
+    print(check_disattenuated_psd(two(0.72), 0.7, n = 80, items = 4, decimals = 2, reliability_decimals = 2)),
     "Sampling error can explain this"
   )
-  expect_output(print(check_disattenuated_psd(two(0.72), 0.7)), "give `n` to check")
+  expect_output(print(check_disattenuated_psd(two(0.72), 0.7, decimals = 2, reliability_decimals = 2)), "give `n` to check")
 })

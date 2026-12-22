@@ -39,7 +39,8 @@ test_that("low reliability drives a corrected correlation above 1 -> inconsisten
     R3,
     reliability = 0.34,
     decimals = 2,
-    max_plausible_r = 0.9
+    max_plausible_r = 0.9,
+    reliability_decimals = 2
   )
   expect_equal(res$verdict, "inconsistent")
   expect_true(res$forward$range_inconsistent)
@@ -52,7 +53,8 @@ test_that("a plausibility cutoff yields an 'consistent but implausible' verdict"
     R3,
     reliability = 0.62,
     decimals = 2,
-    max_plausible_r = 0.9
+    max_plausible_r = 0.9,
+    reliability_decimals = 2
   )
   expect_equal(res$verdict, "consistent but implausible")
   expect_gt(res$max_disattenuated, 0.9)
@@ -64,7 +66,8 @@ test_that("cutoff of 1 disables the consistent but implausible level", {
     R3,
     reliability = 0.62,
     decimals = 2,
-    max_plausible_r = 1
+    max_plausible_r = 1,
+    reliability_decimals = 2
   )
   expect_true(res$verdict %in% c("consistent", "inconsistent", "undecided"))
   expect_false(identical(res$verdict, "consistent but implausible"))
@@ -75,7 +78,8 @@ test_that("high reliability keeps the disattenuated matrix consistent", {
     R3,
     reliability = 0.95,
     decimals = 2,
-    max_plausible_r = 0.9
+    max_plausible_r = 0.9,
+    reliability_decimals = 2
   )
   expect_equal(res$verdict, "consistent")
   expect_true(res$headroom > 0)
@@ -95,7 +99,8 @@ test_that("verdict severity is monotone as reliability falls", {
         R3,
         reliability = r,
         decimals = 2,
-        max_plausible_r = 0.9
+        max_plausible_r = 0.9,
+        reliability_decimals = 2
       )$verdict
     },
     character(1)
@@ -111,7 +116,8 @@ test_that("inconsistency can bind on PSD rather than range", {
     R2,
     reliability = 0.7,
     decimals = 2,
-    max_plausible_r = 0.9
+    max_plausible_r = 0.9,
+    reliability_decimals = 2
   )
   expect_equal(res$verdict, "inconsistent")
   expect_true(res$forward$psd_inconsistent)
@@ -171,11 +177,11 @@ test_that("rounded reliabilities widen the disattenuated intervals", {
 
 test_that("max_plausible_r is validated", {
   expect_error(
-    check_disattenuated_psd(R3, 0.7, max_plausible_r = 1.5),
+    check_disattenuated_psd(R3, 0.7, max_plausible_r = 1.5, decimals = 2, reliability_decimals = 2),
     "\\(0, 1\\]"
   )
   expect_error(
-    check_disattenuated_psd(R3, 0.7, max_plausible_r = 0),
+    check_disattenuated_psd(R3, 0.7, max_plausible_r = 0, decimals = 2, reliability_decimals = 2),
     "\\(0, 1\\]"
   )
 })
@@ -185,7 +191,8 @@ test_that("per-variable reliabilities give a forward verdict", {
     R3,
     reliability = c(0.4, 0.5, 0.9),
     decimals = 2,
-    max_plausible_r = 0.9
+    max_plausible_r = 0.9,
+    reliability_decimals = 2
   )
   expect_equal(res$mode, "per_variable")
   expect_true(
@@ -206,7 +213,7 @@ test_that("reliabilities are treated jointly, not cell by cell", {
     # Reliabilities around the point where the corrected matrix stops being PSD.
     lam <- min(eigen(R, TRUE, only.values = TRUE)$values)
     rel <- pmin(pmax(round(1 - lam * runif(p, 0.9, 1.4), 2), 0.05), 1)
-    fwd <- check_disattenuated_psd(R, rel, decimals = 2)$forward
+    fwd <- check_disattenuated_psd(R, rel, decimals = 2, reliability_decimals = 2)$forward
     if (fwd$range_inconsistent) {
       next
     }

@@ -138,8 +138,8 @@
 #'   off-diagonals must be finite.
 #' @param cells Optional 2-column matrix (or length-2 vector) of `(i, j)` cells
 #'   to interrogate. Defaults to the `NA` off-diagonal cell(s) if any.
-#' @param decimals,delta Rounding precision (as in [check_corr_psd()]); used for
-#'   the `required_edit` of reported cells and for the box path.
+#' @param decimals,delta Rounding precision (as in [check_corr_psd()]), one of
+#'   which is required. Used for the `required_edit` of reported cells and for the box path.
 #' @param hold `"box"` (default) lets the other cells take any value that rounds
 #'   to the reported one. `"points"` holds them at their reported values: a fast
 #'   closed form and the cleanest partial-correlation reading, but the reported
@@ -161,13 +161,13 @@
 #'               0.5, 0.5, 1, 0.82,
 #'               0.82, 0.82, 0.82, 1), 4, 4)
 #' R[1, 4] <- R[4, 1] <- NA           # pretend this correlation was unreported
-#' implied_interval(R)
+#' implied_interval(R, decimals = 2)
 #' @seealso [localize_psd_fault()]
 #' @export
 implied_interval <- function(
   R,
   cells = NULL,
-  decimals = 2,
+  decimals = NULL,
   delta = NULL,
   hold = c("box", "points"),
   verify = TRUE

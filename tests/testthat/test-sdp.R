@@ -95,7 +95,7 @@ test_that("the solver reproduces the optimum that CSDP finds", {
 
 test_that("sdp = 'always' works for every kind of box", {
   R <- matrix(c(1, 0.5, 0.4, 0.5, 1, 0.3, 0.4, 0.3, 1), 3)
-  expect_gt(check_corr_psd(R, sdp = "always")$t_hat, 0)
+  expect_gt(check_corr_psd(R, sdp = "always", decimals = 2)$t_hat, 0)
   # delta = 0: the box is one matrix, so t* is its smallest eigenvalue
   expect_equal(
     check_corr_psd(R, delta = 0, sdp = "always")$t_hat,
@@ -103,9 +103,9 @@ test_that("sdp = 'always' works for every kind of box", {
   )
   N <- R
   N[1, 2] <- N[2, 1] <- NA
-  expect_gt(check_corr_psd(N, sdp = "always")$t_hat, check_corr_psd(R, sdp = "always")$t_hat)
-  expect_gt(check_corr_psd(R, rounding = "truncate", sdp = "always")$t_hat, 0)
-  expect_gt(check_corr_psd(matrix(c(1, 0.5, 0.5, 1), 2), sdp = "always")$t_hat, 0)
+  expect_gt(check_corr_psd(N, sdp = "always", decimals = 2)$t_hat, check_corr_psd(R, sdp = "always", decimals = 2)$t_hat)
+  expect_gt(check_corr_psd(R, rounding = "truncate", sdp = "always", decimals = 2)$t_hat, 0)
+  expect_gt(check_corr_psd(matrix(c(1, 0.5, 0.5, 1), 2), sdp = "always", decimals = 2)$t_hat, 0)
 })
 
 test_that("sdp = 'always' never produces a false inconsistency", {

@@ -76,9 +76,9 @@ test_that("a 20-variable table with one flipped sign is localized", {
     R <- round(gen_clustered(20, n = 300), 2)
     big <- which(abs(R) == max(abs(R[upper.tri(R)])) & upper.tri(R), arr.ind = TRUE)[1, ]
     R[big[1], big[2]] <- R[big[2], big[1]] <- -R[big[1], big[2]]
-    if (check_corr_psd(R)$verdict == "inconsistent") break
+    if (check_corr_psd(R, decimals = 2)$verdict == "inconsistent") break
   }
-  f <- localize_psd_fault(R)
+  f <- localize_psd_fault(R, decimals = 2)
   cells <- vapply(f$evidence$sole_culprit_cells, function(x) paste(x$i, x$j), "")
   expect_true(paste(big[1], big[2]) %in% cells)
 })
