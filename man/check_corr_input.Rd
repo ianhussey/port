@@ -51,7 +51,8 @@ Problems with severity \code{"warning"}:
 \itemize{
 \item \code{range}: a correlation beyond 1 or -1. The table is then \code{inconsistent}.
 \item \code{false_digits}: for tables given as text only, values with more than 15 digits, as
-Excel stores them (0.28999999999999998 for .29). The extra digits are dropped.
+Excel stores them (0.28999999999999998 for .29). They are rounded to 15
+significant digits.
 \item \code{more_decimals}: values with more decimals than declared.
 \item \code{fewer_decimals}: too many values end in zero for the declared decimals, or for
 the largest number of decimals in the table if none are declared (binomial test

@@ -99,7 +99,7 @@ Every result carries a `certified` flag. `inconsistent` is always certified (a w
 
 Declaring too many decimals can make a valid table `inconsistent`, because the rounding ranges become too narrow. Excel makes this mistake easy, **above all if your own code counts the digits to fill in `decimals`.**
 
-Excel stores .29 as `0.28999999999999998`, although the cell shows 0.29. The extra digits appear when the value is read as text, for example with `readxl::read_excel(col_types = "text")`, or when a column mixes numbers with dashes or stars. Code that counts digits then finds 17 decimals instead of 2. port drops the false digits when it counts decimals in a table given as text, and stops if `decimals` is above 15, but your own code may not, and a value such as 9 would pass.
+Excel stores .29 as `0.28999999999999998`, although the cell shows 0.29. The extra digits appear when the value is read as text, for example with `readxl::read_excel(col_types = "text")`, or when a column mixes numbers with dashes or stars. Code that counts digits then finds 17 decimals instead of 2. port rounds such values to 15 significant digits, with a warning, before it counts decimals in a table given as text, and stops if `decimals` is above 15, but your own code may not, and a value such as 9 would pass.
 
 ```r
 # Two subscales and their total: valid, and printed with two decimals
@@ -119,7 +119,7 @@ count_decimals(x)   # wrong
 check_corr_psd(R, decimals = 9)$verdict   # any number above 2 is wrong here
 #> [1] "inconsistent"
 
-# Drop the false digits before counting
+# Round the false digits away before counting
 count_decimals(as.character(signif(as.numeric(x), 15)))
 #> [1] 2
 ```

@@ -65,12 +65,8 @@
   if (!is.numeric(D) || anyNA(D)) {
     D <- NULL
   }
-  false_digits <- NULL
+  long <- attr(text, "false_digits")
   if (!is.null(text)) {
-    long <- attr(text, "false_digits")
-    if (!is.null(long)) {
-      false_digits <- (long | t(long))[cells]
-    }
     text[low] <- t(text)[low]
     text <- text[cells]
   }
@@ -82,7 +78,7 @@
   }
   out <- c(out, list(
     .range_problem(r, cells),
-    .false_digits_problem(false_digits, cells),
+    .false_digits_problem(long, vars),
     .precision_problem(r, D %||% rep(shown, length(r)), cells, !is.null(D)),
     .typed_decimals_problem(text, r, cells),
     .zeros_problem(r, D %||% rep(shown, length(r)), cells),
@@ -242,17 +238,22 @@
   )
 }
 
-# More digits than a double holds reliably, dropped by .drop_false_digits().
-.false_digits_problem <- function(false_digits, cells) {
-  if (is.null(false_digits) || !any(false_digits)) {
+# More digits than a double holds reliably, rounded by .round_false_digits(). `long`
+# marks them in the whole table: the diagonal can hold reliabilities.
+.false_digits_problem <- function(long, vars) {
+  if (is.null(long) || !any(long)) {
     return(NULL)
   }
+  long <- long | t(long)
+  cells <- .name_cells(
+    which(long & upper.tri(long, diag = TRUE), arr.ind = TRUE), vars
+  )
   .problem(
-    "false_digits", "warning", .fmt_cells(cells[false_digits, , drop = FALSE]),
+    "false_digits", "warning", .fmt_cells(cells),
     paste0(
       "Values with more than 15 digits, as Excel stores them (0.28999999999999998 ",
-      "for .29). The extra digits were dropped. Excel also drops zeros at the end, so ",
-      "set `decimals` to the number printed in the article."
+      "for .29). They were rounded to 15 digits. Excel also drops zeros at the end, ",
+      "so set `decimals` to the number printed in the article."
     )
   )
 }
@@ -581,7 +582,8 @@
 #' Problems with severity `"warning"`:
 #' * `range`: a correlation beyond 1 or -1. The table is then `inconsistent`.
 #' * `false_digits`: for tables given as text only, values with more than 15 digits, as
-#'   Excel stores them (0.28999999999999998 for .29). The extra digits are dropped.
+#'   Excel stores them (0.28999999999999998 for .29). They are rounded to 15
+#'   significant digits.
 #' * `more_decimals`: values with more decimals than declared.
 #' * `fewer_decimals`: too many values end in zero for the declared decimals, or for
 #'   the largest number of decimals in the table if none are declared (binomial test

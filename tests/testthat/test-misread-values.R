@@ -16,17 +16,17 @@ test_that("digits that Excel stores are not counted as decimals", {
   expect_identical(check_corr_input(text)$cells, "(1,2), (1,3), (2,3)")
 })
 
-test_that("dropping false digits keeps the values", {
+test_that("rounding false digits keeps the values", {
   x <- c("0.28999999999999998", "-8.9999999999999997E-2", "0.0050000000000000001",
     ".35", "0.123456789012345", "0.10", NA)
-  out <- .drop_false_digits(matrix(x, 1))
+  out <- .round_false_digits(matrix(x, 1))
   expect_identical(as.vector(out),
     c("0.29", "-0.09", "0.005", ".35", "0.123456789012345", "0.10", NA))
   expect_identical(as.vector(attr(out, "false_digits")),
     c(TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE))
   old <- options(OutDec = ",")
   on.exit(options(old))
-  expect_identical(.drop_false_digits(matrix(x[1], 1))[1], "0.29")
+  expect_identical(.round_false_digits(matrix(x[1], 1))[1], "0.29")
 })
 
 test_that("more than 15 decimals stop with an error everywhere", {
@@ -71,4 +71,20 @@ test_that("results state what they assume", {
   bad <- check_disattenuated_psd(matrix(c(1, .72, .72, 1), 2), .6, decimals = 2,
     reliability_decimals = 2)
   expect_output(print(bad), "share items")
+})
+
+test_that("false digits are rounded, not cut off", {
+  x <- sprintf("%.17g", seq(-999, 999) / 1000)
+  expect_identical(
+    as.numeric(as.vector(.round_false_digits(matrix(x, 1)))), seq(-999, 999) / 1000
+  )
+})
+
+test_that("rounding a reliability on the diagonal gives a warning", {
+  text <- matrix(c("0.81999999999999995", "0.29", "0.57", "0.29", "0.80", "0.35",
+    "0.57", "0.35", "0.90"), 3)
+  expect_warning(
+    check_disattenuated_psd(text, reliability = "diagonal"), "rounded to 15 digits"
+  )
+  expect_warning(disattenuate(text, reliability = "diagonal"), "Cells: \\(1,1\\)")
 })

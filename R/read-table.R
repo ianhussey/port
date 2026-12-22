@@ -6,7 +6,7 @@
 # Returns a list with
 #   R         the table as a numeric matrix, with its names
 #   text      the values as typed (a character matrix), or NULL for numbers. Its
-#             attribute "false_digits" marks the values .drop_false_digits() changed
+#             attribute "false_digits" marks the values .round_false_digits() changed
 #   vars      variable names for the output, or NULL
 #   decimals  the number of decimals typed, for text: one number, or a matrix if
 #             the cells differ; otherwise NULL
@@ -38,7 +38,7 @@
   text <- NULL
   if (is.character(R)) {
     R <- .names_column(R)
-    text <- .drop_false_digits(.clean_text(R))
+    text <- .round_false_digits(.clean_text(R))
     num <- suppressWarnings(as.numeric(text))
     bad <- !is.na(text) & is.na(num)
     if (any(bad)) {
@@ -116,8 +116,9 @@
 
 # Spreadsheets store .29 as 0.28999999999999998, and that is what they pass on as
 # text. A double holds 15 decimal digits reliably, so digits beyond the 15th are
-# not part of what was typed, and counting them would give 17 decimals for .29.
-.drop_false_digits <- function(text) {
+# not part of what was typed, and counting them would give 17 decimals for .29. The
+# value is rounded, not cut off: cutting would turn .29 into .289999999999999.
+.round_false_digits <- function(text) {
   digits <- gsub("[^0-9]", "", sub("e.*$", "", text, ignore.case = TRUE))
   long <- !is.na(text) & nchar(sub("^0+", "", digits)) > 15L
   num <- suppressWarnings(as.numeric(text[long]))
