@@ -1,3 +1,7 @@
+# port 0.15.0
+
+* `check_disattenuated_psd()` is fast again for large tables. A table of 60 variables takes about 0.4 seconds instead of 78, and one of 80 about 1.3 seconds instead of 6 minutes. Since 0.11.0 it had called the interior-point solver up to 15 times, even for clear cases. The critical reliability now comes from a single search, and a quicker method settles the clear cases. Verdicts are the same, and critical reliabilities agree to within .0001.
+
 # port 0.14.0
 
 * `localize_psd_fault()`, `localize_psd_fault_batch()`, `inconsistent_triples()` and `implied_interval()` have a new `rounding` argument, for tables whose values were truncated or always rounded down or up. Before, only `check_corr_psd()`, its batch version and `check_witness()` had it, and `localize_psd_fault()` refused such results.

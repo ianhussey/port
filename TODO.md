@@ -2,6 +2,43 @@
 
 Planned work for `port`. Not part of the built package (listed in `.Rbuildignore`).
 
+## Input checks
+
+Warn about input that is probably wrong, whether or not it makes the table non-PSD. Most of these errors leave a table that is still possible, so the verdict alone does not reveal them. Options: warnings inside the existing functions, or a separate function that lists every problem at once and that the other functions and the app call.
+
+Values:
+
+- **Inconsistent precision.** Too many values end in zero for the declared decimals (binomial test against 10%, p < .001). Of the 1,222 MetaBUS tables with three decimals and at least six values, 545 trigger this, against 12 of 10,866 with two decimals. It found nearly all simulated mixtures with 10 or more variables and half of the cells rounded further, and half of them with 5 variables. Offer a per-cell `decimals` matrix.
+- **More decimals than declared.** The range is then too wide and errors are missed.
+- **Missing decimal point.** 35 for .35. Stop with an error: `check_corr_psd()` now answers `inconsistent`.
+- **Dropped leading zeros.** .5 for .05, or 5 for .05. Look for single-digit values in a table that otherwise has two decimals.
+- **Range violations.** |r| > 1, reliabilities outside 0 to 1 or given as percentages, a `delta` of .5 or more. Separate impossible input from an impossible table.
+- **Many exact zeros but few values near zero.** Probably blanks or non-significant values entered as 0; they should be `NA`. Triggers for 97 of 12,219 MetaBUS tables.
+- **r = 1.00 or -1.00 off the diagonal,** and two variables with the same correlations with all others: often a repeated row or variable. In MetaBUS, 61 and 14 tables.
+
+Layout:
+
+- **Row names in another order than column names,** in the package and the app. The same for named reliabilities.
+- **The two triangles differ.** Often two samples, or raw and corrected values. Say so in the error.
+- **Many missing cells.** Say that the test is weak.
+
+Meaning:
+
+- **A total with its subscales in `check_disattenuated_psd()`.** Their errors are correlated, so the correction does not hold. One variable almost fully predicted by the others (R² > .98) is a possible sign.
+- **Caution printed with `inconsistent`.** Add partial correlations, range corrections, combined samples and zeros for non-significant values.
+
+## Use the diagonal for disattenuation
+
+Tables often have the reliabilities on the diagonal. `check_disattenuated_psd()` should be able to take them from there instead of requiring `reliability`, and the app should do the same.
+
+- Now the package stops with "Diagonal entries must equal 1", and the app overwrites the diagonal with 1 without saying so.
+- Decide what a 1, a blank or a dash on the diagonal means (single-item variables such as age), and refuse square roots of the AVE, which are also printed there.
+- The diagonal needs its own `reliability_decimals`.
+
+## Recount the MetaBUS tables with mixed precision
+
+The count of 871 inconsistent tables gives every cell the largest number of decimals found in its table. At least 35 of them are clearly mixed and are consistent once each cell gets its own precision; one has two decimals in 1,025 of 1,035 cells. Repeat the screen with a `decimals` matrix, and update simulations 00, 01 and 04 and `application/metabus`.
+
 ## Refit models from a reported correlation matrix
 
 Add functions that refit regression, path and SEM models from a reported correlation matrix (plus the reported N, and SDs where unstandardised estimates are needed). They would return standardised betas, SEs, test statistics, p values and R², which could then be compared with the estimates the article reports.
