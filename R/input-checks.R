@@ -524,7 +524,7 @@
 #' * `more_decimals`: values with more decimals than declared.
 #' * `fewer_decimals`: too many values end in zero for the declared decimals, or for
 #'   the largest number of decimals in the table if none are declared (binomial test
-#'   against one in ten, p < .001). The table probably mixes precisions, which can
+#'   against one in ten, p < .001). Some cells probably have fewer decimals, which can
 #'   make a valid table look inconsistent.
 #' * `typed_decimals`: for tables given as text only, values typed with fewer
 #'   decimals than the others, such as .5, which may be .50 or .05. Only if other
