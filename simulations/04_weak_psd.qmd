@@ -419,7 +419,7 @@ articles |>
             `s*` = round(s_star, 2), `τ*` = round(tau_star, 3),
             `Exact test` = verdict, `02 rule` = rule) |>
   arrange(desc(`s*`)) |>
-  kable(caption = "Weak-PSD test on the 24 printed tables. λmin, s* and τ* are missing for Bourdage et al., whose table has unreported cells; check_corr_psd() treats those cells as free, but excusable_delta() needs a complete matrix.")
+  kable(caption = "Weak-PSD test on the 24 printed tables. λmin, s* and τ* are missing for Bourdage et al., whose table has unreported cells; the printed smallest eigenvalue needs a complete matrix. check_corr_psd() treats the missing cells as free.")
 ```
 
 What this shows:
@@ -564,7 +564,7 @@ cnt; fp_rule; pw
 - Latent or disattenuated correlations, polychoric correlations and meta-analytic pooled matrices do not have to come from one sample. Latent correlations from a single model should still be PSD.
 - The number of decimals is inferred from the values. A table printed with "decimals omitted" or with a stray extra decimal (as found in two articles) needs the precision set by hand.
 - Tables whose box only touches singular matrices are reported as `consistent` with a `boundary` flag rather than certified: their consistency depends on the true matrix being exactly singular, as with a composite reported next to its components.
-- `excusable_delta()` needs a complete matrix, so s\* and τ\* are not available for tables with unreported cells.
+- s\* and τ\* are not reported here for the one table with unreported cells. `excusable_delta()` accepts such tables and treats those cells as free.
 
 # References
 
