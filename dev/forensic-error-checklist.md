@@ -1,6 +1,6 @@
 # Error checklist for forensic packages
 
-Where errors usually come from in software that tests whether published statistics are possible (GRIM-type tests, p-value recalculation, correlation tables and so on). It is written for any such package. Lines marked **port** are bugs that this package actually had.
+Where errors usually come from in software that tests whether published statistics are possible (GRIM-type tests, p-value recalculation, correlation tables and so on). It is written for any such package. Lines marked **port**, [**scrutiny**](https://github.com/lhdjung/scrutiny) or [**strait**](https://github.com/ianhussey/strait) are bugs that these packages actually had, with the issue number or the version that fixed them.
 
 For every approximation, tolerance, default and fallback, ask first: **if this is slightly wrong, does it push toward flagging a sound study or toward missing an error?** Errors should fall on the side of not flagging, and the output should say when that happens.
 
@@ -14,6 +14,10 @@ Outputs shown as `# result` were run in R 4.3.3.
   **port:** each corrected correlation was treated separately although cells share a reliability, so some impossible tables passed (0.8.0).
 - [ ] **The number of decimals is a claim.** Reading `.50` as a number loses the trailing zero (`as.character(0.50)  # "0.5"`). Read reported values as text, or ask for the decimals and warn when they do not fit the values. Allow for decimals that differ within a table.
   **port:** one-decimal tables were tested at the default of two (warning since 0.10.0).
+- [ ] **Several true values can lie behind one printed value.** Test all of them, not only the nearest.
+  **scrutiny:** GRIMMER tried only the sum nearest to mean × n and flagged consistent results (#80).
+- [ ] **What must hold together, and what need not.** One candidate has to meet all conditions at once. Ties are different: the mean may have been rounded up and the SD down.
+  **scrutiny:** two checks passed on two different sums of squares, so an impossible result passed (#85). **strait:** `brimmest()` rounded the mean and SD in the same direction only, and called a possible report impossible (#14).
 - [ ] **The rounding rule is unknown.** Half up, half away from zero, half to even and truncation all occur. They differ at ties, and half up and half away from zero differ only for negative numbers. Accept a result that is possible under any plausible rule, or make the rule an argument.
 - [ ] **Range ends.** Decide whether each end is included. Including both is the lenient choice.
 - [ ] **Clip ranges to possible values:** r to [-1, 1], p to [0, 1], SD to 0 or more, means to the scale limits.
@@ -38,7 +42,11 @@ Outputs shown as `# result` were run in R 4.3.3.
 
 ## 4. Floating point
 
-- [ ] **No `==`, `%in%`, `floor()` or `ceiling()` on computed decimals.** `0.1 + 0.2 == 0.3  # FALSE`, `floor(0.29 * 100)  # 28`, `ceiling(0.07 * 100)  # 8`, `0.3 %in% seq(0, 1, .1)  # FALSE`. Counting tests such as GRIM should work in whole numbers of the last decimal.
+- [ ] **No `==`, `%in%`, `floor()` or `ceiling()` on computed decimals.** `0.1 + 0.2 == 0.3  # FALSE`, `floor(0.29 * 100)  # 28`, `ceiling(0.07 * 100)  # 8`, `0.3 %in% seq(0, 1, .1)  # FALSE`.
+- [ ] **Counting tests compare whole numbers.** Write range ends as fractions, for example 1025/1000, and multiply out. Results are exact below 2^53, about 9e15; refuse larger values. Snapping to the nearest limit with a small tolerance repairs some cases and breaks others.
+  **scrutiny:** `(1.03 - 0.005) * 40 > 41  # TRUE`, although 41/40 is exactly 1.025. Such errors flagged results that real data give, and passed impossible ones (#86). **strait:** `trunc(113 / 25 * 100)  # 451`, not 452, made `brimmest()` reject a real sample. The first fix, snapping within 1e-9, misplaced other values (0.4.11, 0.5.0).
+- [ ] **Long sequences drift.** `3.14 - 305 * 0.01 == 0.09  # FALSE`. Round each step back to its decimals.
+  **scrutiny:** sequences failed from step 305 on (#83).
 - [ ] **Range ends are computed decimals too.** `0.28 + 0.005 == 0.285  # FALSE`. Across the values .00 to .99, the upper end of one value differs from the lower end of the next in 19 of 100 cases.
 - [ ] **Exact boundary cases.** Valid data can lie exactly on the limit: a total score with its subscales, duplicated variables, (.6, .8, 0). Computed smallest eigenvalues and determinants then come out slightly below zero, so a bare `< 0` flags valid data. Test with rounding switched off as well.
   **port:** `inconsistent_triples()` flagged 12 of 24 such triples (0.10.0).
@@ -59,13 +67,22 @@ Outputs shown as `# result` were run in R 4.3.3.
   **port:** the search for wrong cells always started with cell (1, 2) (0.7.0), and a severity value was off by up to .003 (0.11.0).
 - [ ] **Undecided and failed cases stay visible** in batch results and in reported percentages.
 
+- [ ] **A missing input gives a missing verdict,** unless every possible value would lead to the same one.
+  **strait:** a missing SD passed `brimmer()` (0.5.0). **scrutiny:** `audit()` counted cases without a result as inconsistent (1.0.0).
+- [ ] **"Passed" is not "possible".** Most tests check necessary conditions only. Say so, or offer an exact test.
+- [ ] **One fault, one count.** If a second test depends on the first, do not count both as failed.
+  **strait:** a GRIM failure was also counted as a GRIMMER failure (0.6.1).
+- [ ] **Plots make claims too.** Check shading, gaps and points outside the axis limits against the numbers.
+  **strait:** gaps in a shaded region suggested that no SD was possible there (0.4.10).
+
 ## 6. Statistical assumptions
 
 - [ ] **Is the test true of sample values, or only of population values?** If only of population values, sampling error alone can break it.
   **port:** `check_disattenuated_psd()` flagged 40% of sound studies with n = 200 and constructs correlated .9 (option added in 0.11.0).
 - [ ] **Harmless explanations.** Look for pairwise deletion, other types of correlation, covariates, weights, imputation, corrected p-values or degrees of freedom, one-sided tests, and values combined from several samples. The output should name those that apply.
 - [ ] **Which formula did the authors use?** SD with n or n - 1, SE printed as SD, pooled or Welch t, which standardizer for d. A mismatch with one formula is not an error if another common one fits.
-- [ ] **Sample size and number of items.** The n per analysis is often smaller than the n in the methods section. Means of multi-item scales have finer steps than single items.
+- [ ] **Sample size and number of items.** The n per analysis is often smaller than the n in the methods section. Means of multi-item scales have finer steps than single items. Sum scores are one whole number per person.
+  **scrutiny:** GRIMMER was wrong for multi-item scales (#20). **strait:** sum scores were treated as item averages, which made GRIM too lenient (0.5.0).
 - [ ] **Can the test detect anything here?** GRIM says nothing about a single-item mean with two decimals once n reaches 100. Report "not testable", not "passed".
 - [ ] **Many tests.** With a non-zero false-positive rate, screening thousands of tables produces flags by chance. Report the rate for the whole table or article.
 
@@ -74,17 +91,27 @@ Outputs shown as `# result` were run in R 4.3.3.
 - [ ] **Number formats.** Test a Unicode minus sign, a decimal comma, a thousands separator, `.35**`, `<.001`, a dash for missing, and a missing leading zero. `as.numeric()` turns most of these into `NA`, and `suppressWarnings()` hides it.
 - [ ] **Inequalities.** p < .05 is a range, not .05. F < 1 is not F = 1.
 - [ ] **Layout.** Check upper against lower triangle, a diagonal that holds reliabilities, shifted rows, and rows and columns in a different order. If something is overwritten, such as the diagonal, say so.
+- [ ] **Columns keep their meaning.** Refer to them by name, not by position, also after reshaping, renaming or swapping groups.
+  **scrutiny:** means and SDs were swapped in half of the rows of some results (#81).
+- [ ] **R's own conversions.** `as.numeric(factor(c("10", "20")))  # 1 2`. `as.character(100000)  # "1e+05"`. `options(OutDec = ",")` changes the decimal mark in text.
+  **scrutiny:** decimals were counted as zero under a decimal comma (1.0.0).
 - [ ] **Rule out our own transcription error first.** Compare a flagged table with the article before interpreting it. This applies to databases such as MetaBUS as well.
 
 ## 8. Settings and R
 
-- [ ] **Settings reach every function.** Follow `decimals`, the rounding rule and tolerances from the user's call to the last helper, the batch version, the app and the scripts. Look for a second function that quietly uses its own default.
+- [ ] **No silent default for anything that only the article can tell.** This covers decimals, number of items, type of data and what the "SD" is. Require it, and let the error message explain how to find it.
+  **scrutiny:** decimals, `items_averaged` and `data_type` have no default since 1.0.0. The old default of one item silently tested scale means as single items (#94). **port:** the functions still default to `decimals = 2`, with a warning in some of them.
+- [ ] **Settings reach every function.** Follow `decimals`, the rounding rule and tolerances from the user's call to the last helper, the batch version, the app and the scripts. Look for a second function that quietly uses its own default. Results should record the settings they were made with.
+  **scrutiny:** `audit()` tested again without the original rounding settings, which could reverse a result (1.0.0).
+- [ ] **Argument names.** R accepts shortened names, so an outdated or wrong name can silently match another argument. Putting `...` before optional arguments prevents this.
 - [ ] **Invalid settings stop with an error:** negative or fractional decimals, negative widths, `NA`.
   **port:** three functions accepted such values (0.10.0).
 - [ ] **`NA` in conditions.** `isTRUE(NA > 0)` is `FALSE`, `all(logical(0))` is `TRUE`, and `max(numeric(0))` is `-Inf`. Missing must not end up as "passed" or "failed".
 - [ ] **Small sizes.** Try one row, two variables, no flagged cells. Watch for `1:length(x)`, `sample(x, 1)` with a single number, and matrices that turn into vectors without `drop = FALSE`.
 - [ ] **Random numbers.** Set and record seeds. Check that conditions do not share a random stream by accident.
   **port:** a shared stream made the calibration stop early (0.9.0).
+- [ ] **Borrowed code and dependencies.** A published algorithm or another package can contain the bug. Test it like your own, and follow its issues.
+  **scrutiny:** the GRIMMER bug in #80 was in every released version of the algorithm.
 - [ ] **Stale results.** Saved results and rendered reports must come from the current version.
   **port:** a cached MetaBUS screen assumed two decimals everywhere: 811 inconsistent tables instead of 871.
 
@@ -94,5 +121,5 @@ Outputs shown as `# result` were run in R 4.3.3.
 2. **Plant known errors** and record how many are found, so that a fix for false positives does not quietly stop the test from finding anything.
 3. **Change what should not matter.** Reordering variables, reversing a variable's sign or swapping groups must leave the verdict the same.
 4. **Move in one direction.** Wider rounding ranges must never turn `consistent` into `inconsistent`.
-5. **Check with a second method:** exact whole-number arithmetic, a full search on small cases, or another package.
+5. **Check with a second method:** exact whole-number arithmetic, a full search on small cases, or another package. For small samples, list every possible dataset and compare all verdicts, under every rounding rule. scrutiny and strait both do this.
 6. **Test at the boundary,** exactly on it and just to either side.
