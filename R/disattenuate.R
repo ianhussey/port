@@ -25,10 +25,13 @@
 #' Apply Spearman's correction for attenuation:
 #' `D_ij = R_ij / sqrt(rho_i * rho_j)` with the diagonal held at 1.
 #'
-#' @param R A symmetric correlation matrix with unit diagonal. Missing (`NA`)
+#' @param R A symmetric correlation matrix with unit diagonal, or with the
+#'   reliabilities on the diagonal if `reliability = "diagonal"`. Missing (`NA`)
 #'   cells stay missing.
-#' @param reliability A single reliability applied to all variables, or a
-#'   length-`p` vector of per-variable reliabilities. Each must be in `(0, 1]`.
+#' @param reliability A single reliability applied to all variables, a
+#'   length-`p` vector of per-variable reliabilities, or `"diagonal"` to take them
+#'   from the diagonal of `R` (see [check_disattenuated_psd()]). Each must be in
+#'   `(0, 1]`.
 #' @return The disattenuated matrix (unit diagonal). Off-diagonals may exceed 1
 #'   in magnitude, which is itself diagnostic (see [check_disattenuated_psd()]).
 #' @examples
@@ -37,6 +40,11 @@
 #' @seealso [check_disattenuated_psd()]
 #' @export
 disattenuate <- function(R, reliability) {
+  if (identical(reliability, "diagonal")) {
+    from <- .diagonal_reliability(R)
+    R <- from$R
+    reliability <- from$reliability
+  }
   R <- .validate_corr_maybe_na(R)
   p <- nrow(R)
   rel <- .check_reliability(reliability, p)
@@ -44,6 +52,41 @@ disattenuate <- function(R, reliability) {
   D <- outer(s, s) * R
   diag(D) <- 1
   D
+}
+
+# Reliabilities printed on the diagonal of the table. Returns `R` with ones there,
+# the reliabilities, and the variables without one (`uncorrected`).
+#
+# A 1 and an empty cell both mean that a variable is not corrected, as is usual for
+# age or gender. If its reliability was only left out, 1 is still the safe choice:
+# the matrix with the reliabilities on its diagonal is easier to make PSD the larger
+# they are, so this cannot make a valid table inconsistent.
+.diagonal_reliability <- function(R) {
+  from <- .split_diagonal(R)
+  rel <- from$reliability
+  if (any(rel <= 0 | rel > 1)) {
+    stop("On the diagonal: ", .reliability_range_message(rel), call. = FALSE)
+  }
+  if (all(rel == 1)) {
+    stop(
+      "The diagonal of `R` holds no reliabilities, only ones or empty cells.",
+      call. = FALSE
+    )
+  }
+  from
+}
+
+.split_diagonal <- function(R) {
+  if (is.data.frame(R)) {
+    R <- as.matrix(R)
+  }
+  if (!is.matrix(R) || !is.numeric(R) || nrow(R) != ncol(R)) {
+    stop("`R` must be a square numeric matrix.", call. = FALSE)
+  }
+  rel <- unname(diag(R))
+  rel[is.na(rel)] <- 1
+  diag(R) <- 1
+  list(R = R, reliability = rel, uncorrected = which(rel == 1))
 }
 
 .check_reliability <- function(reliability, p) {
@@ -252,11 +295,24 @@ disattenuate <- function(R, reliability) {
 #' as it stands (for example in a meta-analytic model). It is then not by itself
 #' evidence of a reporting error.
 #'
-#' @param R A reported correlation matrix (rounded), symmetric, unit diagonal.
+#' @section Reliabilities on the diagonal:
+#' Many tables print the reliabilities on the diagonal. Leave them there and use
+#' `reliability = "diagonal"`. Variables with a 1 or an empty cell (`NA`) on the
+#' diagonal, such as age, are not corrected. If such a reliability was only left
+#' out, this can hide a problem but not create one.
+#'
+#' Check what the diagonal holds before you use it. Some tables print the square
+#' root of the average variance extracted (AVE) there, which is not a reliability
+#' and gives a wrong correction. The numbers look alike, so port cannot tell them
+#' apart. The note under the table usually says which it is.
+#'
+#' @param R A reported correlation matrix (rounded), symmetric, with a unit
+#'   diagonal, or with the reliabilities there if `reliability = "diagonal"`.
 #'   Missing (`NA`) cells are free in `[-1, 1]`, as in [check_corr_psd()]; the
 #'   point (closed-form) thresholds then use a completion of them.
 #' @param reliability A single common reliability, a length-`p` vector of
-#'   per-variable reliabilities, or `NULL` to report only the critical thresholds.
+#'   per-variable reliabilities, `"diagonal"` to take them from the diagonal of `R`
+#'   (see that section), or `NULL` to report only the critical thresholds.
 #'   Per-variable thresholds are a later addition; with a vector, the forward
 #'   verdict is returned but the `rho*` thresholds refer to the common-reliability
 #'   model.
@@ -296,6 +352,10 @@ disattenuate <- function(R, reliability) {
 #' R80 <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
 #' check_disattenuated_psd(R80, reliability = 0.7, decimals = 2,
 #'                         reliability_decimals = 2, n = 80, items = 4)
+#' # reliabilities on the diagonal, and a single-item variable without one:
+#' R_alpha <- matrix(c(.81, .60, .20, .60, .74, .15, .20, .15, NA), 3, 3)
+#' check_disattenuated_psd(R_alpha, reliability = "diagonal", decimals = 2,
+#'                         reliability_decimals = 2)
 #' # reliabilities not reported -> critical thresholds:
 #' check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
 #' @seealso [disattenuate()], [check_corr_psd()]
@@ -311,6 +371,13 @@ check_disattenuated_psd <- function(
   items = NULL,
   sampling_level = 0.01
 ) {
+  uncorrected <- NULL
+  if (identical(reliability, "diagonal")) {
+    from <- .diagonal_reliability(R)
+    R <- from$R
+    reliability <- from$reliability
+    uncorrected <- from$uncorrected
+  }
   reported <- R
   R <- .validate_corr_maybe_na(R)
   p <- nrow(R)
@@ -419,7 +486,8 @@ check_disattenuated_psd <- function(
         sampling = sampling,
         headroom = headroom,
         max_disattenuated = max_disattenuated,
-        reported_rho = reported_rho
+        reported_rho = reported_rho,
+        uncorrected = uncorrected
       ),
       common
     )

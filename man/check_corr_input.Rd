@@ -16,7 +16,8 @@ is enough.}
 matrix with one per cell. \code{NULL} (default) skips the check for values with more
 decimals.}
 
-\item{reliability}{Optional reliabilities, one or one per variable.}
+\item{reliability}{Optional reliabilities, one or one per variable, or
+\code{"diagonal"} if they are on the diagonal of \code{R}.}
 }
 \value{
 A data frame of class \code{corr_input_check} with one row per problem and

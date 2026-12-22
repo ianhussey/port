@@ -10,7 +10,8 @@ download.
   (`check_corr_psd()`), the excusable rounding half-width (`excusable_delta()`),
   the fault localization (`localize_psd_fault()`), per-cell feasible intervals
   (`implied_interval()`), and rounding-robust inconsistent triples
-  (`inconsistent_triples()`). Results download as a multi-sheet `.xlsx`.
+  (`inconsistent_triples()`). If the diagonal holds reliabilities, a tab tests the
+  corrected correlations (`check_disattenuated_psd()`). Results download as a multi-sheet `.xlsx`.
 - **Three correlations** — the same machinery on a single triple of variables.
 - **About** — the method, what an inconsistent verdict does and does not prove,
   and the citation.

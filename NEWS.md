@@ -1,3 +1,9 @@
+# port 0.17.0
+
+* `check_disattenuated_psd()`, `disattenuate()` and `check_corr_input()` can take the reliabilities from the diagonal of the table, where many articles print them: `reliability = "diagonal"`. Variables with a 1 or an empty cell there, such as age, are not corrected. Some tables print the square root of the average variance extracted on the diagonal instead. port cannot tell the two apart, so check the note under the table.
+* The error for a diagonal that is not 1 mentions this option if the values look like reliabilities.
+* The Shiny app has a new tab that tests the corrected correlations if the diagonal of the file holds reliabilities. It no longer drops them.
+
 # port 0.16.0
 
 * New function `check_corr_input()` lists signs that a table was typed or read wrongly, also when the table is still possible: mixed precision, more decimals than declared, a missing decimal point (35 for .35), correlations beyond 1, many exact zeros but few values near zero (blank or non-significant cells entered as 0), correlations of exactly 1 or -1, two variables with the same correlations, rows or named reliabilities in another order than the columns, triangles that differ, a diagonal that is not 1, and many missing cells. Given text instead of numbers, it also finds values typed with fewer decimals (.5 among .35 and .20).

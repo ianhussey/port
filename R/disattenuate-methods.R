@@ -121,6 +121,12 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
     sprintf("per-variable reliabilities (min %.2f)", min(x$reliability))
   }
   cat(sprintf("  Disattenuated (%s): %s.\n", rel_txt, toupper(x$verdict)))
+  if (length(x$uncorrected)) {
+    cat(sprintf(
+      "    Not corrected, because the diagonal has no reliability for them: variable(s) %s.\n",
+      .fmt_cells(x$uncorrected)
+    ))
+  }
   cat(sprintf(
     "    Largest corrected correlation (at reported values): %.2f.\n",
     x$max_disattenuated

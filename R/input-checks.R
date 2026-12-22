@@ -121,19 +121,12 @@
   if (!length(bad)) {
     return(NULL)
   }
-  has <- !is.na(d) & d > 0 & d < 1
   .problem(
     "diagonal", "error", .fmt_cells(bad),
     paste0(
       "The diagonal is not 1.",
-      if (mean(has) >= 0.5) {
-        paste0(
-          " It may hold reliabilities (or square roots of the AVE): set it to 1, ",
-          "and give reliabilities to `check_disattenuated_psd()`."
-        )
-      } else if (anyNA(d)) {
-        " Set empty diagonal cells to 1."
-      }
+      .diagonal_hint(d),
+      if (anyNA(d)) " Set empty diagonal cells to 1."
     )
   )
 }
@@ -543,7 +536,8 @@
 #' @param decimals Number of decimals the table was printed with, one number or a
 #'   matrix with one per cell. `NULL` (default) skips the check for values with more
 #'   decimals.
-#' @param reliability Optional reliabilities, one or one per variable.
+#' @param reliability Optional reliabilities, one or one per variable, or
+#'   `"diagonal"` if they are on the diagonal of `R`.
 #' @return A data frame of class `corr_input_check` with one row per problem and
 #'   the columns `check`, `severity`, `cells` (row and column numbers, or variables)
 #'   and `message`. It has no rows if nothing was found.
@@ -590,6 +584,11 @@ check_corr_input <- function(R, decimals = NULL, reliability = NULL) {
   if (!is.numeric(R) || any(is.infinite(R))) {
     stop("`R` must be numeric, or numbers as text, without infinite values.",
       call. = FALSE)
+  }
+  if (identical(reliability, "diagonal")) {
+    from <- .split_diagonal(R)
+    R <- from$R
+    reliability <- from$reliability
   }
   out <- .input_problems(R, decimals, reliability, text)
   rownames(out) <- NULL

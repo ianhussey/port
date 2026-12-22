@@ -85,7 +85,8 @@
   }
   d <- diag(R)
   if (anyNA(d) || any(abs(d - 1) > 1e-8)) {
-    stop("Diagonal entries must equal 1 (and be non-missing).", call. = FALSE)
+    stop("Diagonal entries must equal 1 (and be non-missing).", .diagonal_hint(d),
+      call. = FALSE)
   }
   # NA must be mirrored across the diagonal
   na_ok <- all(is.na(R) == is.na(t(R)))

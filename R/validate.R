@@ -51,9 +51,10 @@
     bad <- which(abs(d - 1) > diag_tol)
     stop(
       sprintf(
-        "Diagonal entries must equal 1; entry/entries %s = %s.",
+        "Diagonal entries must equal 1; entry/entries %s = %s.%s",
         paste(bad, collapse = ", "),
-        paste(format(d[bad]), collapse = ", ")
+        paste(format(d[bad]), collapse = ", "),
+        .diagonal_hint(d)
       ),
       call. = FALSE
     )
@@ -89,6 +90,18 @@
   diag(R) <- 1 # pin diagonal to exactly 1 after averaging
   dimnames(R) <- NULL
   R
+}
+
+# What to do with a diagonal that may hold reliabilities.
+.diagonal_hint <- function(d) {
+  if (mean(!is.na(d) & d > 0 & d < 1) < 0.5) {
+    return("")
+  }
+  paste0(
+    " If it holds reliabilities, set it to 1 for this test, and use ",
+    "`check_disattenuated_psd(R, reliability = \"diagonal\")` to test the ",
+    "corrected correlations."
+  )
 }
 
 # The decimals a table was printed with have no default: numbers drop trailing
