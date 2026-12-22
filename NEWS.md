@@ -1,3 +1,8 @@
+# port 0.19.1
+
+* New tutorial on the website, "Checking a printed table, step by step": reading a table with `parse_corr_table()`, looking for typing errors with `check_corr_input()`, and testing the table and its significance symbols with `check_corr_psd()` and `check_corr_stars()`. Get started, the README and the help pages link to it.
+* The README lists `parse_corr_table()` and `check_corr_stars()` in its table of functions, no longer shows `decimals = 2` as a default, and its example of screening a corpus no longer gives a warning about zeros.
+
 # port 0.19.0
 
 This version separates reading a table from testing it. The functions that test a table report bad input and never repair it. All tidying is done by the new `parse_corr_table()`.

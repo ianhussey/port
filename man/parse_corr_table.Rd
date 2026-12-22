@@ -118,5 +118,6 @@ check_disattenuated_psd(tab$R, tab$diagonal, decimals = tab$decimals,
 check_corr_stars(tab$R, tab$sig, n = 80, tails = 2, decimals = tab$decimals)
 }
 \seealso{
-\code{\link[=check_corr_psd]{check_corr_psd()}}, \code{\link[=check_corr_stars]{check_corr_stars()}}, \code{\link[=check_corr_input]{check_corr_input()}}
+\code{\link[=check_corr_psd]{check_corr_psd()}}, \code{\link[=check_corr_stars]{check_corr_stars()}}, \code{\link[=check_corr_input]{check_corr_input()}}. The tutorial
+\href{https://ianhussey.github.io/port/articles/checking-a-printed-table.html}{Checking a printed table, step by step}.
 }

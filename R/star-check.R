@@ -123,7 +123,8 @@
 #'                 .001, NA,   .05,
 #'                 .001, .05,  NA), 3, 3)
 #' check_corr_stars(R, sig, n = 100, tails = 2, decimals = 2)
-#' @seealso [parse_corr_table()], which reads the symbols; [check_corr_psd()]
+#' @seealso [parse_corr_table()], which reads the symbols; [check_corr_psd()]. The tutorial
+#'   [Checking a printed table, step by step](https://ianhussey.github.io/port/articles/checking-a-printed-table.html).
 #' @export
 check_corr_stars <- function(
   R,
