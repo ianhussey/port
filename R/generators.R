@@ -6,8 +6,8 @@
 #' optionally sampling error. The defaults were calibrated against the
 #' MetaBUS corpus of published correlation tables: only the tables that
 #' [check_corr_psd()] finds consistent with rounding were used, and only a
-#' training set of 70% of the articles; the other 30% were held out and used
-#' once, to test the final values. The calibration is documented in
+#' training set of 70% of the articles; the other 30% were held out of all
+#' tuning. The calibration is documented in
 #' `simulations/00_dgp_justification.qmd` in the package's source
 #' repository.
 #'
@@ -26,10 +26,12 @@
 #' 3. **Loadings.** \eqn{|\lambda_i| \sim \mathrm{Beta}(\mu_j\phi,
 #'    (1 - \mu_j)\phi)}, capped at .99; each variable is reverse-keyed
 #'    (its loading made negative) with probability `pi_rev`.
-#' 4. **Construct correlations.** \eqn{\Phi = (1 - w) J(\rho_j) +
-#'    w R_{onion}(K, \eta = 1)}, where \eqn{J(\rho_j)} has unit diagonal
-#'    and every off-diagonal at \eqn{\rho_j}, and \eqn{R_{onion}} is drawn by
-#'    [gen_onion()].
+#' 4. **Construct correlations.** \eqn{\Phi = \rho_j J +
+#'    (1 - \rho_j) R_{onion}(K, \eta = 1)}, where every element of \eqn{J} is
+#'    1 and \eqn{R_{onion}} is drawn by [gen_onion()]. Because the onion's
+#'    correlations are centered on 0, \eqn{\rho_j} is the table's expected
+#'    construct correlation; the lower it is, the more the construct
+#'    correlations vary around it.
 #' 5. **Population matrix.** \eqn{R = \Lambda\Phi\Lambda' +
 #'    \mathrm{diag}(1 - \lambda^2)}, which is positive definite by
 #'    construction.
@@ -103,9 +105,8 @@
 #'   loadings (`mu` is the across-table mean of the table-level mean loading
 #'   \eqn{\mu_j}).
 #' @param pi_rev Probability that a variable is reverse-keyed.
-#' @param rho Across-table typical construct-correlation level (the
-#'   table-level \eqn{\rho_j} is centered on it on the logit scale).
-#' @param w Weight of the onion component in \eqn{\Phi}.
+#' @param rho Across-table typical construct correlation (the table-level
+#'   \eqn{\rho_j} is centered on it on the logit scale).
 #' @param s_rho,s_mu Between-table standard deviations, on the logit scale,
 #'   of \eqn{\rho_j} and \eqn{\mu_j}.
 #' @param n Sample size. `NULL` (the default, except for
@@ -198,8 +199,8 @@
 #' R_comp <- gen_clustered_composite(8)
 #' min(eigen(R_comp, only.values = TRUE)$values)
 #' @export
-gen_clustered <- function(p, m = 4.5, mu = 0.57, phi = 2.8, pi_rev = 0.08,
-                          rho = 0.56, w = 0.73, s_rho = 0.54, s_mu = 0.28,
+gen_clustered <- function(p, m = 3.6, mu = 0.56, phi = 2.1, pi_rev = 0.06,
+                          rho = 0.15, s_rho = 0.55, s_mu = 0.33,
                           n = NULL, seed = NULL, details = FALSE,
                           mean_r = NULL, max_tries = 1000) {
   check_gen_p(p, 1L)
@@ -208,7 +209,7 @@ gen_clustered <- function(p, m = 4.5, mu = 0.57, phi = 2.8, pi_rev = 0.08,
   if (details) rng_state <- get_rng_state()
 
   pars <- list(m = m, mu = mu, phi = phi, pi_rev = pi_rev, rho = rho,
-               w = w, s_rho = s_rho, s_mu = s_mu)
+               s_rho = s_rho, s_mu = s_mu)
   d <- if (is.null(mean_r)) draw_clustered_structure(p, pars)
        else draw_clustered_mean_r(p, pars, mean_r, max_tries)
 
@@ -400,8 +401,15 @@ resolve_gen_n <- function(n, p) {
   max(n, p + 10)
 }
 
-# One draw of the table-level structure of gen_clustered(), in the order the
-# random numbers have always been drawn (keeps old simulations reproducible).
+# Construct correlation matrix: rho_j * J + (1 - rho_j) * O, with J all ones and
+# O a random correlation matrix. PSD because both parts are.
+construct_cor <- function(rho_j, O) {
+  Phi <- rho_j + (1 - rho_j) * O
+  diag(Phi) <- 1
+  Phi
+}
+
+# One draw of the table-level structure of gen_clustered().
 draw_clustered_structure <- function(p, pars) {
   rho_j  <- stats::plogis(stats::qlogis(pars$rho) + stats::rnorm(1, 0, pars$s_rho))
   mu_j   <- min(max(stats::plogis(stats::qlogis(pars$mu) + stats::rnorm(1, 0, pars$s_mu)), 0.02), 0.98)
@@ -410,8 +418,7 @@ draw_clustered_structure <- function(p, pars) {
   lambda <- pmin(stats::rbeta(p, mu_j * pars$phi, (1 - mu_j) * pars$phi), 0.99) *
     ifelse(stats::runif(p) < pars$pi_rev, -1, 1)
 
-  Phi <- matrix(rho_j, K, K); diag(Phi) <- 1
-  if (K > 1) Phi <- (1 - pars$w) * Phi + pars$w * gen_onion(K, eta = 1)
+  Phi <- if (K > 1) construct_cor(rho_j, gen_onion(K, eta = 1)) else matrix(1)
 
   list(rho_j = rho_j, mu_j = mu_j, K = K, cluster = cl, lambda = lambda, Phi = Phi)
 }
@@ -420,8 +427,9 @@ draw_clustered_structure <- function(p, pars) {
 #
 # The population mean off-diagonal r of a table is
 #   f = (a' Phi a - sum(lambda^2)) / (p (p - 1)),   a_k = sum of loadings on construct k,
-# and with Phi = (1 - w) J(rho_j) + w O (O the onion draw) it is linear in rho_j:
-#   f = c0 + rho_j c1,   c1 = (1 - w) ((sum a)^2 - sum a^2) / (p (p - 1)).
+# and with Phi = rho_j J + (1 - rho_j) O (O the onion draw) it is linear in rho_j:
+#   f = c0 + rho_j c1,   c0 = (a' O a - sum(lambda^2)) / (p (p - 1)),
+#                        c1 = ((sum a)^2 - a' O a) / (p (p - 1)).
 # Everything except the two table-level levels (rho_j, mu_j) is drawn from the
 # generator as usual (K, membership, loading quantiles u_i, reverse keying,
 # O). Given those draws, the density of f at the target is an integral over
@@ -483,18 +491,17 @@ mean_r_loadings <- function(u, sgn, mu_j, phi) {
 }
 
 # f = c0 + rho_j * c1 for given loadings (c1 = 0 when K = 1).
-mean_r_coefs <- function(lambda, cl, K, O, w, p) {
+mean_r_coefs <- function(lambda, cl, K, O, p) {
   D <- p * (p - 1)
   a <- vapply(seq_len(K), function(k) sum(lambda[cl == k]), numeric(1))
   s2 <- sum(lambda^2)
   if (K == 1L) return(c((a^2 - s2) / D, 0))
-  sa2 <- sum(a^2)
-  c(((1 - w) * sa2 + w * sum(a * (O %*% a)) - s2) / D,
-    (1 - w) * (sum(a)^2 - sa2) / D)
+  aOa <- sum(a * (O %*% a))
+  c((aOa - s2) / D, (sum(a)^2 - aOa) / D)
 }
 
 # The same for a grid of mu_j values at once: a 2 x length(mu) matrix.
-mean_r_coefs_grid <- function(u, sgn, mu, phi, cl, K, O, w, p) {
+mean_r_coefs_grid <- function(u, sgn, mu, phi, cl, K, O, p) {
   G <- length(mu)
   lam <- matrix(stats::qbeta(rep(u, G), rep(mu * phi, each = length(u)),
                              rep((1 - mu) * phi, each = length(u))), length(u), G)
@@ -502,10 +509,9 @@ mean_r_coefs_grid <- function(u, sgn, mu, phi, cl, K, O, w, p) {
   D <- p * (p - 1)
   a <- outer(seq_len(K), cl, "==") %*% lam  # K x G construct sums
   s2 <- colSums(lam^2)
-  sa2 <- colSums(a^2)
-  if (K == 1L) return(rbind((sa2 - s2) / D, 0))
-  rbind(((1 - w) * sa2 + w * colSums(a * (O %*% a)) - s2) / D,
-        (1 - w) * (colSums(a)^2 - sa2) / D)
+  if (K == 1L) return(rbind((colSums(a^2) - s2) / D, 0))
+  aOa <- colSums(a * (O %*% a))
+  rbind((aOa - s2) / D, (colSums(a)^2 - aOa) / D)
 }
 
 mean_r_candidate <- function(p, pars, target) {
@@ -518,7 +524,7 @@ mean_r_candidate <- function(p, pars, target) {
   cand  <- list(z_rho = z_rho, K = K, cluster = cl, u = u, sgn = sgn, O = O)
 
   x  <- mean_r_mu_grid(pars)
-  cf <- mean_r_coefs_grid(u, sgn, stats::plogis(x), pars$phi, cl, K, O, pars$w, p)
+  cf <- mean_r_coefs_grid(u, sgn, stats::plogis(x), pars$phi, cl, K, O, p)
   prior_mu <- if (pars$s_mu > 0) stats::dnorm(x, stats::qlogis(pars$mu), pars$s_mu) else 1
   dx <- if (length(x) > 1) x[2] - x[1] else 1
 
@@ -566,7 +572,7 @@ mean_r_resolve <- function(cand, p, pars, target) {
   dx <- if (length(x) > 1) x[2] - x[1] else 0
   coefs_at <- function(xx) mean_r_coefs(
     mean_r_loadings(cand$u, cand$sgn, stats::plogis(xx), pars$phi),
-    cand$cluster, cand$K, cand$O, pars$w, p)
+    cand$cluster, cand$K, cand$O, p)
 
   if (cand$mode == "rho") {
     i <- if (sum(cand$g > 0) == 1L) which(cand$g > 0) else sample.int(length(x), 1L, prob = cand$g)
@@ -591,8 +597,7 @@ mean_r_resolve <- function(cand, p, pars, target) {
   mu_j <- stats::plogis(x_mu)
   lambda <- mean_r_loadings(cand$u, cand$sgn, mu_j, pars$phi)
   K <- cand$K
-  Phi <- matrix(rho_j, K, K); diag(Phi) <- 1
-  if (K > 1) Phi <- (1 - pars$w) * Phi + pars$w * cand$O
+  Phi <- if (K > 1) construct_cor(rho_j, cand$O) else matrix(1)
   list(rho_j = rho_j, mu_j = mu_j, K = K, cluster = cand$cluster, lambda = lambda,
        Phi = Phi,
        z_rho = if (pars$s_rho > 0 && K > 1)

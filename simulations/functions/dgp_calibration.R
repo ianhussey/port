@@ -6,11 +6,14 @@
 #   m_slope: m varies with p as m * (p / 10)^m_slope (0 = same m for every p)
 #   mu,phi : mean and precision of the loading distribution, Beta(mu*phi, (1-mu)*phi)
 #   pi_rev : probability that a variable is reverse-keyed
-#   rho, w : construct correlations Phi = (1 - w) * J(rho) + w * onion(K, eta)
+#   rho    : construct correlations Phi = rho * J + (1 - rho) * onion(K, eta), J all ones;
+#            the onion is centred on 0, so rho is the expected construct correlation
+#   w      : NULL, or the weight of the onion in the earlier version of the generator,
+#            Phi = (1 - w) * J(rho) + w * onion(K, eta), kept only to compare the two
 #   s_rho, s_mu : between-matrix SD (logit scale) of rho and mu; 0 = same for every matrix
 #   n      : sample size for the Wishart draw (NULL = population matrix)
-gen_dgp <- function(p, n = NULL, m = 6, mu = 1.5 / 2.7, phi = 2.7, pi_rev = 0.10,
-                    rho = 0.35, w = 0.6, eta = 1, s_rho = 0, s_mu = 0, m_slope = 0) {
+gen_dgp <- function(p, n = NULL, m = 3, mu = 0.6, phi = 3, pi_rev = 0.08,
+                    rho = 0.2, eta = 1, s_rho = 0, s_mu = 0, m_slope = 0, w = NULL) {
   if (s_rho > 0) rho <- plogis(qlogis(rho) + rnorm(1, 0, s_rho))
   if (s_mu  > 0) mu  <- plogis(qlogis(mu)  + rnorm(1, 0, s_mu))
   mu     <- min(max(mu, 0.02), 0.98)
@@ -18,8 +21,12 @@ gen_dgp <- function(p, n = NULL, m = 6, mu = 1.5 / 2.7, phi = 2.7, pi_rev = 0.10
   K      <- 1 + rbinom(1, p - 1, 1 / m_p)
   cl     <- sample.int(K, p, replace = TRUE)
   lambda <- pmin(rbeta(p, mu * phi, (1 - mu) * phi), 0.99) * ifelse(runif(p) < pi_rev, -1, 1)
-  Phi <- matrix(rho, K, K); diag(Phi) <- 1
-  if (K > 1) Phi <- (1 - w) * Phi + w * gen_onion(K, eta = eta)
+  Phi <- matrix(1, K, K)
+  if (K > 1) {
+    O   <- gen_onion(K, eta = eta)
+    Phi <- if (is.null(w)) rho + (1 - rho) * O else (1 - w) * rho + w * O
+    diag(Phi) <- 1
+  }
   L <- matrix(0, p, K); L[cbind(seq_len(p), cl)] <- lambda
   R <- L %*% Phi %*% t(L); diag(R) <- 1
   if (!is.null(n)) R <- cov2cor(rWishart(1, max(n, p + 2) - 1, R)[, , 1])
@@ -62,12 +69,20 @@ loss_parts <- function(sim, real) {
     kaiser = rmse(sim$kaiser, real$kaiser))
 }
 
-# Simulate one twin per row of `design` (columns p and N) under parameter list `pars`.
+# Simulate one twin per row of `design` (columns p, N and d) under parameter list `pars`.
+# Each twin is rounded to the d decimals of its table, as published tables are: rounding turns
+# small negative correlations into 0, so unrounded twins would have too many negatives.
+# Every twin has its own seed. With one stream for the whole set, a small change in a parameter
+# changes how many random numbers one twin uses and so redraws every twin after it: the loss then
+# jumps by about .01 between neighbouring parameter values, and an optimiser stops wherever it is.
 simulate_set <- function(pars, design, seed) {
-  set.seed(seed)
-  lapply(seq_len(nrow(design)), function(i)
-    do.call(gen_dgp, c(list(p = design$p[i],
-                            n = if (is.na(design$N[i])) NULL else design$N[i]), pars)))
+  lapply(seq_len(nrow(design)), function(i) {
+    set.seed(1e5 * seed + i)
+    R <- do.call(gen_dgp, c(list(p = design$p[i],
+                                 n = if (is.na(design$N[i])) NULL else design$N[i]), pars))
+    R <- round(R, design$d[i]); diag(R) <- 1
+    R
+  })
 }
 
 # Per-matrix statistics, used for figures.
@@ -132,9 +147,4 @@ feature_quantiles <- function(feat) {
 feature_loss <- function(sim, real) {
   qs <- feature_quantiles(sim); qr <- feature_quantiles(real)
   vapply(feature_names, function(f) sqrt(mean((qs[[f]] - qr[[f]])^2)), 1)
-}
-
-# Round each matrix to its table's number of decimals, as published tables are.
-round_to <- function(mats, decimals) {
-  Map(function(R, d) { R <- round(R, d); diag(R) <- 1; R }, mats, decimals)
 }

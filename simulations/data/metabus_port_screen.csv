@@ -60,7 +60,7 @@
 "EWOP-17-4-482|1|207",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "EWOP-17-4-482|2|135",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "EWOP-16-3-279|1|111",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"EWOP-16-3-295|1|1742",2,"consistent","sdp",TRUE,FALSE
+"EWOP-16-3-295|1|1742",2,"consistent","pocs",TRUE,FALSE
 "EWOP-16-4-407|1|32",2,"consistent","pocs",TRUE,FALSE
 "EWOP-16-4-456|1|336",3,"inconsistent","witness",TRUE,FALSE
 "EWOP-15-1-46|1|470",2,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -1979,7 +1979,7 @@
 "HRMJ-12-4-35|1|557",2,"inconsistent","witness",TRUE,FALSE
 "HRMJ-13-1-78|1|604",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JM-28-5-669|1|255",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"JM-28-4-517|1|206",2,"inconsistent","sdp",TRUE,FALSE
+"JM-28-4-517|1|206",2,"inconsistent","pocs",TRUE,FALSE
 "JM-28-2-217|1|383",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JM-28-2-195|1|389",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JM-28-6-765|2|446",3,"consistent","pocs",TRUE,FALSE
@@ -3457,7 +3457,7 @@
 "WS-15-4-347|1|128",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "IJSA-19-1-11|1|517",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "IJSA-19-1-11|2|139",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"IJSA-19-1-82|1|114",2,"consistent","sdp",TRUE,FALSE
+"IJSA-19-1-82|1|114",2,"consistent","pocs",TRUE,FALSE
 "IJSA-19-1-51|1|80",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "IJSA-19-1-105|1|85",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "IJSA-19-2-109|1|1509",2,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -3701,7 +3701,7 @@
 "JM-39-4-906|1|123",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JM-39-4-928|1|9",2,"inconsistent","witness",TRUE,FALSE
 "JM-39-4-985|1|210",3,"PSD as printed","eigenvalue",TRUE,FALSE
-"JM-39-4-1016|1|191",2,"inconsistent","sdp",TRUE,FALSE
+"JM-39-4-1016|1|191",2,"inconsistent","pocs",TRUE,FALSE
 "JM-39-4-1016|2|5636",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JM-39-6-1397|1|2107",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JM-39-7-2009|1|445",2,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -5167,7 +5167,7 @@
 "JVB-57-3-365|2|1026",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-57-3-326|1|300",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-54-1-71|1|906",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"JVB-54-1-82|1|145",2,"consistent","sdp",TRUE,FALSE
+"JVB-54-1-82|1|145",2,"consistent","pocs",TRUE,FALSE
 "JVB-54-1-102|1|94",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-54-1-114|1|404",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-54-2-233|1|3663",2,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -7517,7 +7517,7 @@
 "LQ-17-4-317|2|174",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "LQ-17-5-487|1|103",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "LQ-16-1-17|1|69",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"LQ-16-1-39|1|170",2,"inconsistent","sdp",TRUE,FALSE
+"LQ-16-1-39|1|170",2,"inconsistent","pocs",TRUE,FALSE
 "LQ-16-2-245|1|307",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "LQ-16-2-245|2|120",2,"consistent","witness",TRUE,FALSE
 "LQ-16-4-503|1|242",2,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -9696,7 +9696,7 @@
 "JASP-36-4-837|2|251",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JASP-36-4-918|1|90",3,"PSD as printed","eigenvalue",TRUE,FALSE
 "JASP-36-4-979|1|1037",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"JASP-36-4-979|2|547",2,"inconsistent","sdp",TRUE,FALSE
+"JASP-36-4-979|2|547",2,"inconsistent","pocs",TRUE,FALSE
 "JASP-36-4-1017|1|184",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JASP-36-4-1046|1|139",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JASP-36-4-1070|1|59",2,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -10340,7 +10340,7 @@
 "PID-51-8-981|1|170",3,"PSD as printed","eigenvalue",TRUE,FALSE
 "PID-51-8-991|1|168",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "PID-51-8-1007|1|50",2,"inconsistent","witness",TRUE,FALSE
-"PID-51-8-1028|1|528",2,"inconsistent","sdp",TRUE,FALSE
+"PID-51-8-1028|1|528",2,"inconsistent","pocs",TRUE,FALSE
 "PID-71-1-1|1|823",3,"PSD as printed","eigenvalue",TRUE,FALSE
 "PID-71-1-25|1|89",2,"consistent","witness",TRUE,FALSE
 "PID-71-1-86|1|524",3,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -10577,7 +10577,7 @@
 "JVB-100-1-111|1|164",3,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-100-1-149|1|185",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-100-1-149|2|183",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"JVB-100-1-164|1|71",2,"inconsistent","sdp",TRUE,FALSE
+"JVB-100-1-164|1|71",2,"inconsistent","pocs",TRUE,FALSE
 "JVB-100-1-185|1|185",3,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-101-1-21|1|133",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JVB-101-1-21|2|228",2,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -11482,7 +11482,7 @@
 "JAP-91-6-1307|1|198",2,"inconsistent","witness",TRUE,FALSE
 "JAP-91-6-1307|2|245",2,"inconsistent","witness",TRUE,FALSE
 "JAP-91-6-1321|1|197",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"JAP-91-6-1375|1|144",2,"inconsistent","sdp",TRUE,FALSE
+"JAP-91-6-1375|1|144",2,"inconsistent","pocs",TRUE,FALSE
 "JAP-91-6-1396|1|186",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "PPsych-59-1-101|1|334",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "PPsych-59-2-307|1|167",3,"PSD as printed","eigenvalue",TRUE,FALSE
@@ -12527,7 +12527,7 @@
 "JAP-73-4-727|1|61",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JAP-73-4-743|2|252",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "JAP-73-4-743|1|252",2,"PSD as printed","eigenvalue",TRUE,FALSE
-"PPsych-41-1-107|1|324",2,"inconsistent","sdp",TRUE,FALSE
+"PPsych-41-1-107|1|324",2,"inconsistent","pocs",TRUE,FALSE
 "PPsych-41-1-125|1|60",2,"PSD as printed","eigenvalue",TRUE,FALSE
 "PPsych-41-2-237|1|1239",2,"consistent","witness",TRUE,FALSE
 "PPsych-41-2-267|1|648",2,"PSD as printed","eigenvalue",TRUE,FALSE

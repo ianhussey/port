@@ -22,6 +22,7 @@ test_that("sign flips change k cells and respect direction", {
   expect_valid_result(x, R)
   expect_equal(nrow(x$changes), 3)
   expect_equal(x$changes$after, -x$changes$before)
+  R <- abs(R)                                      # one negative cell only
   R[2, 1] <- R[1, 2] <- -0.12
   x <- perturb_sign_flip(R, k = 1, direction = "drop_minus")
   expect_equal(x$changes$before, -0.12)
@@ -117,7 +118,7 @@ test_that("p-hacking makes k non-significant cells significant with varied p", {
     expect_true(all(sign(x$changes$after) == sign(x$changes$before) | x$changes$before == 0))
   }
   ps <- unlist(lapply(1:60, function(i) {
-    R <- round(gen_clustered(10, n = 100, seed = i), 2)
+    R <- round(gen_clustered(10, m = 2, n = 100, seed = i), 2)   # several constructs: non-significant cells exist
     perturb_p_hack(R, n = 100, k = 1, seed = i)$changes$p_after
   }))
   expect_gt(stats::sd(ps), 0.005)                  # results vary

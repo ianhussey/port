@@ -73,7 +73,7 @@ tab <- data.frame(
 knitr::kable(tab)
 ```
 
-The calibrated loadings are about twice as variable as simFA's default, about one variable in twelve is reverse-keyed, and construct correlations range from negative to strong rather than being zero or tightly bounded. These are the features that give real tables their shape: a right tail of strong within-construct correlations, a substantial minority of negative correlations, and large differences between tables.
+The calibrated loadings are more than twice as variable as simFA's default, about one variable in sixteen is reverse-keyed, and construct correlations range from negative to strong rather than being zero or tightly bounded. These are the features that give real tables their shape: a right tail of strong within-construct correlations, a substantial minority of negative correlations, and large differences between tables.
 
 ## Comparison with real tables
 
@@ -149,7 +149,7 @@ ggplot() +
 - **Uniform is not realistic.** The onion/LKJ method with η = 1 and clusterGeneration's eigenvalue method draw matrices that are centered on zero, with half of the correlations negative. Published tables have a positive mean and about a third negative. LKJ also puts many tables near singularity (median smallest eigenvalue close to 0), which matters for any study of positive definiteness.
 - **Factor-model defaults are too tidy.** simFA's defaults give positive, moderate, homogeneous loadings with uncorrelated factors. The result is too little spread within tables, too little difference between tables, and smallest eigenvalues far from the boundary.
 - **A realistic mean is not enough.** Even when `Ravgr()` is given each table's own mean correlation, so that the table means match MetaBUS by construction, the spread within tables is about two thirds of the real one and there are too few negative correlations. Realism is about the shape of a table, not only its level.
-- **The calibrated generator matches all four features**, including the smallest eigenvalue, which was not a calibration target. Its remaining misfit is in large tables with a high mean correlation, where real tables are a little more variable.
+- **The calibrated generator matches all four features**, including the smallest eigenvalue, which was not a calibration target. Its remaining misfit is in large tables with a high mean correlation, which are more common in MetaBUS than in the generator.
 
 ## Tables with a given mean correlation
 
@@ -160,7 +160,7 @@ R <- gen_clustered(12, mean_r = 0.20, n = 300, seed = 1)
 mean(R[upper.tri(R)])   # .20 in the population, plus sampling error
 ```
 
-To check this, every held-out port-consistent MetaBUS table (`r format(mr$n_tables, big.mark = ",")` tables from the 30% of articles not used for calibration) got a partner from each of three generators. Each partner had the same p and the same MetaBUS-like sample size. The three generators were `gen_clustered()` conditioned on that table's own mean, `Ravgr()` given that same mean, and the unconditional `gen_clustered()` for reference. `r sum(mr$failed)` targets could not be reached (a negative mean in a large table) and are left out. For `r round(100 * mean(mr$percentile < 1 | mr$percentile > 99, na.rm = TRUE))`% of the tables, the target was outside the generator's central 98% for that p, which gave a warning.
+To check this, every held-out port-consistent MetaBUS table (`r format(mr$n_tables, big.mark = ",")` tables from the 30% of articles not used for calibration) got a partner from each of three generators. Each partner had the same p and the same MetaBUS-like sample size. The three generators were `gen_clustered()` conditioned on that table's own mean, `Ravgr()` given that same mean, and the unconditional `gen_clustered()` for reference. `r if (any(mr$failed)) paste(sum(mr$failed), "targets could not be reached (a negative mean in a large table) and are left out.") else "Every target could be reached."` For `r round(100 * mean(mr$percentile < 1 | mr$percentile > 99, na.rm = TRUE))`% of the tables, the target was outside the generator's central 98% for that p, which gave a warning.
 
 ```{r mean-r-bins, fig.height = 5.5}
 ok  <- !mr$failed
@@ -194,9 +194,9 @@ knitr::kable(ks_tab, digits = 3,
              caption = "Kolmogorov-Smirnov distance from the held-out MetaBUS tables (0 = same distribution).")
 ```
 
-- **The shape follows the mean as it does in real tables.** The share of negative correlations falls from about half in tables with a mean near zero to almost none in tables with a mean above .30. The conditioned generator reproduces this closely, although that relationship was never a calibration target. Up to a mean of .30, its spread within tables and its smallest eigenvalues match too.
+- **The shape follows the mean as it does in real tables.** The share of negative correlations falls from about half in tables with a mean near zero to almost none in tables with a mean above .30. The conditioned generator reproduces this closely, although that relationship was never a calibration target. Up to a mean of .30, its spread within tables matches too.
 - **`Ravgr()` gets the mean right and the shape wrong.** At the same means, its tables have a little over half the real spread and a largest correlation that is far too small. Their smallest eigenvalues are too far from zero. The table's mean alone does not tell `Ravgr()` how correlations are distributed in a real table.
-- **Remaining misfit.** In tables with a high mean (above .30), the conditioned generator's spread and largest correlation are somewhat too high, and its smallest eigenvalue is too low: it reaches a high mean with tables that have fewer, more tightly related constructs than real tables do. This is the same misfit as in the unconditional comparison above.
+- **Remaining misfit.** The conditioned generator's largest correlation is somewhat too high once the mean exceeds about .05, and its smallest eigenvalue somewhat too low once it exceeds about .15. Both gaps, and the spread within tables, are largest in tables with a mean above .30: it reaches a high mean with tables that have fewer, more tightly related constructs than real tables do. This is the same misfit as in the unconditional comparison above.
 - **Conditioning costs little realism.** Its average distance from MetaBUS is about the same as the unconditional generator's, but every table now has the requested mean.
 
 ## Using the generator

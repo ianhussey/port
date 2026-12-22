@@ -241,11 +241,20 @@ pos_long |>
 
 The generators above either centre on zero (onion, eigen) or move the whole curve over by a constant (the three positive-mean generators). None of them has a reason, in terms of how real correlation tables arise, for the shape it produces. This section uses a generator built from a few plausible steps instead, each with one interpretable parameter. Its derivation, the alternatives considered for each step, and the calibration of its values against a training set of the MetaBUS tables that port finds consistent with rounding (judged on fresh samples, and tested once on held-out articles, to avoid overfitting) are in `00_dgp_justification.qmd`. In brief:
 
-1. **Variables measure a small number of constructs.** Authors report several measures of a few constructs (two self-efficacy scales, three facets of burnout, …). With p variables the number of constructs is K = 1 + Binomial(p − 1, 1/m), with m = 4.5. Each variable then belongs to one construct at random. Small tables have fewer variables per construct than large ones: on average about 2.4 at p = 3, 4.1 at p = 10 and 4.5 at p = 40. Pairs of variables from the same construct give the long right tail.
-2. **Loadings are moderate and vary.** Each variable loads on its construct with λ ~ Beta(μⱼφ, (1 − μⱼ)φ), φ = 2.8, where μⱼ is the table's own mean loading (step 5).
-3. **Some variables are reverse-keyed.** Each variable is flipped in sign with probability π = .08 (for example "burnout" in a table that is otherwise about well-being). This is what gives negative correlations a different shape from positive ones.
-4. **Constructs that get reported together tend to be positively related.** The construct correlation matrix is Φ = (1 − w)·J(ρⱼ) + w·R_onion(K, η = 1), where J(ρⱼ) has every off-diagonal at the table's own level ρⱼ and w = .73: a general positive manifold plus construct-specific variation.
-5. **Tables differ from each other.** Each table draws its own construct-correlation level and mean loading: logit(ρⱼ) ~ N(logit(.56), .54) and logit(μⱼ) ~ N(logit(.57), .28). So 90% of tables have ρⱼ between .34 and .76 and a mean loading between .46 and .68. Some tables are about closely related constructs and some about distant ones; some use more reliable measures than others.
+```{r}
+#| label: gen-defaults
+#| include: false
+gd   <- lapply(formals(gen_clustered)[c("m", "mu", "phi", "pi_rev", "rho", "s_rho", "s_mu")], eval)
+vpc  <- \(p) sprintf("%.1f", p * mean(1 / (1 + rbinom(1e5, p - 1, 1 / gd$m))))   # variables per construct
+rng  <- \(centre, s) sub("0.", ".", sprintf("%.2f", plogis(qlogis(centre) + qnorm(c(.05, .95)) * s)), fixed = TRUE)
+nz   <- \(x) sub("^0", "", format(x))
+```
+
+1. **Variables measure a small number of constructs.** Authors report several measures of a few constructs (two self-efficacy scales, three facets of burnout, …). With p variables the number of constructs is K = 1 + Binomial(p − 1, 1/m), with m = `r gd$m`. Each variable then belongs to one construct at random. Small tables have fewer variables per construct than large ones: on average about `r vpc(3)` at p = 3, `r vpc(10)` at p = 10 and `r vpc(40)` at p = 40. Pairs of variables from the same construct give the long right tail.
+2. **Loadings are moderate and vary.** Each variable loads on its construct with λ ~ Beta(μⱼφ, (1 − μⱼ)φ), φ = `r gd$phi`, where μⱼ is the table's own mean loading (step 5).
+3. **Some variables are reverse-keyed.** Each variable is flipped in sign with probability π = `r nz(gd$pi_rev)` (for example "burnout" in a table that is otherwise about well-being). This is what gives negative correlations a different shape from positive ones.
+4. **Constructs that get reported together tend to be positively related.** The construct correlation matrix is Φ = ρⱼ·J + (1 − ρⱼ)·R_onion(K, η = 1), where every element of J is 1 and ρⱼ is the table's own level: a general positive manifold plus construct-specific variation. The onion part is centred on zero, so ρⱼ is the construct correlation to expect in table j.
+5. **Tables differ from each other.** Each table draws its own construct-correlation level and mean loading: logit(ρⱼ) ~ N(logit(`r nz(gd$rho)`), `r nz(gd$s_rho)`) and logit(μⱼ) ~ N(logit(`r nz(gd$mu)`), `r nz(gd$s_mu)`), where the second value is the SD. So 90% of tables have ρⱼ between `r rng(gd$rho, gd$s_rho)[1]` and `r rng(gd$rho, gd$s_rho)[2]` and a mean loading between `r rng(gd$mu, gd$s_mu)[1]` and `r rng(gd$mu, gd$s_mu)[2]`. Some tables are about closely related constructs and some about distant ones; some use more reliable measures than others.
 6. **Population matrix.** R = ΛΦΛ′ + diag(1 − λ²). R is positive definite by construction, because Φ is positive definite and every uniqueness 1 − λ² is above zero. No repair step is needed.
 7. **Sampling error (optional).** Reported matrices are sample estimates. With `n = "metabus"` each matrix gets its own n from a log-normal with median 200 and SD of log n = .88, which matches the MetaBUS quartiles (115 and 377). The sample correlation matrix is drawn from a Wishart distribution with n − 1 degrees of freedom. It is positive definite whenever n > p.
 
@@ -570,7 +579,7 @@ twin_long |>
 
 ### What the full-data comparison shows
 
-- Pooled over all matrices, the version with sampling error follows MetaBUS closely from about the 5th to the 99th percentile. The left tail is a little short: the most negative real correlations are slightly more negative than simulated ones.
+- Pooled over all matrices, the version with sampling error follows MetaBUS closely: the 1st, 50th and 99th percentiles are −.52, .06 and .83, against −.50, .07 and .80. The simulated correlations are a little too concentrated around zero (25th to 75th percentile −.04 to .20, against −.05 to .25).
 - Without sampling error the density has a sharp spike at zero. That spike comes from pairs of variables in weakly related constructs. Sampling error at realistic n removes it, so sampling error is part of why real distributions look the way they do, not a detail.
 - At p = 3 to 5 the real distribution sits slightly further to the right (mean .18 against .17). Small tables in MetaBUS may be a little more often made of closely related variables than the generator assumes.
 - At p = 21 and above the generator's mean r is too low (.07 against .10), and its matrices vary too little from one another in mean r (SD of matrix means .05 against .10; at 13 to 20 variables .07 against .11). Letting each table have its own construct-correlation level and mean loading (step 5) improves the overall fit, as `00_dgp_justification.qmd` shows, but does not close this gap. Large real tables seem to hold together more than a set of constructs with a weak general factor. One reading is that some large tables are many measures of one construct (item-level or multi-informant tables). Another is that MetaBUS selects tables differently by size. The generator has no step for either.
@@ -718,8 +727,8 @@ to_check |>
 
 ### What the eigenvalue comparison shows
 
-- **The bulk of the matrices.** Up to 20 variables, the generator with sampling error has median smallest eigenvalues and condition numbers close to MetaBUS (for example .23 against .22 at 9 to 12 variables, and .17 against .14 at 13 to 20). At 21+ variables the gap is large: a median smallest eigenvalue of .12 simulated against .03 in MetaBUS.
-- **The lower tail.** The generator never produces a non-PD matrix before rounding. After sampling error and rounding to the reported decimals, it produces almost none (none in these twin sets, at any table size; the earlier calibration gave 0.7% at 21+ variables). MetaBUS has 2.5% non-PD matrices at 3 to 5 variables, rising to 41% at 21+.
+- **The bulk of the matrices.** Up to 20 variables, the generator with sampling error has median smallest eigenvalues and condition numbers close to MetaBUS (for example .20 against .22 at 9 to 12 variables, and .14 against .14 at 13 to 20). At 21+ variables there is a gap: a median smallest eigenvalue of .09 simulated against .03 in MetaBUS.
+- **The lower tail.** The generator never produces a non-PD matrix before rounding. After sampling error and rounding to the reported decimals, it produces almost none (none in these twin sets, at any table size). MetaBUS has 2.5% non-PD matrices at 3 to 5 variables, rising to 41% at 21+.
 - **Rounding alone does little to these matrices.** Rounding to 2 or 3 decimals barely moves the smallest eigenvalue of a matrix that is not already almost singular. So, under this generator, most PD failures need something more than rounding. `02_rounding_simulation.qmd` quantifies this.
 - **About half of the non-PD MetaBUS matrices are beyond the rounding bound** (5.7% of all matrices, 23% at 21+ variables). Rounding cannot explain these, whatever the true matrix was. The other half are within the bound, so rounding of a nearly singular matrix could in principle explain them. The generator makes almost no matrices that close to the boundary.
 - **A spike at zero.** 61 MetaBUS matrices contain an r of ±1 and about 180 have a smallest eigenvalue within .001 of zero. A correlation of 1 usually means a duplicated variable, a composite reported next to an identical score, or a transcription error. Real data rarely produce it.
@@ -734,7 +743,7 @@ What this means for simulating rounding and perturbation:
 
 The eigenvalue comparison shows the clustered-constructs generator never makes matrices close to singular, while MetaBUS has many. Some of that gap is errors, but some real tables are close to singular for legitimate reasons. Two variants add those reasons. They are used, with the reference generator, in `02_rounding_simulation.qmd`.
 
-- **High loadings.** Loadings ~ Beta(6, 1.2), mean about .83 instead of .55. Tables of highly reliable, closely related measures. Everything else as in the reference generator.
+- **High loadings.** Loadings ~ Beta(6, 1.2), mean about .83 instead of .56. Tables of highly reliable, closely related measures. Everything else as in the reference generator.
 - **Composite.** p − 1 variables from the reference generator with sampling error, plus one variable that is the sum of 2 to 5 of them: a total score reported next to its subscales. The matrix is exactly singular.
 
 Neither is meant as a realistic generator for all tables. Each shows what a share of tables of that kind would do. Below, each variant gets one twin per MetaBUS matrix, as above, with sampling error.
@@ -828,14 +837,14 @@ stress_long |>
 
 What the stress-test comparison shows:
 
-- **Neither variant is realistic as a generator for all tables.** High loadings roughly doubles the mean r and raises its SD (pooled mean .16 to .35 against .10 to .18 in MetaBUS). The composite variant is exactly singular every time, while most real tables are not.
-- **Each one matches one feature of MetaBUS that the reference generator misses.** High loadings puts the bulk of large matrices about as close to the boundary as MetaBUS (median smallest eigenvalue .038 at 21+ variables, against .031 in MetaBUS). The composite variant reproduces the point mass at zero seen in MetaBUS.
+- **Neither variant is realistic as a generator for all tables.** High loadings roughly doubles the mean r and raises its SD (pooled mean .15 to .35 against .10 to .18 in MetaBUS). The composite variant is exactly singular every time, while most real tables are not.
+- **Each one matches one feature of MetaBUS that the reference generator misses.** High loadings puts the bulk of large matrices about as close to the boundary as MetaBUS (median smallest eigenvalue .039 at 21+ variables, against .031 in MetaBUS). The composite variant reproduces the point mass at zero seen in MetaBUS.
 - **So MetaBUS looks like a mixture.** Most tables resemble the reference generator. A minority sit near or on the boundary for legitimate reasons, such as very reliable measures or total scores reported with their parts. On top of that come reporting and extraction errors, which no generator here models. `02_rounding_simulation.qmd` therefore reports results separately for each generator rather than for one "realistic" mixture. Results for a given mixture can be read off by weighting them.
 
 ### Notes on the clustered-constructs generator
 
-- Every parameter is a statement about how correlation tables come about: variables per construct (`m`), loading size and spread (`mu`, `phi`), share of reverse-keyed variables (`pi_rev`), how strongly reported constructs hang together (`rho`, `w`), how much tables differ in these (`s_rho`, `s_mu`), and sample size (`n`). Each can be varied on its own in a simulation, or set to other values for a field that differs from MetaBUS.
-- The shape comes from the mechanism. The right tail is pairs of variables that measure the same construct. Negative correlations come almost only from reverse-keyed variables, which is why the left tail is shorter than the right.
+- Every parameter is a statement about how correlation tables come about: variables per construct (`m`), loading size and spread (`mu`, `phi`), share of reverse-keyed variables (`pi_rev`), how strongly reported constructs hang together (`rho`), how much tables differ in these (`s_rho`, `s_mu`), and sample size (`n`). Each can be varied on its own in a simulation, or set to other values for a field that differs from MetaBUS.
+- The shape comes from the mechanism. The right tail is pairs of variables that measure the same construct. Strong negative correlations come almost only from reverse-keyed variables, which is why the left tail is shorter than the right. Weak ones also come from the random part of the construct correlations and from sampling error.
 - The spread of r changes little with p, as in the real data, because it is set by the loadings and the construct structure, not by p. In the onion family the spread shrinks roughly as 1/√p.
 - Sampling error at realistic n widens the curve a little and is the only step that can push the smallest eigenvalue close to zero. To study PD failures in reported matrices it would still need the other sources: pairwise deletion, rounding, typos and matrices assembled from different samples.
 - The fit to MetaBUS is close but not exact, and it should not be pushed further: MetaBUS mixes fields, designs and selection processes, so matching it exactly would mean matching its biases too. `00_dgp_justification.qmd` judges the calibration on fresh samples and an article bootstrap for the same reason.

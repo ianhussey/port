@@ -156,7 +156,7 @@ test_that("gen_clustered(mean_r = ) warns or stops outside the calibrated region
   set.seed(2)
   expect_warning(d <- gen_clustered(40, mean_r = 0.35, details = TRUE), "calibrated")
   expect_gt(d$percentile, 99)
-  set.seed(3); a <- runif(1); set.seed(3); port:::mean_r_reference(9, list(m = 4, mu = .5, phi = 3, pi_rev = .1, rho = .5, w = .7, s_rho = .5, s_mu = .3)); expect_identical(runif(1), a)
+  set.seed(3); a <- runif(1); set.seed(3); port:::mean_r_reference(9, list(m = 4, mu = .5, phi = 3, pi_rev = .1, rho = .5, s_rho = .5, s_mu = .3)); expect_identical(runif(1), a)
   expect_error(gen_clustered(30, mean_r = -0.3, max_tries = 40), "far outside")
   expect_error(gen_clustered(1, mean_r = 0.1), "at least 2")
   expect_error(gen_clustered(5, mean_r = 1), "between -1 and 1")

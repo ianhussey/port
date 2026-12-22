@@ -43,7 +43,7 @@ knitr::kable(data.frame(Percentile = names(q), `Shift in smallest eigenvalue (un
                         check.names = FALSE), align = "lr")
 ```
 
-So 99% of shifts lie within ±2δ, far from the worst case of (p − 1)δ, which is 39δ at p = 40. Rounding alone moved the smallest eigenvalue below −3.5δ in only 15 of 525,000 tables rounded to two decimals (and none at three), and the 0.1th percentile stayed above −3.5δ in every condition studied but one: very reliable measures at p = 40 with n = 50, an extreme ratio of variables to cases (−3.6δ). That gives a rule of thumb, but only for tables like the simulated ones. port's verdict needs no such assumption.
+So 99% of shifts lie within ±2δ, far from the worst case of (p − 1)δ, which is 39δ at p = 40. What matters for a check is where the rounded table ends up. Only 3 of the 525,000 valid tables rounded to two decimals had a smallest eigenvalue below −3.5δ, and none of those rounded to three. Even in the hardest condition (very reliable measures, 40 variables, 50 cases) it was 0.04%. That gives a rule of thumb, but only for tables like the simulated ones, with two or three decimals. port's verdict needs no such assumption.
 
 ```{r shift-plot, echo = FALSE, fig.cap = "Middle 98% (bars) and median (points) of the shift in the smallest eigenvalue caused by rounding half away from zero, in units of δ, by number of variables and generator."}
 sq <- subset(s$shift_q, method == "half_away" & decimals %in% 2:3)

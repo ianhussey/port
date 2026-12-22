@@ -8,14 +8,13 @@
 \usage{
 gen_clustered(
   p,
-  m = 4.5,
-  mu = 0.57,
-  phi = 2.8,
-  pi_rev = 0.08,
-  rho = 0.56,
-  w = 0.73,
-  s_rho = 0.54,
-  s_mu = 0.28,
+  m = 3.6,
+  mu = 0.56,
+  phi = 2.1,
+  pi_rev = 0.06,
+  rho = 0.15,
+  s_rho = 0.55,
+  s_mu = 0.33,
   n = NULL,
   seed = NULL,
   details = FALSE,
@@ -41,10 +40,8 @@ loadings (\code{mu} is the across-table mean of the table-level mean loading
 
 \item{pi_rev}{Probability that a variable is reverse-keyed.}
 
-\item{rho}{Across-table typical construct-correlation level (the
-table-level \eqn{\rho_j} is centered on it on the logit scale).}
-
-\item{w}{Weight of the onion component in \eqn{\Phi}.}
+\item{rho}{Across-table typical construct correlation (the table-level
+\eqn{\rho_j} is centered on it on the logit scale).}
 
 \item{s_rho, s_mu}{Between-table standard deviations, on the logit scale,
 of \eqn{\rho_j} and \eqn{\mu_j}.}
@@ -120,8 +117,8 @@ with moderate and varying loadings, some reverse-keyed variables, and
 optionally sampling error. The defaults were calibrated against the
 MetaBUS corpus of published correlation tables: only the tables that
 \code{\link[=check_corr_psd]{check_corr_psd()}} finds consistent with rounding were used, and only a
-training set of 70\% of the articles; the other 30\% were held out and used
-once, to test the final values. The calibration is documented in
+training set of 70\% of the articles; the other 30\% were held out of all
+tuning. The calibration is documented in
 \verb{simulations/00_dgp_justification.qmd} in the package's source
 repository.
 }
@@ -140,10 +137,12 @@ assigned to one of them at random.
 \item \strong{Loadings.} \eqn{|\lambda_i| \sim \mathrm{Beta}(\mu_j\phi,
    (1 - \mu_j)\phi)}, capped at .99; each variable is reverse-keyed
 (its loading made negative) with probability \code{pi_rev}.
-\item \strong{Construct correlations.} \eqn{\Phi = (1 - w) J(\rho_j) +
-   w R_{onion}(K, \eta = 1)}, where \eqn{J(\rho_j)} has unit diagonal
-and every off-diagonal at \eqn{\rho_j}, and \eqn{R_{onion}} is drawn by
-\code{\link[=gen_onion]{gen_onion()}}.
+\item \strong{Construct correlations.} \eqn{\Phi = \rho_j J +
+   (1 - \rho_j) R_{onion}(K, \eta = 1)}, where every element of \eqn{J} is
+1 and \eqn{R_{onion}} is drawn by \code{\link[=gen_onion]{gen_onion()}}. Because the onion's
+correlations are centered on 0, \eqn{\rho_j} is the table's expected
+construct correlation; the lower it is, the more the construct
+correlations vary around it.
 \item \strong{Population matrix.} \eqn{R = \Lambda\Phi\Lambda' +
    \mathrm{diag}(1 - \lambda^2)}, which is positive definite by
 construction.
