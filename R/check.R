@@ -223,10 +223,7 @@ check_corr_psd <- function(
     res[c("r_min", "r_max", "r_mean", "r_sd")] <- .offdiag_stats(R)
     attr(res, "R") <- R
     attr(res, "uniform_box") <- FALSE
-    # The localizer needs one precision for the whole table.
-    if (!is.matrix(decimals) && !is.matrix(delta)) {
-      attr(res, "table_box") <- .table_box(R, decimals, delta, rounding)
-    }
+    attr(res, "table_box") <- .table_box(R, decimals, delta, rounding)
     return(res)
   }
 

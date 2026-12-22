@@ -138,8 +138,8 @@
 #'   off-diagonals must be finite.
 #' @param cells Optional 2-column matrix (or length-2 vector) of `(i, j)` cells
 #'   to interrogate. Defaults to the `NA` off-diagonal cell(s) if any.
-#' @param decimals,delta Rounding precision (as in [check_corr_psd()]), one of
-#'   which is required. Used for the `required_edit` of reported cells and for the box path.
+#' @param decimals,delta Rounding precision, one number or a matrix with one per
+#'   cell (as in [check_corr_psd()]), one of which is required. Used for the `required_edit` of reported cells and for the box path.
 #' @param hold `"box"` (default) lets the other cells take any value that rounds
 #'   to the reported one. `"points"` holds them at their reported values: a fast
 #'   closed form and the cleanest partial-correlation reading, but the reported

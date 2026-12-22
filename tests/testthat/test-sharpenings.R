@@ -228,14 +228,14 @@ test_that("an NA cell does not weaken an independent violation", {
   expect_true(res$certified) # ...whatever the NA was
 })
 
-test_that("localize_psd_fault accepts NA cells but refuses per-cell precision", {
+test_that("localize_psd_fault accepts NA cells and per-cell precision", {
   Rna <- triad_R
   Rna[1, 2] <- Rna[2, 1] <- NA
   chk <- check_corr_psd(Rna, decimals = 2)
   expect_s3_class(localize_psd_fault(chk), "corr_psd_fault")
   expect_s3_class(localize_psd_fault(Rna, decimals = 2), "corr_psd_fault")
   chk2 <- check_corr_psd(triad_R, decimals = matrix(2, 3, 3))
-  expect_error(localize_psd_fault(chk2), "one precision")
+  expect_s3_class(localize_psd_fault(chk2), "corr_psd_fault")
 })
 
 test_that("localize_psd_fault localizes around NA cells and never blames them", {

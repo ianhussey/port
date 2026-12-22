@@ -3,6 +3,9 @@
 * `check_disattenuated_psd()`, `disattenuate()` and `check_corr_input()` can take the reliabilities from the diagonal of the table, where many articles print them: `reliability = "diagonal"`. Variables with a 1 or an empty cell there, such as age, are not corrected. Some tables print the square root of the average variance extracted on the diagonal instead. port cannot tell the two apart, so check the note under the table.
 * The error for a diagonal that is not 1 mentions this option if the values look like reliabilities.
 * The Shiny app has a new tab that tests the corrected correlations if the diagonal of the file holds reliabilities. It no longer drops them.
+* All functions that test a table now accept `decimals` (or `delta`) as a matrix with one number per cell, for tables that mix two and three decimals. New for `localize_psd_fault()` and its batch version, `inconsistent_triples()`, `implied_interval()` and `check_disattenuated_psd()`. `localize_psd_fault()` also accepts such results of `check_corr_psd()`.
+* `reliability_decimals` can be one number per variable.
+* Fixed: `check_disattenuated_psd()` accepted a matrix of `decimals` although it was not documented, and then used the wrong rounding ranges for the critical reliability. The verdict itself was right.
 
 # port 0.16.0
 

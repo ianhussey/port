@@ -22,8 +22,8 @@ off-diagonals must be finite.}
 \item{cells}{Optional 2-column matrix (or length-2 vector) of \verb{(i, j)} cells
 to interrogate. Defaults to the \code{NA} off-diagonal cell(s) if any.}
 
-\item{decimals, delta}{Rounding precision (as in \code{\link[=check_corr_psd]{check_corr_psd()}}), one of
-which is required. Used for the \code{required_edit} of reported cells and for the box path.}
+\item{decimals, delta}{Rounding precision, one number or a matrix with one per
+cell (as in \code{\link[=check_corr_psd]{check_corr_psd()}}), one of which is required. Used for the \code{required_edit} of reported cells and for the box path.}
 
 \item{hold}{\code{"box"} (default) lets the other cells take any value that rounds
 to the reported one. \code{"points"} holds them at their reported values: a fast

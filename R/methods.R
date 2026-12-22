@@ -20,7 +20,10 @@ print.corr_psd_check <- function(x, digits = 3, ...) {
   cat("<corr_psd_check>\n")
   cat(sprintf("  verdict : %s\n", head))
   cat(sprintf("  tier    : %s\n", x$tier))
-  cat(sprintf("  p       : %d      delta : %g", x$p, x$delta))
+  mixed <- isTRUE(attr(x, "table_box")$mixed)
+  cat(sprintf(
+    "  p       : %d      delta : %s%g", x$p, if (mixed) "up to " else "", x$delta
+  ))
   if (!identical(x$rounding %||% "nearest", "nearest")) {
     cat(sprintf("      rounding : %s", x$rounding))
   }

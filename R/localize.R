@@ -99,7 +99,8 @@
 #'
 #' @param x A `corr_psd_check` object, or a numeric correlation matrix.
 #' @param decimals,delta Rounding precision, one of which is required when `x` is
-#'   a matrix (as in [check_corr_psd()]). A `corr_psd_check` object already has it.
+#'   a matrix: one number, or a matrix with one per cell (as in
+#'   [check_corr_psd()]). A `corr_psd_check` object already has it.
 #' @param rounding The rule that produced the reported values, as in
 #'   [check_corr_psd()]. Used when `x` is a matrix; a `corr_psd_check` object
 #'   already has it.
@@ -108,7 +109,7 @@
 #' @param sparse_k Maximum cardinality for the sparse-support / joint search.
 #'
 #' @return An S3 `corr_psd_fault` object, in which `delta` is half the rounding
-#'   step; see the print method and [fault_evidence()].
+#'   step (the largest one if the cells differ, and `mixed` is then `TRUE`); see the print method and [fault_evidence()].
 #' @examples
 #' R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 #' localize_psd_fault(R, decimals = 2)
@@ -123,7 +124,6 @@ localize_psd_fault <- function(
   rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
   # Resolve input to a base check and the rounding box all evidence is based on.
-  # Localization requires one precision for the whole table.
   rounding <- match.arg(rounding)
   if (inherits(x, "corr_psd_check")) {
     chk <- x
@@ -139,13 +139,6 @@ localize_psd_fault <- function(
       .table_box(R, delta = chk$delta)
     } else {
       attr(chk, "table_box")
-    }
-    if (is.null(box)) {
-      stop(
-        "localize_psd_fault() needs one precision for the whole table ",
-        "(no per-cell `decimals` or `delta`).",
-        call. = FALSE
-      )
     }
   } else {
     R <- if (is.matrix(x) && is.numeric(x) && anyNA(x)) .validate_corr_na(x) else .validate_corr(x)
@@ -243,7 +236,7 @@ localize_psd_fault <- function(
     witness_margin = chk$margin,
     # smallest uniform reporting half-width that could excuse the matrix:
     # inconsistent for every precision finer than this (see ?excusable_delta)
-    excusable_delta = if (identical(box$rounding, "nearest")) {
+    excusable_delta = if (identical(box$rounding, "nearest") && !box$mixed) {
       delta + sev_max
     } else {
       .severity_max(.table_box(R, delta = 0), verify = verify)
@@ -477,6 +470,7 @@ localize_psd_fault <- function(
 
   res <- decide()
   res$rounding <- box$rounding
+  res$mixed <- box$mixed
 
   # Layer the causes diagnosis (V5) and the R^2 attribution (V1+V2, V6) onto the
   # verdict as annotations. These never change the verdict CLASS.

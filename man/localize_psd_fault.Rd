@@ -17,7 +17,8 @@ localize_psd_fault(
 \item{x}{A \code{corr_psd_check} object, or a numeric correlation matrix.}
 
 \item{decimals, delta}{Rounding precision, one of which is required when \code{x} is
-a matrix (as in \code{\link[=check_corr_psd]{check_corr_psd()}}). A \code{corr_psd_check} object already has it.}
+a matrix: one number, or a matrix with one per cell (as in
+\code{\link[=check_corr_psd]{check_corr_psd()}}). A \code{corr_psd_check} object already has it.}
 
 \item{verify}{If \code{TRUE} (default), certify inconsistency sub-claims with the
 witness + Rump machinery rather than trusting the search.}
@@ -30,7 +31,7 @@ already has it.}
 }
 \value{
 An S3 \code{corr_psd_fault} object, in which \code{delta} is half the rounding
-step; see the print method and \code{\link[=fault_evidence]{fault_evidence()}}.
+step (the largest one if the cells differ, and \code{mixed} is then \code{TRUE}); see the print method and \code{\link[=fault_evidence]{fault_evidence()}}.
 }
 \description{
 When \code{\link[=check_corr_psd]{check_corr_psd()}} reports \code{inconsistent}, this runs a box-aware

@@ -317,10 +317,10 @@ disattenuate <- function(R, reliability) {
 #'   verdict is returned but the `rho*` thresholds refer to the common-reliability
 #'   model.
 #' @param decimals Decimals the correlations were rounded to (sets the box on
-#'   R). Required.
+#'   R): one number, or a matrix with one per cell. Required.
 #' @param reliability_decimals Decimals the reliabilities were rounded to (sets
-#'   the box on the reliabilities). Required if `reliability` is given. Use `Inf`
-#'   to treat reliabilities as exact.
+#'   the box on the reliabilities): one number, or one per variable. Required if
+#'   `reliability` is given. Use `Inf` to treat reliabilities as exact.
 #' @param max_plausible_r Plausibility cutoff on corrected correlations. A
 #'   corrected `|D_ij|` above this (but at most 1) is flagged `consistent but implausible`.
 #'   Default `1` disables the plausibility level (only the mathematical bound of
@@ -381,7 +381,8 @@ check_disattenuated_psd <- function(
   reported <- R
   R <- .validate_corr_maybe_na(R)
   p <- nrow(R)
-  .validate_reliability_precision(decimals, reliability, reliability_decimals)
+  .validate_reliability_precision(decimals, reliability, reliability_decimals, p)
+  .validate_precision(decimals, NULL, "nearest", p)
   if (!is.null(n)) {
     .validate_sampling_args(n, items, sampling_level, p)
   } else if (!is.null(items)) {
@@ -400,11 +401,8 @@ check_disattenuated_psd <- function(
     .warn_total(R)
   }
   delta_R <- 0.5 * 10^(-decimals)
-  delta_rel <- if (is.null(reliability) || is.infinite(reliability_decimals)) {
-    0
-  } else {
-    0.5 * 10^(-reliability_decimals)
-  }
+  # `Inf` decimals give 0: known exactly
+  delta_rel <- if (is.null(reliability)) 0 else 0.5 * 10^(-reliability_decimals)
   cutoff <- max_plausible_r
 
   observed <- .muffle_input_warnings(check_corr_psd(R, decimals = decimals))$verdict

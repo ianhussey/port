@@ -101,8 +101,8 @@
 #' @param R A symmetric numeric correlation matrix with unit diagonal. Missing
 #'   (`NA`) cells are free in `[-1, 1]`, so a triple containing one is never
 #'   flagged.
-#' @param decimals,delta Rounding precision, as in [check_corr_psd()]. One of
-#'   them is required.
+#' @param decimals,delta Rounding precision, one number or a matrix with one per
+#'   cell, as in [check_corr_psd()]. One of them is required.
 #' @param rounding The rule that produced the reported values, as in
 #'   [check_corr_psd()].
 #' @return A [tibble][tibble::tibble] with one row per inconsistent triple: columns

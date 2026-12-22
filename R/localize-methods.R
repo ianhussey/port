@@ -28,8 +28,9 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
 
   nearest <- identical(x$rounding %||% "nearest", "nearest")
   cat(sprintf(
-    "  Inconsistent given rounding (%sdelta = %g).\n",
+    "  Inconsistent given rounding (%sdelta %s %g).\n",
     if (nearest) "" else sprintf("rule: %s, ", x$rounding),
+    if (isTRUE(x$mixed)) "up to" else "=",
     d
   ))
 
@@ -117,7 +118,7 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
   ))
   if (is.finite(s$severity_max)) {
     cat(sprintf(
-      " (%s; delta = %g)",
+      " (%s; delta %s %g)",
       if (s$severity_max > 10 * d) {
         "egregious, rounding cannot excuse it"
       } else if (s$severity_max <= 2 * d) {
@@ -125,6 +126,7 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
       } else {
         "beyond rounding"
       },
+      if (isTRUE(x$mixed)) "up to" else "=",
       d
     ))
   }
@@ -156,6 +158,15 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
     } else {
       cat(".\n")
     }
+  } else if (is.finite(w) && isTRUE(x$mixed) && nearest) {
+    cat(sprintf(
+      paste0(
+        "  Consistent if every entry may be off by +-%.*g, also those printed to ",
+        "more\n  decimals: check their number of decimals.\n"
+      ),
+      digits,
+      w
+    ))
   } else if (is.finite(w) && !nearest) {
     cat(
       "  Not inconsistent if the values were rounded to the nearest instead:\n",

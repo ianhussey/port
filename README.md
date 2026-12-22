@@ -91,7 +91,7 @@ Every result carries a `certified` flag. `inconsistent` is always certified (a w
 `check_corr_psd()` also supports:
 
 - **asymmetric rounding rules**: `rounding = "truncate" / "floor" / "ceiling"` builds the correct one-sided box of width `10^(-d)`. Using the rule that actually produced the values is a soundness requirement: a mismatched symmetric box can exclude the true value and mislabel a valid matrix (this is demonstrated in validation Sim 2);
-- **per-cell precision**: `decimals` (or `delta`) may be a `p × p` matrix for mixed-precision tables;
+- **per-cell precision**: `decimals` (or `delta`) may be a `p × p` matrix for mixed-precision tables, here and in the other functions that take `decimals`;
 - **missing cells**: symmetric `NA` off-diagonals are freed to `[-1, 1]`, so a verdict holds for *every* value the missing entries could take; an `inconsistent` with missing cells is the stronger claim "inconsistent whatever the unreported values were".
 
 ## The consistent side:  verified in-box PSD matrix

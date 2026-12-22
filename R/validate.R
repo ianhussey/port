@@ -122,7 +122,7 @@
 # Precision arguments of check_disattenuated_psd(). Reliabilities known exactly
 # have `reliability_decimals = Inf`; without reliabilities it is not needed.
 .validate_reliability_precision <- function(decimals, reliability,
-                                            reliability_decimals) {
+                                            reliability_decimals, p) {
   .require_decimals(decimals)
   if (is.null(reliability)) {
     return(invisible())
@@ -136,29 +136,28 @@
     )
   }
   ok <- is.numeric(reliability_decimals) &&
-    length(reliability_decimals) == 1L &&
-    !is.na(reliability_decimals) &&
-    reliability_decimals >= 0 &&
-    reliability_decimals == round(reliability_decimals)
+    length(reliability_decimals) %in% c(1L, p) &&
+    !anyNA(reliability_decimals) &&
+    all(reliability_decimals >= 0) &&
+    all(reliability_decimals == round(reliability_decimals))
   if (!ok) {
     stop(
-      "`reliability_decimals` must be a single non-negative integer, or `Inf`.",
+      sprintf(
+        paste0(
+          "`reliability_decimals` must be a single non-negative integer or ",
+          "`Inf`, or one per variable (%d)."
+        ),
+        p
+      ),
       call. = FALSE
     )
   }
   invisible()
 }
 
-# Validate a single `decimals` or `delta` for the functions that support only
-# one precision for the whole table, and return half the rounding step.
-.single_half_step <- function(decimals, delta, rounding, p) {
-  if (is.matrix(decimals) || is.matrix(delta)) {
-    stop(
-      "Only a single `decimals` or `delta` is supported here (no per-cell ",
-      "precision).",
-      call. = FALSE
-    )
-  }
+# Half the rounding step of each cell: one number, or a matrix if `decimals` or
+# `delta` is one.
+.half_step <- function(decimals, delta, rounding, p) {
   .validate_precision(decimals, delta, rounding, p)
   if (is.null(delta)) 0.5 * 10^(-decimals) else delta
 }

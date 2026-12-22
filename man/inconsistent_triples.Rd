@@ -16,8 +16,8 @@ inconsistent_triples(
 (\code{NA}) cells are free in \verb{[-1, 1]}, so a triple containing one is never
 flagged.}
 
-\item{decimals, delta}{Rounding precision, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of
-them is required.}
+\item{decimals, delta}{Rounding precision, one number or a matrix with one per
+cell, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of them is required.}
 
 \item{rounding}{The rule that produced the reported values, as in
 \code{\link[=check_corr_psd]{check_corr_psd()}}.}
