@@ -6,6 +6,14 @@
 * All functions that test a table now accept `decimals` (or `delta`) as a matrix with one number per cell, for tables that mix two and three decimals. New for `localize_psd_fault()` and its batch version, `inconsistent_triples()`, `implied_interval()` and `check_disattenuated_psd()`. `localize_psd_fault()` also accepts such results of `check_corr_psd()`.
 * `reliability_decimals` can be one number per variable.
 * Fixed: `check_disattenuated_psd()` accepted a matrix of `decimals` although it was not documented, and then used the wrong rounding ranges for the critical reliability. The verdict itself was right.
+* All functions that test a table read it as it is printed: one triangle is enough, an empty diagonal means 1, and the values can be text, with significance stars, typographic minus signs, dashes for empty cells, and the variable names in the first column. Text keeps trailing zeros, so `decimals` can be left out and is counted in each cell. The same holds for reliabilities given as text on the diagonal.
+* `check_corr_psd_batch()` and `localize_psd_fault_batch()` accept `decimals`, `delta` and `rounding` per table, as a vector or list.
+* Results name the variables if the table has names: in the printed output, in warnings and errors, in `certificate()`, and in the new columns `var_i`, `var_j` (and `var_k`) of `inconsistent_triples()` and `implied_interval()`. `implied_interval()` accepts names in `cells`, and `disattenuate()` keeps them.
+* `inconsistent_triples()`, `implied_interval()`, `check_witness()`, `excusable_delta()` and `disattenuate()` give the same warning about signs of typing errors as `check_corr_psd()`.
+* `check_disattenuated_psd()` has the argument `rounding`, for the correlations and the reliabilities. The app uses it too.
+* Fixed: `localize_psd_fault()` repeated the warning about typing errors for every variable.
+* Breaking: `localize_psd_fault()` stops if it gets `decimals`, `delta` or `rounding` together with the result of a check. It ignored them before.
+* Breaking: `check_witness()` returns a `verdict` (`"inconsistent"` or `"undecided"`) instead of the column `inconsistent`.
 
 # port 0.16.0
 

@@ -24,7 +24,7 @@
       next
     }
     res <- if (identical(box$rounding, "nearest") && !box$mixed) {
-      check_corr_psd(sub, delta = box$delta)
+      .muffle_input_warnings(check_corr_psd(sub, delta = box$delta))
     } else {
       .check_general_box(sub, .drop_variable(box, k), box$rounding)
     }

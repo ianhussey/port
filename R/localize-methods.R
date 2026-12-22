@@ -2,14 +2,11 @@
 # S3 methods and accessors for corr_psd_fault.
 # -----------------------------------------------------------------------------
 
-.cells_str <- function(cells) {
+.cells_str <- function(cells, vars = NULL) {
   if (is.null(cells) || nrow(cells) == 0L) {
     return("none")
   }
-  paste(
-    apply(cells, 1L, function(rw) sprintf("(%d,%d)", rw[1], rw[2])),
-    collapse = ", "
-  )
+  paste(.cell_label(cells, vars), collapse = ", ")
 }
 
 #' @export
@@ -61,11 +58,10 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
     if (!is.null(rec)) {
       cat(sprintf(
         paste0(
-          "    cell (%d,%d): reported %.*g, but given the other cells ",
+          "    cell %s: reported %.*g, but given the other cells ",
           "(within rounding) it must lie in [%.*g, %.*g];\n"
         ),
-        rec$i,
-        rec$j,
+        .cell_label(cbind(rec$i, rec$j), x$vars),
         digits,
         rec$reported,
         digits,
@@ -82,16 +78,16 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
       ))
     }
   } else if (v %in% c("triad", "cell_ambiguous", "joint")) {
-    cat("    cells:", .cells_str(x$implicated$cells), "\n")
+    cat("    cells:", .cells_str(x$implicated$cells, x$vars), "\n")
   } else if (identical(v, "variable")) {
     cat(sprintf(
-      "    variable %d (its removal restores consistency given rounding).\n",
-      x$implicated$variable
+      "    variable %s (its removal restores consistency given rounding).\n",
+      .var_label(x$implicated$variable, x$vars)
     ))
     if (!is.null(x$implicated$cells)) {
       cat(
         "    most likely cell(s) within its column:",
-        .cells_str(x$implicated$cells),
+        .cells_str(x$implicated$cells, x$vars),
         "\n"
       )
     }
@@ -100,7 +96,7 @@ print.corr_psd_fault <- function(x, digits = 3, ...) {
     cat(sprintf(
       "    %d inconsistent triple(s); leave-one-out restoring vars: {%s}.\n",
       nt,
-      paste(x$evidence$lofo_restoring$restoring, collapse = ", ")
+      paste(.var_label(x$evidence$lofo_restoring$restoring, x$vars), collapse = ", ")
     ))
   }
 

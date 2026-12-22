@@ -2,19 +2,11 @@
 # Print method for corr_disattenuation_check: the plain-language forensic conclusion.
 # -----------------------------------------------------------------------------
 
-.fmt_cell <- function(cells, D) {
+.fmt_cell <- function(cells, D, vars = NULL) {
   if (is.null(cells) || nrow(cells) == 0L) {
     return(character(0))
   }
-  vapply(
-    seq_len(nrow(cells)),
-    function(k) {
-      i <- cells[k, 1]
-      j <- cells[k, 2]
-      sprintf("(%d,%d) disattenuates to %.2f", i, j, D[i, j])
-    },
-    character(1)
-  )
+  sprintf("%s disattenuates to %.2f", .cell_label(cells, vars), D[cells])
 }
 
 #' @export
@@ -22,7 +14,15 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
   cat("<corr_disattenuation_check>  mode:", x$mode, "\n")
   thr <- x$thresholds
   cut <- x$max_plausible_r
-  cat(sprintf("  Observed matrix: %s given rounding.\n", x$observed_verdict))
+  cat(sprintf(
+    "  Observed matrix: %s given rounding%s.\n",
+    x$observed_verdict,
+    if (identical(x$rounding %||% "nearest", "nearest")) {
+      ""
+    } else {
+      sprintf(" (rule: %s)", x$rounding)
+    }
+  ))
 
   bind_txt <- function(which_bind) {
     if (identical(which_bind, "PSD")) {
@@ -124,7 +124,7 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
   if (length(x$uncorrected)) {
     cat(sprintf(
       "    Not corrected, because the diagonal has no reliability for them: variable(s) %s.\n",
-      .fmt_cells(x$uncorrected)
+      .fmt_cells(.var_label(x$uncorrected, x$vars))
     ))
   }
   cat(sprintf(
@@ -136,7 +136,7 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
   D <- x$disattenuated
   if (x$verdict %in% c("inconsistent", "within sampling error")) {
     if (fwd$range_inconsistent) {
-      cells <- .fmt_cell(fwd$inconsistent_cells, D)
+      cells <- .fmt_cell(fwd$inconsistent_cells, D, x$vars)
       cat(
         "    A corrected correlation exceeds 1: ",
         paste(cells, collapse = "; "),
@@ -172,7 +172,7 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
       )
     }
   } else if (identical(x$verdict, "consistent but implausible")) {
-    cells <- .fmt_cell(fwd$implausible_cells, D)
+    cells <- .fmt_cell(fwd$implausible_cells, D, x$vars)
     cat(sprintf(
       "    Valid, but a corrected correlation exceeds the plausibility cutoff %.2f: %s.\n",
       cut,

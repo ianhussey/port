@@ -25,7 +25,7 @@
 #' Apply Spearman's correction for attenuation:
 #' `D_ij = R_ij / sqrt(rho_i * rho_j)` with the diagonal held at 1.
 #'
-#' @param R A symmetric correlation matrix with unit diagonal, or with the
+#' @param R A correlation table, as for [check_corr_psd()], or with the
 #'   reliabilities on the diagonal if `reliability = "diagonal"`. Missing (`NA`)
 #'   cells stay missing.
 #' @param reliability A single reliability applied to all variables, a
@@ -40,12 +40,20 @@
 #' @seealso [check_disattenuated_psd()]
 #' @export
 disattenuate <- function(R, reliability) {
+  tab <- .read_table(R)
   if (identical(reliability, "diagonal")) {
-    from <- .diagonal_reliability(R)
-    R <- from$R
+    from <- .diagonal_reliability(tab$R)
+    tab$R <- from$R
     reliability <- from$reliability
   }
-  R <- .validate_corr_maybe_na(R)
+  R <- unname(.validate_corr_maybe_na(tab$R))
+  .report_input(tab$R, tab$decimals, reliability, tab$text)
+  D <- .disattenuate(R, reliability)
+  dimnames(D) <- dimnames(tab$R)
+  D
+}
+
+.disattenuate <- function(R, reliability) {
   p <- nrow(R)
   rel <- .check_reliability(reliability, p)
   s <- 1 / sqrt(rel)
@@ -77,9 +85,6 @@ disattenuate <- function(R, reliability) {
 }
 
 .split_diagonal <- function(R) {
-  if (is.data.frame(R)) {
-    R <- as.matrix(R)
-  }
   if (!is.matrix(R) || !is.numeric(R) || nrow(R) != ncol(R)) {
     stop("`R` must be a square numeric matrix.", call. = FALSE)
   }
@@ -118,15 +123,16 @@ disattenuate <- function(R, reliability) {
 # Returns the box clipped to [-1, 1], the smallest attainable magnitude per cell
 # (for the range / plausibility flags), and the point centre. Bounds are widened
 # by a few rounding errors, so that a cell at exactly 1 is not called impossible.
-.disattenuated_box <- function(R, reliability, delta_R, delta_rel) {
-  p <- nrow(R)
-  rel <- .check_reliability(reliability, p)
-  s <- 1 / sqrt(pmin(rel + delta_rel, 1))
+#
+# `box` is the .reported_box() of the correlations, `rel_top` the upper end of each
+# reliability.
+.disattenuated_box <- function(R, reliability, box, rel_top) {
+  s <- 1 / sqrt(rel_top)
   ss <- outer(s, s)
   off <- upper.tri(R) | lower.tri(R)
-  pad <- 8 * .unit_roundoff() * (abs(R) + delta_R) * ss
-  lo <- (R - delta_R) * ss - pad
-  hi <- (R + delta_R) * ss + pad
+  pad <- 8 * .unit_roundoff() * pmax(abs(box$lo_raw), abs(box$hi_raw)) * ss
+  lo <- box$lo_raw * ss - pad
+  hi <- box$hi_raw * ss + pad
   # unreported cells: free in [-1, 1] after correction too
   miss <- is.na(R)
   lo[miss] <- -1
@@ -143,7 +149,7 @@ disattenuate <- function(R, reliability) {
     hi = hi,
     off = off,
     min_abs = min_abs,
-    center = disattenuate(R, reliability)
+    center = .disattenuate(R, reliability)
   )
 }
 
@@ -231,8 +237,7 @@ disattenuate <- function(R, reliability) {
 # Returns 0 when no reliability >= floor_rho is certifiably inconsistent
 # ("vacuous"), and NA when the observed box is itself inconsistent at rho = 1.
 .rho_inconsistent_box <- function(
-  R,
-  delta_R,
+  b,
   observed_inconsistent,
   floor_rho = 0.01,
   tol = 1e-4
@@ -240,7 +245,6 @@ disattenuate <- function(R, reliability) {
   if (isTRUE(observed_inconsistent)) {
     return(NA_real_)
   }
-  b <- .box_bounds(R, delta_R)
   fit <- .quick_margin(b$lo, b$hi, b$off, sign_only = FALSE, tol = tol,
     max_iter = 3000L)
   upper <- fit$t_upper
@@ -306,8 +310,8 @@ disattenuate <- function(R, reliability) {
 #' and gives a wrong correction. The numbers look alike, so port cannot tell them
 #' apart. The note under the table usually says which it is.
 #'
-#' @param R A reported correlation matrix (rounded), symmetric, with a unit
-#'   diagonal, or with the reliabilities there if `reliability = "diagonal"`.
+#' @param R A reported correlation table, as for [check_corr_psd()], or with the
+#'   reliabilities on the diagonal if `reliability = "diagonal"`.
 #'   Missing (`NA`) cells are free in `[-1, 1]`, as in [check_corr_psd()]; the
 #'   point (closed-form) thresholds then use a completion of them.
 #' @param reliability A single common reliability, a length-`p` vector of
@@ -317,10 +321,10 @@ disattenuate <- function(R, reliability) {
 #'   verdict is returned but the `rho*` thresholds refer to the common-reliability
 #'   model.
 #' @param decimals Decimals the correlations were rounded to (sets the box on
-#'   R): one number, or a matrix with one per cell. Required.
+#'   R): one number, or a matrix with one per cell. Required unless `R` is text.
 #' @param reliability_decimals Decimals the reliabilities were rounded to (sets
 #'   the box on the reliabilities): one number, or one per variable. Required if
-#'   `reliability` is given. Use `Inf` to treat reliabilities as exact.
+#'   `reliability` is given, unless the reliabilities are text on the diagonal. Use `Inf` to treat reliabilities as exact.
 #' @param max_plausible_r Plausibility cutoff on corrected correlations. A
 #'   corrected `|D_ij|` above this (but at most 1) is flagged `consistent but implausible`.
 #'   Default `1` disables the plausibility level (only the mathematical bound of
@@ -336,6 +340,8 @@ disattenuate <- function(R, reliability) {
 #'   the most sampling error.
 #' @param sampling_level Smallest p-value at which sampling error still counts as
 #'   an explanation (default .01).
+#' @param rounding The rule that produced the reported correlations and
+#'   reliabilities, as in [check_corr_psd()].
 #'
 #' @return An S3 `corr_disattenuation_check` object; see the print method. With `n`
 #'   and an invalid corrected matrix, `sampling` holds the p-value and the settings
@@ -369,20 +375,24 @@ check_disattenuated_psd <- function(
   plausible_floor = NULL,
   n = NULL,
   items = NULL,
-  sampling_level = 0.01
+  sampling_level = 0.01,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
+  rounding <- match.arg(rounding)
+  tab <- .read_table(R)
+  decimals <- .table_decimals(tab, decimals)
   uncorrected <- NULL
   if (identical(reliability, "diagonal")) {
-    from <- .diagonal_reliability(R)
-    R <- from$R
+    from <- .diagonal_reliability(tab$R)
+    tab$R <- from$R
+    reliability_decimals <- reliability_decimals %||% tab$diagonal_decimals
     reliability <- from$reliability
     uncorrected <- from$uncorrected
   }
-  reported <- R
-  R <- .validate_corr_maybe_na(R)
+  R <- unname(.validate_corr_maybe_na(tab$R))
   p <- nrow(R)
   .validate_reliability_precision(decimals, reliability, reliability_decimals, p)
-  .validate_precision(decimals, NULL, "nearest", p)
+  .validate_precision(decimals, NULL, rounding, p)
   if (!is.null(n)) {
     .validate_sampling_args(n, items, sampling_level, p)
   } else if (!is.null(items)) {
@@ -396,20 +406,19 @@ check_disattenuated_psd <- function(
   ) {
     stop("`max_plausible_r` must be a single number in (0, 1].", call. = FALSE)
   }
-  .report_input(reported, decimals, reliability)
+  .report_input(tab$R, decimals, reliability, tab$text)
   if (!is.null(reliability)) {
-    .warn_total(R)
+    .warn_total(R, tab$vars)
   }
-  delta_R <- 0.5 * 10^(-decimals)
-  # `Inf` decimals give 0: known exactly
-  delta_rel <- if (is.null(reliability)) 0 else 0.5 * 10^(-reliability_decimals)
+  box <- .reported_box(R, decimals, NULL, rounding)
   cutoff <- max_plausible_r
 
-  observed <- .muffle_input_warnings(check_corr_psd(R, decimals = decimals))$verdict
+  observed <- .muffle_input_warnings(check_corr_psd(
+    R, decimals = decimals, rounding = rounding
+  ))$verdict
   thr <- .rho_thresholds(R, cutoff)
   thr$rho_inconsistent_box <- .rho_inconsistent_box(
-    R,
-    delta_R,
+    box,
     observed_inconsistent = identical(observed, "inconsistent")
   )
 
@@ -419,9 +428,11 @@ check_disattenuated_psd <- function(
     max_plausible_r = cutoff,
     decimals = decimals,
     reliability_decimals = reliability_decimals,
+    rounding = rounding,
     plausible_floor = plausible_floor,
     p = p,
-    R = R
+    R = R,
+    vars = tab$vars
   )
 
   if (is.null(reliability)) {
@@ -443,7 +454,10 @@ check_disattenuated_psd <- function(
   }
 
   rel <- .check_reliability(reliability, p)
-  iv <- .disattenuated_box(R, rel, delta_R, delta_rel)
+  # Upper end of each reliability. `Inf` decimals have a step of 0: known exactly.
+  step <- 10^(-reliability_decimals)
+  rel_top <- pmin(rel + switch(rounding, nearest = step / 2, ceiling = 0, step), 1)
+  iv <- .disattenuated_box(R, rel, box, rel_top)
   fwd <- .disatten_forward(iv, cutoff)
   sampling <- NULL
   if (
@@ -452,7 +466,7 @@ check_disattenuated_psd <- function(
       !identical(observed, "inconsistent")
   ) {
     sampling <- .sampling_check(
-      R, rel, delta_R, delta_rel, n, items %||% 2, sampling_level
+      box, rel_top, n, items %||% 2, sampling_level
     )
     if (sampling$explains) {
       fwd$verdict <- "within sampling error"

@@ -28,7 +28,7 @@
 #' Missing (`NA`) cells are treated as unreported and free in `[-1, 1]`, as in
 #' [check_corr_psd()].
 #'
-#' @param R A symmetric numeric correlation matrix with unit diagonal. Missing
+#' @param R A correlation table, as numbers or text, as for [check_corr_psd()]. Missing
 #'   off-diagonal cells may be `NA` (symmetrically).
 #' @param tol Bisection tolerance for the threshold.
 #' @return A single number: the smallest excusing half-width `w`.
@@ -43,11 +43,9 @@ excusable_delta <- function(R, tol = 1e-6) {
   if (!is.numeric(tol) || length(tol) != 1L || !is.finite(tol) || tol <= 0) {
     stop("`tol` must be a single positive finite number.", call. = FALSE)
   }
-  R <- if (is.matrix(R) && is.numeric(R) && anyNA(R)) {
-    .validate_corr_na(R)
-  } else {
-    .validate_corr(R)
-  }
+  tab <- .read_table(R)
+  R <- unname(.validate_corr_maybe_na(tab$R))
+  .report_input(tab$R, tab$decimals, text = tab$text)
   .severity_max(.table_box(R, delta = 0), tol = tol)
 }
 

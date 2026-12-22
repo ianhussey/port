@@ -97,10 +97,12 @@
 #' a Rump-verified witnessing matrix. With `verify = FALSE`, affected claims are
 #' labelled search-based.
 #'
-#' @param x A `corr_psd_check` object, or a numeric correlation matrix.
+#' @param x A `corr_psd_check` object, or a correlation table as for
+#'   [check_corr_psd()].
 #' @param decimals,delta Rounding precision, one of which is required when `x` is
 #'   a matrix: one number, or a matrix with one per cell (as in
-#'   [check_corr_psd()]). A `corr_psd_check` object already has it.
+#'   [check_corr_psd()]). A `corr_psd_check` object already has it, so giving it
+#'   again is an error.
 #' @param rounding The rule that produced the reported values, as in
 #'   [check_corr_psd()]. Used when `x` is a matrix; a `corr_psd_check` object
 #'   already has it.
@@ -109,7 +111,9 @@
 #' @param sparse_k Maximum cardinality for the sparse-support / joint search.
 #'
 #' @return An S3 `corr_psd_fault` object, in which `delta` is half the rounding
-#'   step (the largest one if the cells differ, and `mixed` is then `TRUE`); see the print method and [fault_evidence()].
+#'   step (the largest one if the cells differ, and `mixed` is then `TRUE`) and
+#'   `vars` holds the variable names, if the table has any; see the print method and
+#'   [fault_evidence()].
 #' @examples
 #' R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 #' localize_psd_fault(R, decimals = 2)
@@ -124,26 +128,33 @@ localize_psd_fault <- function(
   rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
   # Resolve input to a base check and the rounding box all evidence is based on.
-  rounding <- match.arg(rounding)
   if (inherits(x, "corr_psd_check")) {
-    chk <- x
-    R <- attr(chk, "R")
-    if (is.null(R)) {
+    if (!is.null(decimals) || !is.null(delta) || !missing(rounding)) {
       stop(
-        "This `corr_psd_check` does not carry its matrix; pass the matrix ",
-        "to localize_psd_fault() instead.",
+        "`x` is the result of a check, which has its own precision and rounding ",
+        "rule. Leave out `decimals`, `delta` and `rounding`, or give the table ",
+        "itself.",
         call. = FALSE
       )
     }
-    box <- if (isTRUE(attr(chk, "uniform_box") %||% TRUE)) {
-      .table_box(R, delta = chk$delta)
-    } else {
-      attr(chk, "table_box")
-    }
+    chk <- x
   } else {
-    R <- if (is.matrix(x) && is.numeric(x) && anyNA(x)) .validate_corr_na(x) else .validate_corr(x)
-    box <- .table_box(R, decimals, delta, rounding)
-    chk <- check_corr_psd(R, decimals, delta, rounding = rounding)
+    rounding <- match.arg(rounding)
+    chk <- check_corr_psd(x, decimals, delta, rounding = rounding)
+  }
+  R <- attr(chk, "R")
+  if (is.null(R)) {
+    stop(
+      "This `corr_psd_check` does not carry its matrix; pass the matrix ",
+      "to localize_psd_fault() instead.",
+      call. = FALSE
+    )
+  }
+  vars <- attr(chk, "vars")
+  box <- if (isTRUE(attr(chk, "uniform_box") %||% TRUE)) {
+    .table_box(R, delta = chk$delta)
+  } else {
+    attr(chk, "table_box")
   }
   delta <- box$delta
   p <- nrow(R)
@@ -170,14 +181,14 @@ localize_psd_fault <- function(
       note <- c(
         note,
         sprintf(
-          "Plausibility: variable %d has reported-point R^2 = %.1f%% -- %s",
-          plaus$max_var,
+          "Plausibility: variable %s has reported-point R^2 = %.1f%% -- %s",
+          .var_label(plaus$max_var, vars),
           100 * plaus$max_r2,
           tail
         )
       )
     }
-    return(.new_psd_fault(
+    none <- .new_psd_fault(
       verdict = "none",
       implicated = list(cells = NULL, variable = NULL),
       convergence = NA_character_,
@@ -202,7 +213,9 @@ localize_psd_fault <- function(
       rounding = box$rounding,
       notes = note,
       base_check = chk
-    ))
+    )
+    none$vars <- vars
+    return(none)
   }
 
   # ---- Evidence A-D -------------------------------------------------------
@@ -246,6 +259,7 @@ localize_psd_fault <- function(
   rsq <- .rsquared_evidence(R_pt, box) # R^2 (V1+V2)
   S_r2 <- which(.rsquared_blamed(rsq)) # cleanly-blamed vars
   structural <- .structural_diagnosis(R_pt, delta, sev$severity_max) # causes (V5)
+  structural$vars <- vars
 
   # ---- Precompute set primitives -----------------------------------------
   S_sole_keys <- if (nrow(sole_cells) > 0L) {
@@ -400,15 +414,15 @@ localize_psd_fault <- function(
       }
       r2_agrees <- k %in% S_r2
       notes <- sprintf(
-        "Removing variable %d restores consistency given rounding.",
-        k
+        "Removing variable %s restores consistency given rounding.",
+        .var_label(k, vars)
       )
       if (r2_agrees) {
         notes <- c(
           notes,
           sprintf(
-            "Corroborated by the R^2 localizer (variable %d is over-determined).",
-            k
+            "Corroborated by the R^2 localizer (variable %s is over-determined).",
+            .var_label(k, vars)
           )
         )
       }
@@ -481,11 +495,12 @@ localize_psd_fault <- function(
         "R^2 localizer: variable(s) {%s} are over-determined by the ",
         "others (R^2 > 100%%) -- conditional on the other cells being correct."
       ),
-      paste(S_r2, collapse = ", ")
+      paste(.var_label(S_r2, vars), collapse = ", ")
     )
   } else {
     NULL
   }
+  res$vars <- vars
   res$notes <- c(res$notes, .structural_note(structural), r2_note)
   res
 }

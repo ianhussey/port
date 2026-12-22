@@ -7,10 +7,8 @@
 check_corr_input(R, decimals = NULL, reliability = NULL)
 }
 \arguments{
-\item{R}{A correlation table: a square numeric matrix or data frame, or a
-character matrix with the values as printed. Text keeps the trailing zeros that
-numbers lose, so it allows one more check. Missing cells are \code{NA}; one triangle
-is enough.}
+\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Text keeps the trailing
+zeros that numbers lose, so it allows one more check.}
 
 \item{decimals}{Number of decimals the table was printed with, one number or a
 matrix with one per cell. \code{NULL} (default) skips the check for values with more
@@ -21,14 +19,14 @@ decimals.}
 }
 \value{
 A data frame of class \code{corr_input_check} with one row per problem and
-the columns \code{check}, \code{severity}, \code{cells} (row and column numbers, or variables)
+the columns \code{check}, \code{severity}, \code{cells} (row and column numbers, with the names if there are any)
 and \code{message}. It has no rows if nothing was found.
 }
 \description{
 Lists signs that a table was typed or read wrongly, whether or not they make it
 inconsistent. Most such errors leave a table that is still possible, so
-\code{\link[=check_corr_psd]{check_corr_psd()}} alone does not reveal them. \code{\link[=check_corr_psd]{check_corr_psd()}} and
-\code{\link[=check_disattenuated_psd]{check_disattenuated_psd()}} run the same checks and give one warning; use this
+\code{\link[=check_corr_psd]{check_corr_psd()}} alone does not reveal them. All functions that test a table
+run the same checks and give one warning; use this
 function to see the list, or to check a table before testing it.
 }
 \details{

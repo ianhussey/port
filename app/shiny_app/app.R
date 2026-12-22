@@ -833,7 +833,8 @@ server <- function(input, output, session) {
           decimals = decimals(),
           reliability_decimals = input$rel_decimals,
           n = n,
-          items = if (!is.null(n)) given(input$rel_items)
+          items = if (!is.null(n)) given(input$rel_items),
+          rounding = input$rounding
         ),
         # Signs of typing errors are shown above already.
         corr_input_warning = function(w) {
@@ -852,9 +853,6 @@ server <- function(input, output, session) {
 
   output$corrected_print <- renderPrint({
     print(corrected())
-    if (!identical(input$rounding, "nearest")) {
-      cat("Note: this test assumes rounding to the nearest value.\n")
-    }
   })
 
   fault <- eventReactive(input$localize, {

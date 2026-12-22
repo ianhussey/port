@@ -85,7 +85,7 @@
 .structural_note <- function(diag) {
   sc <- diag$severity_class
   pat <- diag$pattern
-  vars <- paste(diag$active, collapse = ", ")
+  vars <- paste(.var_label(diag$active, diag$vars), collapse = ", ")
 
   if (identical(sc, "substantive")) {
     return(paste0(

@@ -7,7 +7,7 @@
 excusable_delta(R, tol = 1e-06)
 }
 \arguments{
-\item{R}{A symmetric numeric correlation matrix with unit diagonal. Missing
+\item{R}{A correlation table, as numbers or text, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Missing
 off-diagonal cells may be \code{NA} (symmetrically).}
 
 \item{tol}{Bisection tolerance for the threshold.}

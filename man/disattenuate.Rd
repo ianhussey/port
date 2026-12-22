@@ -7,7 +7,7 @@
 disattenuate(R, reliability)
 }
 \arguments{
-\item{R}{A symmetric correlation matrix with unit diagonal, or with the
+\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}, or with the
 reliabilities on the diagonal if \code{reliability = "diagonal"}. Missing (\code{NA})
 cells stay missing.}
 

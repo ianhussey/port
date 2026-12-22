@@ -13,12 +13,13 @@ check_disattenuated_psd(
   plausible_floor = NULL,
   n = NULL,
   items = NULL,
-  sampling_level = 0.01
+  sampling_level = 0.01,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 )
 }
 \arguments{
-\item{R}{A reported correlation matrix (rounded), symmetric, with a unit
-diagonal, or with the reliabilities there if \code{reliability = "diagonal"}.
+\item{R}{A reported correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}, or with the
+reliabilities on the diagonal if \code{reliability = "diagonal"}.
 Missing (\code{NA}) cells are free in \verb{[-1, 1]}, as in \code{\link[=check_corr_psd]{check_corr_psd()}}; the
 point (closed-form) thresholds then use a completion of them.}
 
@@ -30,11 +31,11 @@ verdict is returned but the \verb{rho*} thresholds refer to the common-reliabili
 model.}
 
 \item{decimals}{Decimals the correlations were rounded to (sets the box on
-R): one number, or a matrix with one per cell. Required.}
+R): one number, or a matrix with one per cell. Required unless \code{R} is text.}
 
 \item{reliability_decimals}{Decimals the reliabilities were rounded to (sets
 the box on the reliabilities): one number, or one per variable. Required if
-\code{reliability} is given. Use \code{Inf} to treat reliabilities as exact.}
+\code{reliability} is given, unless the reliabilities are text on the diagonal. Use \code{Inf} to treat reliabilities as exact.}
 
 \item{max_plausible_r}{Plausibility cutoff on corrected correlations. A
 corrected \verb{|D_ij|} above this (but at most 1) is flagged \verb{consistent but implausible}.
@@ -55,6 +56,9 @@ the most sampling error.}
 
 \item{sampling_level}{Smallest p-value at which sampling error still counts as
 an explanation (default .01).}
+
+\item{rounding}{The rule that produced the reported correlations and
+reliabilities, as in \code{\link[=check_corr_psd]{check_corr_psd()}}.}
 }
 \value{
 An S3 \code{corr_disattenuation_check} object; see the print method. With \code{n}

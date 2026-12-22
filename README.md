@@ -92,6 +92,7 @@ Every result carries a `certified` flag. `inconsistent` is always certified (a w
 
 - **asymmetric rounding rules**: `rounding = "truncate" / "floor" / "ceiling"` builds the correct one-sided box of width `10^(-d)`. Using the rule that actually produced the values is a soundness requirement: a mismatched symmetric box can exclude the true value and mislabel a valid matrix (this is demonstrated in validation Sim 2);
 - **per-cell precision**: `decimals` (or `delta`) may be a `p × p` matrix for mixed-precision tables, here and in the other functions that take `decimals`;
+- **tables as printed**: one triangle is enough, and the values can be text (`".50"`, `"-.12**"`), as from `read.csv(file, colClasses = "character")`. The decimals are then counted in each cell. Results name the variables;
 - **missing cells**: symmetric `NA` off-diagonals are freed to `[-1, 1]`, so a verdict holds for *every* value the missing entries could take; an `inconsistent` with missing cells is the stronger claim "inconsistent whatever the unreported values were".
 
 ## The consistent side:  verified in-box PSD matrix
@@ -214,7 +215,7 @@ Correlations corrected for measurement (un)reliability, `D_ij = R_ij / sqrt(rho_
 | `certificate(x)` | extract the witness vector and margin |
 | `check_witness(R, witness, ...)` | check a given witness vector against a table, without any search → tibble |
 | `excusable_delta(R)` | smallest reporting imprecision that could excuse the matrix (verdict + severity in precision units) |
-| `check_corr_psd_batch(mats, ...)` | screen a list of matrices → tibble |
+| `check_corr_psd_batch(mats, ...)` | screen a list of matrices, with one setting for all or one per table → tibble |
 | `check_corr_input(R, decimals, reliability)` | list signs that the table was typed or read wrongly, even if it is consistent |
 | `localize_psd_fault(x, verify = TRUE, sparse_k = 3, rounding = "nearest", ...)` | localize the fault in an inconsistent matrix, under any of the rounding rules; returns a `corr_psd_fault` |
 | `fault_evidence(x)` | the raw A–D + R² evidence behind a `corr_psd_fault` |
@@ -222,7 +223,7 @@ Correlations corrected for measurement (un)reliability, `D_ij = R_ij / sqrt(rho_
 | `implied_interval(R, cells, ...)` | interval a cell could occupy; imputes a missing (`NA`) entry → tibble |
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |
-| `check_disattenuated_psd(R, reliability, ..., max_plausible_r, n)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware, and with `n` also allowing for sampling error; or the critical reliability when unreported |
+| `check_disattenuated_psd(R, reliability, ..., max_plausible_r, n, rounding)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware, and with `n` also allowing for sampling error; or the critical reliability when unreported |
 | `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, mean_r = NULL, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model), optionally with a given mean correlation; `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
 | `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
 | `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |

@@ -67,20 +67,18 @@
   X
 }
 
-.sampling_check <- function(R, rel, delta_R, delta_rel, n, items, level,
+.sampling_check <- function(box, rel_top, n, items, level,
                             draws = .sampling_draws) {
-  p <- nrow(R)
-  rel_top <- pmin(rel + delta_rel, 1)
+  p <- nrow(box$lo)
   s <- 1 / sqrt(rel_top)
   # Not clipped to [-1, 1]: how far a correlation passes 1 matters here.
-  lo <- pmax(R - delta_R, -1) * outer(s, s)
-  hi <- pmin(R + delta_R, 1) * outer(s, s)
-  miss <- is.na(R)
+  lo <- pmax(box$lo_raw, -1) * outer(s, s)
+  hi <- pmin(box$hi_raw, 1) * outer(s, s)
+  miss <- box$na_mask
   lo[miss] <- -1
   hi[miss] <- 1
   diag(lo) <- diag(hi) <- 1
-  off <- upper.tri(R) | lower.tri(R)
-  fit <- .ipm_margin(lo, hi, off, sign_only = FALSE, tol = 1e-6)
+  fit <- .ipm_margin(lo, hi, box$off, sign_only = FALSE, tol = 1e-6)
   b <- if (is.finite(fit$t_upper)) fit$t_upper else fit$t
 
   # Observed-score correlations of the null population: constructs * reliability

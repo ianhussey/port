@@ -52,7 +52,7 @@
     stop(
       sprintf(
         "Diagonal entries must equal 1; entry/entries %s = %s.%s",
-        paste(bad, collapse = ", "),
+        paste(.var_label(bad, .table_vars(R)), collapse = ", "),
         paste(format(d[bad]), collapse = ", "),
         .diagonal_hint(d)
       ),

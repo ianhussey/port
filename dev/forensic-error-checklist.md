@@ -131,17 +131,17 @@ A user who has learned one function expects the next one to work the same way. W
 - [ ] **The same argument accepts the same values everywhere,** and means the same thing. Try each form that one function accepts (a single number, one per variable, one per cell, `Inf`) in all others.
   **port:** `decimals` could differ by cell in the main check, but not in the functions that look for the wrong cell. `check_disattenuated_psd()` took such input with only a recycling warning from R, and gave a wrong critical reliability (0.17.0).
 - [ ] **Batch versions can do what the single version can.** Published tables differ in decimals, sample size and rounding, so each table needs its own settings.
-  **port:** `check_corr_psd_batch()` takes one `decimals` for all tables, so the MetaBUS report has to call it once per table (open).
+  **port:** `check_corr_psd_batch()` took one `decimals` for all tables, so the MetaBUS report had to call it once per table (0.17.0).
 - [ ] **No argument is ignored without a message.** Look for combinations in which one argument makes another irrelevant, and stop with an error.
-  **port:** `localize_psd_fault()` ignores `decimals` and `rounding` when it is given the result of a check instead of a table (open).
+  **port:** `localize_psd_fault()` ignored `decimals` and `rounding` when it was given the result of a check instead of a table (0.17.0).
 - [ ] **All functions accept the table as it is printed.** Articles print one triangle, names, blank cells, and sometimes reliabilities on the diagonal. If one function can read this, so should the rest.
-  **port:** a table with only one triangle filled in, or typed as text, works in `check_corr_input()` but stops with an error in the tests (open).
+  **port:** a table with only one triangle filled in, or typed as text, worked in `check_corr_input()` but stopped with an error in the tests (0.17.0).
 - [ ] **The same problem gives the same warning,** whichever function the user calls first.
-  **port:** one-decimal tables tested at two decimals give a warning in the main check, but not in `inconsistent_triples()` or `implied_interval()` (open).
+  **port:** one-decimal tables tested at two decimals gave a warning in the main check, but not in `inconsistent_triples()` or `implied_interval()` (0.17.0).
 - [ ] **Results use the names of the user's variables,** not only their positions. A wrong position in a report accuses the wrong correlation.
-  **port:** cells are reported as (1,2) even if the table has names (open).
+  **port:** cells were reported as (1,2) even if the table had names (0.17.0).
 - [ ] **One idea, one name.** Verdicts, units and columns have the same name and the same wording in every output, including batch tables and plots. Compare `verdict`, `status` and `TRUE`/`FALSE` for the same question.
-  **port:** `check_witness()` returns `inconsistent = TRUE` where other functions return a `verdict` (open).
+  **port:** `check_witness()` returned `inconsistent = TRUE` where other functions return a `verdict` (0.17.0).
 - [ ] **Differences that are intended are explained** in the help page. A simulation function may have a default that a test of published numbers must not have.
 
 ## Tests that catch most of this

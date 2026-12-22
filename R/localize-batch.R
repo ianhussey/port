@@ -7,16 +7,14 @@
   var <- lf$implicated$variable
   parts <- character(0)
   if (!is.null(var)) {
-    parts <- c(parts, sprintf("var %d", var))
+    parts <- c(parts, paste("var", .var_label(var, lf$vars)))
   }
   if (!is.null(cells) && nrow(cells) > 0L) {
     parts <- c(
       parts,
       paste(
-        apply(cells, 1L, function(rw) {
-          sprintf("(%d,%d)", rw[1], rw[2])
-        }),
-        collapse = " "
+        .cell_label(cells, lf$vars),
+        collapse = if (is.null(lf$vars)) " " else ", "
       )
     )
   }
@@ -30,7 +28,11 @@
 #' occurs is logged as a message.
 #'
 #' @param mats A (optionally named) list of correlation matrices.
-#' @param decimals,delta,verify,sparse_k,rounding Passed to [localize_psd_fault()].
+#' @param decimals,delta,verify,sparse_k,rounding Passed to
+#'   [localize_psd_fault()]. `decimals`, `delta` and `rounding` can be one
+#'   value for all tables, or a vector or list with one per table, in the order of
+#'   `mats` or with its names. A matrix with decimals per cell for each table goes
+#'   in a list.
 #' @param on_error How to handle a matrix that fails: `"row"` (default)
 #'   records a verdict of `"error"` with the message; `"stop"` re-raises the
 #'   error. As in [check_corr_psd_batch()].
@@ -54,18 +56,20 @@ localize_psd_fault_batch <- function(
   quiet = FALSE
 ) {
   on_error <- match.arg(on_error)
-  rounding <- match.arg(rounding)
   if (!is.list(mats)) {
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
   # Before the loop: on_error = "row" would turn this into one error per table.
-  .require_decimals(decimals, delta)
+  .require_batch_decimals(mats, decimals, delta)
   n <- length(mats)
   ids <- names(mats)
   if (is.null(ids)) {
     ids <- as.character(seq_len(n))
   }
   ids[ids == "" | is.na(ids)] <- as.character(which(ids == "" | is.na(ids)))
+  decimals <- .per_table(decimals, ids, "decimals")
+  delta <- .per_table(delta, ids, "delta")
+  rounding <- .rounding_per_table(if (missing(rounding)) "nearest" else rounding, ids)
 
   verdict <- character(n)
   implicated <- character(n)
@@ -78,11 +82,11 @@ localize_psd_fault_batch <- function(
       .warn_with_id(
         localize_psd_fault(
           mats[[i]],
-          decimals = decimals,
-          delta = delta,
+          decimals = decimals[[i]],
+          delta = delta[[i]],
           verify = verify,
           sparse_k = sparse_k,
-          rounding = rounding
+          rounding = rounding[[i]]
         ),
         ids[i]
       ),
