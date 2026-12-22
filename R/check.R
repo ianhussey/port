@@ -132,16 +132,16 @@
 #'   width `10^(-decimals)`). Using the rule that actually generated the values
 #'   is a soundness requirement: a mismatched symmetric box can exclude the true
 #'   value and mislabel a valid matrix.
-#' @param sdp When to call the semidefinite-programming fallback (needs the
-#'   suggested package Rcsdp). `"fallback"` (default) runs it only when port's
-#'   own tiers leave the result `undecided` or consistent but uncertified;
-#'   `"never"` reproduces the solver-free behaviour; `"always"` also attaches
-#'   the solver's estimate `t_hat` to results the cheap tiers already decided.
+#' @param sdp When to call the semidefinite-programming fallback, which
+#'   finds the largest smallest eigenvalue `t*` that any matrix in the box can
+#'   have. `"fallback"` (default) runs it only when the quicker tiers leave the result `undecided` or consistent but uncertified;
+#'   `"never"` skips it; `"always"` also attaches the solver's estimate `t_hat`
+#'   to results the quicker tiers already decided (takes a few seconds for tables
+#'   of 40 or more variables).
 #'   The solver only proposes: a vector or matrix witness it suggests is
 #'   accepted as `inconsistent` only if port's own floating-point-safe bound
 #'   certifies it, and a PSD matrix it suggests is accepted as `consistent`
-#'   only after clipping to the box and Rump verification. Without Rcsdp the
-#'   fallback is skipped and a note says so.
+#'   only after clipping to the box and Rump verification.
 #' @param boundary_tol Non-negative tolerance for the `boundary` flag. When the
 #'   SDP tier can rigorously show that the attainable minimum eigenvalue `t*`
 #'   lies in `[-boundary_tol, boundary_tol]` but neither side can be
@@ -185,13 +185,6 @@ check_corr_psd <- function(
 ) {
   rounding <- match.arg(rounding)
   sdp <- match.arg(sdp)
-  if (identical(sdp, "always") && !.sdp_available()) {
-    stop(
-      "`sdp = \"always\"` needs the suggested package Rcsdp: ",
-      "install.packages(\"Rcsdp\").",
-      call. = FALSE
-    )
-  }
   if (
     !is.numeric(boundary_tol) ||
       length(boundary_tol) != 1L ||
@@ -550,18 +543,6 @@ check_corr_psd <- function(
   unresolved <- identical(res$verdict, "undecided") ||
     (identical(res$verdict, "consistent") && !isTRUE(res$certified))
   if (identical(sdp, "never") || !(unresolved || identical(sdp, "always"))) {
-    return(res)
-  }
-  if (!.sdp_available()) {
-    if (identical(res$verdict, "undecided")) {
-      res$note <- c(
-        res$note,
-        paste(
-          "install the suggested package Rcsdp to enable the SDP fallback,",
-          "which usually settles such cases"
-        )
-      )
-    }
     return(res)
   }
   # port's own best witness as a bound on t* (normalised by ||v||^2)

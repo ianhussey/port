@@ -40,7 +40,6 @@ library(purrr)
 library(ggplot2)
 library(knitr)
 library(port)                             # check_corr_psd(), excusable_delta(), localize_psd_fault(), generators
-stopifnot(requireNamespace("Rcsdp", quietly = TRUE))  # port's optional SDP tier
 
 
 checks_dir <- "../application/metabus/source_checks"  # tables transcribed from the source articles
@@ -172,7 +171,7 @@ The mathematics is established. The forensic use of it appears to be new.
 1. **Witness search.** A vector v with v′Xv < 0 for every X in the box proves inconsistency. The maximum of v′Xv over the box has a closed form (the eigenvector bound above, for a given v), and port adds an a-priori bound on floating-point error (Higham, 2002), so the certificate does not depend on any solver tolerance.
 2. **Construction.** A few explicit in-box matrices (the reported matrix, a shrunk one, a clipped projection) are tested with Rump's (2006) verified Cholesky test. Success proves consistency.
 3. **POCS.** Alternating projections onto the box and the PSD cone search for an in-box valid matrix, again certified by Rump's test. If the two sets do not meet, the gap between them gives a vector or matrix witness, which must pass port's own bound. This proves inconsistency without a solver.
-4. **SDP fallback** (optional, needs `Rcsdp`). If the result is still undecided, the SDP for t\* is solved with CSDP (Borchers, 1999): maximise t subject to X − tI ⪰ 0, X_ii = 1 and L_ij ≤ X_ij ≤ U_ij. The solver only proposes. Its dual gives a witness vector, or a matrix witness when the dual has rank above one, which must pass port's own bound; its primal gives a matrix that must pass Rump's test. If t\* can only be bracketed within 10^−8 of zero, the table is reported as consistent with a `boundary` flag: it fits only a singular matrix.
+4. **SDP fallback.** If the result is still undecided, the SDP for t\* is solved with port's own interior-point method (Helmberg et al., 1996), which gives the same verdicts as CSDP (Borchers, 1999) on these tables: maximise t subject to X − tI ⪰ 0, X_ii = 1 and L_ij ≤ X_ij ≤ U_ij. The solver only proposes. Its dual gives a witness vector, or a matrix witness when the dual has rank above one, which must pass port's own bound; its primal gives a matrix that must pass Rump's test. If t\* can only be bracketed within 10^−8 of zero, the table is reported as consistent with a `boundary` flag: it fits only a singular matrix.
 
 So every verdict of `inconsistent` is a proof, every certified `consistent` exhibits a valid matrix that rounds to the table, and the tolerance question is confined to tables that are singular to working precision. `rounding = "truncate"` uses the one-sided box; a `decimals` matrix handles mixed precision; NA cells are free in [−1, 1].
 
@@ -575,6 +574,8 @@ Borchers, B. (1999). CSDP, a C library for semidefinite programming. *Optimizati
 Brown, N. J. L., & Heathers, J. A. J. (2017). The GRIM test: A simple technique detects numerous anomalies in the reporting of results in psychology. *Social Psychological and Personality Science*, 8(4), 363–369.
 
 Heathers, J. A., Anaya, J., van der Zee, T., & Brown, N. J. L. (2018). Recovering data from summary statistics: Sample Parameter Reconstruction via Iterative TEchniques (SPRITE). *PeerJ Preprints*, 6, e26968v1.
+
+Helmberg, C., Rendl, F., Vanderbei, R. J., & Wolkowicz, H. (1996). An interior-point method for semidefinite programming. *SIAM Journal on Optimization*, 6(2), 342–361.
 
 Higham, N. J. (2002). Computing the nearest correlation matrix: A problem from finance. *IMA Journal of Numerical Analysis*, 22(3), 329–343.
 

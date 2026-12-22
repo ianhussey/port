@@ -39,8 +39,8 @@ A \link[tibble:tibble]{tibble} with columns \code{i}, \code{j}, \code{reported},
 \code{NA} for missing cells), \code{hold}, and \code{status}: \code{"feasible"}; \code{"empty"} when
 no value of the cell makes the matrix PSD given the other cells (for example
 because they are inconsistent among themselves); or \code{"undecided"} when the
-search settled neither (only with \code{hold = "box"}, near the boundary; Rcsdp
-usually settles these).
+search settled neither (only with \code{hold = "box"}, within
+numerical resolution of the boundary; rare).
 }
 \description{
 Compute the interval a correlation cell could occupy for the matrix to be a

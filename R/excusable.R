@@ -18,14 +18,12 @@
 #'
 #' For a matrix that is already consistent at fine precision the threshold is ~0.
 #' The value is located by bisection over the box feasibility oracle (witness
-#' refutation, Rump-verified POCS and, when the suggested package Rcsdp is
-#' installed, the SDP fallback of [check_corr_psd()]), to tolerance `tol`. A
+#' refutation and Rump-verified search, by the interior-point solver behind the
+#' SDP fallback of [check_corr_psd()]), to tolerance `tol`. A
 #' widening counts as too small only when inconsistency is certified, so the
 #' value is never inflated by a failed search: a matrix that
 #' `check_corr_psd(R, delta = d)` does not call `inconsistent` has
-#' `excusable_delta(R) <= d`. Without Rcsdp, the few boxes near
-#' the boundary that alternating projections cannot refute count as excusable. Set
-#' `options(port.sdp = "never")` to skip the solver.
+#' `excusable_delta(R) <= d`.
 #'
 #' Missing (`NA`) cells are treated as unreported and free in `[-1, 1]`, as in
 #' [check_corr_psd()].
