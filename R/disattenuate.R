@@ -175,11 +175,16 @@ disattenuate <- function(R, reliability) {
 # Box-sound critical reliability: the largest common rho at which the
 # disattenuated BOX (correlations rounded to delta_R; reliabilities treated as
 # exact, since rho is the variable being solved for) is still certifiably
-# inconsistent via a rigorous witness bound. The claim "the disattenuation is
-# inconsistent for any common reliability <= rho*_box" is therefore sound even
-# allowing for rounding of the reported correlations -- unlike the point closed
-# form, which ignores the rounding box. Located by bisection (the certified-
-# inconsistent region is an interval (0, rho*]).
+# inconsistent. The claim "the disattenuation is inconsistent for any common
+# reliability <= rho*_box" is therefore sound even allowing for rounding of the
+# reported correlations -- unlike the point closed form, which ignores it.
+#
+# The corrected matrix is PSD iff the observed one with rho on its diagonal is,
+# that is iff lambda_min(X) >= 1 - rho. So the box holds a valid corrected matrix
+# iff t* >= 1 - rho, with t* the largest smallest eigenvalue in the box of
+# observed correlations, and rho*_box = 1 - t*. A rigorous upper bound on t*
+# gives a sound rho*_box. (|D_ij| <= 1 is implied by positive semidefiniteness.)
+#
 # Returns 0 when no reliability >= floor_rho is certifiably inconsistent
 # ("vacuous"), and NA when the observed box is itself inconsistent at rho = 1.
 .rho_inconsistent_box <- function(
@@ -187,32 +192,21 @@ disattenuate <- function(R, reliability) {
   delta_R,
   observed_inconsistent,
   floor_rho = 0.01,
-  tol = 1e-4,
-  max_it = 30L
+  tol = 1e-4
 ) {
   if (isTRUE(observed_inconsistent)) {
     return(NA_real_)
   }
-  cert_imp <- function(rho) {
-    iv <- .disattenuated_box(R, rho, delta_R, delta_rel = 0)
-    if (any(iv$min_abs[upper.tri(iv$min_abs)] > 1)) {
-      return(TRUE)
-    } # range precheck
-    identical(.box_status(iv$lo, iv$hi, iv$off)$status, "infeasible")
+  b <- .box_bounds(R, delta_R)
+  fit <- .quick_margin(b$lo, b$hi, b$off, sign_only = FALSE, tol = tol,
+    max_iter = 3000L)
+  upper <- fit$t_upper
+  if (upper - fit$t >= tol) {
+    upper <- min(upper, .ipm_margin(b$lo, b$hi, b$off, sign_only = FALSE,
+      tol = tol)$t_upper)
   }
-  if (!cert_imp(floor_rho)) {
-    return(0)
-  }
-  lo <- floor_rho
-  hi <- 1
-  for (it in seq_len(max_it)) {
-    if (hi - lo < tol) {
-      break
-    }
-    m <- (lo + hi) / 2
-    if (cert_imp(m)) lo <- m else hi <- m
-  }
-  lo
+  rho <- min(1 - upper, 1)
+  if (rho < floor_rho) 0 else rho
 }
 
 #' Check whether a disattenuated correlation matrix can be valid

@@ -38,12 +38,20 @@
 }
 
 # Feasibility test for the many boxes the localizer looks at: the interior-point
-# solver of interior-point.R, which settles nearly all of them quickly, then
-# .box_feasible(). Both certify their answers in the same way.
+# solver of interior-point.R settles nearly all of them, and .box_feasible() the
+# rest. In larger tables a short .quick_margin() comes first: it settles the clear
+# cases at a fraction of the cost, but wastes time where the solver is fast. All
+# certify their answers in the same way.
 .box_status <- function(lo, hi, off, verify = TRUE) {
   # Pinned at +-1: no positive definite matrix fits, so leave these to
   # .box_feasible(), which merges the variables first.
   if (nrow(.pinned_cells(lo, hi)) == 0L) {
+    if (nrow(lo) > .quick_from_p) {
+      fo <- .quick_margin(lo, hi, off, max_iter = 50L)
+      if (!identical(fo$status, "undecided")) {
+        return(fo)
+      }
+    }
     fo <- .ipm_margin(lo, hi, off)
     if (!identical(fo$status, "undecided")) {
       return(fo)
@@ -51,6 +59,8 @@
   }
   .box_feasible(lo, hi, off, verify = verify)
 }
+
+.quick_from_p <- 25L
 
 .feasible_status_at <- function(bnd, i, j, x, verify) {
   b <- .cell_pin_box(bnd, i, j, x)
