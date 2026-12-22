@@ -138,8 +138,8 @@
 }
 
 # Validate a single `decimals` or `delta` for the functions that support only
-# a uniform nearest-rounding box, and return the half-width.
-.uniform_delta <- function(decimals, delta, p) {
+# one precision for the whole table, and return half the rounding step.
+.single_half_step <- function(decimals, delta, rounding, p) {
   if (is.matrix(decimals) || is.matrix(delta)) {
     stop(
       "Only a single `decimals` or `delta` is supported here (no per-cell ",
@@ -147,7 +147,7 @@
       call. = FALSE
     )
   }
-  .validate_precision(decimals, delta, "nearest", p)
+  .validate_precision(decimals, delta, rounding, p)
   if (is.null(delta)) 0.5 * 10^(-decimals) else delta
 }
 

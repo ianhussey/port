@@ -217,19 +217,16 @@ check_corr_psd <- function(
 
   if (!uniform) {
     bx <- .reported_box(R, decimals, delta, rounding)
-    if (is.null(tau)) {
-      tau <- 10 * bx$half_max
+    if (!is.null(tau)) {
+      chk_tau(tau)
     }
-    res <- .check_box(R, bx, chk_tau(tau), rounding)
-    res <- .apply_sdp(res, bx$lo, bx$hi, bx$off, sdp, boundary_tol)
+    res <- .check_general_box(R, bx, rounding, tau, sdp, boundary_tol)
     res[c("r_min", "r_max", "r_mean", "r_sd")] <- .offdiag_stats(R)
     attr(res, "R") <- R
     attr(res, "uniform_box") <- FALSE
-    # A uniform nearest-rounding box apart from free NA cells: the localizer
-    # can work with it.
-    if (has_na && identical(rounding, "nearest") && !is.matrix(decimals) &&
-        !is.matrix(delta)) {
-      attr(res, "na_box_delta") <- if (is.null(delta)) 0.5 * 10^(-decimals) else delta
+    # The localizer needs one precision for the whole table.
+    if (!is.matrix(decimals) && !is.matrix(delta)) {
+      attr(res, "table_box") <- .table_box(R, decimals, delta, rounding)
     }
     return(res)
   }
@@ -385,6 +382,20 @@ check_corr_psd <- function(
   attr(res, "R") <- R
   attr(res, "uniform_box") <- TRUE
   res
+}
+
+# .check_box() followed by the SDP fallback, with the defaults of
+# check_corr_psd().
+.check_general_box <- function(
+  R,
+  bx,
+  rounding,
+  tau = NULL,
+  sdp = "fallback",
+  boundary_tol = 1e-8
+) {
+  res <- .check_box(R, bx, tau %||% (10 * bx$half_max), rounding)
+  .apply_sdp(res, bx$lo, bx$hi, bx$off, sdp, boundary_tol)
 }
 
 # General (heterogeneous) box path: asymmetric rounding rules, per-cell

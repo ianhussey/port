@@ -16,7 +16,8 @@
   notes = character(0),
   base_check = NULL,
   structural = NULL,
-  plausibility = NULL
+  plausibility = NULL,
+  rounding = "nearest"
 ) {
   structure(
     list(
@@ -27,7 +28,8 @@
       severity = severity, # severity_max/frob/best_lambda_min/witness_margin
       structural = structural, # benign-vs-substantive cause diagnosis
       plausibility = plausibility, # per-variable R^2 gradient (consistent matrices)
-      delta = delta,
+      delta = delta, # half the rounding step
+      rounding = rounding,
       p = p,
       verify = verify,
       notes = notes,
@@ -48,7 +50,9 @@
 #'
 #' All feasibility computations respect the rounding BOX, never point values:
 #' `X_ii = 1`; for cells not being interrogated, `X_ij` in
-#' `[R_ij - delta, R_ij + delta]` intersected with `[-1, 1]`; `X` symmetric.
+#' `[R_ij - delta, R_ij + delta]` intersected with `[-1, 1]`; `X` symmetric. For
+#' truncated or always rounded down or up values the range runs to one side instead, as
+#' in [check_corr_psd()].
 #'
 #' @section Evidence (all box-aware):
 #' \describe{
@@ -96,11 +100,15 @@
 #' @param x A `corr_psd_check` object, or a numeric correlation matrix.
 #' @param decimals,delta Rounding precision, one of which is required when `x` is
 #'   a matrix (as in [check_corr_psd()]). A `corr_psd_check` object already has it.
+#' @param rounding The rule that produced the reported values, as in
+#'   [check_corr_psd()]. Used when `x` is a matrix; a `corr_psd_check` object
+#'   already has it.
 #' @param verify If `TRUE` (default), certify inconsistency sub-claims with the
 #'   witness + Rump machinery rather than trusting the search.
 #' @param sparse_k Maximum cardinality for the sparse-support / joint search.
 #'
-#' @return An S3 `corr_psd_fault` object; see the print method and [fault_evidence()].
+#' @return An S3 `corr_psd_fault` object, in which `delta` is half the rounding
+#'   step; see the print method and [fault_evidence()].
 #' @examples
 #' R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 #' localize_psd_fault(R, decimals = 2)
@@ -111,10 +119,12 @@ localize_psd_fault <- function(
   decimals = NULL,
   delta = NULL,
   verify = TRUE,
-  sparse_k = 3L
+  sparse_k = 3L,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
-  # Resolve input to a base check. Localization currently requires a UNIFORM
-  # nearest-rounding box (no asymmetric rules, per-cell precision, or NA cells).
+  # Resolve input to a base check and the rounding box all evidence is based on.
+  # Localization requires one precision for the whole table.
+  rounding <- match.arg(rounding)
   if (inherits(x, "corr_psd_check")) {
     chk <- x
     R <- attr(chk, "R")
@@ -125,26 +135,24 @@ localize_psd_fault <- function(
         call. = FALSE
       )
     }
-    if (isTRUE(attr(chk, "uniform_box") %||% TRUE)) {
-      delta <- chk$delta
-    } else if (!is.null(attr(chk, "na_box_delta"))) {
-      delta <- attr(chk, "na_box_delta")
+    box <- if (isTRUE(attr(chk, "uniform_box") %||% TRUE)) {
+      .table_box(R, delta = chk$delta)
     } else {
+      attr(chk, "table_box")
+    }
+    if (is.null(box)) {
       stop(
-        "localize_psd_fault() supports only uniform nearest-rounding boxes ",
-        "(no asymmetric rounding or per-cell precision); NA cells are allowed.",
+        "localize_psd_fault() needs one precision for the whole table ",
+        "(no per-cell `decimals` or `delta`).",
         call. = FALSE
       )
     }
   } else {
     R <- if (is.matrix(x) && is.numeric(x) && anyNA(x)) .validate_corr_na(x) else .validate_corr(x)
-    if (is.null(delta) && !is.matrix(decimals)) {
-      .validate_precision(decimals, delta, "nearest", nrow(R))
-      .warn_coarser_values(R, decimals)
-    }
-    delta <- .uniform_delta(decimals, delta, nrow(R))
-    chk <- check_corr_psd(R, delta = delta)
+    box <- .table_box(R, decimals, delta, rounding)
+    chk <- check_corr_psd(R, decimals, delta, rounding = rounding)
   }
+  delta <- box$delta
   p <- nrow(R)
   # Box-based evidence treats NA cells as free in [-1, 1]. The point-based
   # heuristics (R^2 directions, structural pattern, Frobenius severity) need a
@@ -155,7 +163,7 @@ localize_psd_fault <- function(
   # Rule 7: not inconsistent -> localization not applicable, but still report the
   # plausibility gradient (per-variable R^2 distance to the 100% ceiling, V4).
   if (!identical(chk$verdict, "inconsistent")) {
-    plaus <- .plausibility_gradient(R_pt, delta, R_box = R)
+    plaus <- .plausibility_gradient(R_pt, box)
     note <- sprintf(
       "Matrix is '%s' given rounding; localization not applicable.",
       chk$verdict
@@ -198,15 +206,16 @@ localize_psd_fault <- function(
       p = p,
       verify = verify,
       plausibility = plaus,
+      rounding = box$rounding,
       notes = note,
       base_check = chk
     ))
   }
 
   # ---- Evidence A-D -------------------------------------------------------
-  triples <- .scan_inconsistent_triples(R, delta) # B
-  lofo <- .lofo_restoring(R, delta) # C
-  cell_int <- .cell_intervals(R, delta, verify = verify) # A
+  triples <- .scan_inconsistent_triples(box) # B
+  lofo <- .lofo_restoring(R, box) # C
+  cell_int <- .cell_intervals(R, box, verify = verify) # A
 
   sole_records <- Filter(function(c) isTRUE(c$sole), cell_int)
   if (length(sole_records) > 0L) {
@@ -219,25 +228,29 @@ localize_psd_fault <- function(
 
   sparse <- .sparse_support(
     R,
-    delta,
+    box,
     sole_cells,
     sole_edits, # D1
     verify = verify,
     sparse_k = sparse_k
   )
-  sev_max <- .severity_max(R, delta, verify = verify)
+  sev_max <- .severity_max(box, verify = verify)
   sev <- list(
     # severity
     severity_max = sev_max,
-    severity_frob = .severity_frob(R, delta, R_pt),
-    best_lambda_min = .best_lambda_min(R, delta),
+    severity_frob = .severity_frob(R_pt, box),
+    best_lambda_min = .best_lambda_min(box),
     witness_margin = chk$margin,
     # smallest uniform reporting half-width that could excuse the matrix:
     # inconsistent for every precision finer than this (see ?excusable_delta)
-    excusable_delta = delta + sev_max
+    excusable_delta = if (identical(box$rounding, "nearest")) {
+      delta + sev_max
+    } else {
+      .severity_max(.table_box(R, delta = 0), verify = verify)
+    }
   )
 
-  rsq <- .rsquared_evidence(R_pt, delta, R) # R^2 (V1+V2)
+  rsq <- .rsquared_evidence(R_pt, box) # R^2 (V1+V2)
   S_r2 <- which(.rsquared_blamed(rsq)) # cleanly-blamed vars
   structural <- .structural_diagnosis(R_pt, delta, sev$severity_max) # causes (V5)
 
@@ -463,6 +476,7 @@ localize_psd_fault <- function(
   }
 
   res <- decide()
+  res$rounding <- box$rounding
 
   # Layer the causes diagnosis (V5) and the R^2 attribution (V1+V2, V6) onto the
   # verdict as annotations. These never change the verdict CLASS.

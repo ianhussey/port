@@ -48,7 +48,7 @@ excusable_delta <- function(R, tol = 1e-6) {
   } else {
     .validate_corr(R)
   }
-  .severity_max(R, delta = 0, tol = tol)
+  .severity_max(.table_box(R, delta = 0), tol = tol)
 }
 
 # Translate an excusable half-width into the coarsest decimal precision whose

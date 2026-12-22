@@ -10,6 +10,7 @@ localize_psd_fault_batch(
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L,
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
   on_error = c("row", "stop"),
   quiet = FALSE
 )
@@ -17,7 +18,7 @@ localize_psd_fault_batch(
 \arguments{
 \item{mats}{A (optionally named) list of correlation matrices.}
 
-\item{decimals, delta, verify, sparse_k}{Passed to \code{\link[=localize_psd_fault]{localize_psd_fault()}}.}
+\item{decimals, delta, verify, sparse_k, rounding}{Passed to \code{\link[=localize_psd_fault]{localize_psd_fault()}}.}
 
 \item{on_error}{How to handle a matrix that fails: \code{"row"} (default)
 records a verdict of \code{"error"} with the message; \code{"stop"} re-raises the

@@ -147,10 +147,13 @@
 #'   example when it contains a composite and its parts), and `"points"` then
 #'   returns `"empty"` or a needless correction. Use it only for exact values.
 #' @param verify Passed to the box oracle when `hold = "box"`.
+#' @param rounding The rule that produced the reported values, as in
+#'   [check_corr_psd()].
 #'
 #' @return A [tibble][tibble::tibble] with columns `i`, `j`, `reported`, `lo`,
-#'   `hi`, `required_edit` (signed distance from the rounding box to `[lo, hi]`;
-#'   `NA` for missing cells), `hold`, and `status`: `"feasible"`; `"empty"` when
+#'   `hi`, `box_lo` and `box_hi` (the values that round to the reported one),
+#'   `required_edit` (signed distance from that range to `[lo, hi]`; these three
+#'   are `NA` for missing cells), `hold`, and `status`: `"feasible"`; `"empty"` when
 #'   no value of the cell makes the matrix PSD given the other cells (for example
 #'   because they are inconsistent among themselves); or `"undecided"` when the
 #'   search settled neither (only with `hold = "box"`, within
@@ -170,12 +173,14 @@ implied_interval <- function(
   decimals = NULL,
   delta = NULL,
   hold = c("box", "points"),
-  verify = TRUE
+  verify = TRUE,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
   hold <- match.arg(hold)
+  rounding <- match.arg(rounding)
   R <- .validate_corr_na(R)
   p <- nrow(R)
-  delta <- .uniform_delta(decimals, delta, p)
+  box <- .table_box(R, decimals, delta, rounding)
 
   if (is.null(cells)) {
     na_idx <- which(is.na(R) & upper.tri(R), arr.ind = TRUE)
@@ -228,12 +233,11 @@ implied_interval <- function(
     if (identical(hold, "points")) {
       iv <- .implied_interval_points(R, i, j)
     } else {
-      bnd <- .box_bounds(Rtest, delta)
-      fb <- .cell_free_box(bnd, i, j)
+      fb <- .cell_free_box(box, i, j)
       fo <- .box_status(fb$lo, fb$hi, fb$off, verify = verify)
       if (identical(fo$status, "feasible")) {
-        lo_ij <- .cell_endpoint(bnd, i, j, -1, fo$X, verify)
-        hi_ij <- .cell_endpoint(bnd, i, j, 1, fo$X, verify)
+        lo_ij <- .cell_endpoint(box, i, j, -1, fo$X, verify)
+        hi_ij <- .cell_endpoint(box, i, j, 1, fo$X, verify)
         iv <- c(lo = lo_ij, hi = hi_ij)
       } else {
         iv <- c(lo = NA_real_, hi = NA_real_)
@@ -251,7 +255,7 @@ implied_interval <- function(
       edit <- NA_real_ # imputation
     } else {
       edit <- if (status == "feasible") {
-        .signed_gap(reported - delta, reported + delta, iv["lo"], iv["hi"])
+        .signed_gap(box$lo_raw[i, j], box$hi_raw[i, j], iv["lo"], iv["hi"])
       } else {
         NA_real_
       }
@@ -262,6 +266,8 @@ implied_interval <- function(
       reported = reported,
       lo = unname(iv["lo"]),
       hi = unname(iv["hi"]),
+      box_lo = if (is.na(reported)) NA_real_ else box$lo_raw[i, j],
+      box_hi = if (is.na(reported)) NA_real_ else box$hi_raw[i, j],
       required_edit = unname(edit),
       hold = hold,
       status = status,

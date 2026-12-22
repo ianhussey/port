@@ -78,6 +78,28 @@
   )
 }
 
+# The box of a table with one precision for every cell, as the localizer,
+# inconsistent_triples() and implied_interval() use it: .reported_box() plus the
+# rounding rule and `delta`, half the rounding step. For nearest rounding `delta`
+# is the half-width of every interval. Under the other rules it is not an offset
+# from the reported value (a truncated .50 means [.50, .51]): use the bounds.
+.table_box <- function(R, decimals = NULL, delta = NULL, rounding = "nearest") {
+  half_step <- .single_half_step(decimals, delta, rounding, nrow(R))
+  # Without names, so that values taken from the box carry none either.
+  box <- .reported_box(unname(R), decimals, delta, rounding)
+  box$rounding <- rounding
+  box$delta <- half_step
+  box
+}
+
+# The same box without variable k.
+.drop_variable <- function(box, k) {
+  for (nm in c("lo", "hi", "lo_raw", "hi_raw", "off", "na_mask", "empty")) {
+    box[[nm]] <- box[[nm]][-k, -k, drop = FALSE]
+  }
+  box
+}
+
 # Off-diagonal bounds for the uniform rounding box around R.
 .box_bounds <- function(R, delta) {
   p <- nrow(R)

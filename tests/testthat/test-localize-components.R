@@ -40,7 +40,7 @@ test_that("inconsistent_triples is empty for a genuinely PSD matrix", {
 })
 
 test_that("component A finds all three sole culprits in a triad", {
-  ci <- port:::.cell_intervals(triad_R, 0.005, verify = TRUE)
+  ci <- port:::.cell_intervals(triad_R, port:::.table_box(triad_R, delta = 0.005), verify = TRUE)
   sole <- Filter(function(c) isTRUE(c$sole), ci)
   expect_equal(length(sole), 3L)
   # every sole culprit has a required edit far beyond rounding
@@ -52,13 +52,13 @@ test_that("component A finds all three sole culprits in a triad", {
 })
 
 test_that("component C (leave-one-out) restores a triangle by removing any vertex", {
-  lofo <- port:::.lofo_restoring(triad_R, 0.005)
+  lofo <- port:::.lofo_restoring(triad_R, port:::.table_box(triad_R, delta = 0.005))
   expect_setequal(lofo$restoring, 1:3) # removing any variable leaves a 2x2
 })
 
 test_that("severity_max equals the smallest uniform box-widening for feasibility", {
   R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
-  eps <- port:::.severity_max(R, 0.005)
+  eps <- port:::.severity_max(port:::.table_box(R, delta = 0.005))
   # widening by eps + tiny slack is feasible; widening by eps - slack is not
   bnd_ok <- port:::.box_bounds(R, 0.005 + eps + 1e-3)
   bnd_no <- port:::.box_bounds(R, 0.005 + eps - 1e-3)
@@ -80,7 +80,7 @@ test_that("rigor: sole-culprit 'empty' claims are witness-certified under verify
   J[1:3, 1:3] <- blk
   J[4:6, 4:6] <- blk
   diag(J) <- 1
-  ci <- port:::.cell_intervals(J, 0.005, verify = TRUE)
+  ci <- port:::.cell_intervals(J, port:::.table_box(J, delta = 0.005), verify = TRUE)
   # cells inside a triangle are not sole culprits here
   empt <- Filter(function(c) isTRUE(c$empty), ci)
   expect_true(length(empt) >= 1L)

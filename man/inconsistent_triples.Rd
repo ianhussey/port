@@ -4,7 +4,12 @@
 \alias{inconsistent_triples}
 \title{Scan for rounding-robust inconsistent triples}
 \usage{
-inconsistent_triples(R, decimals = NULL, delta = NULL)
+inconsistent_triples(
+  R,
+  decimals = NULL,
+  delta = NULL,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
+)
 }
 \arguments{
 \item{R}{A symmetric numeric correlation matrix with unit diagonal. Missing
@@ -13,6 +18,9 @@ flagged.}
 
 \item{decimals, delta}{Rounding precision, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of
 them is required.}
+
+\item{rounding}{The rule that produced the reported values, as in
+\code{\link[=check_corr_psd]{check_corr_psd()}}.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with one row per inconsistent triple: columns

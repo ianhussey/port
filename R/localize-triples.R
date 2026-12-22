@@ -61,11 +61,10 @@
 
 # Scan all triples; return a list of inconsistent ones (box_max_det < 0), each a
 # list(vars = c(i,j,k), cells = 3x2 matrix of (row,col), box_max_det).
-.scan_inconsistent_triples <- function(R, delta) {
-  p <- nrow(R)
-  bnd <- .box_bounds(R, delta)
-  lo <- bnd$lo
-  hi <- bnd$hi
+.scan_inconsistent_triples <- function(box) {
+  lo <- box$lo
+  hi <- box$hi
+  p <- nrow(lo)
   out <- list()
   if (p < 3L) {
     return(out)
@@ -104,6 +103,8 @@
 #'   flagged.
 #' @param decimals,delta Rounding precision, as in [check_corr_psd()]. One of
 #'   them is required.
+#' @param rounding The rule that produced the reported values, as in
+#'   [check_corr_psd()].
 #' @return A [tibble][tibble::tibble] with one row per inconsistent triple: columns
 #'   `i`, `j`, `k`, and `box_max_det` (the sound upper bound on the box-max
 #'   determinant; negative means inconsistent). Empty if none.
@@ -112,14 +113,19 @@
 #' inconsistent_triples(R, decimals = 2)
 #' @seealso [localize_psd_fault()]
 #' @export
-inconsistent_triples <- function(R, decimals = NULL, delta = NULL) {
+inconsistent_triples <- function(
+  R,
+  decimals = NULL,
+  delta = NULL,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
+) {
+  rounding <- match.arg(rounding)
   R <- if (is.matrix(R) && is.numeric(R) && anyNA(R)) {
     .validate_corr_na(R)
   } else {
     .validate_corr(R)
   }
-  delta <- .uniform_delta(decimals, delta, nrow(R))
-  trs <- .scan_inconsistent_triples(R, delta)
+  trs <- .scan_inconsistent_triples(.table_box(R, decimals, delta, rounding))
   if (length(trs) == 0L) {
     return(tibble::tibble(
       i = integer(),
