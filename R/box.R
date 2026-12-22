@@ -396,7 +396,7 @@
   if (!is.null(pw)) {
     return(from_gap(pw))
   }
-  # Optional SDP fallback (see sdp.R): the solver proposes, port certifies.
+  # SDP fallback (see sdp.R): the solver proposes, port certifies.
   if (isTRUE(sdp)) {
     st <- .sdp_tier(lo, hi, off)
     if (!is.null(st)) {

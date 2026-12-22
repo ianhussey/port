@@ -24,8 +24,8 @@ not occur on the CRAN check farm.)
   "403: Forbidden" (doi.org links to JSTOR, Oxford University Press, SIAM,
   Taylor & Francis and SAGE). Those publishers block automated requests; all
   five links resolve in a browser.
-* The package was also checked with its suggested packages ('Rcsdp',
-  'clusterGeneration') unavailable; examples, tests and the vignette pass.
+* The package was also checked with its suggested packages ('clusterGeneration',
+  'fungible') unavailable; examples, tests and the vignette pass.
 
 * The package uses domain terms and author names that a spell-checker does
   not recognise but are spelled correctly and intentional: PSD (positive
@@ -37,10 +37,7 @@ not occur on the CRAN check farm.)
   CRAN (via the `NOT_CRAN` environment variable) and run in full locally and
   in CI, so the check stays well within time limits.
 * The package has no compiled code and writes no files outside `tempdir()`.
-  The optional solver (suggested package 'Rcsdp') is run in a per-process
-  subdirectory of `tempdir()`, because it writes a parameter file to its
-  working directory; the original working directory is restored on exit.
-* Suggested packages ('Rcsdp', 'clusterGeneration', 'fungible') are used conditionally,
+* Suggested packages ('clusterGeneration', 'fungible') are used conditionally,
   and tests that need them are skipped when they are not installed. The
   example for gen_model_error() uses @examplesIf, because 'fungible' needs
   R >= 4.5.

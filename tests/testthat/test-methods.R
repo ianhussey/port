@@ -1,4 +1,4 @@
-# Print and summary methods across verdicts and modes, and the no-Rcsdp path.
+# Print and summary methods across verdicts and modes.
 
 test_that("disattenuation print covers common, per-variable and critical modes", {
   R <- matrix(c(1, 0.5, 0.4, 0.5, 1, 0.45, 0.4, 0.45, 1), 3, 3)
@@ -47,17 +47,6 @@ test_that("corr_psd_check print covers precheck, undecided and NA notes", {
   R[1, 2] <- R[2, 1] <- NA
   expect_output(print(check_corr_psd(R)), "missing")
   expect_output(print(check_corr_psd(diag(3), rounding = "truncate")), "truncate")
-})
-
-test_that("without Rcsdp the fallback is skipped with a note, never a verdict change", {
-  local_mocked_bindings(.sdp_available = function() FALSE, .package = "port")
-  und <- matrix(-0.5, 3, 3)
-  diag(und) <- 1 # exactly singular; delta = 0 leaves only this matrix
-  res <- check_corr_psd(und, delta = 0, tau = 0.01)
-  expect_identical(res$verdict, "undecided")
-  expect_match(paste(res$note, collapse = " "), "Rcsdp")
-  expect_error(check_corr_psd(diag(3), sdp = "always"), "Rcsdp")
-  expect_false(port:::.sdp_enabled())
 })
 
 test_that("heterogeneous boxes reject impossible reported values in the precheck", {

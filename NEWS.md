@@ -1,3 +1,9 @@
+# port 0.12.0
+
+* port no longer uses Rcsdp. The SDP fallback of `check_corr_psd()` now runs on port's own interior-point solver, which the localizer got in 0.11.0, so every installation has it. Tables that were left `undecided` without Rcsdp are now usually settled.
+  * It gives the same verdict as Rcsdp for all 1,458 non-PSD MetaBUS tables with known decimals, none undecided. Of 518 simulated tables at or near the boundary, it settles 3 that Rcsdp left open and agrees on the rest.
+  * The `sdp` and `boundary_tol` arguments work as before. As before, the solver only proposes, and port's rigorous checks decide.
+
 # port 0.11.0
 
 * `check_disattenuated_psd()` can now allow for sampling error. Give it the sample size `n` (and, if known, the number of `items` per scale). If the corrected matrix is invalid, it simulates samples of that size from the nearest valid population. The new verdict `within sampling error` means that at least 1% of them (`sampling_level`) look as bad as the reported table. Without `n`, results are as before.

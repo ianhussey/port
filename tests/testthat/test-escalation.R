@@ -91,7 +91,6 @@ test_that("a near-boundary case is certified inconsistent without a solver", {
   wb <- port:::.witness_bound(R, res$witness, res$delta)
   expect_lt(wb$B_upper, 0)
 
-  skip_if_not_installed("Rcsdp")
   bb <- port:::.box_bounds(R, 0.005)
   expect_equal(port:::.sdp_tier(bb$lo, bb$hi, bb$off)$status, "inconsistent")
 })

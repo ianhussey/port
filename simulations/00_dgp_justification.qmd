@@ -71,7 +71,7 @@ meta_all <- meta
 
 MetaBUS is the reference the generator is calibrated and tested against, so tables that cannot be a rounded valid correlation matrix should not be part of the reference. A table is kept if port finds it **weakly PSD**: some valid correlation matrix (PSD, unit diagonal) rounds to the table as printed. Tables that port certifies as inconsistent are excluded. They are errors of some kind (in the article or in the extraction), and the checks of the worst MetaBUS tables against their source articles found exactly that. Errors are not what the generator is meant to reproduce: the later simulations add rounding, pairwise deletion and errors to the generator's matrices themselves.
 
-Every table with a non-negative smallest eigenvalue is PSD as printed and so trivially consistent. Each table with a negative smallest eigenvalue is checked with `check_corr_psd()` at its reported number of decimals (rounding to nearest, SDP fallback when Rcsdp is installed). For the `r sum(is.na(meta$decimals))` tables whose number of decimals MetaBUS does not record, the number of decimals is read off the values themselves (the fewest decimals that reproduce every cell, and 4 if the stored values have more).
+Every table with a non-negative smallest eigenvalue is PSD as printed and so trivially consistent. Each table with a negative smallest eigenvalue is checked with `check_corr_psd()` at its reported number of decimals (rounding to nearest, with the SDP fallback). For the `r sum(is.na(meta$decimals))` tables whose number of decimals MetaBUS does not record, the number of decimals is read off the values themselves (the fewest decimals that reproduce every cell, and 4 if the stored values have more).
 
 ```{r}
 #| label: port-screen

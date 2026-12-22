@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# Optional semidefinite-programming (SDP) fallback tier.
+# Semidefinite-programming (SDP) fallback tier.
 #
 # Deciding whether a rounding box contains a PSD matrix (weak positive
 # semidefiniteness of an interval matrix; Hladik 2018) is a convex problem:
@@ -9,7 +9,7 @@
 # The box is consistent iff t* >= 0. A numerical SDP solver finds the global
 # optimum, i.e. both the best in-box matrix X* (primal) and the best
 # inconsistency certificate Z (dual: PSD, trace 1). But a solver's verdict is
-# read off a tolerance, so port NEVER uses it as a verdict. The solver only
+# read off a tolerance, so port never uses it as a verdict. The solver only
 # PROPOSES candidates, which port certifies with its own rigorous tools:
 #
 #   * the dual Z is tried as a witness: its top eigenvector through the vector
@@ -21,86 +21,48 @@
 # If neither certifies, the box sits on the boundary to within floating-point
 # resolution; see .sdp_tier() for the conservative "boundary" rule.
 #
-# The tier needs the suggested package Rcsdp (CSDP; Borchers 1999). It runs only
-# when port's own tiers leave a result undecided or uncertified.
+# The solver is port's own (interior-point.R). The tier runs only when the other
+# tiers leave a result undecided or uncertified.
 # -----------------------------------------------------------------------------
 
 # Whether internal feasibility oracles (excusable_delta(), localize_psd_fault(),
-# implied_interval(hold = "box")) may call the SDP fallback: Rcsdp installed and
-# not switched off with options(port.sdp = "never").
+# implied_interval(hold = "box")) may call the SDP fallback: yes, unless switched
+# off with options(port.sdp = "never").
 .sdp_enabled <- function() {
-  !identical(getOption("port.sdp"), "never") && .sdp_available()
+  !identical(getOption("port.sdp"), "never")
 }
 
-.sdp_available <- function() {
-  requireNamespace("Rcsdp", quietly = TRUE)
-}
-
-# Rcsdp passes its settings to CSDP through a file "param.csdp" in the working
-# directory and deletes it afterwards. Parallel workers sharing a directory
-# would read and delete each other's file, so each process runs the solver in
-# its own temporary directory, and the working directory is always restored.
-.csdp_call <- function(C, A, b, K) {
-  dir <- file.path(tempdir(), paste0("port_csdp_", Sys.getpid()))
-  dir.create(dir, showWarnings = FALSE)
-  old <- setwd(dir)
-  on.exit(setwd(old), add = TRUE)
-  utils::capture.output(
-    sol <- Rcsdp::csdp(C, A, b, K, control = Rcsdp::csdp.control(printlevel = 0))
-  )
-  sol
-}
-
-# Solve the weak-PSD SDP for a box. Returns NULL on any solver failure, else
-# list(t_hat, X (primal, best in-box matrix, unit diagonal), Z (dual, PSD with
-# trace 1), status).
-#
-# Written in CSDP's dual form, minimise b'y s.t. sum_k y_k A_k - C is PSD, with
-# y = (t, x_12, x_13, ...): one variable per free correlation plus t. The PSD
-# slack has two blocks: the p x p matrix X - t I, and a vector of box slacks
-# (x - lo, hi - x). The CSDP primal matrix of the first block is then the dual
-# certificate Z.
-.sdp_solve_box <- function(lo, hi, off) {
-  if (!.sdp_available()) {
-    return(NULL)
+# Solve the weak-PSD SDP for a box as precisely as floating point allows.
+# Returns NULL if the solver could not start, else list(t_hat, X (primal, best
+# in-box matrix, unit diagonal), Z (dual, PSD with trace 1)).
+.sdp_solve_box <- function(lo, hi, off, tol = 1e-13) {
+  st <- .ipm_setup(lo, hi)
+  eg <- eigen(st$X, symmetric = TRUE)
+  low <- eg$values[st$p]
+  if (st$m == 0L) {
+    # nothing can vary: the box is one matrix
+    v <- eg$vectors[, st$p]
+    return(list(t_hat = low, X = st$X, Z = tcrossprod(v)))
   }
-  p <- nrow(lo)
-  pairs <- which(upper.tri(lo), arr.ind = TRUE)
-  m <- nrow(pairs)
-  n_lp <- 2L * m
-  stsm <- Rcsdp::simple_triplet_sym_matrix
-  lp_vec <- function(idx, val) {
-    x <- numeric(n_lp)
-    x[idx] <- val
-    x
+  best <- list(t_hat = -Inf, X = NULL, Z = NULL)
+  upper <- Inf
+  check <- function(x, t, Z) {
+    if (t > best$t_hat) {
+      best$t_hat <<- t
+      best$X <<- .ipm_matrix(st, x)
+    }
+    # The dual value, max <Z, X> over the box, is the upper bound on t* that Z
+    # proves. In the last steps rounding error can make it worse again.
+    Z <- Z / sum(diag(Z))
+    value <- sum(diag(Z)) + sum(pmax(lo * Z, hi * Z)[off])
+    if (value < upper) {
+      upper <<- value
+      best$Z <<- Z
+    }
+    upper - best$t_hat < tol
   }
-  A <- vector("list", 1L + m)
-  A[[1L]] <- list(stsm(seq_len(p), seq_len(p), rep(-1, p), n = p), numeric(n_lp))
-  for (k in seq_len(m)) {
-    i <- pairs[k, 1L]
-    j <- pairs[k, 2L]
-    A[[1L + k]] <- list(
-      stsm(max(i, j), min(i, j), 1, n = p),
-      lp_vec(c(k, m + k), c(1, -1))
-    )
-  }
-  C <- list(
-    stsm(seq_len(p), seq_len(p), rep(-1, p), n = p),
-    c(lo[pairs], -hi[pairs])
-  )
-  b <- c(-1, numeric(m))
-  K <- list(type = c("s", "l"), size = c(p, n_lp))
-
-  sol <- tryCatch(.csdp_call(C, A, b, K), error = function(e) NULL)
-  if (is.null(sol) || !(sol$status %in% c(0L, 3L))) {
-    return(NULL)
-  }
-  X <- diag(p)
-  X[pairs] <- sol$y[-1L]
-  X[pairs[, 2:1, drop = FALSE]] <- sol$y[-1L]
-  Z <- as.matrix(sol$X[[1L]])
-  Z <- (Z + t(Z)) / 2
-  list(t_hat = sol$y[1L], X = X, Z = Z, status = sol$status)
+  .ipm_solve(st, st$X[st$ab], low - 0.1, numeric(st$m), TRUE, check)
+  if (is.null(best$X) || is.null(best$Z)) NULL else best
 }
 
 # Clip a candidate exactly into the box (symmetric, unit diagonal).

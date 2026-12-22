@@ -33,14 +33,12 @@ not excusable even by rounding to 1 decimal place (+/-0.05 would be needed)".
 
 For a matrix that is already consistent at fine precision the threshold is ~0.
 The value is located by bisection over the box feasibility oracle (witness
-refutation, Rump-verified POCS and, when the suggested package Rcsdp is
-installed, the SDP fallback of \code{\link[=check_corr_psd]{check_corr_psd()}}), to tolerance \code{tol}. A
+refutation and Rump-verified search, by the interior-point solver behind the
+SDP fallback of \code{\link[=check_corr_psd]{check_corr_psd()}}), to tolerance \code{tol}. A
 widening counts as too small only when inconsistency is certified, so the
 value is never inflated by a failed search: a matrix that
 \code{check_corr_psd(R, delta = d)} does not call \code{inconsistent} has
-\code{excusable_delta(R) <= d}. Without Rcsdp, the few boxes near
-the boundary that alternating projections cannot refute count as excusable. Set
-\code{options(port.sdp = "never")} to skip the solver.
+\code{excusable_delta(R) <= d}.
 
 Missing (\code{NA}) cells are treated as unreported and free in \verb{[-1, 1]}, as in
 \code{\link[=check_corr_psd]{check_corr_psd()}}.

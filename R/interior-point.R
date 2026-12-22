@@ -1,5 +1,6 @@
 # -----------------------------------------------------------------------------
-# A small interior-point solver for the fault localizer.
+# A small interior-point solver, for the fault localizer and the SDP fallback
+# (sdp.R).
 #
 # The localizer asks many near-boundary questions about one table, and there
 # alternating projections need thousands of steps. Two convex problems cover
