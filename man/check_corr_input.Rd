@@ -7,8 +7,7 @@
 check_corr_input(R, decimals = NULL, reliability = NULL)
 }
 \arguments{
-\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Text keeps the trailing
-zeros that numbers lose, so it allows one more check.}
+\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}.}
 
 \item{decimals}{Number of decimals the table was printed with, one number or a
 matrix with one per cell. \code{NULL} (default) skips the check for values with more
@@ -37,32 +36,30 @@ A listed problem is a reason to look at the source again, not proof of an error.
 Problems with severity \code{"error"} have to be solved before the table can be
 tested:
 \itemize{
+\item \code{not_numeric}: the table has text. It is then the only problem listed. Use
+\code{\link[=parse_corr_table]{parse_corr_table()}} first.
 \item \code{names_order}, \code{reliability_order}: the rows, or the named reliabilities, are
 in another order than the columns.
 \item \code{diagonal}: the diagonal is not 1. It may hold reliabilities.
+\item \code{one_sided}: cells with a value in one triangle only.
 \item \code{triangles}: the two triangles differ.
 \item \code{decimal_point}: whole numbers of 2 or more, such as 35 for .35 or 5 for .05.
 \item \code{minus_sign}: values between 2 and 3, such as 2.12. The text of some PDFs has a 2
 in place of a minus sign (2.12 for -.12).
+\item \code{range}: other values beyond 1 or -1.
 \item \code{reliability_range}: a reliability outside (0, 1].
 }
 
 Problems with severity \code{"warning"}:
 \itemize{
-\item \code{range}: a correlation beyond 1 or -1. The table is then \code{inconsistent}.
-\item \code{false_digits}: for tables given as text only, values with more than 15 digits, as
-Excel stores them (0.28999999999999998 for .29). They are rounded to 15
-significant digits.
 \item \code{more_decimals}: values with more decimals than declared.
 \item \code{fewer_decimals}: too many values end in zero for the declared decimals, or for
 the largest number of decimals in the table if none are declared (binomial test
 against one in ten, p < .001). Some cells probably have fewer decimals, which can
 make a valid table look inconsistent.
-\item \code{typed_decimals}: for tables given as text only, values typed with fewer
-decimals than the others, such as .5, which may be .50 or .05. Only if other
-values keep their zero at the end, because spreadsheets drop them all.
-\item \code{zeros}: many correlations of exactly 0 but few close to it (Poisson test,
-p < .001). They may stand for blank or non-significant cells.
+\item \code{zeros}: correlations of exactly 0. They can be real, or stand for blank or
+non-significant cells, which must be \code{NA}. The message says so if there are many of
+them and few values close to 0 (Poisson test, p < .001).
 \item \code{perfect}: a correlation of exactly 1 or -1 off the diagonal.
 \item \code{duplicate}: two variables with the same correlations with all others (tables
 with 6 or more variables).
@@ -73,14 +70,7 @@ with 6 or more variables).
 \examples{
 R <- matrix(c(1, .35, .42, .35, 1, 28, .42, 28, 1), 3)
 check_corr_input(R, decimals = 2)
-
-# As text, .5 differs from .50
-R <- matrix(c("1", ".35", ".42", ".5",
-              ".35", "1", ".20", ".31",
-              ".42", ".20", "1", ".17",
-              ".5", ".31", ".17", "1"), 4)
-check_corr_input(R)
 }
 \seealso{
-\code{\link[=check_corr_psd]{check_corr_psd()}}
+\code{\link[=check_corr_psd]{check_corr_psd()}}, \code{\link[=parse_corr_table]{parse_corr_table()}}
 }

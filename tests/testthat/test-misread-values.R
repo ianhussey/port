@@ -6,14 +6,12 @@ minus <- matrix(c(1, .3, 2.12, .3, 1, .2, 2.12, .2, 1), 3, 3)
 test_that("digits that Excel stores are not counted as decimals", {
   text <- matrix(sprintf("%.17g", total), 3)
   expect_true(any(nchar(text) > 15))
-  expect_warning(chk <- check_corr_psd(text), "Excel")
-  expect_identical(chk$verdict, "consistent")
-  expect_identical(check_corr_input(text)$check, "false_digits")
-  # one triangle, with the values below the diagonal
-  text[upper.tri(text)] <- ""
-  expect_warning(chk <- check_corr_psd(text), "false|Excel")
-  expect_identical(chk$verdict, "consistent")
-  expect_identical(check_corr_input(text)$cells, "(1,2), (1,3), (2,3)")
+  expect_warning(tab <- parse_corr_table(text), "Excel.*\\(1,2\\), \\(1,3\\), \\(2,3\\)")
+  # .30 has become 0.3
+  expect_equal(tab$decimals[upper.tri(tab$decimals)], c(1, 2, 2))
+  expect_identical(tab$R, total)
+  expect_identical(unique(tab$changes$change), "rounded to 15 significant digits")
+  expect_identical(check_corr_psd(tab$R, decimals = tab$decimals)$verdict, "consistent")
 })
 
 test_that("rounding false digits keeps the values", {
@@ -56,9 +54,6 @@ test_that("a minus sign read as a 2 is an input error, not a finding", {
   gap[1, 2] <- gap[2, 1] <- NA
   expect_error(check_corr_psd(gap, decimals = 2), "minus sign")
   expect_identical(check_corr_input(minus, decimals = 2)$check, "minus_sign")
-  # other impossible values are still a finding
-  minus[1, 3] <- minus[3, 1] <- 1.12
-  expect_identical(check_corr_psd(minus, decimals = 2)$verdict, "inconsistent")
 })
 
 test_that("results state what they assume", {
@@ -83,8 +78,7 @@ test_that("false digits are rounded, not cut off", {
 test_that("rounding a reliability on the diagonal gives a warning", {
   text <- matrix(c("0.81999999999999995", "0.29", "0.57", "0.29", "0.80", "0.35",
     "0.57", "0.35", "0.90"), 3)
-  expect_warning(
-    check_disattenuated_psd(text, reliability = "diagonal"), "rounded to 15 digits"
-  )
-  expect_warning(disattenuate(text, reliability = "diagonal"), "Cells: \\(1,1\\)")
+  expect_warning(tab <- parse_corr_table(text), "rounded to 15 digits. Cells: \\(1,1\\)")
+  expect_identical(tab$diagonal, c(0.82, 0.80, 0.90))
+  expect_equal(tab$diagonal_decimals, c(2, 2, 2))
 })

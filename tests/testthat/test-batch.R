@@ -10,8 +10,9 @@ test_that("batch helper returns a tidy tibble with one row per matrix", {
   expect_s3_class(out, "tbl_df")
   expect_equal(nrow(out), 3L)
   expect_equal(out$id, c("good", "bad", "oob"))
-  expect_equal(out$verdict, c("consistent", "inconsistent", "inconsistent"))
-  expect_equal(out$tier, c("witness", "witness", "precheck"))
+  expect_equal(out$verdict, c("consistent", "inconsistent", "error"))
+  expect_match(out$message[3], "outside -1 to 1")
+  expect_equal(out$tier, c("witness", "witness", NA))
   expect_true(all(
     c("margin", "b_upper", "delta", "p", "message") %in% names(out)
   ))

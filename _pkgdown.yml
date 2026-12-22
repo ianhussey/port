@@ -25,12 +25,16 @@ articles:
   - articles/realistic-matrices
 
 reference:
+- title: Reading a printed table
+  contents:
+  - parse_corr_table
 - title: Testing a reported matrix
   desc: Is any positive semidefinite matrix consistent with the rounded values?
   contents:
   - check_corr_psd
   - check_corr_psd_batch
   - check_corr_input
+  - check_corr_stars
   - certificate
   - check_witness
   - excusable_delta

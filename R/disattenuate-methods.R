@@ -123,7 +123,7 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
   cat(sprintf("  Disattenuated (%s): %s.\n", rel_txt, toupper(x$verdict)))
   if (length(x$uncorrected)) {
     cat(sprintf(
-      "    Not corrected, because the diagonal has no reliability for them: variable(s) %s.\n",
+      "    Not corrected, because their reliability is 1 or was not given: variable(s) %s.\n",
       .fmt_cells(.var_label(x$uncorrected, x$vars))
     ))
   }

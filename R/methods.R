@@ -43,24 +43,16 @@ print.corr_psd_check <- function(x, digits = 3, ...) {
   }
 
   if (identical(x$verdict, "inconsistent")) {
-    if (identical(x$tier, "precheck")) {
-      cat("  reason  : ", paste(x$note, collapse = " "), "\n", sep = "")
+    v <- x$witness
+    if (is.null(v) && !is.null(x$witness_matrix)) {
+      cat(sprintf(
+        "  margin  : B_upper = %.*g < 0  (matrix witness Z = WW', rank %d)\n",
+        digits,
+        x$b_upper,
+        ncol(x$witness_matrix)
+      ))
+      cat("  certificate: <R, Z> + box slack < 0 for PSD Z; see certificate()\n")
     } else {
-      v <- x$witness
-      if (is.null(v) && !is.null(x$witness_matrix)) {
-        cat(sprintf(
-          "  margin  : B_upper = %.*g < 0  (matrix witness Z = WW', rank %d)\n",
-          digits,
-          x$b_upper,
-          ncol(x$witness_matrix)
-        ))
-        cat(
-          "  certificate: <R, Z> + box slack < 0 for PSD Z; see certificate()\n"
-        )
-        if (length(x$note)) {
-          cat("  note    : ", paste(x$note, collapse = " "), "\n", sep = "")
-        }
-      } else {
       cat(sprintf(
         "  margin  : B = %.*g  (B_upper = %.*g < 0)\n",
         digits,
@@ -74,10 +66,9 @@ print.corr_psd_check <- function(x, digits = 3, ...) {
         digits,
         x$margin
       ))
-      if (length(x$note)) {
-        cat("  note    : ", paste(x$note, collapse = " "), "\n", sep = "")
-      }
-      }
+    }
+    if (length(x$note)) {
+      cat("  note    : ", paste(x$note, collapse = " "), "\n", sep = "")
     }
     cat(
       "  caution : pairwise deletion, combined samples, meta-analytic assembly,\n",

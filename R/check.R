@@ -12,7 +12,6 @@
   margin = NA_real_,
   b_upper = NA_real_,
   certified_matrix = NULL,
-  detail = NULL,
   note = NULL,
   certified = NA,
   rounding = "nearest",
@@ -24,7 +23,7 @@
   structure(
     list(
       verdict = verdict, # "inconsistent" / "consistent" / "undecided"
-      tier = tier, # "precheck" / "witness" / "pocs" / "sdp"
+      tier = tier, # "witness" / "pocs" / "sdp"
       certified = certified, # TRUE: verdict carries a certificate
       witness = witness, # certificate vector v (or NULL)
       margin = margin, # B = v'Rv + delta*(||v||_1^2 - ||v||_2^2)
@@ -33,7 +32,6 @@
       p = p,
       rounding = rounding, # rounding rule the box was built for
       certified_matrix = certified_matrix, # in-box PSD witness matrix (or NULL)
-      detail = detail, # tier-specific detail (e.g. precheck entry)
       note = note,
       boundary = boundary, # TRUE: consistent only via a (near-)singular matrix
       bracket = bracket, # rigorous [lower, upper] bounds on t* (when computed)
@@ -79,8 +77,7 @@
 #' @section Verdicts, tiers and certification:
 #' \describe{
 #'   \item{`inconsistent`}{No PSD matrix exists in the rounding box. Reached at
-#'     tier `precheck` (a reported entry is out of range even at its nearest box
-#'     edge), `witness` (a test vector `v` gives a rigorously-negative upper
+#'     tier `witness` (a test vector `v` gives a rigorously-negative upper
 #'     bound `B_upper < 0`) or `pocs` (alternating projections find a vector or
 #'     matrix witness with such a bound). Always certified.}
 #'   \item{`consistent`}{`certified = TRUE` when an explicit in-box matrix was
@@ -109,18 +106,17 @@
 #' over-estimate, a rounding box that contains any PSD matrix can never be
 #' reported `inconsistent`.
 #'
-#' @param R The reported correlation table: a square matrix or data frame with ones
-#'   on the diagonal. One triangle is enough, and an empty diagonal means 1. The
-#'   values can also be text, as printed (`".50"`, `"-.12**"`, a dash for an empty
-#'   cell), with the variable names as row names or in a first column. Text keeps
-#'   trailing zeros, so `decimals` can then be left out. Small asymmetries are symmetrized with a warning;
-#'   large ones error. `p >= 2` is required. Off-diagonal `NA` entries
-#'   (symmetric) are allowed and are freed to `[-1, 1]`: verdicts then hold for
-#'   *every* possible value of the missing cells (an `inconsistent` is the
-#'   stronger claim "inconsistent whatever the unreported values were").
+#' @param R The reported correlation table: a symmetric matrix or data frame of
+#'   numbers with ones on the diagonal and at least 2 variables. Use `NA`, in both
+#'   triangles, for cells that were not reported. They are freed to `[-1, 1]`: verdicts
+#'   then hold for *every* possible value of the missing cells (an `inconsistent` is
+#'   the stronger claim "inconsistent whatever the unreported values were"). A value
+#'   outside `[-1, 1]` is an error, since it was typed or read wrongly. For a table as
+#'   it is printed, with text, stars or one empty triangle, use [parse_corr_table()]
+#'   first.
 #' @param decimals Decimal places the off-diagonals were rounded to: a single
 #'   integer, or a `p x p` symmetric matrix for mixed-precision tables. Required
-#'   unless `delta` is given or `R` is text, where it is counted in each cell. There is no default, because R drops trailing zeros
+#'   unless `delta` is given. There is no default, because R drops trailing zeros
 #'   (.50 becomes 0.5), so only the article can tell. Declaring too many decimals makes the box too narrow and can flag a valid table, so a
 #'   warning is given if every reported value fits fewer decimals.
 #' @param delta Optional absolute half-width(s) of the rounding box: a scalar or
@@ -155,7 +151,7 @@
 #'
 #' @return An object of class `corr_psd_check` (a list) with elements
 #'   `verdict`, `tier`, `certified`, `witness`, `margin`, `b_upper`, `delta`
-#'   (maximum half-width), `p`, `rounding`, `certified_matrix`, `detail`,
+#'   (maximum half-width), `p`, `rounding`, `certified_matrix`,
 #'   `note`, `boundary` (`TRUE` for the boundary case above), `bracket`
 #'   (rigorous lower and upper bounds on `t*` from the SDP tier, else `NA`),
 #'   `t_hat` (solver estimate of `t*`, else `NA`), `witness_matrix` (factor `W`
@@ -197,15 +193,16 @@ check_corr_psd <- function(
   ) {
     stop("`boundary_tol` must be a single non-negative finite number.", call. = FALSE)
   }
-  tab <- .read_table(R)
-  R <- unname(.validate_corr_maybe_na(tab$R))
+  tab <- .numeric_table(R)
+  R <- .validate_corr(tab$R)
   has_na <- anyNA(R)
-  decimals <- .table_decimals(tab, decimals, delta)
   p <- nrow(R)
 
   # --- precision arguments ---------------------------------------------------
   .validate_precision(decimals, delta, rounding, p)
-  .report_input(tab$R, if (is.null(delta)) decimals, text = tab$text)
+  .report_input(tab$R, if (is.null(delta)) decimals)
+  decimals <- .one_if_equal(decimals)
+  delta <- .one_if_equal(delta)
   chk_tau <- function(tau) {
     if (!is.numeric(tau) || length(tau) != 1L || !is.finite(tau) || tau < 0) {
       stop("`tau` must be a single non-negative finite number.", call. = FALSE)
@@ -239,28 +236,7 @@ check_corr_psd <- function(
   # The tiered logic lives in build(); we attach R to the result at a single
   # exit point so downstream tools (e.g. localize_psd_fault()) can recover it.
   build <- function() {
-    # Tier 1: precheck (out-of-range reported entry).
-    pc <- .precheck_range(R, delta)
-    if (!is.null(pc)) {
-      return(.new_corr_psd_check(
-        verdict = "inconsistent",
-        tier = "precheck",
-        delta = delta,
-        p = p,
-        certified = TRUE,
-        detail = pc,
-        note = sprintf(
-          "Reported entry R[%d,%d] = %s is out of range: |%s| - delta = %.4g > 1.",
-          pc$i,
-          pc$j,
-          format(pc$value),
-          format(pc$value),
-          abs(pc$value) - delta
-        )
-      ))
-    }
-
-    # Tier 2: witness-vector bound (primary inconsistency path).
+    # Tier 1: witness-vector bound (primary inconsistency path).
     w <- .witness_search(R, delta)
     if (!is.null(w) && w$B_upper < 0) {
       return(.new_corr_psd_check(
@@ -381,17 +357,9 @@ check_corr_psd <- function(
   .name_check(res, tab$vars)
 }
 
-# Keep the variable names with the result, and add them to the note about an
-# impossible cell.
+# Keep the variable names with the result.
 .name_check <- function(res, vars) {
-  if (is.null(vars)) {
-    return(res)
-  }
   attr(res, "vars") <- vars
-  if (identical(res$tier, "precheck")) {
-    cell <- cbind(res$detail$i, res$detail$j)
-    res$note <- c(res$note, sprintf("Cell: %s.", .cell_label(cell, vars)))
-  }
   res
 }
 
@@ -428,33 +396,7 @@ check_corr_psd <- function(
     NULL
   }
 
-  # Tier 1: precheck -- a reported interval entirely outside [-1, 1].
-  if (any(bx$empty)) {
-    k <- which(bx$empty & upper.tri(R), arr.ind = TRUE)[1L, ]
-    i <- as.integer(k[1])
-    j <- as.integer(k[2])
-    return(.new_corr_psd_check(
-      verdict = "inconsistent",
-      tier = "precheck",
-      delta = bx$half_max,
-      p = p,
-      certified = TRUE,
-      rounding = rounding,
-      detail = list(i = i, j = j, value = R[i, j]),
-      note = c(
-        sprintf(
-          "Reported entry R[%d,%d] = %s cannot arise from any value in [-1, 1] under the '%s' rule.",
-          i,
-          j,
-          format(R[i, j]),
-          rounding
-        ),
-        na_note
-      )
-    ))
-  }
-
-  # Tier 2: box witness (primary inconsistency path).
+  # Tier 1: box witness (primary inconsistency path).
   imp <- .box_inconsistent(bx$lo, bx$hi, bx$off)
   if (isTRUE(imp$inconsistent)) {
     return(.new_corr_psd_check(
@@ -668,9 +610,6 @@ check_corr_psd <- function(
 #'
 #' The rounding ranges are those of [check_corr_psd()], and so is the bound: for
 #' the witness reported by [check_corr_psd()], `b_upper` is the same number.
-#' Reported entries outside `[-1, 1]` even at the nearest end of their range are
-#' not examined here; [check_corr_psd()] reports them at tier `precheck`.
-#'
 #' @inheritParams check_corr_psd
 #' @param witness A numeric vector of length `p` with finite entries, not all
 #'   zero, whose largest absolute entry lies between `1e-100` and `1e100`.
@@ -699,13 +638,14 @@ check_witness <- function(
   rounding = c("nearest", "truncate", "floor", "ceiling")
 ) {
   rounding <- match.arg(rounding)
-  tab <- .read_table(R)
-  R <- unname(.validate_corr_maybe_na(tab$R))
+  tab <- .numeric_table(R)
+  R <- .validate_corr(tab$R)
   has_na <- anyNA(R)
-  decimals <- .table_decimals(tab, decimals, delta)
   p <- nrow(R)
   .validate_precision(decimals, delta, rounding, p)
-  .report_input(tab$R, if (is.null(delta)) decimals, text = tab$text)
+  .report_input(tab$R, if (is.null(delta)) decimals)
+  decimals <- .one_if_equal(decimals)
+  delta <- .one_if_equal(delta)
   if (
     !is.numeric(witness) ||
       length(witness) != p ||

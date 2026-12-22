@@ -13,22 +13,21 @@ check_witness(
 )
 }
 \arguments{
-\item{R}{The reported correlation table: a square matrix or data frame with ones
-on the diagonal. One triangle is enough, and an empty diagonal means 1. The
-values can also be text, as printed (\code{".50"}, \code{"-.12**"}, a dash for an empty
-cell), with the variable names as row names or in a first column. Text keeps
-trailing zeros, so \code{decimals} can then be left out. Small asymmetries are symmetrized with a warning;
-large ones error. \code{p >= 2} is required. Off-diagonal \code{NA} entries
-(symmetric) are allowed and are freed to \verb{[-1, 1]}: verdicts then hold for
-\emph{every} possible value of the missing cells (an \code{inconsistent} is the
-stronger claim "inconsistent whatever the unreported values were").}
+\item{R}{The reported correlation table: a symmetric matrix or data frame of
+numbers with ones on the diagonal and at least 2 variables. Use \code{NA}, in both
+triangles, for cells that were not reported. They are freed to \verb{[-1, 1]}: verdicts
+then hold for \emph{every} possible value of the missing cells (an \code{inconsistent} is
+the stronger claim "inconsistent whatever the unreported values were"). A value
+outside \verb{[-1, 1]} is an error, since it was typed or read wrongly. For a table as
+it is printed, with text, stars or one empty triangle, use \code{\link[=parse_corr_table]{parse_corr_table()}}
+first.}
 
 \item{witness}{A numeric vector of length \code{p} with finite entries, not all
 zero, whose largest absolute entry lies between \code{1e-100} and \code{1e100}.}
 
 \item{decimals}{Decimal places the off-diagonals were rounded to: a single
 integer, or a \verb{p x p} symmetric matrix for mixed-precision tables. Required
-unless \code{delta} is given or \code{R} is text, where it is counted in each cell. There is no default, because R drops trailing zeros
+unless \code{delta} is given. There is no default, because R drops trailing zeros
 (.50 becomes 0.5), so only the article can tell. Declaring too many decimals makes the box too narrow and can flag a valid table, so a
 warning is given if every reported value fits fewer decimals.}
 
@@ -67,8 +66,6 @@ one.
 
 The rounding ranges are those of \code{\link[=check_corr_psd]{check_corr_psd()}}, and so is the bound: for
 the witness reported by \code{\link[=check_corr_psd]{check_corr_psd()}}, \code{b_upper} is the same number.
-Reported entries outside \verb{[-1, 1]} even at the nearest end of their range are
-not examined here; \code{\link[=check_corr_psd]{check_corr_psd()}} reports them at tier \code{precheck}.
 }
 \examples{
 R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)

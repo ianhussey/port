@@ -26,77 +26,49 @@ forms <- list(
   printed = printed, data_frame = as.data.frame(num), from_file = from_file
 )
 
-# Results without what may differ: the column names of the input.
-functions <- list(
-  check = function(R) check_corr_psd(R, decimals = 2)[c("verdict", "b_upper", "witness")],
-  localize = function(R) {
-    localize_psd_fault(R, decimals = 2)[c("verdict", "implicated", "notes", "vars")]
-  },
-  triples = function(R) inconsistent_triples(R, decimals = 2),
-  interval = function(R) implied_interval(R, c("mood", "stress"), decimals = 2),
-  excusable = function(R) excusable_delta(R),
-  witness = function(R) check_witness(R, c(1, -1, -1, 0), decimals = 2),
-  disattenuated = function(R) {
-    check_disattenuated_psd(R, 0.9, decimals = 2, reliability_decimals = 2)$verdict
-  },
-  disattenuate = function(R) unname(disattenuate(R, 0.9)),
-  input = function(R) check_corr_input(R, decimals = 2)
-)
+test_that("the parser reads every form of a table", {
+  for (form in names(forms)) {
+    tab <- suppressMessages(parse_corr_table(forms[[form]]))
+    expect_equal(unname(tab$R), unname(num), info = form)
+    expect_equal(rownames(tab$R), vars, info = form)
+    expect_equal(is.null(tab$decimals), form %in% c("lower", "upper", "data_frame"),
+      info = form)
+  }
+})
 
-test_that("every function reads every form of a table", {
-  for (f in names(functions)) {
-    expected <- functions[[f]](num)
-    for (form in names(forms)) {
-      expect_equal(functions[[f]](forms[[form]]), expected, info = paste(f, form))
+test_that("every function takes a data frame of numbers, and refuses other forms", {
+  functions <- list(
+    function(R) check_corr_psd(R, decimals = 2)[c("verdict", "b_upper", "witness")],
+    function(R) localize_psd_fault(R, decimals = 2)[c("verdict", "implicated", "vars")],
+    function(R) inconsistent_triples(R, decimals = 2),
+    function(R) implied_interval(R, c("mood", "stress"), decimals = 2),
+    function(R) excusable_delta(R),
+    function(R) check_witness(R, c(1, -1, -1, 0), decimals = 2),
+    function(R) {
+      check_disattenuated_psd(R, 0.9, decimals = 2, reliability_decimals = 2)$verdict
+    },
+    function(R) unname(disattenuate(R, 0.9))
+  )
+  for (f in functions) {
+    expect_equal(f(as.data.frame(num)), f(num))
+    for (form in setdiff(names(forms), "data_frame")) {
+      expect_error(f(forms[[form]]), "parse_corr_table")
     }
   }
 })
 
-test_that("decimals are counted in tables given as text", {
-  expect_equal(check_corr_psd(as_text)$delta, 0.005)
-  expect_equal(check_corr_psd(printed)$verdict, "inconsistent")
-  mixed <- printed
-  mixed[4, 1] <- ".131"
-  fault <- localize_psd_fault(mixed)
+test_that("the same decimals in every cell give the same result as one number", {
   D <- matrix(2, 4, 4)
-  D[4, 1] <- D[1, 4] <- 3
-  R <- num
-  R[4, 1] <- R[1, 4] <- 0.131
-  expect_true(fault$mixed)
-  expect_equal(fault$severity, localize_psd_fault(R, decimals = D)$severity)
-  # What the user declares wins
-  expect_equal(suppressWarnings(check_corr_psd(as_text, decimals = 1))$delta, 0.05)
-  expect_equal(suppressWarnings(check_corr_psd(as_text, delta = 0.1))$delta, 0.1)
-  # Typed differently in the two triangles: the wider range
-  both <- as_text
-  both[1, 4] <- ".1"
-  both[4, 1] <- ".10"
-  expect_equal(suppressWarnings(check_corr_psd(both))$delta, 0.05)
-  # Numbers have lost their zeros, also next to a text column
-  expect_error(check_corr_psd(num), "Set `decimals`")
-  part <- data.frame(a = c(1, 0.5), b = c(".5", "1"))
-  expect_error(check_corr_psd(part), "Set `decimals`")
-  expect_equal(check_corr_psd(part, decimals = 2)$verdict, "consistent")
-  sci <- matrix(c("1", "1e-2", "1e-2", "1"), 2)
-  expect_error(check_corr_psd(sci), "Set `decimals`")
-  expect_error(check_corr_psd(matrix(c("1", ".5a", ".5a", "1"), 2)), "not a number")
+  expect_identical(check_corr_psd(num, decimals = D), check_corr_psd(num, decimals = 2))
+  expect_identical(
+    check_corr_psd(num, delta = matrix(0.005, 4, 4)), check_corr_psd(num, delta = 0.005)
+  )
 })
 
-test_that("decimals of reliabilities are counted on a text diagonal", {
-  R <- matrix(c(".81", ".60", ".20", ".60", ".7", ".15", ".20", ".15", ""), 3)
-  out <- check_disattenuated_psd(R, "diagonal")
-  expect_equal(out$reliability_decimals, c(2, 1, Inf))
-  N <- matrix(c(.81, .60, .20, .60, .7, .15, .20, .15, NA), 3)
-  same <- check_disattenuated_psd(N, "diagonal", decimals = 2,
-    reliability_decimals = c(2, 1, Inf))
-  expect_equal(out$verdict, same$verdict)
-  expect_equal(out$forward, same$forward)
-})
-
-test_that("a table with gaps in both triangles is still refused", {
+test_that("a table with a gap in one triangle or on the diagonal is refused", {
   R <- num
   R[1, 2] <- NA
-  expect_error(check_corr_psd(R, decimals = 2), "must be symmetric")
+  expect_error(check_corr_psd(R, decimals = 2), "in one triangle only")
   R <- num
   diag(R)[2] <- NA
   expect_error(check_corr_psd(R, decimals = 2), "Diagonal")
@@ -121,8 +93,7 @@ test_that("results name the variables", {
   expect_equal(dimnames(disattenuate(num, 0.9)), dimnames(num))
   big <- num
   big[1, 2] <- big[2, 1] <- 1.2
-  expect_match(paste(check_corr_psd(big, decimals = 2)$note, collapse = " "),
-    "age & stress")
+  expect_error(check_corr_psd(big, decimals = 2), "age & stress")
   whole <- num
   whole[1, 2] <- whole[2, 1] <- 91
   expect_error(check_corr_psd(whole, decimals = 2), "age & stress")
@@ -159,7 +130,7 @@ test_that("localize_psd_fault() does not ignore arguments", {
 })
 
 test_that("batch functions accept settings per table", {
-  mats <- list(a = unname(num), b = unname(num)[1:3, 1:3], c = printed)
+  mats <- list(a = unname(num), b = unname(num)[1:3, 1:3], c = num)
   D <- matrix(2, 4, 4)
   dec <- list(a = D, b = 1, c = 2)
   rules <- c("truncate", "nearest", "floor")
@@ -177,8 +148,8 @@ test_that("batch functions accept settings per table", {
     expect_error(run(decimals = 1:2), "one per table \\(3\\)")
     expect_error(run(decimals = c(x = 1, b = 1, c = 2)), "names")
     expect_error(run(decimals = 2, rounding = "up"), "rounding")
-    expect_error(batch(mats[1:2], quiet = TRUE), "Set `decimals`")
-    expect_equal(batch(mats["c"], quiet = TRUE)$verdict[1] == "error", FALSE)
+    expect_error(batch(mats, quiet = TRUE), "Set `decimals`")
+    expect_equal(batch(list(printed), decimals = 2, quiet = TRUE)$verdict, "error")
   }
 })
 

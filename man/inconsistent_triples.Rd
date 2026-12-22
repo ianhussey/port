@@ -12,13 +12,12 @@ inconsistent_triples(
 )
 }
 \arguments{
-\item{R}{A correlation table, as numbers or text, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Missing
+\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Missing
 (\code{NA}) cells are free in \verb{[-1, 1]}, so a triple containing one is never
 flagged.}
 
 \item{decimals, delta}{Rounding precision, one number or a matrix with one per
-cell, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of them is required
-unless \code{R} is text.}
+cell, as in \code{\link[=check_corr_psd]{check_corr_psd()}}. One of them is required.}
 
 \item{rounding}{The rule that produced the reported values, as in
 \code{\link[=check_corr_psd]{check_corr_psd()}}.}

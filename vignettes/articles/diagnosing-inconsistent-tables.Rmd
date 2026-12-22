@@ -10,12 +10,9 @@ options(digits = 3, width = 90)
 ```{r setup}
 library(port)
 
-# Read a correlation table transcribed from an article (lower triangle filled in).
+# Read a correlation table transcribed from an article, with both triangles filled in.
 read_table <- function(file) {
-  R <- as.matrix(read.csv(file, row.names = 1, check.names = FALSE))
-  R[upper.tri(R)] <- t(R)[upper.tri(R)]
-  diag(R) <- 1
-  R
+  as.matrix(read.csv(file, row.names = 1, check.names = FALSE))
 }
 ```
 

@@ -42,7 +42,8 @@
 #'   `implicated`, `severity_max`, `severity_frob`, and `message`.
 #' @examples
 #' triad <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
-#' localize_psd_fault_batch(list(triad = triad, ok = diag(3)), decimals = 2)
+#' ok <- matrix(c(1, 0.3, 0.2, 0.3, 1, 0.4, 0.2, 0.4, 1), 3, 3)
+#' localize_psd_fault_batch(list(triad = triad, ok = ok), decimals = 2)
 #' @seealso [localize_psd_fault()]
 #' @export
 localize_psd_fault_batch <- function(
@@ -60,7 +61,7 @@ localize_psd_fault_batch <- function(
     stop("`mats` must be a list of matrices.", call. = FALSE)
   }
   # Before the loop: on_error = "row" would turn this into one error per table.
-  .require_batch_decimals(mats, decimals, delta)
+  .require_decimals(decimals, delta)
   n <- length(mats)
   ids <- names(mats)
   if (is.null(ids)) {

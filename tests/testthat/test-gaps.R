@@ -58,10 +58,9 @@ test_that("implied_interval rejects a malformed cells argument clearly", {
 })
 
 test_that("localize_psd_fault handles p = 2", {
-  R <- matrix(c(1, 1.2, 1.2, 1), 2, 2)
-  f <- localize_psd_fault(R, decimals = 2)
+  f <- localize_psd_fault(matrix(c(1, 0.5, 0.5, 1), 2, 2), decimals = 2)
   expect_s3_class(f, "corr_psd_fault")
-  expect_false(identical(f$verdict, "none"))
+  expect_identical(f$verdict, "none")
 })
 
 test_that("NaN and Inf are rejected in matrices with missing cells", {
@@ -70,15 +69,6 @@ test_that("NaN and Inf are rejected in matrices with missing cells", {
   R[1, 3] <- R[3, 1] <- NaN
   expect_error(check_corr_psd(R, decimals = 2), "NaN")
   expect_error(excusable_delta(R), "NaN")
-})
-
-test_that("small asymmetry is symmetrized with a warning when cells are missing", {
-  R <- matrix(c(1, 0.3, NA, 0.3, 1, 0.2, NA, 0.2, 1), 3, 3)
-  R[1, 2] <- 0.3 + 5e-7
-  expect_warning(res <- check_corr_psd(R, decimals = 2), "symmetrizing")
-  expect_identical(res$verdict, "consistent")
-  R[1, 2] <- 0.31
-  expect_error(check_corr_psd(R, decimals = 2), "not symmetric")
 })
 
 test_that("implied_interval rejects out-of-range cells and excusable_delta bad tol", {

@@ -7,7 +7,7 @@
 excusable_delta(R, tol = 1e-06)
 }
 \arguments{
-\item{R}{A correlation table, as numbers or text, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Missing
+\item{R}{A correlation table, as for \code{\link[=check_corr_psd]{check_corr_psd()}}. Missing
 off-diagonal cells may be \code{NA} (symmetrically).}
 
 \item{tol}{Bisection tolerance for the threshold.}
@@ -46,7 +46,7 @@ Missing (\code{NA}) cells are treated as unreported and free in \verb{[-1, 1]}, 
 \examples{
 R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 excusable_delta(R)   # far above 0.005: 2dp rounding cannot excuse it
-excusable_delta(diag(3))   # ~0
+excusable_delta(matrix(c(1, 0.3, 0.2, 0.3, 1, 0.4, 0.2, 0.4, 1), 3, 3))   # ~0
 }
 \seealso{
 \code{\link[=check_corr_psd]{check_corr_psd()}}, \code{\link[=localize_psd_fault]{localize_psd_fault()}} (whose severity carries
