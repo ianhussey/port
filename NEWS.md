@@ -1,7 +1,7 @@
 # port 0.12.0
 
 * port no longer uses Rcsdp. The SDP fallback of `check_corr_psd()` now runs on port's own interior-point solver, which the localizer got in 0.11.0, so every installation has it. Tables that were left `undecided` without Rcsdp are now usually settled.
-  * It gives the same verdict as Rcsdp for all 1,458 non-PSD MetaBUS tables with known decimals, none undecided. Of 518 simulated tables at or near the boundary, it settles 3 that Rcsdp left open and agrees on the rest.
+  * It gives the same verdict as Rcsdp for all 1,458 non-PSD MetaBUS tables with known decimals, none undecided. Of 540 simulated tables at or near the boundary, it settles 2 that Rcsdp left open and agrees on the rest.
   * The `sdp` and `boundary_tol` arguments work as before. As before, the solver only proposes, and port's rigorous checks decide.
 
 # port 0.11.0
