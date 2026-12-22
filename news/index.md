@@ -1,5 +1,84 @@
 # Changelog
 
+## port 0.17.0
+
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md),
+  [`disattenuate()`](https://ianhussey.github.io/port/reference/disattenuate.md)
+  and
+  [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
+  can take the reliabilities from the diagonal of the table, where many
+  articles print them: `reliability = "diagonal"`. Variables with a 1 or
+  an empty cell there, such as age, are not corrected. Some tables print
+  the square root of the average variance extracted on the diagonal
+  instead. port cannot tell the two apart, so check the note under the
+  table.
+- The error for a diagonal that is not 1 mentions this option if the
+  values look like reliabilities.
+- The Shiny app has a new tab that tests the corrected correlations if
+  the diagonal of the file holds reliabilities. It no longer drops them.
+- All functions that test a table now accept `decimals` (or `delta`) as
+  a matrix with one number per cell, for tables that mix two and three
+  decimals. New for
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  and its batch version,
+  [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md),
+  [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  and
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md).
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  also accepts such results of
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+- `reliability_decimals` can be one number per variable.
+- Fixed:
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  accepted a matrix of `decimals` although it was not documented, and
+  then used the wrong rounding ranges for the critical reliability. The
+  verdict itself was right.
+- All functions that test a table read it as it is printed: one triangle
+  is enough, an empty diagonal means 1, and the values can be text, with
+  significance stars, typographic minus signs, dashes for empty cells,
+  and the variable names in the first column. Text keeps trailing zeros,
+  so `decimals` can be left out and is counted in each cell. The same
+  holds for reliabilities given as text on the diagonal.
+- [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
+  and
+  [`localize_psd_fault_batch()`](https://ianhussey.github.io/port/reference/localize_psd_fault_batch.md)
+  accept `decimals`, `delta` and `rounding` per table, as a vector or
+  list.
+- Results name the variables if the table has names: in the printed
+  output, in warnings and errors, in
+  [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md),
+  and in the new columns `var_i`, `var_j` (and `var_k`) of
+  [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md)
+  and
+  [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md).
+  [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  accepts names in `cells`, and
+  [`disattenuate()`](https://ianhussey.github.io/port/reference/disattenuate.md)
+  keeps them.
+- [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md),
+  [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md),
+  [`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md),
+  [`excusable_delta()`](https://ianhussey.github.io/port/reference/excusable_delta.md)
+  and
+  [`disattenuate()`](https://ianhussey.github.io/port/reference/disattenuate.md)
+  give the same warning about signs of typing errors as
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  has the argument `rounding`, for the correlations and the
+  reliabilities. The app uses it too.
+- Fixed:
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  repeated the warning about typing errors for every variable.
+- Breaking:
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  stops if it gets `decimals`, `delta` or `rounding` together with the
+  result of a check. It ignored them before.
+- Breaking:
+  [`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md)
+  returns a `verdict` (`"inconsistent"` or `"undecided"`) instead of the
+  column `inconsistent`.
+
 ## port 0.16.0
 
 - New function

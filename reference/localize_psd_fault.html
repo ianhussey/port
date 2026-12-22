@@ -17,7 +17,7 @@ only supports a set."><meta property="og:image" content="https://ianhussey.githu
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,12 +79,15 @@ only supports a set.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>A <code>corr_psd_check</code> object, or a numeric correlation matrix.</p></dd>
+<dd><p>A <code>corr_psd_check</code> object, or a correlation table as for
+<code><a href="check_corr_psd.html">check_corr_psd()</a></code>.</p></dd>
 
 
 <dt id="arg-decimals-delta">decimals, delta<a class="anchor" aria-label="anchor" href="#arg-decimals-delta"></a></dt>
 <dd><p>Rounding precision, one of which is required when <code>x</code> is
-a matrix (as in <code><a href="check_corr_psd.html">check_corr_psd()</a></code>). A <code>corr_psd_check</code> object already has it.</p></dd>
+a matrix: one number, or a matrix with one per cell (as in
+<code><a href="check_corr_psd.html">check_corr_psd()</a></code>). A <code>corr_psd_check</code> object already has it, so giving it
+again is an error.</p></dd>
 
 
 <dt id="arg-verify">verify<a class="anchor" aria-label="anchor" href="#arg-verify"></a></dt>
@@ -105,7 +108,9 @@ already has it.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An S3 <code>corr_psd_fault</code> object, in which <code>delta</code> is half the rounding
-step; see the print method and <code><a href="fault_evidence.html">fault_evidence()</a></code>.</p>
+step (the largest one if the cells differ, and <code>mixed</code> is then <code>TRUE</code>) and
+<code>vars</code> holds the variable names, if the table has any; see the print method and
+<code><a href="fault_evidence.html">fault_evidence()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

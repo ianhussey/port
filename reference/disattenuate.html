@@ -9,7 +9,7 @@ D_ij = R_ij / sqrt(rho_i * rho_j) with the diagonal held at 1."><meta property="
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,13 +60,16 @@ D_ij = R_ij / sqrt(rho_i * rho_j) with the diagonal held at 1."><meta property="
 
 
 <dl><dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
-<dd><p>A symmetric correlation matrix with unit diagonal. Missing (<code>NA</code>)
+<dd><p>A correlation table, as for <code><a href="check_corr_psd.html">check_corr_psd()</a></code>, or with the
+reliabilities on the diagonal if <code>reliability = "diagonal"</code>. Missing (<code>NA</code>)
 cells stay missing.</p></dd>
 
 
 <dt id="arg-reliability">reliability<a class="anchor" aria-label="anchor" href="#arg-reliability"></a></dt>
-<dd><p>A single reliability applied to all variables, or a
-length-<code>p</code> vector of per-variable reliabilities. Each must be in <code>(0, 1]</code>.</p></dd>
+<dd><p>A single reliability applied to all variables, a
+length-<code>p</code> vector of per-variable reliabilities, or <code>"diagonal"</code> to take them
+from the diagonal of <code>R</code> (see <code><a href="check_disattenuated_psd.html">check_disattenuated_psd()</a></code>). Each must be in
+<code>(0, 1]</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

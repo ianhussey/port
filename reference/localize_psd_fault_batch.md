@@ -31,6 +31,10 @@ localize_psd_fault_batch(
 
   Passed to
   [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md).
+  `decimals`, `delta` and `rounding` can be one value for all tables, or
+  a vector or list with one per table, in the order of `mats` or with
+  its names. A matrix with decimals per cell for each table goes in a
+  list.
 
 - on_error:
 

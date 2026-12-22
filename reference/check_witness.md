@@ -23,13 +23,16 @@ check_witness(
 
 - R:
 
-  A symmetric numeric `p x p` matrix with unit diagonal (the reported
-  correlation matrix). Small asymmetries are symmetrized with a warning;
-  large ones error. `p >= 2` is required. Off-diagonal `NA` entries
-  (symmetric) are allowed and are freed to `[-1, 1]`: verdicts then hold
-  for *every* possible value of the missing cells (an `inconsistent` is
-  the stronger claim "inconsistent whatever the unreported values
-  were").
+  The reported correlation table: a square matrix or data frame with
+  ones on the diagonal. One triangle is enough, and an empty diagonal
+  means 1. The values can also be text, as printed (`".50"`, `"-.12**"`,
+  a dash for an empty cell), with the variable names as row names or in
+  a first column. Text keeps trailing zeros, so `decimals` can then be
+  left out. Small asymmetries are symmetrized with a warning; large ones
+  error. `p >= 2` is required. Off-diagonal `NA` entries (symmetric) are
+  allowed and are freed to `[-1, 1]`: verdicts then hold for *every*
+  possible value of the missing cells (an `inconsistent` is the stronger
+  claim "inconsistent whatever the unreported values were").
 
 - witness:
 
@@ -40,10 +43,11 @@ check_witness(
 
   Decimal places the off-diagonals were rounded to: a single integer, or
   a `p x p` symmetric matrix for mixed-precision tables. Required unless
-  `delta` is given. There is no default, because R drops trailing zeros
-  (.50 becomes 0.5), so only the article can tell. Declaring too many
-  decimals makes the box too narrow and can flag a valid table, so a
-  warning is given if every reported value fits fewer decimals.
+  `delta` is given or `R` is text, where it is counted in each cell.
+  There is no default, because R drops trailing zeros (.50 becomes 0.5),
+  so only the article can tell. Declaring too many decimals makes the
+  box too narrow and can flag a valid table, so a warning is given if
+  every reported value fits fewer decimals.
 
 - delta:
 
@@ -62,10 +66,11 @@ check_witness(
 
 ## Value
 
-A one-row tibble with columns `inconsistent` (`TRUE` if the witness
-proves the table inconsistent), `b_upper` (the rigorous upper bound;
-negative proves inconsistency) and `margin` (the same maximum without
-the floating-point allowance).
+A one-row tibble with columns `verdict` (`"inconsistent"` if the witness
+proves it, otherwise `"undecided"`, since one witness cannot show that a
+table is consistent), `b_upper` (the rigorous upper bound; negative
+proves inconsistency) and `margin` (the same maximum without the
+floating-point allowance).
 
 ## Details
 
@@ -100,14 +105,14 @@ R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 result <- check_corr_psd(R, decimals = 2)
 check_witness(R, certificate(result)$witness, decimals = 2)
 #> # A tibble: 1 × 3
-#>   inconsistent b_upper margin
-#>   <lgl>          <dbl>  <dbl>
-#> 1 TRUE          -0.790  -0.79
+#>   verdict      b_upper margin
+#>   <chr>          <dbl>  <dbl>
+#> 1 inconsistent  -0.790  -0.79
 
 # A witness by hand: variable 1 minus variables 2 and 3.
 check_witness(R, c(1, -1, -1), decimals = 2)
 #> # A tibble: 1 × 3
-#>   inconsistent b_upper margin
-#>   <lgl>          <dbl>  <dbl>
-#> 1 TRUE           -2.37  -2.37
+#>   verdict      b_upper margin
+#>   <chr>          <dbl>  <dbl>
+#> 1 inconsistent   -2.37  -2.37
 ```

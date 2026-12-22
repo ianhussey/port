@@ -16,8 +16,9 @@ excusable_delta(R, tol = 1e-06)
 
 - R:
 
-  A symmetric numeric correlation matrix with unit diagonal. Missing
-  off-diagonal cells may be `NA` (symmetrically).
+  A correlation table, as numbers or text, as for
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  Missing off-diagonal cells may be `NA` (symmetrically).
 
 - tol:
 

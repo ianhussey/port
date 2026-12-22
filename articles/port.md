@@ -266,24 +266,6 @@ localize_psd_fault(R_joint, decimals = 2)$verdict
 #> Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to
 #> it. If the zeros stand for blank or non-significant cells, set them to NA.
 #> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.
-#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.
-#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.
-#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.
-#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.
-#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.
-#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.
 #> [1] "joint"
 ```
 
@@ -309,10 +291,10 @@ it is pure interval arithmetic and needs no solver:
 ``` r
 
 inconsistent_triples(R_bad, decimals = 2)
-#> # A tibble: 1 × 4
-#>       i     j     k box_max_det
-#>   <int> <int> <int>       <dbl>
-#> 1     1     2     3       -2.84
+#> # A tibble: 1 × 7
+#>       i     j     k box_max_det var_i var_j var_k
+#>   <int> <int> <int>       <dbl> <chr> <chr> <chr>
+#> 1     1     2     3       -2.84 NA    NA    NA
 ```
 
 ## Benign causes come first
@@ -399,10 +381,11 @@ interval that entry must have occupied, a forensic “impute and check”:
 R_miss <- round(rbind(cbind(Sig, r), c(r, 1)), 2)
 R_miss[1, 4] <- R_miss[4, 1] <- NA        # pretend this correlation was unreported
 implied_interval(R_miss, decimals = 2)
-#> # A tibble: 1 × 10
+#> # A tibble: 1 × 12
 #>       i     j reported    lo    hi box_lo box_hi required_edit hold  status  
 #>   <int> <int>    <dbl> <dbl> <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>   
 #> 1     1     4       NA 0.255 0.825     NA     NA            NA box   feasible
+#> # ℹ 2 more variables: var_i <chr>, var_j <chr>
 ```
 
 ## Rounding rules, mixed precision, and missing cells
@@ -524,6 +507,27 @@ check_disattenuated_psd(R_two, reliability = 0.7, decimals = 2,
 #>     Valid only if reliability >= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).
 #>     The reported 0.70 falls 0.01 short of the inconsistency boundary.
 #>     (lambda_min(observed) = 0.280; max|r| = 0.720.)
+```
+
+Many tables print the reliabilities on the diagonal. Leave them there
+and use `reliability = "diagonal"`. Variables with a 1 or an empty cell
+on the diagonal, such as age, are not corrected. Check the note under
+the table first: some tables print the square root of the average
+variance extracted (AVE) there, which is not a reliability.
+
+``` r
+
+R_alpha <- matrix(c(.81, .60, .20, .60, .74, .15, .20, .15, NA), 3, 3)
+check_disattenuated_psd(R_alpha, reliability = "diagonal", decimals = 2,
+                        reliability_decimals = 2)
+#> <corr_disattenuation_check>  mode: per_variable 
+#>   Observed matrix: consistent given rounding.
+#>   Disattenuated (per-variable reliabilities (min 0.74)): CONSISTENT.
+#>     Not corrected, because the diagonal has no reliability for them: variable(s) 3.
+#>     Largest corrected correlation (at reported values): 0.77.
+#>     Valid only if reliability >= 0.596 (rounding-aware; boundary at exact reported values: 0.602) (it loses positive semidefiniteness below that).
+#>     (Thresholds shown are for the common-reliability model; per-variable critical reliabilities are a separate step.)
+#>     (lambda_min(observed) = 0.398; max|r| = 0.600.)
 ```
 
 When reliabilities are not reported, pass `reliability = NULL` to get

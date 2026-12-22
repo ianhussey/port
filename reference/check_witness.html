@@ -13,7 +13,7 @@ source, or one constructed by hand."><meta property="og:image" content="https://
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,8 +72,11 @@ source, or one constructed by hand.</p>
 
 
 <dl><dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
-<dd><p>A symmetric numeric <code>p x p</code> matrix with unit diagonal (the reported
-correlation matrix). Small asymmetries are symmetrized with a warning;
+<dd><p>The reported correlation table: a square matrix or data frame with ones
+on the diagonal. One triangle is enough, and an empty diagonal means 1. The
+values can also be text, as printed (<code>".50"</code>, <code>"-.12**"</code>, a dash for an empty
+cell), with the variable names as row names or in a first column. Text keeps
+trailing zeros, so <code>decimals</code> can then be left out. Small asymmetries are symmetrized with a warning;
 large ones error. <code>p &gt;= 2</code> is required. Off-diagonal <code>NA</code> entries
 (symmetric) are allowed and are freed to <code>[-1, 1]</code>: verdicts then hold for
 <em>every</em> possible value of the missing cells (an <code>inconsistent</code> is the
@@ -88,7 +91,7 @@ zero, whose largest absolute entry lies between <code>1e-100</code> and <code>1e
 <dt id="arg-decimals">decimals<a class="anchor" aria-label="anchor" href="#arg-decimals"></a></dt>
 <dd><p>Decimal places the off-diagonals were rounded to: a single
 integer, or a <code>p x p</code> symmetric matrix for mixed-precision tables. Required
-unless <code>delta</code> is given. There is no default, because R drops trailing zeros
+unless <code>delta</code> is given or <code>R</code> is text, where it is counted in each cell. There is no default, because R drops trailing zeros
 (.50 becomes 0.5), so only the article can tell. Declaring too many decimals makes the box too narrow and can flag a valid table, so a
 warning is given if every reported value fits fewer decimals.</p></dd>
 
@@ -110,8 +113,9 @@ value and mislabel a valid matrix.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A one-row tibble with columns <code>inconsistent</code> (<code>TRUE</code> if the witness
-proves the table inconsistent), <code>b_upper</code> (the rigorous upper bound;
+    <p>A one-row tibble with columns <code>verdict</code> (<code>"inconsistent"</code> if the witness
+proves it, otherwise <code>"undecided"</code>, since one witness cannot show that a table
+is consistent), <code>b_upper</code> (the rigorous upper bound;
 negative proves inconsistency) and <code>margin</code> (the same maximum without the
 floating-point allowance).</p>
     </div>
@@ -142,16 +146,16 @@ not examined here; <code><a href="check_corr_psd.html">check_corr_psd()</a></cod
 <span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="check_corr_psd.html">check_corr_psd</a></span><span class="op">(</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">check_witness</span><span class="op">(</span><span class="va">R</span>, <span class="fu"><a href="certificate.html">certificate</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span><span class="op">$</span><span class="va">witness</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 3</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   inconsistent b_upper margin</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> TRUE          -<span style="color: #BB0000;">0.790</span>  -<span style="color: #BB0000;">0.79</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   verdict      b_upper margin</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> inconsistent  -<span style="color: #BB0000;">0.790</span>  -<span style="color: #BB0000;">0.79</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A witness by hand: variable 1 minus variables 2 and 3.</span></span></span>
 <span class="r-in"><span><span class="fu">check_witness</span><span class="op">(</span><span class="va">R</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 3</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   inconsistent b_upper margin</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> TRUE           -<span style="color: #BB0000;">2.37</span>  -<span style="color: #BB0000;">2.37</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   verdict      b_upper margin</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> inconsistent   -<span style="color: #BB0000;">2.37</span>  -<span style="color: #BB0000;">2.37</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

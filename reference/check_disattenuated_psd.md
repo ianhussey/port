@@ -23,7 +23,8 @@ check_disattenuated_psd(
   plausible_floor = NULL,
   n = NULL,
   items = NULL,
-  sampling_level = 0.01
+  sampling_level = 0.01,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 )
 ```
 
@@ -31,29 +32,34 @@ check_disattenuated_psd(
 
 - R:
 
-  A reported correlation matrix (rounded), symmetric, unit diagonal.
-  Missing (`NA`) cells are free in `[-1, 1]`, as in
+  A reported correlation table, as for
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
+  or with the reliabilities on the diagonal if
+  `reliability = "diagonal"`. Missing (`NA`) cells are free in
+  `[-1, 1]`, as in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md);
   the point (closed-form) thresholds then use a completion of them.
 
 - reliability:
 
   A single common reliability, a length-`p` vector of per-variable
-  reliabilities, or `NULL` to report only the critical thresholds.
+  reliabilities, `"diagonal"` to take them from the diagonal of `R` (see
+  that section), or `NULL` to report only the critical thresholds.
   Per-variable thresholds are a later addition; with a vector, the
   forward verdict is returned but the `rho*` thresholds refer to the
   common-reliability model.
 
 - decimals:
 
-  Decimals the correlations were rounded to (sets the box on R).
-  Required.
+  Decimals the correlations were rounded to (sets the box on R): one
+  number, or a matrix with one per cell. Required unless `R` is text.
 
 - reliability_decimals:
 
   Decimals the reliabilities were rounded to (sets the box on the
-  reliabilities). Required if `reliability` is given. Use `Inf` to treat
-  reliabilities as exact.
+  reliabilities): one number, or one per variable. Required if
+  `reliability` is given, unless the reliabilities are text on the
+  diagonal. Use `Inf` to treat reliabilities as exact.
 
 - max_plausible_r:
 
@@ -84,6 +90,12 @@ check_disattenuated_psd(
 
   Smallest p-value at which sampling error still counts as an
   explanation (default .01).
+
+- rounding:
+
+  The rule that produced the reported correlations and reliabilities, as
+  in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
 
 ## Value
 
@@ -129,6 +141,20 @@ Without `n`, `inconsistent` says only that the corrected matrix cannot
 be used as it stands (for example in a meta-analytic model). It is then
 not by itself evidence of a reporting error.
 
+## Reliabilities on the diagonal
+
+Many tables print the reliabilities on the diagonal. Leave them there
+and use `reliability = "diagonal"`. Variables with a 1 or an empty cell
+(`NA`) on the diagonal, such as age, are not corrected. If such a
+reliability was only left out, this can hide a problem but not create
+one.
+
+Check what the diagonal holds before you use it. Some tables print the
+square root of the average variance extracted (AVE) there, which is not
+a reliability and gives a wrong correction. The numbers look alike, so
+port cannot tell them apart. The note under the table usually says which
+it is.
+
 ## References
 
 Feldt, L. S. (1965). The approximate sampling distribution of
@@ -168,6 +194,18 @@ check_disattenuated_psd(R80, reliability = 0.7, decimals = 2,
 #>     Valid only if reliability >= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).
 #>     The reported 0.70 falls 0.01 short of the inconsistency boundary.
 #>     (lambda_min(observed) = 0.280; max|r| = 0.720.)
+# reliabilities on the diagonal, and a single-item variable without one:
+R_alpha <- matrix(c(.81, .60, .20, .60, .74, .15, .20, .15, NA), 3, 3)
+check_disattenuated_psd(R_alpha, reliability = "diagonal", decimals = 2,
+                        reliability_decimals = 2)
+#> <corr_disattenuation_check>  mode: per_variable 
+#>   Observed matrix: consistent given rounding.
+#>   Disattenuated (per-variable reliabilities (min 0.74)): CONSISTENT.
+#>     Not corrected, because the diagonal has no reliability for them: variable(s) 3.
+#>     Largest corrected correlation (at reported values): 0.77.
+#>     Valid only if reliability >= 0.596 (rounding-aware; boundary at exact reported values: 0.602) (it loses positive semidefiniteness below that).
+#>     (Thresholds shown are for the common-reliability model; per-variable critical reliabilities are a separate step.)
+#>     (lambda_min(observed) = 0.398; max|r| = 0.600.)
 # reliabilities not reported -> critical thresholds:
 check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
 #> <corr_disattenuation_check>  mode: critical 

@@ -11,7 +11,7 @@ occurs is logged as a message."><meta property="og:image" content="https://ianhu
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,11 @@ occurs is logged as a message.</p>
 
 
 <dt id="arg-decimals-delta-verify-sparse-k-rounding">decimals, delta, verify, sparse_k, rounding<a class="anchor" aria-label="anchor" href="#arg-decimals-delta-verify-sparse-k-rounding"></a></dt>
-<dd><p>Passed to <code><a href="localize_psd_fault.html">localize_psd_fault()</a></code>.</p></dd>
+<dd><p>Passed to
+<code><a href="localize_psd_fault.html">localize_psd_fault()</a></code>. <code>decimals</code>, <code>delta</code> and <code>rounding</code> can be one
+value for all tables, or a vector or list with one per table, in the order of
+<code>mats</code> or with its names. A matrix with decimals per cell for each table goes
+in a list.</p></dd>
 
 
 <dt id="arg-on-error">on_error<a class="anchor" aria-label="anchor" href="#arg-on-error"></a></dt>

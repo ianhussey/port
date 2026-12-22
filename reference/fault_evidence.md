@@ -174,7 +174,7 @@ fault_evidence(localize_psd_fault(R, decimals = 2))
 #> $sparse_support
 #> $sparse_support$cells
 #>      row col
-#> [1,]   1   2
+#> [1,]   1   3
 #> 
 #> $sparse_support$magnitudes
 #> [1] 1.49705

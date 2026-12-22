@@ -13,13 +13,18 @@ disattenuate(R, reliability)
 
 - R:
 
-  A symmetric correlation matrix with unit diagonal. Missing (`NA`)
-  cells stay missing.
+  A correlation table, as for
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
+  or with the reliabilities on the diagonal if
+  `reliability = "diagonal"`. Missing (`NA`) cells stay missing.
 
 - reliability:
 
-  A single reliability applied to all variables, or a length-`p` vector
-  of per-variable reliabilities. Each must be in `(0, 1]`.
+  A single reliability applied to all variables, a length-`p` vector of
+  per-variable reliabilities, or `"diagonal"` to take them from the
+  diagonal of `R` (see
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)).
+  Each must be in `(0, 1]`.
 
 ## Value
 

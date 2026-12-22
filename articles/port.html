@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -324,24 +324,6 @@ matrix:</p>
 <span><span class="co">#&gt; Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to</span></span>
 <span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
 <span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.</span></span>
-<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
-<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
-<span><span class="co">#&gt; Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.</span></span>
-<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
-<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
-<span><span class="co">#&gt; Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.</span></span>
-<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
-<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
-<span><span class="co">#&gt; Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.</span></span>
-<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
-<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
-<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.</span></span>
-<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
-<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
-<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.</span></span>
-<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
-<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
-<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.</span></span>
 <span><span class="co">#&gt; [1] "joint"</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -360,10 +342,10 @@ variable localizer. Get it with <code><a href="../reference/fault_evidence.html"
 own; it is pure interval arithmetic and needs no solver:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inconsistent_triples.html">inconsistent_triples</a></span><span class="op">(</span><span class="va">R_bad</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
-<span><span class="co">#&gt;       i     j     k box_max_det</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1     2     3       -<span style="color: #BB0000;">2.84</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 7</span></span></span>
+<span><span class="co">#&gt;       i     j     k box_max_det var_i var_j var_k</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1     2     3       -<span style="color: #BB0000;">2.84</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -441,10 +423,11 @@ must have occupied, a forensic “impute and check”:</p>
 <code class="sourceCode R"><span><span class="va">R_miss</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">Sig</span>, <span class="va">r</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">r</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">R_miss</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">R_miss</span><span class="op">[</span><span class="fl">4</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span>        <span class="co"># pretend this correlation was unreported</span></span>
 <span><span class="fu"><a href="../reference/implied_interval.html">implied_interval</a></span><span class="op">(</span><span class="va">R_miss</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 10</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 12</span></span></span>
 <span><span class="co">#&gt;       i     j reported    lo    hi box_lo box_hi required_edit hold  status  </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1     4       <span style="color: #BB0000;">NA</span> 0.255 0.825     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>            <span style="color: #BB0000;">NA</span> box   feasible</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1     4       <span style="color: #BB0000;">NA</span> 0.255 0.825     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>            <span style="color: #BB0000;">NA</span> box   feasible</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 more variables: var_i &lt;chr&gt;, var_j &lt;chr&gt;</span></span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="rounding-rules-mixed-precision-and-missing-cells">Rounding rules, mixed precision, and missing cells<a class="anchor" aria-label="anchor" href="#rounding-rules-mixed-precision-and-missing-cells"></a>
@@ -545,13 +528,30 @@ matrix:</p>
 <span><span class="co">#&gt;     Valid only if reliability &gt;= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).</span></span>
 <span><span class="co">#&gt;     The reported 0.70 falls 0.01 short of the inconsistency boundary.</span></span>
 <span><span class="co">#&gt;     (lambda_min(observed) = 0.280; max|r| = 0.720.)</span></span></code></pre></div>
+<p>Many tables print the reliabilities on the diagonal. Leave them there
+and use <code>reliability = "diagonal"</code>. Variables with a 1 or an
+empty cell on the diagonal, such as age, are not corrected. Check the
+note under the table first: some tables print the square root of the
+average variance extracted (AVE) there, which is not a reliability.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">R_alpha</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">.81</span>, <span class="fl">.60</span>, <span class="fl">.20</span>, <span class="fl">.60</span>, <span class="fl">.74</span>, <span class="fl">.15</span>, <span class="fl">.20</span>, <span class="fl">.15</span>, <span class="cn">NA</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd</a></span><span class="op">(</span><span class="va">R_alpha</span>, reliability <span class="op">=</span> <span class="st">"diagonal"</span>, decimals <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>                        reliability_decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;corr_disattenuation_check&gt;  mode: per_variable </span></span>
+<span><span class="co">#&gt;   Observed matrix: consistent given rounding.</span></span>
+<span><span class="co">#&gt;   Disattenuated (per-variable reliabilities (min 0.74)): CONSISTENT.</span></span>
+<span><span class="co">#&gt;     Not corrected, because the diagonal has no reliability for them: variable(s) 3.</span></span>
+<span><span class="co">#&gt;     Largest corrected correlation (at reported values): 0.77.</span></span>
+<span><span class="co">#&gt;     Valid only if reliability &gt;= 0.596 (rounding-aware; boundary at exact reported values: 0.602) (it loses positive semidefiniteness below that).</span></span>
+<span><span class="co">#&gt;     (Thresholds shown are for the common-reliability model; per-variable critical reliabilities are a separate step.)</span></span>
+<span><span class="co">#&gt;     (lambda_min(observed) = 0.398; max|r| = 0.600.)</span></span></code></pre></div>
 <p>When reliabilities are not reported, pass
 <code>reliability = NULL</code> to get the critical reliability: how
 reliable the measures would have had to be for the disattenuation to be
 valid. An optional <code>plausible_floor</code> turns that into a
 reachability statement against what the measures could realistically
 attain:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd</a></span><span class="op">(</span><span class="va">R_obs</span>, reliability <span class="op">=</span> <span class="cn">NULL</span>, decimals <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>                        max_plausible_r <span class="op">=</span> <span class="fl">0.9</span>, plausible_floor <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;corr_disattenuation_check&gt;  mode: critical </span></span>

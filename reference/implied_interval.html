@@ -15,7 +15,7 @@ must have occupied – van Tilburg &amp;amp; van Tilburg 2023, Use 3)."><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,19 +77,21 @@ must have occupied – van Tilburg &amp; van Tilburg 2023, Use 3).</p>
 
 
 <dl><dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
-<dd><p>A symmetric numeric correlation matrix with unit diagonal. Up to one
+<dd><p>A correlation table, as numbers or text, as for <code><a href="check_corr_psd.html">check_corr_psd()</a></code>. Up to one
 off-diagonal entry per interrogated cell may be <code>NA</code> (missing); all other
 off-diagonals must be finite.</p></dd>
 
 
 <dt id="arg-cells">cells<a class="anchor" aria-label="anchor" href="#arg-cells"></a></dt>
 <dd><p>Optional 2-column matrix (or length-2 vector) of <code>(i, j)</code> cells
-to interrogate. Defaults to the <code>NA</code> off-diagonal cell(s) if any.</p></dd>
+to interrogate, by position or by variable name. Defaults to the <code>NA</code> off-diagonal cell(s) if any.</p></dd>
 
 
 <dt id="arg-decimals-delta">decimals, delta<a class="anchor" aria-label="anchor" href="#arg-decimals-delta"></a></dt>
-<dd><p>Rounding precision (as in <code><a href="check_corr_psd.html">check_corr_psd()</a></code>), one of
-which is required. Used for the <code>required_edit</code> of reported cells and for the box path.</p></dd>
+<dd><p>Rounding precision, one number or a matrix with one per
+cell (as in <code><a href="check_corr_psd.html">check_corr_psd()</a></code>), one of which is required
+unless <code>R</code> is text. Used for the <code>required_edit</code> of reported cells and for the
+box path.</p></dd>
 
 
 <dt id="arg-hold">hold<a class="anchor" aria-label="anchor" href="#arg-hold"></a></dt>
@@ -119,7 +121,8 @@ are <code>NA</code> for missing cells), <code>hold</code>, and <code>status</cod
 no value of the cell makes the matrix PSD given the other cells (for example
 because they are inconsistent among themselves); or <code>"undecided"</code> when the
 search settled neither (only with <code>hold = "box"</code>, within
-numerical resolution of the boundary; rare).</p>
+numerical resolution of the boundary; rare). <code>var_i</code> and <code>var_j</code> are the
+variable names, <code>NA</code> for a table without names.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -134,10 +137,11 @@ numerical resolution of the boundary; rare).</p>
 <span class="r-in"><span>              <span class="fl">0.82</span>, <span class="fl">0.82</span>, <span class="fl">0.82</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">4</span>, <span class="fl">4</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">R</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">R</span><span class="op">[</span><span class="fl">4</span>, <span class="fl">1</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span>           <span class="co"># pretend this correlation was unreported</span></span></span>
 <span class="r-in"><span><span class="fu">implied_interval</span><span class="op">(</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 10</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 12</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       i     j reported    lo    hi box_lo box_hi required_edit hold  status  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1     4       <span style="color: #BB0000;">NA</span> 0.255 0.825     <span style="color: #BB0000;">NA</span>     <span style="color: #BB0000;">NA</span>            <span style="color: #BB0000;">NA</span> box   feasible</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 2 more variables: var_i &lt;chr&gt;, var_j &lt;chr&gt;</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

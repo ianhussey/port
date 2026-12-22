@@ -26,14 +26,16 @@ localize_psd_fault(
 
 - x:
 
-  A `corr_psd_check` object, or a numeric correlation matrix.
+  A `corr_psd_check` object, or a correlation table as for
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
 
 - decimals, delta:
 
-  Rounding precision, one of which is required when `x` is a matrix (as
-  in
+  Rounding precision, one of which is required when `x` is a matrix: one
+  number, or a matrix with one per cell (as in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)).
-  A `corr_psd_check` object already has it.
+  A `corr_psd_check` object already has it, so giving it again is an
+  error.
 
 - verify:
 
@@ -53,7 +55,9 @@ localize_psd_fault(
 ## Value
 
 An S3 `corr_psd_fault` object, in which `delta` is half the rounding
-step; see the print method and
+step (the largest one if the cells differ, and `mixed` is then `TRUE`)
+and `vars` holds the variable names, if the table has any; see the print
+method and
 [`fault_evidence()`](https://ianhussey.github.io/port/reference/fault_evidence.md).
 
 ## Details

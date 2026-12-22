@@ -160,7 +160,12 @@ also supports:
   box can exclude the true value and mislabel a valid matrix (this is
   demonstrated in validation Sim 2);
 - **per-cell precision**: `decimals` (or `delta`) may be a `p × p`
-  matrix for mixed-precision tables;
+  matrix for mixed-precision tables, here and in the other functions
+  that take `decimals`;
+- **tables as printed**: one triangle is enough, and the values can be
+  text (`".50"`, `"-.12**"`), as from
+  `read.csv(file, colClasses = "character")`. The decimals are then
+  counted in each cell. Results name the variables;
 - **missing cells**: symmetric `NA` off-diagonals are freed to
   `[-1, 1]`, so a verdict holds for *every* value the missing entries
   could take; an `inconsistent` with missing cells is the stronger claim
@@ -397,21 +402,23 @@ decides whether the disattenuated matrix is inconsistent (no PSD matrix
 fits, or a corrected correlation exceeds 1), consistent but implausible
 (a corrected correlation exceeds a `max_plausible_r` cutoff, e.g. 0.9,
 but stays ≤ 1), or consistent, taking the rounding of both the
-correlations and the reliabilities into account. When reliabilities are
-unreported it returns the critical reliability
-`rho* = max(1 − lambda_min(R), max|R_ij|)`, how reliable the measures
-must have been, with an optional plausibility floor for a reachability
-statement. Alongside the point closed form, the tool reports a box-sound
-critical reliability (`rho_inconsistent_box`, located by bisection over
-the rigorous box witness): the certified statement “the disattenuation
-is inconsistent for any common reliability below X *even allowing for
-rounding*”, which is the number quoted in the print and used for the
-headroom. The inconsistency side reuses the same witness/Rump engine, so
-it carries the same floating-point guarantee. By default it allows for
-rounding only: when constructs correlate highly and samples are small, a
-sound study can fail this check. Pass the sample size `n` to test
-whether sampling error alone could explain it; the verdict is then
-`within sampling error`. See the vignette for worked examples.
+correlations and the reliabilities into account. If the reliabilities
+are printed on the diagonal of the table, leave them there and use
+`reliability = "diagonal"`. When reliabilities are unreported it returns
+the critical reliability `rho* = max(1 − lambda_min(R), max|R_ij|)`, how
+reliable the measures must have been, with an optional plausibility
+floor for a reachability statement. Alongside the point closed form, the
+tool reports a box-sound critical reliability (`rho_inconsistent_box`,
+located by bisection over the rigorous box witness): the certified
+statement “the disattenuation is inconsistent for any common reliability
+below X *even allowing for rounding*”, which is the number quoted in the
+print and used for the headroom. The inconsistency side reuses the same
+witness/Rump engine, so it carries the same floating-point guarantee. By
+default it allows for rounding only: when constructs correlate highly
+and samples are small, a sound study can fail this check. Pass the
+sample size `n` to test whether sampling error alone could explain it;
+the verdict is then `within sampling error`. See the vignette for worked
+examples.
 
 ## API
 
@@ -421,7 +428,7 @@ whether sampling error alone could explain it; the verdict is then
 | `certificate(x)` | extract the witness vector and margin |
 | `check_witness(R, witness, ...)` | check a given witness vector against a table, without any search → tibble |
 | `excusable_delta(R)` | smallest reporting imprecision that could excuse the matrix (verdict + severity in precision units) |
-| `check_corr_psd_batch(mats, ...)` | screen a list of matrices → tibble |
+| `check_corr_psd_batch(mats, ...)` | screen a list of matrices, with one setting for all or one per table → tibble |
 | `check_corr_input(R, decimals, reliability)` | list signs that the table was typed or read wrongly, even if it is consistent |
 | `localize_psd_fault(x, verify = TRUE, sparse_k = 3, rounding = "nearest", ...)` | localize the fault in an inconsistent matrix, under any of the rounding rules; returns a `corr_psd_fault` |
 | `fault_evidence(x)` | the raw A–D + R² evidence behind a `corr_psd_fault` |
@@ -429,7 +436,7 @@ whether sampling error alone could explain it; the verdict is then
 | `implied_interval(R, cells, ...)` | interval a cell could occupy; imputes a missing (`NA`) entry → tibble |
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |
-| `check_disattenuated_psd(R, reliability, ..., max_plausible_r, n)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware, and with `n` also allowing for sampling error; or the critical reliability when unreported |
+| `check_disattenuated_psd(R, reliability, ..., max_plausible_r, n, rounding)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware, and with `n` also allowing for sampling error; or the critical reliability when unreported |
 | `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, mean_r = NULL, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model), optionally with a given mean correlation; `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
 | `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
 | `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |

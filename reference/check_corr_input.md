@@ -4,12 +4,9 @@ Lists signs that a table was typed or read wrongly, whether or not they
 make it inconsistent. Most such errors leave a table that is still
 possible, so
 [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
-alone does not reveal them.
-[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
-and
-[`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
-run the same checks and give one warning; use this function to see the
-list, or to check a table before testing it.
+alone does not reveal them. All functions that test a table run the same
+checks and give one warning; use this function to see the list, or to
+check a table before testing it.
 
 ## Usage
 
@@ -21,10 +18,10 @@ check_corr_input(R, decimals = NULL, reliability = NULL)
 
 - R:
 
-  A correlation table: a square numeric matrix or data frame, or a
-  character matrix with the values as printed. Text keeps the trailing
-  zeros that numbers lose, so it allows one more check. Missing cells
-  are `NA`; one triangle is enough.
+  A correlation table, as for
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  Text keeps the trailing zeros that numbers lose, so it allows one more
+  check.
 
 - decimals:
 
@@ -34,13 +31,15 @@ check_corr_input(R, decimals = NULL, reliability = NULL)
 
 - reliability:
 
-  Optional reliabilities, one or one per variable.
+  Optional reliabilities, one or one per variable, or `"diagonal"` if
+  they are on the diagonal of `R`.
 
 ## Value
 
 A data frame of class `corr_input_check` with one row per problem and
-the columns `check`, `severity`, `cells` (row and column numbers, or
-variables) and `message`. It has no rows if nothing was found.
+the columns `check`, `severity`, `cells` (row and column numbers, with
+the names if there are any) and `message`. It has no rows if nothing was
+found.
 
 ## Details
 

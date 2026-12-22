@@ -17,7 +17,7 @@ exposed on its own."><meta property="og:image" content="https://ianhussey.github
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,14 +77,15 @@ exposed on its own.</p>
 
 
 <dl><dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
-<dd><p>A symmetric numeric correlation matrix with unit diagonal. Missing
+<dd><p>A correlation table, as numbers or text, as for <code><a href="check_corr_psd.html">check_corr_psd()</a></code>. Missing
 (<code>NA</code>) cells are free in <code>[-1, 1]</code>, so a triple containing one is never
 flagged.</p></dd>
 
 
 <dt id="arg-decimals-delta">decimals, delta<a class="anchor" aria-label="anchor" href="#arg-decimals-delta"></a></dt>
-<dd><p>Rounding precision, as in <code><a href="check_corr_psd.html">check_corr_psd()</a></code>. One of
-them is required.</p></dd>
+<dd><p>Rounding precision, one number or a matrix with one per
+cell, as in <code><a href="check_corr_psd.html">check_corr_psd()</a></code>. One of them is required
+unless <code>R</code> is text.</p></dd>
 
 
 <dt id="arg-rounding">rounding<a class="anchor" aria-label="anchor" href="#arg-rounding"></a></dt>
@@ -95,8 +96,9 @@ them is required.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a> with one row per inconsistent triple: columns
-<code>i</code>, <code>j</code>, <code>k</code>, and <code>box_max_det</code> (the sound upper bound on the box-max
-determinant; negative means inconsistent). Empty if none.</p>
+<code>i</code>, <code>j</code>, <code>k</code>, <code>box_max_det</code> (the sound upper bound on the box-max
+determinant; negative means inconsistent), and <code>var_i</code>, <code>var_j</code>, <code>var_k</code> (the
+variable names, <code>NA</code> for a table without names). Empty if none.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -107,10 +109,10 @@ determinant; negative means inconsistent). Empty if none.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="op">-</span><span class="fl">0.9</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">inconsistent_triples</span><span class="op">(</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 4</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       i     j     k box_max_det</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1     2     3       -<span style="color: #BB0000;">2.84</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 7</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       i     j     k box_max_det var_i var_j var_k</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>     1     2     3       -<span style="color: #BB0000;">2.84</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>   </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -36,6 +36,10 @@ check_corr_psd_batch(
 
   Passed through to
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  `decimals`, `delta` and `rounding` can be one value for all tables, or
+  a vector or list with one per table, in the order of `mats` or with
+  its names. A matrix with decimals per cell for each table goes in a
+  list.
 
 - on_error:
 

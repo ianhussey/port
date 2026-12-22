@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,28 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.17.0" id="port-0170">port 0.17.0<a class="anchor" aria-label="anchor" href="#port-0170"></a></h2>
+<ul><li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code>, <code><a href="../reference/disattenuate.html">disattenuate()</a></code> and <code><a href="../reference/check_corr_input.html">check_corr_input()</a></code> can take the reliabilities from the diagonal of the table, where many articles print them: <code>reliability = "diagonal"</code>. Variables with a 1 or an empty cell there, such as age, are not corrected. Some tables print the square root of the average variance extracted on the diagonal instead. port cannot tell the two apart, so check the note under the table.</li>
+<li>The error for a diagonal that is not 1 mentions this option if the values look like reliabilities.</li>
+<li>The Shiny app has a new tab that tests the corrected correlations if the diagonal of the file holds reliabilities. It no longer drops them.</li>
+<li>All functions that test a table now accept <code>decimals</code> (or <code>delta</code>) as a matrix with one number per cell, for tables that mix two and three decimals. New for <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> and its batch version, <code><a href="../reference/inconsistent_triples.html">inconsistent_triples()</a></code>, <code><a href="../reference/implied_interval.html">implied_interval()</a></code> and <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code>. <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> also accepts such results of <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code>.</li>
+<li>
+<code>reliability_decimals</code> can be one number per variable.</li>
+<li>Fixed: <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> accepted a matrix of <code>decimals</code> although it was not documented, and then used the wrong rounding ranges for the critical reliability. The verdict itself was right.</li>
+<li>All functions that test a table read it as it is printed: one triangle is enough, an empty diagonal means 1, and the values can be text, with significance stars, typographic minus signs, dashes for empty cells, and the variable names in the first column. Text keeps trailing zeros, so <code>decimals</code> can be left out and is counted in each cell. The same holds for reliabilities given as text on the diagonal.</li>
+<li>
+<code><a href="../reference/check_corr_psd_batch.html">check_corr_psd_batch()</a></code> and <code><a href="../reference/localize_psd_fault_batch.html">localize_psd_fault_batch()</a></code> accept <code>decimals</code>, <code>delta</code> and <code>rounding</code> per table, as a vector or list.</li>
+<li>Results name the variables if the table has names: in the printed output, in warnings and errors, in <code><a href="../reference/certificate.html">certificate()</a></code>, and in the new columns <code>var_i</code>, <code>var_j</code> (and <code>var_k</code>) of <code><a href="../reference/inconsistent_triples.html">inconsistent_triples()</a></code> and <code><a href="../reference/implied_interval.html">implied_interval()</a></code>. <code><a href="../reference/implied_interval.html">implied_interval()</a></code> accepts names in <code>cells</code>, and <code><a href="../reference/disattenuate.html">disattenuate()</a></code> keeps them.</li>
+<li>
+<code><a href="../reference/inconsistent_triples.html">inconsistent_triples()</a></code>, <code><a href="../reference/implied_interval.html">implied_interval()</a></code>, <code><a href="../reference/check_witness.html">check_witness()</a></code>, <code><a href="../reference/excusable_delta.html">excusable_delta()</a></code> and <code><a href="../reference/disattenuate.html">disattenuate()</a></code> give the same warning about signs of typing errors as <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code>.</li>
+<li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> has the argument <code>rounding</code>, for the correlations and the reliabilities. The app uses it too.</li>
+<li>Fixed: <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> repeated the warning about typing errors for every variable.</li>
+<li>Breaking: <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> stops if it gets <code>decimals</code>, <code>delta</code> or <code>rounding</code> together with the result of a check. It ignored them before.</li>
+<li>Breaking: <code><a href="../reference/check_witness.html">check_witness()</a></code> returns a <code>verdict</code> (<code>"inconsistent"</code> or <code>"undecided"</code>) instead of the column <code>inconsistent</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.16.0" id="port-0160">port 0.16.0<a class="anchor" aria-label="anchor" href="#port-0160"></a></h2>
 <ul><li>New function <code><a href="../reference/check_corr_input.html">check_corr_input()</a></code> lists signs that a table was typed or read wrongly, also when the table is still possible: mixed precision, more decimals than declared, a missing decimal point (35 for .35), correlations beyond 1, many exact zeros but few values near zero (blank or non-significant cells entered as 0), correlations of exactly 1 or -1, two variables with the same correlations, rows or named reliabilities in another order than the columns, triangles that differ, a diagonal that is not 1, and many missing cells. Given text instead of numbers, it also finds values typed with fewer decimals (.5 among .35 and .20).</li>

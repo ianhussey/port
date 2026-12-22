@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -177,7 +177,9 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <li>
 <strong>asymmetric rounding rules</strong>: <code>rounding = "truncate" / "floor" / "ceiling"</code> builds the correct one-sided box of width <code>10^(-d)</code>. Using the rule that actually produced the values is a soundness requirement: a mismatched symmetric box can exclude the true value and mislabel a valid matrix (this is demonstrated in validation Sim 2);</li>
 <li>
-<strong>per-cell precision</strong>: <code>decimals</code> (or <code>delta</code>) may be a <code>p × p</code> matrix for mixed-precision tables;</li>
+<strong>per-cell precision</strong>: <code>decimals</code> (or <code>delta</code>) may be a <code>p × p</code> matrix for mixed-precision tables, here and in the other functions that take <code>decimals</code>;</li>
+<li>
+<strong>tables as printed</strong>: one triangle is enough, and the values can be text (<code>".50"</code>, <code>"-.12**"</code>), as from <code>read.csv(file, colClasses = "character")</code>. The decimals are then counted in each cell. Results name the variables;</li>
 <li>
 <strong>missing cells</strong>: symmetric <code>NA</code> off-diagonals are freed to <code>[-1, 1]</code>, so a verdict holds for <em>every</em> value the missing entries could take; an <code>inconsistent</code> with missing cells is the stronger claim “inconsistent whatever the unreported values were”.</li>
 </ul>
@@ -292,7 +294,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level2">
 <h2 id="disattenuated-correlations">Disattenuated correlations<a class="anchor" aria-label="anchor" href="#disattenuated-correlations"></a>
 </h2>
-<p>Correlations corrected for measurement (un)reliability, <code>D_ij = R_ij / sqrt(rho_i·rho_j)</code>, are <em>inflated</em>, so a valid observed matrix can become an inconsistent construct matrix under the reliabilities the authors report. <code><a href="reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> decides whether the disattenuated matrix is inconsistent (no PSD matrix fits, or a corrected correlation exceeds 1), consistent but implausible (a corrected correlation exceeds a <code>max_plausible_r</code> cutoff, e.g. 0.9, but stays ≤ 1), or consistent, taking the rounding of both the correlations and the reliabilities into account. When reliabilities are unreported it returns the critical reliability <code>rho* = max(1 − lambda_min(R), max|R_ij|)</code>, how reliable the measures must have been, with an optional plausibility floor for a reachability statement. Alongside the point closed form, the tool reports a box-sound critical reliability (<code>rho_inconsistent_box</code>, located by bisection over the rigorous box witness): the certified statement “the disattenuation is inconsistent for any common reliability below X <em>even allowing for rounding</em>”, which is the number quoted in the print and used for the headroom. The inconsistency side reuses the same witness/Rump engine, so it carries the same floating-point guarantee. By default it allows for rounding only: when constructs correlate highly and samples are small, a sound study can fail this check. Pass the sample size <code>n</code> to test whether sampling error alone could explain it; the verdict is then <code>within sampling error</code>. See the vignette for worked examples.</p>
+<p>Correlations corrected for measurement (un)reliability, <code>D_ij = R_ij / sqrt(rho_i·rho_j)</code>, are <em>inflated</em>, so a valid observed matrix can become an inconsistent construct matrix under the reliabilities the authors report. <code><a href="reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> decides whether the disattenuated matrix is inconsistent (no PSD matrix fits, or a corrected correlation exceeds 1), consistent but implausible (a corrected correlation exceeds a <code>max_plausible_r</code> cutoff, e.g. 0.9, but stays ≤ 1), or consistent, taking the rounding of both the correlations and the reliabilities into account. If the reliabilities are printed on the diagonal of the table, leave them there and use <code>reliability = "diagonal"</code>. When reliabilities are unreported it returns the critical reliability <code>rho* = max(1 − lambda_min(R), max|R_ij|)</code>, how reliable the measures must have been, with an optional plausibility floor for a reachability statement. Alongside the point closed form, the tool reports a box-sound critical reliability (<code>rho_inconsistent_box</code>, located by bisection over the rigorous box witness): the certified statement “the disattenuation is inconsistent for any common reliability below X <em>even allowing for rounding</em>”, which is the number quoted in the print and used for the headroom. The inconsistency side reuses the same witness/Rump engine, so it carries the same floating-point guarantee. By default it allows for rounding only: when constructs correlate highly and samples are small, a sound study can fail this check. Pass the sample size <code>n</code> to test whether sampling error alone could explain it; the verdict is then <code>within sampling error</code>. See the vignette for worked examples.</p>
 </div>
 <div class="section level2">
 <h2 id="api">API<a class="anchor" aria-label="anchor" href="#api"></a>
@@ -325,7 +327,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 </tr>
 <tr>
 <td><code>check_corr_psd_batch(mats, ...)</code></td>
-<td>screen a list of matrices → tibble</td>
+<td>screen a list of matrices, with one setting for all or one per table → tibble</td>
 </tr>
 <tr>
 <td><code>check_corr_input(R, decimals, reliability)</code></td>
@@ -359,7 +361,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 </td>
 </tr>
 <tr>
-<td><code>check_disattenuated_psd(R, reliability, ..., max_plausible_r, n)</code></td>
+<td><code>check_disattenuated_psd(R, reliability, ..., max_plausible_r, n, rounding)</code></td>
 <td>is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware, and with <code>n</code> also allowing for sampling error; or the critical reliability when unreported</td>
 </tr>
 <tr>

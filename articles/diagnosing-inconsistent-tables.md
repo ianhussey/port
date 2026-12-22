@@ -49,7 +49,7 @@ localize_psd_fault(haar, decimals = 2)
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: CELL - Attributable to a single cell 
-#>     cell (9,10): reported 0.79, but given the other cells (within rounding) it must lie in [-0.95, 0.00408];
+#>     cell (9,10) Job Satisfaction & Turnover Intentions: reported 0.79, but given the other cells (within rounding) it must lie in [-0.95, 0.00408];
 #>     required edit -0.781, far exceeding the 0.005 rounding tolerance.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~37x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.186 (egregious, rounding cannot excuse it; delta = 0.005);
@@ -61,7 +61,7 @@ localize_psd_fault(haar, decimals = 2)
 #>   (The required correction here is ~37x the rounding step, which those
 #>   rarely produce.)
 #>   - Single sole culprit corroborated by the sparse correction and an inconsistent triple. 
-#>   - R^2 localizer: variable(s) {9, 10} are over-determined by the others (R^2 > 100%) -- conditional on the other cells being correct.
+#>   - R^2 localizer: variable(s) {9 (Job Satisfaction), 10 (Turnover Intentions)} are over-determined by the others (R^2 > 100%) -- conditional on the other cells being correct.
 ```
 
 port attributes the problem to one cell. Given all the other cells
@@ -73,18 +73,18 @@ are inconsistent on their own:
 ``` r
 
 implied_interval(haar, cells = cbind(9, 10), decimals = 2)
-#> # A tibble: 1 × 10
-#>       i     j reported     lo      hi box_lo box_hi required_edit hold  status  
-#>   <int> <int>    <dbl>  <dbl>   <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>   
-#> 1     9    10     0.79 -0.950 0.00408  0.785  0.795        -0.781 box   feasible
+#> # A tibble: 1 × 12
+#>       i     j reported     lo      hi box_lo box_hi required_edit hold  status var_i var_j
+#>   <int> <int>    <dbl>  <dbl>   <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>  <chr> <chr>
+#> 1     9    10     0.79 -0.950 0.00408  0.785  0.795        -0.781 box   feasi… Job … Turn…
 inconsistent_triples(haar, decimals = 2)
-#> # A tibble: 4 × 4
-#>       i     j     k box_max_det
-#>   <int> <int> <int>       <dbl>
-#> 1     1     9    10    -0.0677 
-#> 2     2     9    10    -0.00742
-#> 3     7     9    10    -0.863  
-#> 4     8     9    10    -0.945
+#> # A tibble: 4 × 7
+#>       i     j     k box_max_det var_i                var_j            var_k              
+#>   <int> <int> <int>       <dbl> <chr>                <chr>            <chr>              
+#> 1     1     9    10    -0.0677  Tenure               Job Satisfaction Turnover Intentions
+#> 2     2     9    10    -0.00742 Age                  Job Satisfaction Turnover Intentions
+#> 3     7     9    10    -0.863   Distributive Justice Job Satisfaction Turnover Intentions
+#> 4     8     9    10    -0.945   Job Autonomy         Job Satisfaction Turnover Intentions
 ```
 
 The obvious explanation is a dropped minus sign: with −.79 the table is
@@ -114,7 +114,7 @@ localize_psd_fault(mk, decimals = 2)
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) 
-#>     cells: (6,7), (6,8), (7,8) 
+#>     cells: (6,7) Success expect 2 & State Anxiety, (6,8) Success expect 2 & Percentage of rebound, (7,8) State Anxiety & Percentage of rebound 
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~16x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.0804 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.18; best achievable lambda_min -0.212.
@@ -125,7 +125,7 @@ localize_psd_fault(mk, decimals = 2)
 #>   (The required correction here is ~16x the rounding step, which those
 #>   rarely produce.)
 #>   - Not separable: any one of the three edits would resolve the violation. 
-#>   - R^2 localizer: variable(s) {7, 8} are over-determined by the others (R^2 > 100%) -- conditional on the other cells being correct.
+#>   - R^2 localizer: variable(s) {7 (State Anxiety), 8 (Percentage of rebound)} are over-determined by the others (R^2 > 100%) -- conditional on the other cells being correct.
 ```
 
 Here port does not pick one cell, because changing any one of the three
@@ -149,7 +149,7 @@ loc
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: JOINT - Attributable to a joint set of cells (no single cell suffices) 
-#>     cells: (9,12), (13,15), (14,15) 
+#>     cells: (9,12) Population & Property right protection, (13,15) Law and order & (Control of) corruption, (14,15) Bureaucracy quality & (Control of) corruption 
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~14x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.0693 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.25; best achievable lambda_min -0.296.
@@ -215,7 +215,7 @@ check_corr_psd(gunia, decimals = 2)$verdict
 localize_psd_fault(gunia, decimals = 2)
 #> <corr_psd_fault>
 #>   localization: NONE - Matrix is 'consistent' given rounding; localization not applicable. 
-#>   Plausibility: variable 2 has reported-point R^2 = 106.7% -- exceeds 100% at the exact reported values, but consistent within rounding.
+#>   Plausibility: variable 2 (Coded questions) has reported-point R^2 = 106.7% -- exceeds 100% at the exact reported values, but consistent within rounding.
 ```
 
 port finds it consistent: a valid matrix lies within rounding of the

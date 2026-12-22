@@ -23,15 +23,16 @@ inconsistent_triples(
 
 - R:
 
-  A symmetric numeric correlation matrix with unit diagonal. Missing
-  (`NA`) cells are free in `[-1, 1]`, so a triple containing one is
-  never flagged.
+  A correlation table, as numbers or text, as for
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  Missing (`NA`) cells are free in `[-1, 1]`, so a triple containing one
+  is never flagged.
 
 - decimals, delta:
 
-  Rounding precision, as in
+  Rounding precision, one number or a matrix with one per cell, as in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
-  One of them is required.
+  One of them is required unless `R` is text.
 
 - rounding:
 
@@ -41,9 +42,10 @@ inconsistent_triples(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with one
-row per inconsistent triple: columns `i`, `j`, `k`, and `box_max_det`
-(the sound upper bound on the box-max determinant; negative means
-inconsistent). Empty if none.
+row per inconsistent triple: columns `i`, `j`, `k`, `box_max_det` (the
+sound upper bound on the box-max determinant; negative means
+inconsistent), and `var_i`, `var_j`, `var_k` (the variable names, `NA`
+for a table without names). Empty if none.
 
 ## See also
 
@@ -54,8 +56,8 @@ inconsistent). Empty if none.
 ``` r
 R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 inconsistent_triples(R, decimals = 2)
-#> # A tibble: 1 × 4
-#>       i     j     k box_max_det
-#>   <int> <int> <int>       <dbl>
-#> 1     1     2     3       -2.84
+#> # A tibble: 1 × 7
+#>       i     j     k box_max_det var_i var_j var_k
+#>   <int> <int> <int>       <dbl> <chr> <chr> <chr>
+#> 1     1     2     3       -2.84 NA    NA    NA   
 ```

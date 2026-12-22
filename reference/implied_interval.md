@@ -24,21 +24,23 @@ implied_interval(
 
 - R:
 
-  A symmetric numeric correlation matrix with unit diagonal. Up to one
-  off-diagonal entry per interrogated cell may be `NA` (missing); all
-  other off-diagonals must be finite.
+  A correlation table, as numbers or text, as for
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  Up to one off-diagonal entry per interrogated cell may be `NA`
+  (missing); all other off-diagonals must be finite.
 
 - cells:
 
   Optional 2-column matrix (or length-2 vector) of `(i, j)` cells to
-  interrogate. Defaults to the `NA` off-diagonal cell(s) if any.
+  interrogate, by position or by variable name. Defaults to the `NA`
+  off-diagonal cell(s) if any.
 
 - decimals, delta:
 
-  Rounding precision (as in
+  Rounding precision, one number or a matrix with one per cell (as in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)),
-  one of which is required. Used for the `required_edit` of reported
-  cells and for the box path.
+  one of which is required unless `R` is text. Used for the
+  `required_edit` of reported cells and for the box path.
 
 - hold:
 
@@ -69,7 +71,8 @@ from that range to `[lo, hi]`; these three are `NA` for missing cells),
 makes the matrix PSD given the other cells (for example because they are
 inconsistent among themselves); or `"undecided"` when the search settled
 neither (only with `hold = "box"`, within numerical resolution of the
-boundary; rare).
+boundary; rare). `var_i` and `var_j` are the variable names, `NA` for a
+table without names.
 
 ## See also
 
@@ -84,8 +87,9 @@ R <- matrix(c(1, 0.5, 0.5, 0.82,
               0.82, 0.82, 0.82, 1), 4, 4)
 R[1, 4] <- R[4, 1] <- NA           # pretend this correlation was unreported
 implied_interval(R, decimals = 2)
-#> # A tibble: 1 × 10
+#> # A tibble: 1 × 12
 #>       i     j reported    lo    hi box_lo box_hi required_edit hold  status  
 #>   <int> <int>    <dbl> <dbl> <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>   
 #> 1     1     4       NA 0.255 0.825     NA     NA            NA box   feasible
+#> # ℹ 2 more variables: var_i <chr>, var_j <chr>
 ```

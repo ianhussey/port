@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,13 +45,6 @@
 <div id="todo" class="section level1">
 
 <p>Planned work for <code>port</code>. Not part of the built package (listed in <code>.Rbuildignore</code>).</p>
-<div class="section level2">
-<h2 id="use-the-diagonal-for-disattenuation">Use the diagonal for disattenuation<a class="anchor" aria-label="anchor" href="#use-the-diagonal-for-disattenuation"></a></h2>
-<p>Tables often have the reliabilities on the diagonal. <code><a href="reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> should be able to take them from there instead of requiring <code>reliability</code>, and the app should do the same.</p>
-<ul><li>Now the package stops with “Diagonal entries must equal 1”, and the app overwrites the diagonal with 1 without saying so.</li>
-<li>Decide what a 1, a blank or a dash on the diagonal means (single-item variables such as age), and refuse square roots of the AVE, which are also printed there.</li>
-<li>The diagonal needs its own <code>reliability_decimals</code>.</li>
-</ul></div>
 <div class="section level2">
 <h2 id="refit-models-from-a-reported-correlation-matrix">Refit models from a reported correlation matrix<a class="anchor" aria-label="anchor" href="#refit-models-from-a-reported-correlation-matrix"></a></h2>
 <p>Add functions that refit regression, path and SEM models from a reported correlation matrix (plus the reported N, and SDs where unstandardised estimates are needed). They would return standardised betas, SEs, test statistics, p values and R², which could then be compared with the estimates the article reports.</p>
