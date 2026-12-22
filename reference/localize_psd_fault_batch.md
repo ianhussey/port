@@ -57,6 +57,7 @@ and `message`.
 ``` r
 triad <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 localize_psd_fault_batch(list(triad = triad, ok = diag(3)), decimals = 2)
+#> Warning: Table ok: Check the input. 3 correlations are exactly 0, but only 0 are close to it. If the zeros stand for blank or non-significant cells, set them to NA. Cells: (1,2), (1,3), (2,3).
 #> Localization verdict classes: none=1, triad=1
 #> # A tibble: 2 × 6
 #>   id    verdict implicated        severity_max severity_frob message            

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,47 +46,12 @@
 
 <p>Planned work for <code>port</code>. Not part of the built package (listed in <code>.Rbuildignore</code>).</p>
 <div class="section level2">
-<h2 id="input-checks">Input checks<a class="anchor" aria-label="anchor" href="#input-checks"></a></h2>
-<p>Warn about input that is probably wrong, whether or not it makes the table non-PSD. Most of these errors leave a table that is still possible, so the verdict alone does not reveal them. Options: warnings inside the existing functions, or a separate function that lists every problem at once and that the other functions and the app call.</p>
-<p>Values:</p>
-<ul><li>
-<strong>Inconsistent precision.</strong> Too many values end in zero for the declared decimals (binomial test against 10%, p &lt; .001). Of the 1,222 MetaBUS tables with three decimals and at least six values, 545 trigger this, against 12 of 10,866 with two decimals. It found nearly all simulated mixtures with 10 or more variables and half of the cells rounded further, and half of them with 5 variables. Offer a per-cell <code>decimals</code> matrix.</li>
-<li>
-<strong>More decimals than declared.</strong> The range is then too wide and errors are missed.</li>
-<li>
-<strong>Missing decimal point.</strong> 35 for .35. Stop with an error: <code><a href="reference/check_corr_psd.html">check_corr_psd()</a></code> now answers <code>inconsistent</code>.</li>
-<li>
-<strong>Dropped leading zeros.</strong> .5 for .05, or 5 for .05. Look for single-digit values in a table that otherwise has two decimals.</li>
-<li>
-<strong>Range violations.</strong> |r| &gt; 1, reliabilities outside 0 to 1 or given as percentages, a <code>delta</code> of .5 or more. Separate impossible input from an impossible table.</li>
-<li>
-<strong>Many exact zeros but few values near zero.</strong> Probably blanks or non-significant values entered as 0; they should be <code>NA</code>. Triggers for 97 of 12,219 MetaBUS tables.</li>
-<li>
-<strong>r = 1.00 or -1.00 off the diagonal,</strong> and two variables with the same correlations with all others: often a repeated row or variable. In MetaBUS, 61 and 14 tables.</li>
-</ul><p>Layout:</p>
-<ul><li>
-<strong>Row names in another order than column names,</strong> in the package and the app. The same for named reliabilities.</li>
-<li>
-<strong>The two triangles differ.</strong> Often two samples, or raw and corrected values. Say so in the error.</li>
-<li>
-<strong>Many missing cells.</strong> Say that the test is weak.</li>
-</ul><p>Meaning:</p>
-<ul><li>
-<strong>A total with its subscales in <code><a href="reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code>.</strong> Their errors are correlated, so the correction does not hold. One variable almost fully predicted by the others (R² &gt; .98) is a possible sign.</li>
-<li>
-<strong>Caution printed with <code>inconsistent</code>.</strong> Add partial correlations, range corrections, combined samples and zeros for non-significant values.</li>
-</ul></div>
-<div class="section level2">
 <h2 id="use-the-diagonal-for-disattenuation">Use the diagonal for disattenuation<a class="anchor" aria-label="anchor" href="#use-the-diagonal-for-disattenuation"></a></h2>
 <p>Tables often have the reliabilities on the diagonal. <code><a href="reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> should be able to take them from there instead of requiring <code>reliability</code>, and the app should do the same.</p>
 <ul><li>Now the package stops with “Diagonal entries must equal 1”, and the app overwrites the diagonal with 1 without saying so.</li>
 <li>Decide what a 1, a blank or a dash on the diagonal means (single-item variables such as age), and refuse square roots of the AVE, which are also printed there.</li>
 <li>The diagonal needs its own <code>reliability_decimals</code>.</li>
 </ul></div>
-<div class="section level2">
-<h2 id="recount-the-metabus-tables-with-mixed-precision">Recount the MetaBUS tables with mixed precision<a class="anchor" aria-label="anchor" href="#recount-the-metabus-tables-with-mixed-precision"></a></h2>
-<p>The count of 871 inconsistent tables gives every cell the largest number of decimals found in its table. At least 35 of them are clearly mixed and are consistent once each cell gets its own precision; one has two decimals in 1,025 of 1,035 cells. Repeat the screen with a <code>decimals</code> matrix, and update simulations 00, 01 and 04 and <code>application/metabus</code>.</p>
-</div>
 <div class="section level2">
 <h2 id="refit-models-from-a-reported-correlation-matrix">Refit models from a reported correlation matrix<a class="anchor" aria-label="anchor" href="#refit-models-from-a-reported-correlation-matrix"></a></h2>
 <p>Add functions that refit regression, path and SEM models from a reported correlation matrix (plus the reported N, and SDs where unstandardised estimates are needed). They would return standardised betas, SEs, test statistics, p values and R², which could then be compared with the estimates the article reports.</p>

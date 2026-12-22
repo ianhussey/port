@@ -11,6 +11,9 @@ Is any positive semidefinite matrix consistent with the rounded values?
 - [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
   : Screen a corpus of correlation matrices
 
+- [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
+  : Check a correlation table for typing and reading errors
+
 - [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md)
   :
 

@@ -156,8 +156,8 @@ Proportion of tables with an injected error flagged, by method
 
 In the MetaBUS corpus of 12,547 published correlation tables, 1,461 have
 a negative eigenvalue as printed. A strict check would call all of them
-impossible. port certifies 871 as inconsistent: no PSD matrix lies
-within rounding of the printed values. The other 590 could be genuine
+impossible. port certifies 830 as inconsistent: no PSD matrix lies
+within rounding of the printed values. The other 631 could be genuine
 rounded tables. Checking a sample of the inconsistent tables against the
 source articles found extraction errors in the database (often dropped
 minus signs) and errors in the printed tables themselves (sign typos,

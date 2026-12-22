@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,19 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.16.0" id="port-0160">port 0.16.0<a class="anchor" aria-label="anchor" href="#port-0160"></a></h2>
+<ul><li>New function <code><a href="../reference/check_corr_input.html">check_corr_input()</a></code> lists signs that a table was typed or read wrongly, also when the table is still possible: mixed precision, more decimals than declared, a missing decimal point (35 for .35), correlations beyond 1, many exact zeros but few values near zero (blank or non-significant cells entered as 0), correlations of exactly 1 or -1, two variables with the same correlations, rows or named reliabilities in another order than the columns, triangles that differ, a diagonal that is not 1, and many missing cells. Given text instead of numbers, it also finds values typed with fewer decimals (.5 among .35 and .20).</li>
+<li>
+<code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> and <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> run the same checks and list what they find in one warning. The verdict does not change. At most 0.4% of 18,000 simulated correct tables gave a warning. The warning has the class <code>corr_input_warning</code>.</li>
+<li>These now stop with an error instead of giving a verdict: whole numbers of 2 or more, in all functions that test a table, and rows or named reliabilities in another order than the columns, in <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> and <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code>. Reliabilities in another order were used for the wrong variables before.</li>
+<li>The warning for tables printed to fewer decimals than declared now also covers tables in which only some cells were.</li>
+<li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> warns if one variable is almost fully predicted by the others, as a total score is by its subscales. Their errors are shared, so the correction does not hold.</li>
+<li>The caution printed with <code>inconsistent</code> also names combined samples, partial correlations, corrections for range restriction, and zeros entered for non-significant values.</li>
+<li>A <code>delta</code> of 0.5 or more gives a warning, and the error for different triangles says how many cells differ.</li>
+<li>The Shiny app lists the same signs above the verdict, keeps the zeros of <code>.csv</code> files, says so if the diagonal was not 1, and refuses rows in another order than the columns.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.15.0" id="port-0150">port 0.15.0<a class="anchor" aria-label="anchor" href="#port-0150"></a></h2>
 <ul><li>

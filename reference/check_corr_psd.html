@@ -17,7 +17,7 @@ delta = 0.5 * 10^(-decimals) unless a delta is supplied directly."><meta propert
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -228,9 +228,10 @@ reported <code>inconsistent</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   margin  : B = -0.79  (B_upper = -0.79 &lt; 0)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   witness : v = (0.577, -0.577, -0.577) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   certificate: v'Rv + delta*(||v||_1^2 - ||v||_2^2) = -0.79 &lt; 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   caution : pairwise deletion, polychoric estimation, meta-analytic</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             assembly, or upstream disattenuation can legitimately</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             produce non-PSD reported matrices; see README.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   caution : pairwise deletion, combined samples, meta-analytic assembly,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             polychoric or partial correlations, corrections for</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             unreliability or range restriction, and zeros entered for</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             non-significant values can also produce this; see README.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A genuine correlation matrix rounded to 2dp is never inconsistent.</span></span></span>
 <span class="r-in"><span><span class="va">G</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span></span>

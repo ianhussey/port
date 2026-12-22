@@ -179,9 +179,10 @@ check_corr_psd(R, decimals = 2)
 #>   margin  : B = -0.79  (B_upper = -0.79 < 0)
 #>   witness : v = (0.577, -0.577, -0.577) 
 #>   certificate: v'Rv + delta*(||v||_1^2 - ||v||_2^2) = -0.79 < 0
-#>   caution : pairwise deletion, polychoric estimation, meta-analytic
-#>             assembly, or upstream disattenuation can legitimately
-#>             produce non-PSD reported matrices; see README.
+#>   caution : pairwise deletion, combined samples, meta-analytic assembly,
+#>             polychoric or partial correlations, corrections for
+#>             unreliability or range restriction, and zeros entered for
+#>             non-significant values can also produce this; see README.
 
 # A genuine correlation matrix rounded to 2dp is never inconsistent.
 G <- round(cor(matrix(rnorm(200), ncol = 4)), 2)

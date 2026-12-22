@@ -66,6 +66,7 @@ attainable minimum eigenvalue, when the SDP tier ran), and `message`.
 good <- diag(3)
 bad  <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 check_corr_psd_batch(list(good = good, bad = bad), decimals = 2)
+#> Warning: Table good: Check the input. 3 correlations are exactly 0, but only 0 are close to it. If the zeros stand for blank or non-significant cells, set them to NA. Cells: (1,2), (1,3), (2,3).
 #> POCS escalation tier fired on 0 of 2 matrices (0.0%); SDP tier on 0.
 #> # A tibble: 2 × 15
 #>   id    verdict  tier  certified boundary margin b_upper delta     p r_min r_max

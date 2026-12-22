@@ -1,5 +1,47 @@
 # Changelog
 
+## port 0.16.0
+
+- New function
+  [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
+  lists signs that a table was typed or read wrongly, also when the
+  table is still possible: mixed precision, more decimals than declared,
+  a missing decimal point (35 for .35), correlations beyond 1, many
+  exact zeros but few values near zero (blank or non-significant cells
+  entered as 0), correlations of exactly 1 or -1, two variables with the
+  same correlations, rows or named reliabilities in another order than
+  the columns, triangles that differ, a diagonal that is not 1, and many
+  missing cells. Given text instead of numbers, it also finds values
+  typed with fewer decimals (.5 among .35 and .20).
+- [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  and
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  run the same checks and list what they find in one warning. The
+  verdict does not change. At most 0.4% of 18,000 simulated correct
+  tables gave a warning. The warning has the class `corr_input_warning`.
+- These now stop with an error instead of giving a verdict: whole
+  numbers of 2 or more, in all functions that test a table, and rows or
+  named reliabilities in another order than the columns, in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  and
+  [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md).
+  Reliabilities in another order were used for the wrong variables
+  before.
+- The warning for tables printed to fewer decimals than declared now
+  also covers tables in which only some cells were.
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  warns if one variable is almost fully predicted by the others, as a
+  total score is by its subscales. Their errors are shared, so the
+  correction does not hold.
+- The caution printed with `inconsistent` also names combined samples,
+  partial correlations, corrections for range restriction, and zeros
+  entered for non-significant values.
+- A `delta` of 0.5 or more gives a warning, and the error for different
+  triangles says how many cells differ.
+- The Shiny app lists the same signs above the verdict, keeps the zeros
+  of `.csv` files, says so if the diagonal was not 1, and refuses rows
+  in another order than the columns.
+
 ## port 0.15.0
 
 - [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)

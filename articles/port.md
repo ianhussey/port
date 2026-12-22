@@ -76,9 +76,10 @@ res
 #>   margin  : B = -0.79  (B_upper = -0.79 < 0)
 #>   witness : v = (0.577, -0.577, -0.577) 
 #>   certificate: v'Rv + delta*(||v||_1^2 - ||v||_2^2) = -0.79 < 0
-#>   caution : pairwise deletion, polychoric estimation, meta-analytic
-#>             assembly, or upstream disattenuation can legitimately
-#>             produce non-PSD reported matrices; see README.
+#>   caution : pairwise deletion, combined samples, meta-analytic assembly,
+#>             polychoric or partial correlations, corrections for
+#>             unreliability or range restriction, and zeros entered for
+#>             non-significant values can also produce this; see README.
 ```
 
 ### The certificate and the rigor guarantee
@@ -157,6 +158,13 @@ have to be mis-stated by more than ±0.4 each.
 
 ## Screening a corpus
 
+Typing errors often leave a table that is still possible.
+[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+therefore also gives a warning if the values look mistyped, for example
+when two and three decimals are mixed or many cells are exactly 0.
+[`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
+lists these signs without testing the table.
+
 [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
 runs the check over a list of matrices and returns a tidy table, useful
 for screening many reported matrices at once.
@@ -165,6 +173,9 @@ for screening many reported matrices at once.
 
 mats <- list(ok = R_ok, frustrated_triangle = R_bad, identity = diag(4))
 check_corr_psd_batch(mats, decimals = 2, quiet = TRUE)
+#> Warning: Table identity: Check the input. 6 correlations are exactly 0, but
+#> only 0 are close to it. If the zeros stand for blank or non-significant cells,
+#> set them to NA. Cells: (1,2), (1,3), (2,3), (1,4), (2,4) and 1 more.
 #> # A tibble: 3 × 15
 #>   id     verdict tier  certified boundary margin b_upper delta     p r_min r_max
 #>   <chr>  <chr>   <chr> <lgl>     <lgl>     <dbl>   <dbl> <dbl> <int> <dbl> <dbl>
@@ -252,6 +263,27 @@ blk <- matrix(c(1, 0.92, 0.92, 0.92, 1, -0.92, 0.92, -0.92, 1), 3, 3)
 R_joint <- matrix(0, 6, 6); R_joint[1:3, 1:3] <- blk; R_joint[4:6, 4:6] <- blk
 diag(R_joint) <- 1
 localize_psd_fault(R_joint, decimals = 2)$verdict
+#> Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.
+#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.
+#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.
+#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.
+#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.
+#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.
+#> Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.
 #> [1] "joint"
 ```
 
@@ -411,6 +443,9 @@ blk <- matrix(c(1, 0.92, 0.92, 0.92, 1, -0.92, 0.92, -0.92, 1), 3, 3)
 J <- matrix(0, 6, 6); J[1:3, 1:3] <- blk; J[4:6, 4:6] <- blk; diag(J) <- 1
 J[2, 3] <- J[3, 2] <- NA                        # free a cell of triangle 1
 check_corr_psd(J, decimals = 2)$verdict         # triangle 2 still inconsistent
+#> Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to
+#> it. If the zeros stand for blank or non-significant cells, set them to NA.
+#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.
 #> [1] "inconsistent"
 ```
 

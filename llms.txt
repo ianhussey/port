@@ -195,7 +195,7 @@ two sets. That difference is the negative part of the current in-box
 matrix, `Z = Σ |λₖ| vₖvₖᵀ` over its negative eigenvalues, so it is PSD
 by construction, and it is accepted as a matrix witness only if the
 rigorous bound on `max ⟨Z, X⟩` over the box is negative. No external
-solver is needed: all 871 inconsistent MetaBUS tables are certified this
+solver is needed: all 830 inconsistent MetaBUS tables are certified this
 way or by the vector search. What remains uncertified is reported
 `undecided` when the witness margin lies in `[0, τ]` (default
 `τ = 10·δ`), and as a presumed `consistent` above it.
@@ -422,6 +422,7 @@ whether sampling error alone could explain it; the verdict is then
 | `check_witness(R, witness, ...)` | check a given witness vector against a table, without any search → tibble |
 | `excusable_delta(R)` | smallest reporting imprecision that could excuse the matrix (verdict + severity in precision units) |
 | `check_corr_psd_batch(mats, ...)` | screen a list of matrices → tibble |
+| `check_corr_input(R, decimals, reliability)` | list signs that the table was typed or read wrongly, even if it is consistent |
 | `localize_psd_fault(x, verify = TRUE, sparse_k = 3, rounding = "nearest", ...)` | localize the fault in an inconsistent matrix, under any of the rounding rules; returns a `corr_psd_fault` |
 | `fault_evidence(x)` | the raw A–D + R² evidence behind a `corr_psd_fault` |
 | `inconsistent_triples(R, decimals = 2, ...)` | standalone component B (rounding-robust inconsistent triples) → tibble |
@@ -557,6 +558,9 @@ Is any positive semidefinite matrix consistent with the rounded values?
 
 - [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
   : Screen a corpus of correlation matrices
+
+- [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
+  : Check a correlation table for typing and reading errors
 
 - [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md)
   :

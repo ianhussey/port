@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -152,9 +152,10 @@ correlated with each other.</p>
 <span><span class="co">#&gt;   margin  : B = -0.79  (B_upper = -0.79 &lt; 0)</span></span>
 <span><span class="co">#&gt;   witness : v = (0.577, -0.577, -0.577) </span></span>
 <span><span class="co">#&gt;   certificate: v'Rv + delta*(||v||_1^2 - ||v||_2^2) = -0.79 &lt; 0</span></span>
-<span><span class="co">#&gt;   caution : pairwise deletion, polychoric estimation, meta-analytic</span></span>
-<span><span class="co">#&gt;             assembly, or upstream disattenuation can legitimately</span></span>
-<span><span class="co">#&gt;             produce non-PSD reported matrices; see README.</span></span></code></pre></div>
+<span><span class="co">#&gt;   caution : pairwise deletion, combined samples, meta-analytic assembly,</span></span>
+<span><span class="co">#&gt;             polychoric or partial correlations, corrections for</span></span>
+<span><span class="co">#&gt;             unreliability or range restriction, and zeros entered for</span></span>
+<span><span class="co">#&gt;             non-significant values can also produce this; see README.</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="the-certificate-and-the-rigor-guarantee">The certificate and the rigor guarantee<a class="anchor" aria-label="anchor" href="#the-certificate-and-the-rigor-guarantee"></a>
 </h3>
@@ -224,12 +225,20 @@ have to be mis-stated by more than ±0.4 each.</p>
 <div class="section level2">
 <h2 id="screening-a-corpus">Screening a corpus<a class="anchor" aria-label="anchor" href="#screening-a-corpus"></a>
 </h2>
+<p>Typing errors often leave a table that is still possible.
+<code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> therefore also gives a warning if the
+values look mistyped, for example when two and three decimals are mixed
+or many cells are exactly 0. <code><a href="../reference/check_corr_input.html">check_corr_input()</a></code> lists these
+signs without testing the table.</p>
 <p><code><a href="../reference/check_corr_psd_batch.html">check_corr_psd_batch()</a></code> runs the check over a list of
 matrices and returns a tidy table, useful for screening many reported
 matrices at once.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>ok <span class="op">=</span> <span class="va">R_ok</span>, frustrated_triangle <span class="op">=</span> <span class="va">R_bad</span>, identity <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/check_corr_psd_batch.html">check_corr_psd_batch</a></span><span class="op">(</span><span class="va">mats</span>, decimals <span class="op">=</span> <span class="fl">2</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Table identity: Check the input. 6 correlations are exactly 0, but</span></span>
+<span><span class="co">#&gt; only 0 are close to it. If the zeros stand for blank or non-significant cells,</span></span>
+<span><span class="co">#&gt; set them to NA. Cells: (1,2), (1,3), (2,3), (1,4), (2,4) and 1 more.</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 15</span></span></span>
 <span><span class="co">#&gt;   id     verdict tier  certified boundary margin b_upper delta     p r_min r_max</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -312,6 +321,27 @@ matrix:</p>
 <span><span class="va">R_joint</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">6</span><span class="op">)</span>; <span class="va">R_joint</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">blk</span>; <span class="va">R_joint</span><span class="op">[</span><span class="fl">4</span><span class="op">:</span><span class="fl">6</span>, <span class="fl">4</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">blk</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">R_joint</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
 <span><span class="fu"><a href="../reference/localize_psd_fault.html">localize_psd_fault</a></span><span class="op">(</span><span class="va">R_joint</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">$</span><span class="va">verdict</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,3), (2,3), (1,4), (2,4), (1,5) and 1 more.</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 6 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 1 more.</span></span>
 <span><span class="co">#&gt; [1] "joint"</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -445,6 +475,9 @@ claim “inconsistent whatever the unreported value was”:</p>
 <span><span class="va">J</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, <span class="fl">6</span><span class="op">)</span>; <span class="va">J</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">blk</span>; <span class="va">J</span><span class="op">[</span><span class="fl">4</span><span class="op">:</span><span class="fl">6</span>, <span class="fl">4</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">blk</span>; <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">J</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
 <span><span class="va">J</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">J</span><span class="op">[</span><span class="fl">3</span>, <span class="fl">2</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span>                        <span class="co"># free a cell of triangle 1</span></span>
 <span><span class="fu"><a href="../reference/check_corr_psd.html">check_corr_psd</a></span><span class="op">(</span><span class="va">J</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">$</span><span class="va">verdict</span>         <span class="co"># triangle 2 still inconsistent</span></span>
+<span><span class="co">#&gt; Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to</span></span>
+<span><span class="co">#&gt; it. If the zeros stand for blank or non-significant cells, set them to NA.</span></span>
+<span><span class="co">#&gt; Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.</span></span>
 <span><span class="co">#&gt; [1] "inconsistent"</span></span></code></pre></div>
 </div>
 <div class="section level2">
