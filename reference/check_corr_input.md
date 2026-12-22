@@ -20,8 +20,6 @@ check_corr_input(R, decimals = NULL, reliability = NULL)
 
   A correlation table, as for
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
-  Text keeps the trailing zeros that numbers lose, so it allows one more
-  check.
 
 - decimals:
 
@@ -51,10 +49,17 @@ an error.
 Problems with severity `"error"` have to be solved before the table can
 be tested:
 
+- `not_numeric`: the table has text. It is then the only problem listed.
+  Use
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+  first.
+
 - `names_order`, `reliability_order`: the rows, or the named
   reliabilities, are in another order than the columns.
 
 - `diagonal`: the diagonal is not 1. It may hold reliabilities.
+
+- `one_sided`: cells with a value in one triangle only.
 
 - `triangles`: the two triangles differ.
 
@@ -64,16 +69,11 @@ be tested:
 - `minus_sign`: values between 2 and 3, such as 2.12. The text of some
   PDFs has a 2 in place of a minus sign (2.12 for -.12).
 
+- `range`: other values beyond 1 or -1.
+
 - `reliability_range`: a reliability outside (0, 1\].
 
 Problems with severity `"warning"`:
-
-- `range`: a correlation beyond 1 or -1. The table is then
-  `inconsistent`.
-
-- `false_digits`: for tables given as text only, values with more than
-  15 digits, as Excel stores them (0.28999999999999998 for .29). They
-  are rounded to 15 significant digits.
 
 - `more_decimals`: values with more decimals than declared.
 
@@ -83,13 +83,10 @@ Problems with severity `"warning"`:
   probably have fewer decimals, which can make a valid table look
   inconsistent.
 
-- `typed_decimals`: for tables given as text only, values typed with
-  fewer decimals than the others, such as .5, which may be .50 or .05.
-  Only if other values keep their zero at the end, because spreadsheets
-  drop them all.
-
-- `zeros`: many correlations of exactly 0 but few close to it (Poisson
-  test, p \< .001). They may stand for blank or non-significant cells.
+- `zeros`: correlations of exactly 0. They can be real, or stand for
+  blank or non-significant cells, which must be `NA`. The message says
+  so if there are many of them and few values close to 0 (Poisson test,
+  p \< .001).
 
 - `perfect`: a correlation of exactly 1 or -1 off the diagonal.
 
@@ -100,7 +97,8 @@ Problems with severity `"warning"`:
 
 ## See also
 
-[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
+[`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
 
 ## Examples
 
@@ -112,16 +110,4 @@ check_corr_input(R, decimals = 2)
 #>     1 of 3 correlations is a whole number such as 28, probably typed
 #>     without the decimal point (35 for .35, 5 for .05). Correct the values.
 #>     at: (2,3)
-
-# As text, .5 differs from .50
-R <- matrix(c("1", ".35", ".42", ".5",
-              ".35", "1", ".20", ".31",
-              ".42", ".20", "1", ".17",
-              ".5", ".31", ".17", "1"), 4)
-check_corr_input(R)
-#> <corr_input_check>
-#>   warning: typed_decimals
-#>     Values typed with fewer decimals than the others, such as .5. A zero
-#>     may be missing at the end (.5 for .50) or after the point (.5 for .05).
-#>     at: (1,4)
 ```

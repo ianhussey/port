@@ -16,6 +16,7 @@
 <url><loc>https://ianhussey.github.io/port/reference/check_corr_input.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/check_corr_psd.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/check_corr_psd_batch.html</loc></url>
+<url><loc>https://ianhussey.github.io/port/reference/check_corr_stars.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/check_disattenuated_psd.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/check_witness.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/disattenuate.html</loc></url>
@@ -29,6 +30,7 @@
 <url><loc>https://ianhussey.github.io/port/reference/index.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/localize_psd_fault.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/localize_psd_fault_batch.html</loc></url>
+<url><loc>https://ianhussey.github.io/port/reference/parse_corr_table.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/perturb_qrp.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/perturb_transcription.html</loc></url>
 <url><loc>https://ianhussey.github.io/port/reference/port-package.html</loc></url>

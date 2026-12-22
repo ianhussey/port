@@ -25,26 +25,25 @@ check_corr_psd(
 
 - R:
 
-  The reported correlation table: a square matrix or data frame with
-  ones on the diagonal. One triangle is enough, and an empty diagonal
-  means 1. The values can also be text, as printed (`".50"`, `"-.12**"`,
-  a dash for an empty cell), with the variable names as row names or in
-  a first column. Text keeps trailing zeros, so `decimals` can then be
-  left out. Small asymmetries are symmetrized with a warning; large ones
-  error. `p >= 2` is required. Off-diagonal `NA` entries (symmetric) are
-  allowed and are freed to `[-1, 1]`: verdicts then hold for *every*
-  possible value of the missing cells (an `inconsistent` is the stronger
-  claim "inconsistent whatever the unreported values were").
+  The reported correlation table: a symmetric matrix or data frame of
+  numbers with ones on the diagonal and at least 2 variables. Use `NA`,
+  in both triangles, for cells that were not reported. They are freed to
+  `[-1, 1]`: verdicts then hold for *every* possible value of the
+  missing cells (an `inconsistent` is the stronger claim "inconsistent
+  whatever the unreported values were"). A value outside `[-1, 1]` is an
+  error, since it was typed or read wrongly. For a table as it is
+  printed, with text, stars or one empty triangle, use
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+  first.
 
 - decimals:
 
   Decimal places the off-diagonals were rounded to: a single integer, or
   a `p x p` symmetric matrix for mixed-precision tables. Required unless
-  `delta` is given or `R` is text, where it is counted in each cell.
-  There is no default, because R drops trailing zeros (.50 becomes 0.5),
-  so only the article can tell. Declaring too many decimals makes the
-  box too narrow and can flag a valid table, so a warning is given if
-  every reported value fits fewer decimals.
+  `delta` is given. There is no default, because R drops trailing zeros
+  (.50 becomes 0.5), so only the article can tell. Declaring too many
+  decimals makes the box too narrow and can flag a valid table, so a
+  warning is given if every reported value fits fewer decimals.
 
 - delta:
 
@@ -96,10 +95,10 @@ check_corr_psd(
 
 An object of class `corr_psd_check` (a list) with elements `verdict`,
 `tier`, `certified`, `witness`, `margin`, `b_upper`, `delta` (maximum
-half-width), `p`, `rounding`, `certified_matrix`, `detail`, `note`,
-`boundary` (`TRUE` for the boundary case above), `bracket` (rigorous
-lower and upper bounds on `t*` from the SDP tier, else `NA`), `t_hat`
-(solver estimate of `t*`, else `NA`), `witness_matrix` (factor `W` of a
+half-width), `p`, `rounding`, `certified_matrix`, `note`, `boundary`
+(`TRUE` for the boundary case above), `bracket` (rigorous lower and
+upper bounds on `t*` from the SDP tier, else `NA`), `t_hat` (solver
+estimate of `t*`, else `NA`), `witness_matrix` (factor `W` of a
 certified matrix witness `Z = WW'`, else `NULL`), and a summary of the
 reported off-diagonal correlations `r_min`, `r_max`, `r_mean`, `r_sd`
 (over the unique off-diagonal entries, excluding the unit diagonal and
@@ -122,11 +121,10 @@ inconsistency verdict does not depend on any solver tolerance.
 
 - `inconsistent`:
 
-  No PSD matrix exists in the rounding box. Reached at tier `precheck`
-  (a reported entry is out of range even at its nearest box edge),
-  `witness` (a test vector `v` gives a rigorously-negative upper bound
-  `B_upper < 0`) or `pocs` (alternating projections find a vector or
-  matrix witness with such a bound). Always certified.
+  No PSD matrix exists in the rounding box. Reached at tier `witness` (a
+  test vector `v` gives a rigorously-negative upper bound `B_upper < 0`)
+  or `pocs` (alternating projections find a vector or matrix witness
+  with such a bound). Always certified.
 
 - `consistent`:
 

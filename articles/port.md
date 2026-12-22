@@ -156,14 +156,65 @@ excusable_delta(R_bad)
 Here no conventional rounding could excuse the matrix: entries would
 have to be mis-stated by more than ±0.4 each.
 
-## Screening a corpus
+## From a printed table to numbers
 
-Typing errors often leave a table that is still possible.
-[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
-therefore also gives a warning if the values look mistyped, for example
-when two and three decimals are mixed or many cells are exactly 0.
+The functions that test a table take only numbers.
+[`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+turns a printed table into numbers and lists every change it makes:
+
+``` r
+
+printed <- data.frame(
+  variable = c("1. Stress", "2. Mood", "3. Sleep"),
+  c1 = c("(.85)", "-.42***", ".05***"),
+  c2 = c("", "(.79)", ".25*"),
+  c3 = c("", "", "(.81)")
+)
+tab <- parse_corr_table(printed)
+#> Significance symbols read with the APA levels: * p < .05, ** p < .01, *** p < .001. Check the note under the table, and set `key` if it differs.
+tab
+#> <corr_table>  3 variables
+#>   correlations : 3 of 3 cells
+#>   decimals     : 2 
+#>   significance : p < 0.001 (2 cells), p < 0.05 (1 cell) 
+#>                  APA levels assumed, check the note under the table
+#>   diagonal     : 0.85 0.79 0.81 
+#>   changes, listed in `$changes`:
+#>     parentheses removed (3)
+#>     significance symbol moved to `sig` (3)
+#>     empty upper triangle filled from the other triangle
+#>     value on the diagonal moved to `diagonal` (3)
+check_corr_psd(tab$R, decimals = tab$decimals)$verdict
+#> [1] "consistent"
+```
+
+The table is possible, but it can still be wrong. Typing errors often
+leave a possible table, so there are two more checks.
 [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
-lists these signs without testing the table.
+lists signs that values were mistyped, for example when two and three
+decimals are mixed or a cell is exactly 0.
+[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+gives the same list as a warning.
+[`check_corr_stars()`](https://ianhussey.github.io/port/reference/check_corr_stars.md)
+compares the significance symbols with the correlations and the sample
+size:
+
+``` r
+
+check_corr_stars(tab$R, tab$sig, n = 100, tails = 2, decimals = tab$decimals)
+#> <corr_star_check>  INCONSISTENT
+#>   1 of 3 tested cells do not fit their significance level
+#>   levels: 0.001, 0.05; tails: 2
+#>   (1,3) 1. Stress & 3. Sleep: r = 0.05 is too small for p < 0.001; p is 0.59 to 0.66
+#>   Check these cells in the article: the correlation or its symbol may be
+#>   wrong. Corrections for multiple tests and other tests than that of a
+#>   Pearson correlation can also cause this.
+```
+
+A correlation of .05 cannot have p \< .001 with 100 people. The article
+may print .50.
+
+## Screening a corpus
 
 [`check_corr_psd_batch()`](https://ianhussey.github.io/port/reference/check_corr_psd_batch.md)
 runs the check over a list of matrices and returns a tidy table, useful
@@ -171,17 +222,13 @@ for screening many reported matrices at once.
 
 ``` r
 
-mats <- list(ok = R_ok, frustrated_triangle = R_bad, identity = diag(4))
+mats <- list(ok = R_ok, frustrated_triangle = R_bad)
 check_corr_psd_batch(mats, decimals = 2, quiet = TRUE)
-#> Warning: Table identity: Check the input. 6 correlations are exactly 0, but
-#> only 0 are close to it. If the zeros stand for blank or non-significant cells,
-#> set them to NA. Cells: (1,2), (1,3), (2,3), (1,4), (2,4) and 1 more.
-#> # A tibble: 3 × 15
+#> # A tibble: 2 × 15
 #>   id     verdict tier  certified boundary margin b_upper delta     p r_min r_max
 #>   <chr>  <chr>   <chr> <lgl>     <lgl>     <dbl>   <dbl> <dbl> <int> <dbl> <dbl>
 #> 1 ok     consis… witn… TRUE      FALSE     0.699   0.699 0.005     3   0.2   0.3
 #> 2 frust… incons… witn… TRUE      FALSE    -0.79   -0.790 0.005     3  -0.9   0.9
-#> 3 ident… consis… witn… TRUE      FALSE     1       1.00  0.005     4   0     0  
 #> # ℹ 4 more variables: r_mean <dbl>, r_sd <dbl>, t_hat <dbl>, message <chr>
 ```
 
@@ -270,8 +317,9 @@ R_joint <- matrix(0, 6, 6); R_joint[1:3, 1:3] <- blk; R_joint[4:6, 4:6] <- blk
 diag(R_joint) <- 1
 localize_psd_fault(R_joint, decimals = 2)$verdict
 #> Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.
+#> it, so most are probably not real. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and
+#> 4 more.
 #> [1] "joint"
 ```
 
@@ -433,8 +481,9 @@ J <- matrix(0, 6, 6); J[1:3, 1:3] <- blk; J[4:6, 4:6] <- blk; diag(J) <- 1
 J[2, 3] <- J[3, 2] <- NA                        # free a cell of triangle 1
 check_corr_psd(J, decimals = 2)$verdict         # triangle 2 still inconsistent
 #> Warning: Check the input. 9 correlations are exactly 0, but only 0 are close to
-#> it. If the zeros stand for blank or non-significant cells, set them to NA.
-#> Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and 4 more.
+#> it, so most are probably not real. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (1,4), (2,4), (3,4), (1,5), (2,5) and
+#> 4 more.
 #> [1] "inconsistent"
 ```
 
@@ -533,7 +582,7 @@ check_disattenuated_psd(R_alpha, reliability = "diagonal", decimals = 2,
 #> <corr_disattenuation_check>  mode: per_variable 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (per-variable reliabilities (min 0.74)): CONSISTENT.
-#>     Not corrected, because the diagonal has no reliability for them: variable(s) 3.
+#>     Not corrected, because their reliability is 1 or was not given: variable(s) 3.
 #>     Largest corrected correlation (at reported values): 0.77.
 #>     Valid only if reliability >= 0.596 (rounding-aware; boundary at exact reported values: 0.602) (it loses positive semidefiniteness below that).
 #>     (Thresholds shown are for the common-reliability model; per-variable critical reliabilities are a separate step.)

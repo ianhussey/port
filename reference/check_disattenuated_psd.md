@@ -52,14 +52,13 @@ check_disattenuated_psd(
 - decimals:
 
   Decimals the correlations were rounded to (sets the box on R): one
-  number, or a matrix with one per cell. Required unless `R` is text.
+  number, or a matrix with one per cell. Required.
 
 - reliability_decimals:
 
   Decimals the reliabilities were rounded to (sets the box on the
   reliabilities): one number, or one per variable. Required if
-  `reliability` is given, unless the reliabilities are text on the
-  diagonal. Use `Inf` to treat reliabilities as exact.
+  `reliability` is given. Use `Inf` to treat reliabilities as exact.
 
 - max_plausible_r:
 
@@ -220,7 +219,7 @@ check_disattenuated_psd(R_alpha, reliability = "diagonal", decimals = 2,
 #> <corr_disattenuation_check>  mode: per_variable 
 #>   Observed matrix: consistent given rounding.
 #>   Disattenuated (per-variable reliabilities (min 0.74)): CONSISTENT.
-#>     Not corrected, because the diagonal has no reliability for them: variable(s) 3.
+#>     Not corrected, because their reliability is 1 or was not given: variable(s) 3.
 #>     Largest corrected correlation (at reported values): 0.77.
 #>     Valid only if reliability >= 0.596 (rounding-aware; boundary at exact reported values: 0.602) (it loses positive semidefiniteness below that).
 #>     (Thresholds shown are for the common-reliability model; per-variable critical reliabilities are a separate step.)

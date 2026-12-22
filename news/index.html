@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,24 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.19.0" id="port-0190">port 0.19.0<a class="anchor" aria-label="anchor" href="#port-0190"></a></h2>
+<p>This version separates reading a table from testing it. The functions that test a table report bad input and never repair it. All tidying is done by the new <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code>.</p>
+<ul><li>New function <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code> turns a printed table into numbers: correlations, decimals per cell, significance level per cell, and the values on the diagonal. It lists every change it made. The levels of the significance symbols are set with <code>key</code>; the default is that of the APA, and a message says when it was used. Different characters for one symbol, such as the many asterisks and crosses of Unicode, count as the same. A symbol that is not in the key is an error.</li>
+<li>New function <code><a href="../reference/check_corr_stars.html">check_corr_stars()</a></code> tests whether the significance level of each cell is possible for the printed correlation and the sample size. It takes levels, not symbols, allows for rounding and for a sample size that differs between cells, and needs to know the number of tails.</li>
+<li>Breaking: the functions that test a table take only numbers. They stop at text and at cells given in one triangle only. <code>decimals</code> is always required, and so is <code>reliability_decimals</code> if there are reliabilities. Use <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code> first, then <code>tab$R</code>, <code>tab$decimals</code>, <code>tab$diagonal</code> and <code>tab$diagonal_decimals</code>.</li>
+<li>Breaking: values outside -1 to 1 are an error in every function. <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code> answered <code>inconsistent</code> before, at the tier <code>precheck</code>, which no longer exists. <code>detail</code> is no longer part of its result.</li>
+<li>Breaking: triangles that differ by more than 1e-8 are an error. Differences up to 1e-4 were averaged before, with a warning.</li>
+<li>Every correlation of exactly 0 gives a warning, because it may stand for a blank or non-significant cell. Before, only an unusual number of zeros did. Zeros are common: 38% of the MetaBUS tables have at least one, so this warning alone says little.</li>
+<li>
+<code><a href="../reference/check_corr_input.html">check_corr_input()</a></code> has the new problems <code>not_numeric</code> and <code>one_sided</code>. <code>range</code> is now an error. <code>false_digits</code> and <code>typed_decimals</code> moved to <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code>.</li>
+<li>
+<code>decimals</code> or <code>delta</code> as a matrix with the same number in every cell gives exactly the same result as one number.</li>
+<li>A value beyond 1 only by floating-point noise, as <code><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor()</a></code> can return for proportional columns, no longer makes a table <code>inconsistent</code> with <code>delta = 0</code>.</li>
+<li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> also names the uncorrected variables if their reliability is given as 1, not only on the diagonal.</li>
+<li>The Shiny app reads files with <code><a href="../reference/parse_corr_table.html">parse_corr_table()</a></code>. It accepts significance symbols, and shows what was changed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.18.0" id="port-0180">port 0.18.0<a class="anchor" aria-label="anchor" href="#port-0180"></a></h2>
 <ul><li>Tables given as text: digits that Excel adds to stored values (0.28999999999999998 for .29) are rounded away (to 15 significant digits) before the decimals are counted, with a warning. This includes reliabilities on the diagonal. port counted 17 decimals before, and called some valid tables <code>inconsistent</code>.</li>

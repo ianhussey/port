@@ -15,7 +15,7 @@ the units of reporting precision:"><meta property="og:image" content="https://ia
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@ the units of reporting precision:</p>
 
 
 <dl><dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
-<dd><p>A correlation table, as numbers or text, as for <code><a href="check_corr_psd.html">check_corr_psd()</a></code>. Missing
+<dd><p>A correlation table, as for <code><a href="check_corr_psd.html">check_corr_psd()</a></code>. Missing
 off-diagonal cells may be <code>NA</code> (symmetrically).</p></dd>
 
 
@@ -111,7 +111,7 @@ the same quantity as <code>excusable_delta</code>)</p></div>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="op">-</span><span class="fl">0.9</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">excusable_delta</span><span class="op">(</span><span class="va">R</span><span class="op">)</span>   <span class="co"># far above 0.005: 2dp rounding cannot excuse it</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.4000006</span>
-<span class="r-in"><span><span class="fu">excusable_delta</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span>   <span class="co"># ~0</span></span></span>
+<span class="r-in"><span><span class="fu">excusable_delta</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">1</span>, <span class="fl">0.4</span>, <span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">3</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>   <span class="co"># ~0</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
 </code></pre></div>
     </div>

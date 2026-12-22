@@ -23,7 +23,7 @@ inconsistent_triples(
 
 - R:
 
-  A correlation table, as numbers or text, as for
+  A correlation table, as for
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
   Missing (`NA`) cells are free in `[-1, 1]`, so a triple containing one
   is never flagged.
@@ -32,7 +32,7 @@ inconsistent_triples(
 
   Rounding precision, one number or a matrix with one per cell, as in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
-  One of them is required unless `R` is text.
+  One of them is required.
 
 - rounding:
 

@@ -1,5 +1,10 @@
 # Package index
 
+## Reading a printed table
+
+- [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+  : Read a correlation table as it is printed
+
 ## Testing a reported matrix
 
 Is any positive semidefinite matrix consistent with the rounded values?
@@ -13,6 +18,10 @@ Is any positive semidefinite matrix consistent with the rounded values?
 
 - [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
   : Check a correlation table for typing and reading errors
+
+- [`check_corr_stars()`](https://ianhussey.github.io/port/reference/check_corr_stars.md)
+  : Check significance levels against the correlations and the sample
+  size
 
 - [`certificate()`](https://ianhussey.github.io/port/reference/certificate.md)
   :

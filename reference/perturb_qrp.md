@@ -226,5 +226,6 @@ fab$changes
 #> 8     5     9   0.2   0.06
 #> 9     5    10  -0.02  0.08
 check_corr_psd(fab$R, decimals = 2)$verdict
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or non-significant cells must be NA. Cells: (2,5).
 #> [1] "consistent"
 ```

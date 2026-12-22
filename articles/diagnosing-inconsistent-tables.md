@@ -4,12 +4,9 @@
 
 library(port)
 
-# Read a correlation table transcribed from an article (lower triangle filled in).
+# Read a correlation table transcribed from an article, with both triangles filled in.
 read_table <- function(file) {
-  R <- as.matrix(read.csv(file, row.names = 1, check.names = FALSE))
-  R[upper.tri(R)] <- t(R)[upper.tri(R)]
-  diag(R) <- 1
-  R
+  as.matrix(read.csv(file, row.names = 1, check.names = FALSE))
 }
 ```
 
@@ -44,8 +41,12 @@ colnames(haar)[9:10]
 haar[9, 10]
 #> [1] 0.79
 check_corr_psd(haar, decimals = 2)$verdict
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (3,4) Total Hours Worked & Organizational Size.
 #> [1] "inconsistent"
 localize_psd_fault(haar, decimals = 2)
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (3,4) Total Hours Worked & Organizational Size.
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
 #>   Verdict: CELL - If only one value is wrong, it is this cell 
@@ -76,11 +77,15 @@ are inconsistent on their own:
 ``` r
 
 implied_interval(haar, cells = cbind(9, 10), decimals = 2)
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (3,4) Total Hours Worked & Organizational Size.
 #> # A tibble: 1 × 12
 #>       i     j reported     lo      hi box_lo box_hi required_edit hold  status var_i var_j
 #>   <int> <int>    <dbl>  <dbl>   <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>  <chr> <chr>
 #> 1     9    10     0.79 -0.950 0.00408  0.785  0.795        -0.781 box   feasi… Job … Turn…
 inconsistent_triples(haar, decimals = 2)
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (3,4) Total Hours Worked & Organizational Size.
 #> # A tibble: 4 × 7
 #>       i     j     k box_max_det var_i                var_j            var_k              
 #>   <int> <int> <int>       <dbl> <chr>                <chr>            <chr>              
@@ -100,6 +105,8 @@ against .005 for two-decimal rounding.
 ``` r
 
 excusable_delta(haar)
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (3,4) Total Hours Worked & Organizational Size.
 #> [1] 0.191
 ```
 
@@ -151,6 +158,8 @@ correlations were computed with pairwise deletion.
 
 hyun <- read_table("diagnosing/hyun_2015.csv")
 loc <- localize_psd_fault(hyun, decimals = 2)
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (6,8) Subsidiary age & GDP.
 loc
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
@@ -180,6 +189,8 @@ geographic distance):
 ``` r
 
 tr <- inconsistent_triples(hyun, decimals = 2)
+#> Warning: Check the input. 1 correlation is exactly 0. Values that stand for blank or
+#> non-significant cells must be NA. Cells: (6,8) Subsidiary age & GDP.
 tr$variables <- apply(tr[, c("i", "j", "k")], 1, function(v) paste(colnames(hyun)[v], collapse = " / "))
 tr[, c("variables", "box_max_det")]
 #> # A tibble: 4 × 2

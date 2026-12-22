@@ -15,7 +15,7 @@ function to see the list, or to check a table before testing it."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,8 +69,7 @@ function to see the list, or to check a table before testing it.</p>
 
 
 <dl><dt id="arg-r">R<a class="anchor" aria-label="anchor" href="#arg-r"></a></dt>
-<dd><p>A correlation table, as for <code><a href="check_corr_psd.html">check_corr_psd()</a></code>. Text keeps the trailing
-zeros that numbers lose, so it allows one more check.</p></dd>
+<dd><p>A correlation table, as for <code><a href="check_corr_psd.html">check_corr_psd()</a></code>.</p></dd>
 
 
 <dt id="arg-decimals">decimals<a class="anchor" aria-label="anchor" href="#arg-decimals"></a></dt>
@@ -99,28 +98,26 @@ and <code>message</code>. It has no rows if nothing was found.</p>
 
 
 <p>Problems with severity <code>"error"</code> have to be solved before the table can be
-tested:</p><ul><li><p><code>names_order</code>, <code>reliability_order</code>: the rows, or the named reliabilities, are
+tested:</p><ul><li><p><code>not_numeric</code>: the table has text. It is then the only problem listed. Use
+<code><a href="parse_corr_table.html">parse_corr_table()</a></code> first.</p></li>
+<li><p><code>names_order</code>, <code>reliability_order</code>: the rows, or the named reliabilities, are
 in another order than the columns.</p></li>
 <li><p><code>diagonal</code>: the diagonal is not 1. It may hold reliabilities.</p></li>
+<li><p><code>one_sided</code>: cells with a value in one triangle only.</p></li>
 <li><p><code>triangles</code>: the two triangles differ.</p></li>
 <li><p><code>decimal_point</code>: whole numbers of 2 or more, such as 35 for .35 or 5 for .05.</p></li>
 <li><p><code>minus_sign</code>: values between 2 and 3, such as 2.12. The text of some PDFs has a 2
 in place of a minus sign (2.12 for -.12).</p></li>
+<li><p><code>range</code>: other values beyond 1 or -1.</p></li>
 <li><p><code>reliability_range</code>: a reliability outside (0, 1].</p></li>
-</ul><p>Problems with severity <code>"warning"</code>:</p><ul><li><p><code>range</code>: a correlation beyond 1 or -1. The table is then <code>inconsistent</code>.</p></li>
-<li><p><code>false_digits</code>: for tables given as text only, values with more than 15 digits, as
-Excel stores them (0.28999999999999998 for .29). They are rounded to 15
-significant digits.</p></li>
-<li><p><code>more_decimals</code>: values with more decimals than declared.</p></li>
+</ul><p>Problems with severity <code>"warning"</code>:</p><ul><li><p><code>more_decimals</code>: values with more decimals than declared.</p></li>
 <li><p><code>fewer_decimals</code>: too many values end in zero for the declared decimals, or for
 the largest number of decimals in the table if none are declared (binomial test
 against one in ten, p &lt; .001). Some cells probably have fewer decimals, which can
 make a valid table look inconsistent.</p></li>
-<li><p><code>typed_decimals</code>: for tables given as text only, values typed with fewer
-decimals than the others, such as .5, which may be .50 or .05. Only if other
-values keep their zero at the end, because spreadsheets drop them all.</p></li>
-<li><p><code>zeros</code>: many correlations of exactly 0 but few close to it (Poisson test,
-p &lt; .001). They may stand for blank or non-significant cells.</p></li>
+<li><p><code>zeros</code>: correlations of exactly 0. They can be real, or stand for blank or
+non-significant cells, which must be <code>NA</code>. The message says so if there are many of
+them and few values close to 0 (Poisson test, p &lt; .001).</p></li>
 <li><p><code>perfect</code>: a correlation of exactly 1 or -1 off the diagonal.</p></li>
 <li><p><code>duplicate</code>: two variables with the same correlations with all others (tables
 with 6 or more variables).</p></li>
@@ -128,7 +125,7 @@ with 6 or more variables).</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="check_corr_psd.html">check_corr_psd()</a></code></p></div>
+    <div class="dont-index"><p><code><a href="check_corr_psd.html">check_corr_psd()</a></code>, <code><a href="parse_corr_table.html">parse_corr_table()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -140,18 +137,6 @@ with 6 or more variables).</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     1 of 3 correlations is a whole number such as 28, probably typed</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     without the decimal point (35 for .35, 5 for .05). Correct the values.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     at: (2,3)</span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># As text, .5 differs from .50</span></span></span>
-<span class="r-in"><span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1"</span>, <span class="st">".35"</span>, <span class="st">".42"</span>, <span class="st">".5"</span>,</span></span>
-<span class="r-in"><span>              <span class="st">".35"</span>, <span class="st">"1"</span>, <span class="st">".20"</span>, <span class="st">".31"</span>,</span></span>
-<span class="r-in"><span>              <span class="st">".42"</span>, <span class="st">".20"</span>, <span class="st">"1"</span>, <span class="st">".17"</span>,</span></span>
-<span class="r-in"><span>              <span class="st">".5"</span>, <span class="st">".31"</span>, <span class="st">".17"</span>, <span class="st">"1"</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">check_corr_input</span><span class="op">(</span><span class="va">R</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;corr_input_check&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   warning: typed_decimals</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     Values typed with fewer decimals than the others, such as .5. A zero</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     may be missing at the end (.5 for .50) or after the point (.5 for .05).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     at: (1,4)</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

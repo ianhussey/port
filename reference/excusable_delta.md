@@ -16,7 +16,7 @@ excusable_delta(R, tol = 1e-06)
 
 - R:
 
-  A correlation table, as numbers or text, as for
+  A correlation table, as for
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
   Missing off-diagonal cells may be `NA` (symmetrically).
 
@@ -64,6 +64,6 @@ in
 R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 excusable_delta(R)   # far above 0.005: 2dp rounding cannot excuse it
 #> [1] 0.4000006
-excusable_delta(diag(3))   # ~0
+excusable_delta(matrix(c(1, 0.3, 0.2, 0.3, 1, 0.4, 0.2, 0.4, 1), 3, 3))   # ~0
 #> [1] 0
 ```

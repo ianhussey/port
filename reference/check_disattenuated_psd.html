@@ -21,7 +21,7 @@ correlations and the reliabilities is taken into account."><meta property="og:im
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,13 +106,13 @@ model.</p></dd>
 
 <dt id="arg-decimals">decimals<a class="anchor" aria-label="anchor" href="#arg-decimals"></a></dt>
 <dd><p>Decimals the correlations were rounded to (sets the box on
-R): one number, or a matrix with one per cell. Required unless <code>R</code> is text.</p></dd>
+R): one number, or a matrix with one per cell. Required.</p></dd>
 
 
 <dt id="arg-reliability-decimals">reliability_decimals<a class="anchor" aria-label="anchor" href="#arg-reliability-decimals"></a></dt>
 <dd><p>Decimals the reliabilities were rounded to (sets
 the box on the reliabilities): one number, or one per variable. Required if
-<code>reliability</code> is given, unless the reliabilities are text on the diagonal. Use <code>Inf</code> to treat reliabilities as exact.</p></dd>
+<code>reliability</code> is given. Use <code>Inf</code> to treat reliabilities as exact.</p></dd>
 
 
 <dt id="arg-max-plausible-r">max_plausible_r<a class="anchor" aria-label="anchor" href="#arg-max-plausible-r"></a></dt>
@@ -264,7 +264,7 @@ reliability coefficient twenty. <em>Psychometrika, 30</em>(3), 357-370.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;corr_disattenuation_check&gt;  mode: per_variable </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Observed matrix: consistent given rounding.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Disattenuated (per-variable reliabilities (min 0.74)): CONSISTENT.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     Not corrected, because the diagonal has no reliability for them: variable(s) 3.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     Not corrected, because their reliability is 1 or was not given: variable(s) 3.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Largest corrected correlation (at reported values): 0.77.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Valid only if reliability &gt;= 0.596 (rounding-aware; boundary at exact reported values: 0.602) (it loses positive semidefiniteness below that).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     (Thresholds shown are for the common-reliability model; per-variable critical reliabilities are a separate step.)</span>

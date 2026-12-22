@@ -23,16 +23,16 @@ check_witness(
 
 - R:
 
-  The reported correlation table: a square matrix or data frame with
-  ones on the diagonal. One triangle is enough, and an empty diagonal
-  means 1. The values can also be text, as printed (`".50"`, `"-.12**"`,
-  a dash for an empty cell), with the variable names as row names or in
-  a first column. Text keeps trailing zeros, so `decimals` can then be
-  left out. Small asymmetries are symmetrized with a warning; large ones
-  error. `p >= 2` is required. Off-diagonal `NA` entries (symmetric) are
-  allowed and are freed to `[-1, 1]`: verdicts then hold for *every*
-  possible value of the missing cells (an `inconsistent` is the stronger
-  claim "inconsistent whatever the unreported values were").
+  The reported correlation table: a symmetric matrix or data frame of
+  numbers with ones on the diagonal and at least 2 variables. Use `NA`,
+  in both triangles, for cells that were not reported. They are freed to
+  `[-1, 1]`: verdicts then hold for *every* possible value of the
+  missing cells (an `inconsistent` is the stronger claim "inconsistent
+  whatever the unreported values were"). A value outside `[-1, 1]` is an
+  error, since it was typed or read wrongly. For a table as it is
+  printed, with text, stars or one empty triangle, use
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+  first.
 
 - witness:
 
@@ -43,11 +43,10 @@ check_witness(
 
   Decimal places the off-diagonals were rounded to: a single integer, or
   a `p x p` symmetric matrix for mixed-precision tables. Required unless
-  `delta` is given or `R` is text, where it is counted in each cell.
-  There is no default, because R drops trailing zeros (.50 becomes 0.5),
-  so only the article can tell. Declaring too many decimals makes the
-  box too narrow and can flag a valid table, so a warning is given if
-  every reported value fits fewer decimals.
+  `delta` is given. There is no default, because R drops trailing zeros
+  (.50 becomes 0.5), so only the article can tell. Declaring too many
+  decimals makes the box too narrow and can flag a valid table, so a
+  warning is given if every reported value fits fewer decimals.
 
 - delta:
 
@@ -86,10 +85,7 @@ The rounding ranges are those of
 [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
 and so is the bound: for the witness reported by
 [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
-`b_upper` is the same number. Reported entries outside `[-1, 1]` even at
-the nearest end of their range are not examined here;
-[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
-reports them at tier `precheck`.
+`b_upper` is the same number.
 
 ## See also
 

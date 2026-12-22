@@ -60,11 +60,8 @@ its inaccuracy never invalidates the certificate.
 
 ### Tiers
 
-1.  `precheck`: if any reported `|R_ij| − δ > 1`, the entry is out of
-    range even at its nearest box edge: immediately inconsistent.
-    `O(p²)`, no eigendecomposition.
-2.  `witness`: the rigorous bound above (primary path, all `p`).
-3.  `pocs`: a self-contained escalation (alternating projections onto
+1.  `witness`: the rigorous bound above (primary path, all `p`).
+2.  `pocs`: a self-contained escalation (alternating projections onto
     the box and the PSD cone) used when the cheap tiers settle nothing.
     It finds an in-box PSD matrix or, from the gap between the two sets,
     an inconsistency certificate; see below.
@@ -162,16 +159,47 @@ also supports:
 - **per-cell precision**: `decimals` (or `delta`) may be a `p × p`
   matrix for mixed-precision tables, here and in the other functions
   that take `decimals`;
-- **tables as printed**: one triangle is enough, and the values can be
-  text (`".50"`, `"-.12**"`), as from
-  `read.csv(file, colClasses = "character")`. The decimals are then
-  counted in each cell (but see the [Excel
-  problem](#known-failure-case-false-precision-from-excel) below).
-  Results name the variables;
 - **missing cells**: symmetric `NA` off-diagonals are freed to
   `[-1, 1]`, so a verdict holds for *every* value the missing entries
   could take; an `inconsistent` with missing cells is the stronger claim
   “inconsistent whatever the unreported values were”.
+
+### From a printed table to numbers
+
+The functions that test a table take only numbers. They stop at text, at
+a cell given in one triangle only, and at values outside -1 to 1 (35 for
+.35), and warn about values that look mistyped. They never repair
+anything.
+
+[`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+does the tidying. It reads one triangle or both, typographic minus
+signs, dashes, significance symbols and the variable names, counts the
+decimals of each cell, and lists every change so that you can compare it
+with the article:
+
+``` r
+
+printed <- read.csv("table2.csv", colClasses = "character")
+tab <- parse_corr_table(printed, key = c("*" = .05, "**" = .01))
+tab$changes
+check_corr_psd(tab$R, decimals = tab$decimals)
+```
+
+### Do the stars fit?
+
+The p-value of a Pearson correlation follows from r and
+n. [`check_corr_stars()`](https://ianhussey.github.io/port/reference/check_corr_stars.md)
+flags cells whose significance symbol is not possible for the printed
+correlation and sample size. It finds errors that leave the matrix
+possible, such as a misplaced decimal point:
+
+``` r
+
+check_corr_stars(tab$R, tab$sig, n = 120, tails = 2, decimals = tab$decimals)
+```
+
+Take the key, n and the number of tails from the article. If one of them
+is wrong, many correct cells are flagged.
 
 ### Known failure case: false precision from Excel
 
@@ -184,10 +212,11 @@ Excel stores .29 as `0.28999999999999998`, although the cell shows 0.29.
 The extra digits appear when the value is read as text, for example with
 `readxl::read_excel(col_types = "text")`, or when a column mixes numbers
 with dashes or stars. Code that counts digits then finds 17 decimals
-instead of 2. port rounds such values to 15 significant digits, with a
-warning, before it counts decimals in a table given as text, and stops
-if `decimals` is above 15, but your own code may not, and a value such
-as 9 would pass.
+instead of 2.
+[`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+rounds such values to 15 significant digits, with a warning, before it
+counts decimals, and the tests stop if `decimals` is above 15, but your
+own code may not, and a value such as 9 would pass.
 
 ``` r
 

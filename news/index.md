@@ -1,5 +1,61 @@
 # Changelog
 
+## port 0.19.0
+
+This version separates reading a table from testing it. The functions
+that test a table report bad input and never repair it. All tidying is
+done by the new
+[`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md).
+
+- New function
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+  turns a printed table into numbers: correlations, decimals per cell,
+  significance level per cell, and the values on the diagonal. It lists
+  every change it made. The levels of the significance symbols are set
+  with `key`; the default is that of the APA, and a message says when it
+  was used. Different characters for one symbol, such as the many
+  asterisks and crosses of Unicode, count as the same. A symbol that is
+  not in the key is an error.
+- New function
+  [`check_corr_stars()`](https://ianhussey.github.io/port/reference/check_corr_stars.md)
+  tests whether the significance level of each cell is possible for the
+  printed correlation and the sample size. It takes levels, not symbols,
+  allows for rounding and for a sample size that differs between cells,
+  and needs to know the number of tails.
+- Breaking: the functions that test a table take only numbers. They stop
+  at text and at cells given in one triangle only. `decimals` is always
+  required, and so is `reliability_decimals` if there are reliabilities.
+  Use
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md)
+  first, then `tab$R`, `tab$decimals`, `tab$diagonal` and
+  `tab$diagonal_decimals`.
+- Breaking: values outside -1 to 1 are an error in every function.
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)
+  answered `inconsistent` before, at the tier `precheck`, which no
+  longer exists. `detail` is no longer part of its result.
+- Breaking: triangles that differ by more than 1e-8 are an error.
+  Differences up to 1e-4 were averaged before, with a warning.
+- Every correlation of exactly 0 gives a warning, because it may stand
+  for a blank or non-significant cell. Before, only an unusual number of
+  zeros did. Zeros are common: 38% of the MetaBUS tables have at least
+  one, so this warning alone says little.
+- [`check_corr_input()`](https://ianhussey.github.io/port/reference/check_corr_input.md)
+  has the new problems `not_numeric` and `one_sided`. `range` is now an
+  error. `false_digits` and `typed_decimals` moved to
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md).
+- `decimals` or `delta` as a matrix with the same number in every cell
+  gives exactly the same result as one number.
+- A value beyond 1 only by floating-point noise, as
+  [`cor()`](https://rdrr.io/r/stats/cor.html) can return for
+  proportional columns, no longer makes a table `inconsistent` with
+  `delta = 0`.
+- [`check_disattenuated_psd()`](https://ianhussey.github.io/port/reference/check_disattenuated_psd.md)
+  also names the uncorrected variables if their reliability is given as
+  1, not only on the diagonal.
+- The Shiny app reads files with
+  [`parse_corr_table()`](https://ianhussey.github.io/port/reference/parse_corr_table.md).
+  It accepts significance symbols, and shows what was changed.
+
 ## port 0.18.0
 
 - Tables given as text: digits that Excel adds to stored values

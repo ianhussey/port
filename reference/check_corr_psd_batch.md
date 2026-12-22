@@ -67,15 +67,14 @@ attainable minimum eigenvalue, when the SDP tier ran), and `message`.
 ## Examples
 
 ``` r
-good <- diag(3)
+good <- matrix(c(1, 0.3, 0.2, 0.3, 1, 0.4, 0.2, 0.4, 1), 3, 3)
 bad  <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 check_corr_psd_batch(list(good = good, bad = bad), decimals = 2)
-#> Warning: Table good: Check the input. 3 correlations are exactly 0, but only 0 are close to it. If the zeros stand for blank or non-significant cells, set them to NA. Cells: (1,2), (1,3), (2,3).
 #> POCS escalation tier fired on 0 of 2 matrices (0.0%); SDP tier on 0.
 #> # A tibble: 2 × 15
 #>   id    verdict  tier  certified boundary margin b_upper delta     p r_min r_max
 #>   <chr> <chr>    <chr> <lgl>     <lgl>     <dbl>   <dbl> <dbl> <int> <dbl> <dbl>
-#> 1 good  consist… witn… TRUE      FALSE      1      1.00  0.005     3   0     0  
-#> 2 bad   inconsi… witn… TRUE      FALSE     -0.79  -0.790 0.005     3  -0.9   0.9
+#> 1 good  consist… witn… TRUE      FALSE     0.589   0.589 0.005     3   0.2   0.4
+#> 2 bad   inconsi… witn… TRUE      FALSE    -0.79   -0.790 0.005     3  -0.9   0.9
 #> # ℹ 4 more variables: r_mean <dbl>, r_sd <dbl>, t_hat <dbl>, message <chr>
 ```

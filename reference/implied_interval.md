@@ -24,7 +24,7 @@ implied_interval(
 
 - R:
 
-  A correlation table, as numbers or text, as for
+  A correlation table, as for
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
   Up to one off-diagonal entry per interrogated cell may be `NA`
   (missing); all other off-diagonals must be finite.
@@ -39,8 +39,8 @@ implied_interval(
 
   Rounding precision, one number or a matrix with one per cell (as in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md)),
-  one of which is required unless `R` is text. Used for the
-  `required_edit` of reported cells and for the box path.
+  one of which is required. Used for the `required_edit` of reported
+  cells and for the box path.
 
 - hold:
 
