@@ -94,15 +94,12 @@ tibble(`finest decimal place used` = maxdp) |>
 
 ## Screening the whole corpus
 
-`check_corr_psd_batch()` runs the rigorous check and returns a tidy table (`id`, `verdict`, `certified`, `margin`, `delta`, `p`, ...). It takes one `decimals` for all its matrices, so it is called once per matrix here. This is the one step that touches all `r format(length(matrixList), big.mark = ",")` matrices; it takes a couple of minutes and is cached.
+`check_corr_psd_batch()` runs the rigorous check and returns a tidy table (`id`, `verdict`, `certified`, `margin`, `delta`, `p`, ...). `decimals` is a list with the decimals of every cell of every table. This is the one step that touches all `r format(length(matrixList), big.mark = ",")` matrices; it takes a couple of minutes and is cached.
 
 ```{r screen}
 screen <- cache("../data/processed/metabus_screen.rds",
-                future_map(names(matrixList), \(id)
-                  check_corr_psd_batch(matrixList[id], quiet = TRUE,
-                                       decimals = cell_decimals(matrixList[[id]])),
-                  .options = furrr_options(packages = "port")) |>
-                  bind_rows())
+                check_corr_psd_batch(matrixList, quiet = TRUE,
+                                     decimals = lapply(matrixList, cell_decimals)))
 
 screen |>
   count(verdict) |>
@@ -246,7 +243,7 @@ The table quantifies which features carry the most weight. Geometrically, more v
 
 ## Severity and localization (resumable, batched deep dive)
 
-The interpretable severity number is `excusable_delta()`: the smallest per-cell reporting imprecision that would make a matrix consistent, in the same units as `delta`. And `localize_psd_fault()` says *where* the violation lives and whether it is structurally benign. Both are far heavier than the screen (seconds per matrix), so the deep dive processes the inconsistent matrices **in parallel batches (via `furrr`/`future`), writing each completed batch to disk**. Each batch is analysed across worker processes; a run then resumes from what is already saved and works only on the matrices still outstanding, so the full set can be completed across several renders — or survive an interruption — without repeating any work. `localize_psd_fault()` needs one precision for the whole table, so it gets the smallest number of decimals found in the table. For the few tables that are inconsistent only because of their three-decimal cells, it then finds no fault at two decimals (localization `none`). `MAX_PER_RUN` bounds how many *new* matrices a single render processes (the full set is large; at a few seconds each a complete pass takes a while, so cap it and re-render to continue).
+The interpretable severity number is `excusable_delta()`: the smallest per-cell reporting imprecision that would make a matrix consistent, in the same units as `delta`. And `localize_psd_fault()` says *where* the violation lives and whether it is structurally benign. Both are far heavier than the screen (seconds per matrix), so the deep dive processes the inconsistent matrices **in parallel batches (via `furrr`/`future`), writing each completed batch to disk**. Each batch is analysed across worker processes; a run then resumes from what is already saved and works only on the matrices still outstanding, so the full set can be completed across several renders — or survive an interruption — without repeating any work. Both use the same decimals per cell as the screen. `MAX_PER_RUN` bounds how many *new* matrices a single render processes (the full set is large; at a few seconds each a complete pass takes a while, so cap it and re-render to continue).
 
 ```{r deep-setup}
 DEEP_FILE   <- "../data/processed/metabus_deep.rds"
@@ -263,7 +260,7 @@ target_ids <- screen$id[screen$verdict == "inconsistent"]
 # they must occupy) captured as a nested tibble for the cell-level export below.
 # Takes the matrix explicitly so only a batch's matrices ship to the workers.
 analyse_one <- function(id, M) {
-  lf   <- localize_psd_fault(M, decimals = min(cell_decimals(M)))
+  lf   <- localize_psd_fault(M, decimals = cell_decimals(M))
   sev  <- lf$severity
   st   <- lf$structural
   recs <- lf$evidence$sole_culprit_cells               # component A: sole culprits
@@ -280,9 +277,7 @@ analyse_one <- function(id, M) {
     id = id, p = nrow(M),
     min_eig = min(eigen(M, symmetric = TRUE, only.values = TRUE)$values),
     margin = sev$witness_margin,
-    # not part of the localizer's result if it finds no fault at its precision
-    excusable_delta = if (is.null(sev$excusable_delta) || is.na(sev$excusable_delta))
-      excusable_delta(M) else sev$excusable_delta,
+    excusable_delta = sev$excusable_delta,
     severity_max = sev$severity_max,
     severity_frob = sev$severity_frob,
     best_lambda_min = sev$best_lambda_min,
@@ -418,12 +413,13 @@ add_cell_context <- function(id, tbl) {
   if (is.null(tbl) || nrow(tbl) == 0L) return(NULL)
   M  <- matrixList[[id]]
   vn <- rownames(M); if (is.null(vn)) vn <- as.character(seq_len(nrow(M)))
-  DELTA <- 0.5 * 10^-min(cell_decimals(M))   # half-width used by the localizer
+  # half-width of each cell's rounding range
+  half <- 0.5 * 10^-cell_decimals(M)[cbind(tbl$i, tbl$j)]
   tibble(
     id = id, i = tbl$i, j = tbl$j, var_i = vn[tbl$i], var_j = vn[tbl$j],
     reported_r = tbl$reported,
-    rounding_lo = round(tbl$reported - DELTA, 4),
-    rounding_hi = round(tbl$reported + DELTA, 4),
+    rounding_lo = round(tbl$reported - half, 4),
+    rounding_hi = round(tbl$reported + half, 4),
     implied_lo = round(tbl$implied_lo, 4),
     implied_hi = round(tbl$implied_hi, 4),
     required_edit = round(tbl$required_edit, 4))
@@ -491,7 +487,7 @@ check_corr_psd(worst, decimals = cell_decimals(worst))
 ```
 
 ```{r ex-worst-localize}
-localize_psd_fault(worst, decimals = min(cell_decimals(worst)))
+localize_psd_fault(worst, decimals = cell_decimals(worst))
 ```
 
 ### A marginal inconsistency

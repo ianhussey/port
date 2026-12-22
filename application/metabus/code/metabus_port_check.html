@@ -3257,22 +3257,19 @@ vertical-align: -.125em;
 </section>
 <section id="screening-the-whole-corpus" class="level2">
 <h2 class="anchored" data-anchor-id="screening-the-whole-corpus">Screening the whole corpus</h2>
-<p><code>check_corr_psd_batch()</code> runs the rigorous check and returns a tidy table (<code>id</code>, <code>verdict</code>, <code>certified</code>, <code>margin</code>, <code>delta</code>, <code>p</code>, …). It takes one <code>decimals</code> for all its matrices, so it is called once per matrix here. This is the one step that touches all 12,547 matrices; it takes a couple of minutes and is cached.</p>
+<p><code>check_corr_psd_batch()</code> runs the rigorous check and returns a tidy table (<code>id</code>, <code>verdict</code>, <code>certified</code>, <code>margin</code>, <code>delta</code>, <code>p</code>, …). <code>decimals</code> is a list with the decimals of every cell of every table. This is the one step that touches all 12,547 matrices; it takes a couple of minutes and is cached.</p>
 <div class="cell">
 <details open class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>screen <span class="ot">&lt;-</span> <span class="fu">cache</span>(<span class="st">&quot;../data/processed/metabus_screen.rds&quot;</span>,</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                <span class="fu">future_map</span>(<span class="fu">names</span>(matrixList), \(id)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">check_corr_psd_batch</span>(matrixList[id], <span class="at">quiet =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">decimals =</span> <span class="fu">cell_decimals</span>(matrixList[[id]])),</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">.options =</span> <span class="fu">furrr_options</span>(<span class="at">packages =</span> <span class="st">&quot;port&quot;</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">bind_rows</span>())</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>screen <span class="sc">|&gt;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(verdict) <span class="sc">|&gt;</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">&quot;Verdict distribution across the corpus&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                <span class="fu">check_corr_psd_batch</span>(matrixList, <span class="at">quiet =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                                     <span class="at">decimals =</span> <span class="fu">lapply</span>(matrixList, cell_decimals)))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>screen <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(verdict) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">&quot;Verdict distribution across the corpus&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -3644,7 +3641,7 @@ vertical-align: -.125em;
 </section>
 <section id="severity-and-localization-resumable-batched-deep-dive" class="level2">
 <h2 class="anchored" data-anchor-id="severity-and-localization-resumable-batched-deep-dive">Severity and localization (resumable, batched deep dive)</h2>
-<p>The interpretable severity number is <code>excusable_delta()</code>: the smallest per-cell reporting imprecision that would make a matrix consistent, in the same units as <code>delta</code>. And <code>localize_psd_fault()</code> says <em>where</em> the violation lives and whether it is structurally benign. Both are far heavier than the screen (seconds per matrix), so the deep dive processes the inconsistent matrices <strong>in parallel batches (via <code>furrr</code>/<code>future</code>), writing each completed batch to disk</strong>. Each batch is analysed across worker processes; a run then resumes from what is already saved and works only on the matrices still outstanding, so the full set can be completed across several renders — or survive an interruption — without repeating any work. <code>localize_psd_fault()</code> needs one precision for the whole table, so it gets the smallest number of decimals found in the table. For the few tables that are inconsistent only because of their three-decimal cells, it then finds no fault at two decimals (localization <code>none</code>). <code>MAX_PER_RUN</code> bounds how many <em>new</em> matrices a single render processes (the full set is large; at a few seconds each a complete pass takes a while, so cap it and re-render to continue).</p>
+<p>The interpretable severity number is <code>excusable_delta()</code>: the smallest per-cell reporting imprecision that would make a matrix consistent, in the same units as <code>delta</code>. And <code>localize_psd_fault()</code> says <em>where</em> the violation lives and whether it is structurally benign. Both are far heavier than the screen (seconds per matrix), so the deep dive processes the inconsistent matrices <strong>in parallel batches (via <code>furrr</code>/<code>future</code>), writing each completed batch to disk</strong>. Each batch is analysed across worker processes; a run then resumes from what is already saved and works only on the matrices still outstanding, so the full set can be completed across several renders — or survive an interruption — without repeating any work. Both use the same decimals per cell as the screen. <code>MAX_PER_RUN</code> bounds how many <em>new</em> matrices a single render processes (the full set is large; at a few seconds each a complete pass takes a while, so cap it and re-render to continue).</p>
 <div class="cell">
 <details open class="code-fold">
 <summary>Code</summary>
@@ -3662,7 +3659,7 @@ vertical-align: -.125em;
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># they must occupy) captured as a nested tibble for the cell-level export below.</span></span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Takes the matrix explicitly so only a batch&#39;s matrices ship to the workers.</span></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>analyse_one <span class="ot">&lt;-</span> <span class="cf">function</span>(id, M) {</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  lf   <span class="ot">&lt;-</span> <span class="fu">localize_psd_fault</span>(M, <span class="at">decimals =</span> <span class="fu">min</span>(<span class="fu">cell_decimals</span>(M)))</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  lf   <span class="ot">&lt;-</span> <span class="fu">localize_psd_fault</span>(M, <span class="at">decimals =</span> <span class="fu">cell_decimals</span>(M))</span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  sev  <span class="ot">&lt;-</span> lf<span class="sc">$</span>severity</span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  st   <span class="ot">&lt;-</span> lf<span class="sc">$</span>structural</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  recs <span class="ot">&lt;-</span> lf<span class="sc">$</span>evidence<span class="sc">$</span>sole_culprit_cells               <span class="co"># component A: sole culprits</span></span>
@@ -3679,30 +3676,28 @@ vertical-align: -.125em;
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">id =</span> id, <span class="at">p =</span> <span class="fu">nrow</span>(M),</span>
 <span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_eig =</span> <span class="fu">min</span>(<span class="fu">eigen</span>(M, <span class="at">symmetric =</span> <span class="cn">TRUE</span>, <span class="at">only.values =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>values),</span>
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">margin =</span> sev<span class="sc">$</span>witness_margin,</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># not part of the localizer&#39;s result if it finds no fault at its precision</span></span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">excusable_delta =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(sev<span class="sc">$</span>excusable_delta) <span class="sc">||</span> <span class="fu">is.na</span>(sev<span class="sc">$</span>excusable_delta))</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>      <span class="fu">excusable_delta</span>(M) <span class="cf">else</span> sev<span class="sc">$</span>excusable_delta,</span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_max =</span> sev<span class="sc">$</span>severity_max,</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_frob =</span> sev<span class="sc">$</span>severity_frob,</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">best_lambda_min =</span> sev<span class="sc">$</span>best_lambda_min,</span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">localization_verdict =</span> lf<span class="sc">$</span>verdict,</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_class =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(st<span class="sc">$</span>severity_class)) <span class="cn">NA_character_</span> <span class="cf">else</span> st<span class="sc">$</span>severity_class,</span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_ratio =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(st<span class="sc">$</span>severity_ratio)) <span class="cn">NA_real_</span> <span class="cf">else</span> st<span class="sc">$</span>severity_ratio,</span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_sole =</span> <span class="fu">nrow</span>(sole_cells),</span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">implicated_cells =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(imp)) <span class="cn">NA_character_</span> <span class="cf">else</span></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>      <span class="fu">paste</span>(<span class="fu">sprintf</span>(<span class="st">&quot;(%d,%d)&quot;</span>, imp[, <span class="dv">1</span>], imp[, <span class="dv">2</span>]), <span class="at">collapse =</span> <span class="st">&quot;; &quot;</span>),</span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">sole_cells =</span> <span class="fu">list</span>(sole_cells))</span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="co"># furrr options: parallel-safe RNG stream + load port/tibble on the workers.</span></span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>fo <span class="ot">&lt;-</span> <span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="cn">TRUE</span>, <span class="at">packages =</span> <span class="fu">c</span>(<span class="st">&quot;port&quot;</span>, <span class="st">&quot;tibble&quot;</span>))</span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>empty_deep <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">character</span>(), <span class="at">p =</span> <span class="fu">integer</span>(), <span class="at">min_eig =</span> <span class="fu">double</span>(), <span class="at">margin =</span> <span class="fu">double</span>(),</span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>  <span class="at">excusable_delta =</span> <span class="fu">double</span>(), <span class="at">severity_max =</span> <span class="fu">double</span>(), <span class="at">severity_frob =</span> <span class="fu">double</span>(),</span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">best_lambda_min =</span> <span class="fu">double</span>(), <span class="at">localization_verdict =</span> <span class="fu">character</span>(),</span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">severity_class =</span> <span class="fu">character</span>(), <span class="at">severity_ratio =</span> <span class="fu">double</span>(),</span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_sole =</span> <span class="fu">integer</span>(), <span class="at">implicated_cells =</span> <span class="fu">character</span>(), <span class="at">sole_cells =</span> <span class="fu">list</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">excusable_delta =</span> sev<span class="sc">$</span>excusable_delta,</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_max =</span> sev<span class="sc">$</span>severity_max,</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_frob =</span> sev<span class="sc">$</span>severity_frob,</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">best_lambda_min =</span> sev<span class="sc">$</span>best_lambda_min,</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">localization_verdict =</span> lf<span class="sc">$</span>verdict,</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_class =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(st<span class="sc">$</span>severity_class)) <span class="cn">NA_character_</span> <span class="cf">else</span> st<span class="sc">$</span>severity_class,</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_ratio =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(st<span class="sc">$</span>severity_ratio)) <span class="cn">NA_real_</span> <span class="cf">else</span> st<span class="sc">$</span>severity_ratio,</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_sole =</span> <span class="fu">nrow</span>(sole_cells),</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">implicated_cells =</span> <span class="cf">if</span> (<span class="fu">is.null</span>(imp)) <span class="cn">NA_character_</span> <span class="cf">else</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>      <span class="fu">paste</span>(<span class="fu">sprintf</span>(<span class="st">&quot;(%d,%d)&quot;</span>, imp[, <span class="dv">1</span>], imp[, <span class="dv">2</span>]), <span class="at">collapse =</span> <span class="st">&quot;; &quot;</span>),</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">sole_cells =</span> <span class="fu">list</span>(sole_cells))</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="co"># furrr options: parallel-safe RNG stream + load port/tibble on the workers.</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>fo <span class="ot">&lt;-</span> <span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="cn">TRUE</span>, <span class="at">packages =</span> <span class="fu">c</span>(<span class="st">&quot;port&quot;</span>, <span class="st">&quot;tibble&quot;</span>))</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>empty_deep <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">character</span>(), <span class="at">p =</span> <span class="fu">integer</span>(), <span class="at">min_eig =</span> <span class="fu">double</span>(), <span class="at">margin =</span> <span class="fu">double</span>(),</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>  <span class="at">excusable_delta =</span> <span class="fu">double</span>(), <span class="at">severity_max =</span> <span class="fu">double</span>(), <span class="at">severity_frob =</span> <span class="fu">double</span>(),</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>  <span class="at">best_lambda_min =</span> <span class="fu">double</span>(), <span class="at">localization_verdict =</span> <span class="fu">character</span>(),</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>  <span class="at">severity_class =</span> <span class="fu">character</span>(), <span class="at">severity_ratio =</span> <span class="fu">double</span>(),</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_sole =</span> <span class="fu">integer</span>(), <span class="at">implicated_cells =</span> <span class="fu">character</span>(), <span class="at">sole_cells =</span> <span class="fu">list</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <div class="cell">
@@ -3827,43 +3822,38 @@ vertical-align: -.125em;
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">cell_ambiguous</td>
-<td style="text-align: right;">244</td>
-<td style="text-align: right;">29.4</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">30.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">cell</td>
-<td style="text-align: right;">152</td>
-<td style="text-align: right;">18.3</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">18.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">joint</td>
-<td style="text-align: right;">106</td>
-<td style="text-align: right;">12.8</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">12.7</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">cell_tentative</td>
-<td style="text-align: right;">96</td>
-<td style="text-align: right;">11.6</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">11.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">variable</td>
-<td style="text-align: right;">86</td>
-<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">10.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">triad</td>
-<td style="text-align: right;">77</td>
-<td style="text-align: right;">9.3</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">9.0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">diffuse</td>
-<td style="text-align: right;">59</td>
-<td style="text-align: right;">7.1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">none</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">7.3</td>
 </tr>
 </tbody>
 </table>
@@ -3889,23 +3879,18 @@ vertical-align: -.125em;
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">moderate</td>
-<td style="text-align: right;">236</td>
-<td style="text-align: right;">28.4</td>
+<td style="text-align: right;">239</td>
+<td style="text-align: right;">28.8</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">near-boundary</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">30.1</td>
+<td style="text-align: right;">253</td>
+<td style="text-align: right;">30.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">substantive</td>
-<td style="text-align: right;">334</td>
-<td style="text-align: right;">40.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">NA</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">40.7</td>
 </tr>
 </tbody>
 </table>
@@ -3953,44 +3938,45 @@ vertical-align: -.125em;
 <span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">is.null</span>(tbl) <span class="sc">||</span> <span class="fu">nrow</span>(tbl) <span class="sc">==</span> <span class="dv">0</span>L) <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
 <span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>  M  <span class="ot">&lt;-</span> matrixList[[id]]</span>
 <span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>  vn <span class="ot">&lt;-</span> <span class="fu">rownames</span>(M); <span class="cf">if</span> (<span class="fu">is.null</span>(vn)) vn <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(M)))</span>
-<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>  DELTA <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="dv">10</span><span class="sc">^-</span><span class="fu">min</span>(<span class="fu">cell_decimals</span>(M))   <span class="co"># half-width used by the localizer</span></span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
-<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">id =</span> id, <span class="at">i =</span> tbl<span class="sc">$</span>i, <span class="at">j =</span> tbl<span class="sc">$</span>j, <span class="at">var_i =</span> vn[tbl<span class="sc">$</span>i], <span class="at">var_j =</span> vn[tbl<span class="sc">$</span>j],</span>
-<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">reported_r =</span> tbl<span class="sc">$</span>reported,</span>
-<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">rounding_lo =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>reported <span class="sc">-</span> DELTA, <span class="dv">4</span>),</span>
-<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">rounding_hi =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>reported <span class="sc">+</span> DELTA, <span class="dv">4</span>),</span>
-<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">implied_lo =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>implied_lo, <span class="dv">4</span>),</span>
-<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">implied_hi =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>implied_hi, <span class="dv">4</span>),</span>
-<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">required_edit =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>required_edit, <span class="dv">4</span>))</span>
-<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">Map</span>(add_cell_context, deep<span class="sc">$</span>id, deep<span class="sc">$</span>sole_cells))</span>
-<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">nrow</span>(cells) <span class="sc">&gt;</span> <span class="dv">0</span>L) {</span>
-<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>  cells <span class="ot">&lt;-</span> cells <span class="sc">|&gt;</span></span>
-<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>    <span class="fu">left_join</span>(<span class="fu">select</span>(offenders, id, localization, severity_class, excusable_delta),</span>
-<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>              <span class="at">by =</span> <span class="st">&quot;id&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(excusable_delta), id, <span class="fu">desc</span>(<span class="fu">abs</span>(required_edit)))</span>
-<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(cells, <span class="fu">file.path</span>(OUT_DIR, <span class="st">&quot;metabus_offender_cells.csv&quot;</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Full matrices of the worst offenders (long format, with variable names).</span></span>
-<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>TOP_N <span class="ot">&lt;-</span> <span class="dv">100</span>L</span>
-<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>worst_ids <span class="ot">&lt;-</span> <span class="fu">head</span>(offenders<span class="sc">$</span>id, TOP_N)</span>
-<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>mat_long <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(worst_ids, <span class="cf">function</span>(id) {</span>
-<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>  M  <span class="ot">&lt;-</span> matrixList[[id]]</span>
-<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>  vn <span class="ot">&lt;-</span> <span class="fu">rownames</span>(M); <span class="cf">if</span> (<span class="fu">is.null</span>(vn)) vn <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(M)))</span>
-<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>  ut <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">upper.tri</span>(M), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">id =</span> id, <span class="at">i =</span> ut[, <span class="dv">1</span>], <span class="at">j =</span> ut[, <span class="dv">2</span>],</span>
-<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>         <span class="at">var_i =</span> vn[ut[, <span class="dv">1</span>]], <span class="at">var_j =</span> vn[ut[, <span class="dv">2</span>]], <span class="at">r =</span> M[ut])</span>
-<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(mat_long, <span class="fu">file.path</span>(OUT_DIR, <span class="st">&quot;metabus_offender_matrices_top.csv&quot;</span>),</span>
-<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>          <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Wrote to %s:</span><span class="sc">\n</span><span class="st">  metabus_offenders.csv              (%d rows)</span><span class="sc">\n</span><span class="st">  metabus_offender_cells.csv         (%d sole-culprit cells)</span><span class="sc">\n</span><span class="st">  metabus_offender_matrices_top.csv  (%d cells from %d worst matrices)</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
-<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>            OUT_DIR, <span class="fu">nrow</span>(offenders), <span class="fu">nrow</span>(cells), <span class="fu">nrow</span>(mat_long), <span class="fu">length</span>(worst_ids)))</span>
-<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Wrote to ../data/processed:</span></span>
-<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   metabus_offenders.csv              (830 rows)</span></span>
-<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   metabus_offender_cells.csv         (2596 sole-culprit cells)</span></span>
-<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   metabus_offender_matrices_top.csv  (12155 cells from 100 worst matrices)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># half-width of each cell&#39;s rounding range</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>  half <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="dv">10</span><span class="sc">^-</span><span class="fu">cell_decimals</span>(M)[<span class="fu">cbind</span>(tbl<span class="sc">$</span>i, tbl<span class="sc">$</span>j)]</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">id =</span> id, <span class="at">i =</span> tbl<span class="sc">$</span>i, <span class="at">j =</span> tbl<span class="sc">$</span>j, <span class="at">var_i =</span> vn[tbl<span class="sc">$</span>i], <span class="at">var_j =</span> vn[tbl<span class="sc">$</span>j],</span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">reported_r =</span> tbl<span class="sc">$</span>reported,</span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">rounding_lo =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>reported <span class="sc">-</span> half, <span class="dv">4</span>),</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">rounding_hi =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>reported <span class="sc">+</span> half, <span class="dv">4</span>),</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">implied_lo =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>implied_lo, <span class="dv">4</span>),</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">implied_hi =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>implied_hi, <span class="dv">4</span>),</span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">required_edit =</span> <span class="fu">round</span>(tbl<span class="sc">$</span>required_edit, <span class="dv">4</span>))</span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>cells <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">Map</span>(add_cell_context, deep<span class="sc">$</span>id, deep<span class="sc">$</span>sole_cells))</span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">nrow</span>(cells) <span class="sc">&gt;</span> <span class="dv">0</span>L) {</span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>  cells <span class="ot">&lt;-</span> cells <span class="sc">|&gt;</span></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">left_join</span>(<span class="fu">select</span>(offenders, id, localization, severity_class, excusable_delta),</span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>              <span class="at">by =</span> <span class="st">&quot;id&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(excusable_delta), id, <span class="fu">desc</span>(<span class="fu">abs</span>(required_edit)))</span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(cells, <span class="fu">file.path</span>(OUT_DIR, <span class="st">&quot;metabus_offender_cells.csv&quot;</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Full matrices of the worst offenders (long format, with variable names).</span></span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>TOP_N <span class="ot">&lt;-</span> <span class="dv">100</span>L</span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>worst_ids <span class="ot">&lt;-</span> <span class="fu">head</span>(offenders<span class="sc">$</span>id, TOP_N)</span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>mat_long <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(worst_ids, <span class="cf">function</span>(id) {</span>
+<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>  M  <span class="ot">&lt;-</span> matrixList[[id]]</span>
+<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>  vn <span class="ot">&lt;-</span> <span class="fu">rownames</span>(M); <span class="cf">if</span> (<span class="fu">is.null</span>(vn)) vn <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(M)))</span>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>  ut <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">upper.tri</span>(M), <span class="at">arr.ind =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">id =</span> id, <span class="at">i =</span> ut[, <span class="dv">1</span>], <span class="at">j =</span> ut[, <span class="dv">2</span>],</span>
+<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a>         <span class="at">var_i =</span> vn[ut[, <span class="dv">1</span>]], <span class="at">var_j =</span> vn[ut[, <span class="dv">2</span>]], <span class="at">r =</span> M[ut])</span>
+<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(mat_long, <span class="fu">file.path</span>(OUT_DIR, <span class="st">&quot;metabus_offender_matrices_top.csv&quot;</span>),</span>
+<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>          <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Wrote to %s:</span><span class="sc">\n</span><span class="st">  metabus_offenders.csv              (%d rows)</span><span class="sc">\n</span><span class="st">  metabus_offender_cells.csv         (%d sole-culprit cells)</span><span class="sc">\n</span><span class="st">  metabus_offender_matrices_top.csv  (%d cells from %d worst matrices)</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
+<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>            OUT_DIR, <span class="fu">nrow</span>(offenders), <span class="fu">nrow</span>(cells), <span class="fu">nrow</span>(mat_long), <span class="fu">length</span>(worst_ids)))</span>
+<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Wrote to ../data/processed:</span></span>
+<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   metabus_offenders.csv              (830 rows)</span></span>
+<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   metabus_offender_cells.csv         (2794 sole-culprit cells)</span></span>
+<span id="cb11-68"><a href="#cb11-68" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   metabus_offender_matrices_top.csv  (12155 cells from 100 worst matrices)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <div class="cell">
@@ -4239,9 +4225,9 @@ vertical-align: -.125em;
 <td style="text-align: left;">Social phobia and anxiety</td>
 <td style="text-align: left;">Social Control</td>
 <td style="text-align: right;">0.746</td>
-<td style="text-align: right;">-0.9748</td>
-<td style="text-align: right;">-0.1144</td>
-<td style="text-align: right;">-0.8554</td>
+<td style="text-align: right;">-0.9661</td>
+<td style="text-align: right;">-0.1546</td>
+<td style="text-align: right;">-0.9001</td>
 </tr>
 </tbody>
 </table>
@@ -4277,21 +4263,22 @@ vertical-align: -.125em;
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   p       : 5      delta : 0.005</span></span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   corr    : min -0.99  max 0.96  mean 0.111  sd 0.778  (off-diagonal)</span></span>
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   margin  : B = -1.06  (B_upper = -1.06 &lt; 0)</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   witness : v = (-0.615, -0.373, 0.0646, 0.59, -0.361) </span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   witness : v = (Turbo distribution -0.615, Stockman distribution -0.373, Manipulation 0.0646, Fund size 0.59, United distribution -0.361) </span></span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   certificate: v&#39;Rv + delta*(||v||_1^2 - ||v||_2^2) = -1.06 &lt; 0</span></span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   caution : pairwise deletion, polychoric estimation, meta-analytic</span></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             assembly, or upstream disattenuation can legitimately</span></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             produce non-PSD reported matrices; see README.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   caution : pairwise deletion, combined samples, meta-analytic assembly,</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             polychoric or partial correlations, corrections for</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             unreliability or range restriction, and zeros entered for</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             non-significant values can also produce this; see README.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <div class="cell">
 <details open class="code-fold">
 <summary>Code</summary>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">localize_psd_fault</span>(worst, <span class="at">decimals =</span> <span class="fu">min</span>(<span class="fu">cell_decimals</span>(worst)))</span>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">localize_psd_fault</span>(worst, <span class="at">decimals =</span> <span class="fu">cell_decimals</span>(worst))</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;corr_psd_fault&gt;</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Inconsistent given rounding (delta = 0.005).</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Verdict: CELL - Attributable to a single cell </span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     cell (1,4): reported 0.9, but given the other cells (within rounding) it must lie in [-0.945, -0.838];</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     cell (1,4) Turbo distribution &amp; Fund size: reported 0.9, but given the other cells (within rounding) it must lie in [-0.945, -0.838];</span></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     required edit -1.73, far exceeding the 0.005 rounding tolerance.</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~85x the rounding step), so it is not explained by rounding of a structural dependency. </span></span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Severity: largest single edit needed 0.426 (egregious, rounding cannot excuse it; delta = 0.005);</span></span>
@@ -4303,7 +4290,7 @@ vertical-align: -.125em;
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   (The required correction here is ~85x the rounding step, which those</span></span>
 <span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   rarely produce.)</span></span>
 <span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   - Single sole culprit corroborated by the sparse correction and an inconsistent triple. </span></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   - R^2 localizer: variable(s) {1} are over-determined by the others (R^2 &gt; 100%) -- conditional on the other cells being correct.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   - R^2 localizer: variable(s) {1 (Turbo distribution)} are over-determined by the others (R^2 &gt; 100%) -- conditional on the other cells being correct.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 </section>
@@ -4321,14 +4308,15 @@ vertical-align: -.125em;
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;corr_psd_check&gt;</span></span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   verdict : INCONSISTENT  (no PSD matrix fits the rounding box)</span></span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   tier    : witness</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   p       : 10      delta : 0.005</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   p       : 10      delta : up to 0.005</span></span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   corr    : min -0.384  max 0.595  mean 0.0738  sd 0.198  (off-diagonal)</span></span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   margin  : B = -0.00803  (B_upper = -0.00803 &lt; 0)</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   witness : v = (-0.263, -0.315, -0.278, 0.411, 0.159, -0.116, 0.431, 0.579, -0.121, 0.107) </span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   witness : v = (Telecommuting Satisfaction -0.263, Telecommuting Productivity -0.315, Technical and Emotional Support -0.278, Satisfaction with Performance Evaluation 0.411, Ratio of Telecommuting to Total Hours 0.159, Family Satisfaction -0.116, Family Disruption 0.431, Child Care Price/Quality 0.579, Child Care Feasability -0.121, Age 0.107) </span></span>
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   certificate: v&#39;Rv + delta*(||v||_1^2 - ||v||_2^2) = -0.00803 &lt; 0</span></span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   caution : pairwise deletion, polychoric estimation, meta-analytic</span></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             assembly, or upstream disattenuation can legitimately</span></span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             produce non-PSD reported matrices; see README.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   caution : pairwise deletion, combined samples, meta-analytic assembly,</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             polychoric or partial correlations, corrections for</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             unreliability or range restriction, and zeros entered for</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             non-significant values can also produce this; see README.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 </section>
@@ -4344,7 +4332,7 @@ vertical-align: -.125em;
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;corr_psd_check&gt;</span></span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   verdict : CONSISTENT    (certified: in-box PSD matrix exhibited)</span></span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   tier    : pocs</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   p       : 11      delta : 0.005</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   p       : 11      delta : up to 0.005</span></span>
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   corr    : min -0.42  max 0.83  mean 0.142  sd 0.304  (off-diagonal)</span></span>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   margin  : B_upper = 0.117  (&gt;= 0: no inconsistency certificate)</span></span>
 <span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   evidence: alternating projections found an in-box matrix, independently verified PSD</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -4429,7 +4417,7 @@ vertical-align: -.125em;
 <span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; other attached packages:</span></span>
 <span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] furrr_0.3.1   future_1.33.1 knitr_1.45    ggplot2_3.4.4 tidyr_1.3.1  </span></span>
-<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] dplyr_1.1.4   port_0.15.0  </span></span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] dplyr_1.1.4   port_0.17.0  </span></span>
 <span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] gtable_0.3.4      jsonlite_1.8.8    compiler_4.3.3    tidyselect_1.2.0 </span></span>
