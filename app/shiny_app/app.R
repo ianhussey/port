@@ -469,7 +469,7 @@ matrix_panel <- nav_panel(
         checkboxInput(
           "hold_box",
           "Let the other cells roam their rounding boxes (rigorous, slower)",
-          value = FALSE
+          value = TRUE
         ),
         uiOutput("interval_plot_note"),
         plotOutput("interval_plot", height = "auto"),

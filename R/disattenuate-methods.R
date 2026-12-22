@@ -145,6 +145,11 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
         sep = ""
       )
     }
+    cat(
+      "    Sampling error alone can cause this when constructs correlate highly ",
+      "and n is small; see ?check_disattenuated_psd.\n",
+      sep = ""
+    )
   } else if (identical(x$verdict, "consistent but implausible")) {
     cells <- .fmt_cell(fwd$implausible_cells, D)
     cat(sprintf(

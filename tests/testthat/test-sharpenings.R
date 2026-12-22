@@ -223,7 +223,7 @@ test_that("an NA cell does not weaken an independent violation", {
   J[4:6, 4:6] <- blk
   diag(J) <- 1
   J[2, 3] <- J[3, 2] <- NA # free a cell of triangle 1
-  res <- check_corr_psd(J, decimals = 2)
+  res <- check_corr_psd(J, delta = 0.005)
   expect_equal(res$verdict, "inconsistent") # triangle 2 still inconsistent
   expect_true(res$certified) # ...whatever the NA was
 })
@@ -244,11 +244,11 @@ test_that("localize_psd_fault localizes around NA cells and never blames them", 
   J[1:3, 1:3] <- blk
   J[5, 4] <- J[4, 5] <- NA
   J[6, 4] <- J[4, 6] <- 0.3
-  f <- localize_psd_fault(J, decimals = 2)
+  f <- localize_psd_fault(J, delta = 0.005)
   expect_false(f$verdict %in% c("none", "error"))
   cells <- f$implicated$cells
   if (!is.null(cells)) expect_false(any(cells[, 1] == 4 & cells[, 2] == 5))
-  b <- localize_psd_fault_batch(list(a = J), quiet = TRUE)
+  b <- localize_psd_fault_batch(list(a = J), delta = 0.005, quiet = TRUE)
   expect_identical(b$verdict, f$verdict)
   expect_error(localize_psd_fault_batch(list(a = "x"), on_error = "stop"))
   expect_identical(localize_psd_fault_batch(list(a = "x"), quiet = TRUE)$verdict, "error")
@@ -316,7 +316,7 @@ test_that("known inconsistents are still detected after strengthening", {
   R5 <- matrix(0.8, 5, 5)
   diag(R5) <- 1
   R5[1, 2] <- R5[2, 1] <- -0.8
-  expect_equal(check_corr_psd(R5, decimals = 2)$verdict, "inconsistent")
+  expect_equal(check_corr_psd(R5, delta = 0.005)$verdict, "inconsistent")
 })
 
 # ---- claim-object reporting (item 1) ---------------------------------------------

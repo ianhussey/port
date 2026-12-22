@@ -112,7 +112,7 @@ localize_psd_fault(R_cell, decimals = 2)
 Two independent inconsistencies mean no single edit repairs the matrix:
 
 ```{r}
-blk <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
+blk <- matrix(c(1, 0.92, 0.92, 0.92, 1, -0.92, 0.92, -0.92, 1), 3, 3)
 R_joint <- matrix(0, 6, 6); R_joint[1:3, 1:3] <- blk; R_joint[4:6, 4:6] <- blk
 diag(R_joint) <- 1
 localize_psd_fault(R_joint, decimals = 2)$verdict
@@ -199,7 +199,7 @@ A symmetric `NA` cell is freed to `[-1, 1]`, so the verdict holds for *every* va
 R_na <- R_bad; R_na[1, 2] <- R_na[2, 1] <- NA
 check_corr_psd(R_na, decimals = 2)$verdict     # some value of (1,2) would work
 
-blk <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
+blk <- matrix(c(1, 0.92, 0.92, 0.92, 1, -0.92, 0.92, -0.92, 1), 3, 3)
 J <- matrix(0, 6, 6); J[1:3, 1:3] <- blk; J[4:6, 4:6] <- blk; diag(J) <- 1
 J[2, 3] <- J[3, 2] <- NA                        # free a cell of triangle 1
 check_corr_psd(J, decimals = 2)$verdict         # triangle 2 still inconsistent

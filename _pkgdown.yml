@@ -31,6 +31,7 @@ reference:
   - check_corr_psd
   - check_corr_psd_batch
   - certificate
+  - check_witness
   - excusable_delta
 - title: Locating and explaining a violation
   contents:

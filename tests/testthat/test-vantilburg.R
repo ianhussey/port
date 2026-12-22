@@ -79,7 +79,7 @@ test_that("R^2 blame requires a PD complement (V6 under-identification)", {
 })
 
 test_that("R^2 attribution and convergence surface in the verdict", {
-  lf <- localize_psd_fault(variable_R, decimals = 2)
+  lf <- localize_psd_fault(variable_R, delta = 0.005)
   expect_equal(lf$verdict, "variable")
   expect_equal(lf$convergence, "all") # LOVO + R^2 agree
   expect_true(any(grepl("R\\^2 localizer", lf$notes)))

@@ -1,3 +1,16 @@
+# port 0.10.0
+
+Fixes for valid tables that were flagged, and the parts of [PR 1](https://github.com/ianhussey/port/pull/1) by Lukas Jung that were not in port yet.
+
+* `implied_interval()` now lets the other cells vary within rounding by default (`hold = "box"`). The old default, `"points"`, treats the printed values as exact, and called about half of valid tables with a composite impossible to complete. It is slower; `hold = "points"` is still available for exact values.
+* `implied_interval()` has a new status, `undecided`. A search that settled nothing was reported as `empty`.
+* `check_corr_psd()` and `localize_psd_fault()` warn when every reported value fits fewer decimals than declared. A table printed to one decimal but tested at the default of two is often flagged although it is valid.
+* `check_disattenuated_psd()` now says, in its help page and printout, that it does not allow for sampling error. With highly correlated constructs and small samples, a sound study can be `inconsistent`.
+* `inconsistent_triples()` no longer flags valid triples that lie exactly on the boundary (from PR 1).
+* Variables printed at a correlation of exactly 1 or -1 are merged before the search, so tables with truncated values that contain them get a certified verdict instead of `undecided` (from PR 1).
+* New `check_witness()` checks a given witness vector against a table, without any search (from PR 1).
+* `inconsistent_triples()`, `implied_interval()` and `localize_psd_fault()` refuse invalid `decimals` and `delta`, such as `decimals = 1.5` or `delta = -1` (from PR 1).
+
 # port 0.9.0
 
 * `gen_clustered()` has a simpler model for how constructs relate, and new defaults. This is a breaking change: the argument `w` is gone, and the same seed gives different tables than before.

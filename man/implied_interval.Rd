@@ -9,7 +9,7 @@ implied_interval(
   cells = NULL,
   decimals = 2,
   delta = NULL,
-  hold = c("points", "box"),
+  hold = c("box", "points"),
   verify = TRUE
 )
 }
@@ -24,21 +24,23 @@ to interrogate. Defaults to the \code{NA} off-diagonal cell(s) if any.}
 \item{decimals, delta}{Rounding precision (as in \code{\link[=check_corr_psd]{check_corr_psd()}}); used for
 the \code{required_edit} of reported cells and for the box path.}
 
-\item{hold}{\code{"points"} (default) holds the other cells at their reported
-values -- a fast closed form and the cleanest partial-correlation reading;
-\code{"box"} lets the other cells roam their rounding boxes (rigorous, reuses the
-box feasibility oracle).}
+\item{hold}{\code{"box"} (default) lets the other cells take any value that rounds
+to the reported one. \code{"points"} holds them at their reported values: a fast
+closed form and the cleanest partial-correlation reading, but the reported
+values are treated as exact. A valid table is often not PSD as printed (for
+example when it contains a composite and its parts), and \code{"points"} then
+returns \code{"empty"} or a needless correction. Use it only for exact values.}
 
 \item{verify}{Passed to the box oracle when \code{hold = "box"}.}
 }
 \value{
 A \link[tibble:tibble]{tibble} with columns \code{i}, \code{j}, \code{reported}, \code{lo},
 \code{hi}, \code{required_edit} (signed distance from the rounding box to \verb{[lo, hi]};
-\code{NA} for missing cells), \code{hold}, and \code{status}: \code{"feasible"}, or \code{"empty"}
-when no interval was found. With \code{hold = "points"}, \code{"empty"} means that no
-value of the cell makes the matrix PSD while the other cells keep their
-reported values (for example because the other cells are inconsistent among
-themselves).
+\code{NA} for missing cells), \code{hold}, and \code{status}: \code{"feasible"}; \code{"empty"} when
+no value of the cell makes the matrix PSD given the other cells (for example
+because they are inconsistent among themselves); or \code{"undecided"} when the
+search settled neither (only with \code{hold = "box"}, near the boundary; Rcsdp
+usually settles these).
 }
 \description{
 Compute the interval a correlation cell could occupy for the matrix to be a

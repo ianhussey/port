@@ -55,6 +55,19 @@ With \code{reliability = NULL} the function instead reports the \emph{critical
 reliability} thresholds (the reliability below which disattenuation is
 inconsistent / consistent but implausible) -- useful when reliabilities were not reported.
 }
+\section{Sampling error}{
+
+The verdict allows for rounding, not for sampling error. Corrected
+correlations vary more between samples than observed ones, and can go past 1,
+or stop fitting together, although nothing is wrong with the data or the
+reporting. This happens when constructs are close to redundant and samples
+are small: with five scales of four items, a true construct correlation of .9
+and n = 200, 40\% of valid simulated tables were \code{inconsistent} (2\% at .8,
+none at .6, and none at .9 with n = 1,000). \code{inconsistent} therefore says that
+the corrected matrix cannot be used as it stands (for example in a
+meta-analytic model). It is not by itself evidence of a reporting error.
+}
+
 \examples{
 R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 # reported reliabilities:
