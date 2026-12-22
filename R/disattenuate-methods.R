@@ -128,7 +128,7 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
 
   fwd <- x$forward
   D <- x$disattenuated
-  if (identical(x$verdict, "inconsistent")) {
+  if (x$verdict %in% c("inconsistent", "within sampling error")) {
     if (fwd$range_inconsistent) {
       cells <- .fmt_cell(fwd$inconsistent_cells, D)
       cat(
@@ -145,11 +145,26 @@ print.corr_disattenuation_check <- function(x, digits = 3, ...) {
         sep = ""
       )
     }
-    cat(
-      "    Sampling error alone can cause this when constructs correlate highly ",
-      "and n is small; see ?check_disattenuated_psd.\n",
-      sep = ""
-    )
+    smp <- x$sampling
+    if (!is.null(smp)) {
+      cat(sprintf(
+        paste0(
+          "    Sampling error %s: %s of valid samples of n = %s look at ",
+          "least this bad.\n"
+        ),
+        if (smp$explains) "can explain this" else "does not explain this",
+        if (smp$p_value < 0.001) "less than 0.1%" else sprintf("%.1f%%", 100 * smp$p_value),
+        format(smp$n)
+      ))
+    } else if (identical(x$observed_verdict, "inconsistent")) {
+      cat("    The observed matrix is already inconsistent before the correction.\n")
+    } else {
+      cat(
+        "    Sampling error alone can cause this when constructs correlate highly ",
+        "and n is small; give `n` to check.\n",
+        sep = ""
+      )
+    }
   } else if (identical(x$verdict, "consistent but implausible")) {
     cells <- .fmt_cell(fwd$implausible_cells, D)
     cat(sprintf(

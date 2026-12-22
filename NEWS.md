@@ -1,3 +1,10 @@
+# port 0.11.0
+
+* `check_disattenuated_psd()` can now allow for sampling error. Give it the sample size `n` (and, if known, the number of `items` per scale). If the corrected matrix is invalid, it simulates samples of that size from the nearest valid population. The new verdict `within sampling error` means that at least 1% of them (`sampling_level`) look as bad as the reported table. Without `n`, results are as before.
+* `localize_psd_fault()` and `implied_interval()` are much faster: under a second instead of 10 to 77 seconds for 22 test tables of 10 and 20 variables, with the same verdicts. They now use a small interior-point solver written in R, without new dependencies. Its answers are accepted only after the same rigorous checks as before.
+* `best_lambda_min` in the localizer's severity is now accurate. The old search stopped early and gave slightly too negative values, by up to .003 in those tables.
+* The critical reliability in `check_disattenuated_psd()` uses the same solver and is slightly sharper.
+
 # port 0.10.0
 
 Fixes for valid tables that were flagged, and the parts of [PR 1](https://github.com/ianhussey/port/pull/1) by Lukas Jung that were not in port yet.

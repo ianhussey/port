@@ -28,8 +28,12 @@
 
 # Euclidean projection onto the box (unit diagonal; off-diagonals clipped).
 .proj_box <- function(X, lo, hi, off) {
-  X[off] <- pmin(pmax(X[off], lo[off]), hi[off])
-  diag(X) <- 1
+  # indexed assignment: much faster than pmin()/pmax() in these tight loops
+  k <- which(X > hi & off)
+  X[k] <- hi[k]
+  k <- which(X < lo & off)
+  X[k] <- lo[k]
+  X[!off] <- 1
   X
 }
 

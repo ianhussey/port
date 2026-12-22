@@ -37,33 +37,54 @@
   list(lo = lo, hi = hi, off = bnd$off)
 }
 
-.feasible_status_at <- function(bnd, i, j, x, verify) {
-  b <- .cell_pin_box(bnd, i, j, x)
-  .box_feasible(b$lo, b$hi, b$off, verify = verify)$status
+# Feasibility test for the many boxes the localizer looks at: the interior-point
+# solver of interior-point.R, which settles nearly all of them quickly, then
+# .box_feasible(). Both certify their answers in the same way.
+.box_status <- function(lo, hi, off, verify = TRUE) {
+  # Pinned at +-1: no positive definite matrix fits, so leave these to
+  # .box_feasible(), which merges the variables first.
+  if (nrow(.pinned_cells(lo, hi)) == 0L) {
+    fo <- .ipm_margin(lo, hi, off)
+    if (!identical(fo$status, "undecided")) {
+      return(fo)
+    }
+  }
+  .box_feasible(lo, hi, off, verify = verify)
 }
 
-# Bisect for the feasibility boundary between a known-infeasible x and a
-# known-feasible x; returns the certified-feasible endpoint (undecided treated
-# as the infeasible side, so the interval stays a subset of the true one).
-.bisect_boundary <- function(
-  bnd,
-  i,
-  j,
-  x_infeas,
-  x_feas,
-  verify,
-  tol = 1e-6,
-  max_it = 40L
-) {
-  for (it in seq_len(max_it)) {
+.feasible_status_at <- function(bnd, i, j, x, verify) {
+  b <- .cell_pin_box(bnd, i, j, x)
+  .box_status(b$lo, b$hi, b$off, verify = verify)$status
+}
+
+# Boundary of the feasible interval of cell (i, j) on the side of `end` (-1 or
+# 1), given a feasible matrix `X_feas` in the box with cell (i, j) freed. Solved
+# directly by .ipm_endpoint(); by bisection if that fails, for example when
+# only singular matrices fit. Returns a certified-feasible value (undecided counts
+# as infeasible, so the interval stays a subset of the true one).
+.cell_endpoint <- function(bnd, i, j, end, X_feas, verify, tol = 1e-6) {
+  free <- .cell_free_box(bnd, i, j)
+  x_feas <- .ipm_endpoint(free$lo, free$hi, free$off, i, j, end, X_feas, tol)
+  # The solver stays strictly inside [-1, 1]; the end itself may be possible too.
+  if (is.null(x_feas) || abs(x_feas - end) < 2 * tol) {
+    if (identical(.feasible_status_at(bnd, i, j, end, verify), "feasible")) {
+      return(end)
+    }
+  }
+  if (!is.null(x_feas)) {
+    return(x_feas)
+  }
+  x_feas <- X_feas[i, j]
+  x_infeas <- end
+  for (it in seq_len(40L)) {
     if (abs(x_feas - x_infeas) < tol) {
       break
     }
-    m <- (x_infeas + x_feas) / 2
-    if (identical(.feasible_status_at(bnd, i, j, m, verify), "feasible")) {
-      x_feas <- m
+    x <- (x_infeas + x_feas) / 2
+    if (identical(.feasible_status_at(bnd, i, j, x, verify), "feasible")) {
+      x_feas <- x
     } else {
-      x_infeas <- m
+      x_infeas <- x
     }
   }
   x_feas
@@ -88,11 +109,27 @@
   bnd <- .box_bounds(R, delta)
   cells <- which(upper.tri(R) & !is.na(R), arr.ind = TRUE) # NA cells are already free
   out <- vector("list", nrow(cells))
+  pool <- list() # witnesses of the cells refuted so far
   for (r in seq_len(nrow(cells))) {
     i <- cells[r, 1]
     j <- cells[r, 2]
     fb <- .cell_free_box(bnd, i, j)
-    fo <- .box_feasible(fb$lo, fb$hi, fb$off, verify = verify)
+    # A witness that refuted another freed cell often refutes this one too.
+    known <- FALSE
+    for (W in pool) {
+      if (.matrix_witness_bound(fb$lo, fb$hi, fb$off, W)$B_upper < 0) {
+        known <- TRUE
+        break
+      }
+    }
+    if (known) {
+      out[[r]] <- list(i = i, j = j, empty = TRUE, sole = FALSE, certified = TRUE)
+      next
+    }
+    fo <- .box_status(fb$lo, fb$hi, fb$off, verify = verify)
+    if (identical(fo$status, "infeasible")) {
+      pool[[length(pool) + 1L]] <- as.matrix(fo$witness %||% fo$witness_matrix)
+    }
 
     if (identical(fo$status, "infeasible")) {
       out[[r]] <- list(
@@ -110,35 +147,8 @@
     }
 
     # Feasible: the interval is nonempty. Locate its endpoints.
-    x_feas <- fo$X[i, j]
-    lo_ij <- if (
-      identical(.feasible_status_at(bnd, i, j, -1, verify), "feasible")
-    ) {
-      -1
-    } else {
-      .bisect_boundary(
-        bnd,
-        i,
-        j,
-        x_infeas = -1,
-        x_feas = x_feas,
-        verify = verify
-      )
-    }
-    hi_ij <- if (
-      identical(.feasible_status_at(bnd, i, j, 1, verify), "feasible")
-    ) {
-      1
-    } else {
-      .bisect_boundary(
-        bnd,
-        i,
-        j,
-        x_infeas = 1,
-        x_feas = x_feas,
-        verify = verify
-      )
-    }
+    lo_ij <- .cell_endpoint(bnd, i, j, -1, fo$X, verify)
+    hi_ij <- .cell_endpoint(bnd, i, j, 1, fo$X, verify)
 
     box_lo <- R[i, j] - delta
     box_hi <- R[i, j] + delta

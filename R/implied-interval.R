@@ -230,23 +230,10 @@ implied_interval <- function(
     } else {
       bnd <- .box_bounds(Rtest, delta)
       fb <- .cell_free_box(bnd, i, j)
-      fo <- .box_feasible(fb$lo, fb$hi, fb$off, verify = verify)
+      fo <- .box_status(fb$lo, fb$hi, fb$off, verify = verify)
       if (identical(fo$status, "feasible")) {
-        xf <- fo$X[i, j]
-        lo_ij <- if (
-          identical(.feasible_status_at(bnd, i, j, -1, verify), "feasible")
-        ) {
-          -1
-        } else {
-          .bisect_boundary(bnd, i, j, -1, xf, verify)
-        }
-        hi_ij <- if (
-          identical(.feasible_status_at(bnd, i, j, 1, verify), "feasible")
-        ) {
-          1
-        } else {
-          .bisect_boundary(bnd, i, j, 1, xf, verify)
-        }
+        lo_ij <- .cell_endpoint(bnd, i, j, -1, fo$X, verify)
+        hi_ij <- .cell_endpoint(bnd, i, j, 1, fo$X, verify)
         iv <- c(lo = lo_ij, hi = hi_ij)
       } else {
         iv <- c(lo = NA_real_, hi = NA_real_)

@@ -10,7 +10,10 @@ check_disattenuated_psd(
   decimals = 2,
   reliability_decimals = 2,
   max_plausible_r = 1,
-  plausible_floor = NULL
+  plausible_floor = NULL,
+  n = NULL,
+  items = NULL,
+  sampling_level = 0.01
 )
 }
 \arguments{
@@ -37,16 +40,30 @@ Default \code{1} disables the plausibility level (only the mathematical bound of
 \item{plausible_floor}{Optional lowest reliability the measures could
 plausibly attain, used only for the narrative when \code{reliability = NULL}
 (a reachability note, never a filter; no default).}
+
+\item{n}{Sample size, to allow for sampling error (see that section). \code{NULL}
+(default) allows for rounding only. If the correlations have different sample
+sizes, use the smallest.}
+
+\item{items}{Number of items per scale: one number, or one per variable. More
+items make alpha more precise. \code{NULL} (default) assumes two, which allows for
+the most sampling error.}
+
+\item{sampling_level}{Smallest p-value at which sampling error still counts as
+an explanation (default .01).}
 }
 \value{
-An S3 \code{corr_disattenuation_check} object; see the print method.
+An S3 \code{corr_disattenuation_check} object; see the print method. With \code{n}
+and an invalid corrected matrix, \code{sampling} holds the p-value and the settings
+of the sampling-error check.
 }
 \description{
 Given a reported (rounded) correlation matrix and measurement reliabilities,
 decide whether the reliability-disattenuated construct matrix is
 \code{inconsistent} (no PSD matrix fits, or a corrected correlation exceeds 1),
 \verb{consistent but implausible} (valid, but a corrected correlation exceeds \code{max_plausible_r}),
-\code{consistent}, or \code{undecided}. The inconsistency side is rigorous and box-aware
+\code{consistent}, or \code{undecided}. With a sample size \code{n}, an invalid matrix that
+sampling error can explain is \verb{within sampling error}. The inconsistency side is rigorous and box-aware
 (it reuses the package's witness / Rump machinery); rounding of both the
 correlations and the reliabilities is taken into account.
 }
@@ -57,23 +74,47 @@ inconsistent / consistent but implausible) -- useful when reliabilities were not
 }
 \section{Sampling error}{
 
-The verdict allows for rounding, not for sampling error. Corrected
-correlations vary more between samples than observed ones, and can go past 1,
-or stop fitting together, although nothing is wrong with the data or the
-reporting. This happens when constructs are close to redundant and samples
+Corrected correlations vary more between samples than observed ones. They can
+go past 1, or stop fitting together, although nothing is wrong with the data or
+the reporting. This happens when constructs are close to redundant and samples
 are small: with five scales of four items, a true construct correlation of .9
-and n = 200, 40\% of valid simulated tables were \code{inconsistent} (2\% at .8,
-none at .6, and none at .9 with n = 1,000). \code{inconsistent} therefore says that
-the corrected matrix cannot be used as it stands (for example in a
-meta-analytic model). It is not by itself evidence of a reporting error.
+and n = 200, 40\% of valid simulated tables were \code{inconsistent}.
+
+Give the sample size \code{n} to allow for this. If the corrected matrix is invalid,
+the function then simulates 1,999 samples of that size from the nearest valid
+population and counts how often the corrected matrix is at least as far from
+valid as the reported one. If that share, the p-value, is above
+\code{sampling_level}, the verdict is \verb{within sampling error} instead of
+\code{inconsistent}. In simulations, at most about 2\% of valid tables were still
+\code{inconsistent} at the default level of .01, also when all constructs were
+identical.
+
+The simulation assumes normal data, reliabilities that are coefficient alpha
+from the same sample, and items that measure their construct equally well. Alpha
+underestimates reliability when item loadings differ a lot, so the correction
+is then too strong in every sample, whatever its size. With loadings from .3 to
+.9, redundant constructs and n = 1,000, half of valid tables were still
+\code{inconsistent}. An observed matrix that is itself inconsistent stays so:
+correlations from one complete sample are always PSD.
+
+Without \code{n}, \code{inconsistent} says only that the corrected matrix cannot be used
+as it stands (for example in a meta-analytic model). It is then not by itself
+evidence of a reporting error.
 }
 
 \examples{
 R <- matrix(c(1, 0.60, 0.55, 0.60, 1, 0.50, 0.55, 0.50, 1), 3, 3)
 # reported reliabilities:
 check_disattenuated_psd(R, reliability = 0.6, decimals = 2, max_plausible_r = 0.9)
+# corrected correlations that are too high, but not for a sample of 80:
+R80 <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
+check_disattenuated_psd(R80, reliability = 0.7, n = 80, items = 4)
 # reliabilities not reported -> critical thresholds:
 check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
+}
+\references{
+Feldt, L. S. (1965). The approximate sampling distribution of Kuder-Richardson
+reliability coefficient twenty. \emph{Psychometrika, 30}(3), 357-370.
 }
 \seealso{
 \code{\link[=disattenuate]{disattenuate()}}, \code{\link[=check_corr_psd]{check_corr_psd()}}

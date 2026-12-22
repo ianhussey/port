@@ -95,7 +95,7 @@
     hi[off] <- pmin(R[off] + delta + eps, 1)
     lo[miss] <- -1
     hi[miss] <- 1
-    !identical(.box_feasible(lo, hi, off, verify = verify)$status, "infeasible")
+    !identical(.box_status(lo, hi, off, verify = verify)$status, "infeasible")
   }
   if (feas(0)) {
     return(0)
@@ -112,40 +112,11 @@
   hi_e
 }
 
-# best achievable lambda_min over the box (search-based, POCS): the largest
-# margin mu for which the box intersects { X : X - mu I is PSD }. Reported as a
-# secondary, less-intuitive severity.
-.best_lambda_min <- function(R, delta, tol = 1e-6, max_it = 40L) {
-  p <- nrow(R)
+# Largest smallest eigenvalue that any matrix in the box has (see
+# .ipm_margin()), at most 0. Reported as a secondary, less-intuitive severity.
+.best_lambda_min <- function(R, delta) {
   bnd <- .box_bounds(R, delta)
-  lo <- bnd$lo
-  hi <- bnd$hi
-  off <- bnd$off
-  feas_margin <- function(mu) {
-    start <- matrix(0, p, p)
-    start[off] <- (lo[off] + hi[off]) / 2
-    diag(start) <- 1
-    X <- .proj_box(start, lo, hi, off)
-    for (k in seq_len(1000L)) {
-      Xn <- .proj_box(.proj_psd_margin(X, mu), lo, hi, off)
-      if (max(abs(Xn - X)) < 1e-12) {
-        X <- Xn
-        break
-      }
-      X <- Xn
-    }
-    max(abs(.proj_psd_margin(X, mu) - X)) < 1e-7
-  }
-  lo_m <- -1
-  hi_m <- 0 # feasible for very negative mu
-  for (it in seq_len(max_it)) {
-    if (hi_m - lo_m < tol) {
-      break
-    }
-    m <- (lo_m + hi_m) / 2
-    if (feas_margin(m)) lo_m <- m else hi_m <- m
-  }
-  lo_m
+  min(.ipm_margin(bnd$lo, bnd$hi, bnd$off, sign_only = FALSE, tol = 1e-7)$t, 0)
 }
 
 # The box with the given cells freed to [-1, 1].
@@ -265,9 +236,13 @@
       cells <- allcells[sets[, 1L], , drop = FALSE]
       sets <- sets[, -1L, drop = FALSE]
       b <- .free_set_box(bnd, cells)
-      fo <- .box_feasible(b$lo, b$hi, b$off, verify = verify)
+      fo <- .box_status(b$lo, b$hi, b$off, verify = verify)
       n_calls <- n_calls + 1L
       if (identical(fo$status, "feasible")) {
+        # The interior-point matrix sits in the middle of the feasible set. The
+        # one from alternating projections stays closer to the reported values.
+        near <- .pocs_feasible(b$lo, b$hi, b$off)
+        if (!is.null(near)) fo <- near
         mv <- movement(cells, fo$X)
         if (is.null(best) || sum(mv) < sum(best$magnitudes)) {
           best <- list(cells = cells, magnitudes = mv, cardinality = as.integer(kk))
