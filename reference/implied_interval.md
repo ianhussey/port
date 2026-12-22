@@ -60,8 +60,8 @@ distance from the rounding box to `[lo, hi]`; `NA` for missing cells),
 `hold`, and `status`: `"feasible"`; `"empty"` when no value of the cell
 makes the matrix PSD given the other cells (for example because they are
 inconsistent among themselves); or `"undecided"` when the search settled
-neither (only with `hold = "box"`, near the boundary; Rcsdp usually
-settles these).
+neither (only with `hold = "box"`, within numerical resolution of the
+boundary; rare).
 
 ## See also
 

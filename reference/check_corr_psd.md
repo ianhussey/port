@@ -65,17 +65,17 @@ check_corr_psd(
 
 - sdp:
 
-  When to call the semidefinite-programming fallback (needs the
-  suggested package Rcsdp). `"fallback"` (default) runs it only when
-  port's own tiers leave the result `undecided` or consistent but
-  uncertified; `"never"` reproduces the solver-free behaviour;
+  When to call the semidefinite-programming fallback, which finds the
+  largest smallest eigenvalue `t*` that any matrix in the box can have.
+  `"fallback"` (default) runs it only when the quicker tiers leave the
+  result `undecided` or consistent but uncertified; `"never"` skips it;
   `"always"` also attaches the solver's estimate `t_hat` to results the
-  cheap tiers already decided. The solver only proposes: a vector or
-  matrix witness it suggests is accepted as `inconsistent` only if
-  port's own floating-point-safe bound certifies it, and a PSD matrix it
-  suggests is accepted as `consistent` only after clipping to the box
-  and Rump verification. Without Rcsdp the fallback is skipped and a
-  note says so.
+  quicker tiers already decided (takes a few seconds for tables of 40 or
+  more variables). The solver only proposes: a vector or matrix witness
+  it suggests is accepted as `inconsistent` only if port's own
+  floating-point-safe bound certifies it, and a PSD matrix it suggests
+  is accepted as `consistent` only after clipping to the box and Rump
+  verification.
 
 - boundary_tol:
 

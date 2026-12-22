@@ -15,7 +15,7 @@ must have occupied – van Tilburg &amp;amp; van Tilburg 2023, Use 3)."><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,8 +111,8 @@ returns <code>"empty"</code> or a needless correction. Use it only for exact val
 <code>NA</code> for missing cells), <code>hold</code>, and <code>status</code>: <code>"feasible"</code>; <code>"empty"</code> when
 no value of the cell makes the matrix PSD given the other cells (for example
 because they are inconsistent among themselves); or <code>"undecided"</code> when the
-search settled neither (only with <code>hold = "box"</code>, near the boundary; Rcsdp
-usually settles these).</p>
+search settled neither (only with <code>hold = "box"</code>, within
+numerical resolution of the boundary; rare).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

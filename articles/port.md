@@ -32,10 +32,10 @@ is one of:
   follows the convention of other forensic tools such as GRIM;
 - `consistent`: a PSD matrix in the box is exhibited (or none was ruled
   out);
-- `undecided`: precision-limited; the box grazes the PSD boundary. With
-  the suggested package Rcsdp installed, an SDP fallback usually
-  resolves these, and flags matrices that fit only a singular matrix as
-  `consistent` with `boundary = TRUE`.
+- `undecided`: precision-limited; the box grazes the PSD boundary. This
+  is rare, because an SDP fallback resolves nearly all of these. It
+  flags matrices that fit only a singular matrix as `consistent` with
+  `boundary = TRUE`.
 
 ## Checking a matrix
 
@@ -517,10 +517,9 @@ so it carries the same floating-point guarantee.
 
 Everything above uses one self-contained numerical engine: a verified
 witness-vector bound and a one-sided Cholesky test (Rump 2006) for the
-rigorous sides, projections onto convex sets (POCS) and, for fault
-localization, a small interior-point solver as the search for both, and
-interval arithmetic for the triple scan. No external solver is required.
-If the suggested package Rcsdp is installed, matrices the engine leaves
-undecided go to a semidefinite program, but its solutions are only
-accepted after the same rigorous checks. See the package README for the
-full method provenance and references.
+rigorous sides, projections onto convex sets (POCS) and a small
+interior-point solver for semidefinite programs as the search for both,
+and interval arithmetic for the triple scan. No external solver is
+needed. The solver only proposes: its solutions are accepted only after
+the same rigorous checks. See the package README for the full method
+provenance and references.

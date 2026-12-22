@@ -15,7 +15,7 @@ the units of reporting precision:"><meta property="og:image" content="https://ia
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,14 +91,12 @@ correlation matrix unless each entry were misstated by more than +/-0.04 –
 not excusable even by rounding to 1 decimal place (+/-0.05 would be needed)".</p></li>
 </ul><p>For a matrix that is already consistent at fine precision the threshold is ~0.
 The value is located by bisection over the box feasibility oracle (witness
-refutation, Rump-verified POCS and, when the suggested package Rcsdp is
-installed, the SDP fallback of <code><a href="check_corr_psd.html">check_corr_psd()</a></code>), to tolerance <code>tol</code>. A
+refutation and Rump-verified search, by the interior-point solver behind the
+SDP fallback of <code><a href="check_corr_psd.html">check_corr_psd()</a></code>), to tolerance <code>tol</code>. A
 widening counts as too small only when inconsistency is certified, so the
 value is never inflated by a failed search: a matrix that
 <code>check_corr_psd(R, delta = d)</code> does not call <code>inconsistent</code> has
-<code>excusable_delta(R) &lt;= d</code>. Without Rcsdp, the few boxes near
-the boundary that alternating projections cannot refute count as excusable. Set
-<code>options(port.sdp = "never")</code> to skip the solver.</p>
+<code>excusable_delta(R) &lt;= d</code>.</p>
 <p>Missing (<code>NA</code>) cells are treated as unreported and free in <code>[-1, 1]</code>, as in
 <code><a href="check_corr_psd.html">check_corr_psd()</a></code>.</p>
     </div>

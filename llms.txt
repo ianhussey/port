@@ -200,23 +200,23 @@ way or by the vector search. What remains uncertified is reported
 `undecided` when the witness margin lies in `[0, τ]` (default
 `τ = 10·δ`), and as a presumed `consistent` above it.
 
-**Optional SDP fallback.** If the suggested package
-[Rcsdp](https://cran.r-project.org/package=Rcsdp) is installed, a matrix
-still `undecided` (or consistent but uncertified) after these tiers goes
-to a semidefinite program for the smallest eigenvalue `t*` attainable in
-the box (Jaulin & Henrion 2005; Hladík 2018). The solver only proposes;
-it never decides. Its dual eigenvector, or a matrix witness `Z = WWᵀ`
-when the dual has rank \> 1, is accepted as `inconsistent` only if
-port’s own floating-point-safe bound certifies it. Its primal matrix is
-accepted as `consistent` only after clipping to the box and Rump
-verification. If both sides can only be bracketed within `boundary_tol`
-(default `1e-8`) of zero, the verdict is `consistent` with
-`boundary = TRUE`: the reported values fit only a singular or
-numerically singular matrix (a composite reported with its components,
-dummies, ipsative scores), and a note says so. Control this with
-`sdp = "fallback"` (default), `"never"` (solver-free 0.1.0 behaviour) or
-`"always"` (also attach the solver estimate `t_hat`). It is now needed
-only rarely, for tables that fit only a singular or nearly singular
+**SDP fallback.** A matrix still `undecided` (or consistent but
+uncertified) after these tiers goes to a semidefinite program for the
+smallest eigenvalue `t*` attainable in the box (Jaulin & Henrion 2005;
+Hladík 2018). It is solved by a primal-dual interior-point method
+(Helmberg et al. 1996) written in R, so no other package is needed. The
+solver only proposes; it never decides. Its dual eigenvector, or a
+matrix witness `Z = WWᵀ` when the dual has rank \> 1, is accepted as
+`inconsistent` only if port’s own floating-point-safe bound certifies
+it. Its primal matrix is accepted as `consistent` only after clipping to
+the box and Rump verification. If both sides can only be bracketed
+within `boundary_tol` (default `1e-8`) of zero, the verdict is
+`consistent` with `boundary = TRUE`: the reported values fit only a
+singular or numerically singular matrix (a composite reported with its
+components, dummies, ipsative scores), and a note says so. Control this
+with `sdp = "fallback"` (default), `"never"` or `"always"` (also attach
+the solver estimate `t_hat`). The other tiers settle nearly all tables,
+so it runs only for those that fit only a singular or nearly singular
 matrix: 1 of the 1,461 non-PSD MetaBUS tables, which it certifies
 consistent.
 
@@ -368,15 +368,15 @@ not PSD as printed, for example when it contains a composite and its
 parts. Pointed at a genuinely missing (`NA`) entry, it imputes the
 interval that entry must have occupied.
 
-**Same engine, no solver.** The localizer reuses the base package’s
-primitives throughout: a small built-in interior-point solver and POCS
-as the *search* (finding feasible points, intervals and severities) and
-the witness bound + Rump verification as the *certificates*.
-Inconsistency sub-claims (an empty per-cell interval; “removal still
-inconsistent”; an inconsistent triple; an over-determined variable) are
-sound; feasibility sub-claims exhibit a Rump-verified witnessing matrix.
-Pass `verify = FALSE` to skip the certification and run search-based
-only. No CVXR or other optimizer is required.
+**Same engine.** The localizer reuses the base package’s primitives
+throughout: a small built-in interior-point solver and POCS as the
+*search* (finding feasible points, intervals and severities) and the
+witness bound + Rump verification as the *certificates*. Inconsistency
+sub-claims (an empty per-cell interval; “removal still inconsistent”; an
+inconsistent triple; an over-determined variable) are sound; feasibility
+sub-claims exhibit a Rump-verified witnessing matrix. Pass
+`verify = FALSE` to skip the certification and run search-based only. No
+CVXR or other optimizer is required.
 
 **Scope.** This is a *forensic, post-hoc, rounding-aware* tool: it
 interrogates only the cells actually present in a given reported matrix.
@@ -512,6 +512,10 @@ search.
   consequences and a proposed solution,” *Structural Equation Modeling*,
   28(1):138–147.
   [doi:10.1080/10705511.2020.1735393](https://doi.org/10.1080/10705511.2020.1735393)
+- C. Helmberg, F. Rendl, R. J. Vanderbei & H. Wolkowicz (1996), “An
+  interior-point method for semidefinite programming,” *SIAM Journal on
+  Optimization*, 6(2):342–361.
+  [doi:10.1137/0806020](https://doi.org/10.1137/0806020)
 - M. Hladík (2018), “Positive semidefiniteness and positive definiteness
   of a linear parametric interval matrix,” in *Constraint Programming
   and Decision Making: Theory and Applications*, Springer.

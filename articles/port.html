@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,10 +112,9 @@ as GRIM;</li>
 none was ruled out);</li>
 <li>
 <code>undecided</code>: precision-limited; the box grazes the PSD
-boundary. With the suggested package Rcsdp installed, an SDP fallback
-usually resolves these, and flags matrices that fit only a singular
-matrix as <code>consistent</code> with
-<code>boundary = TRUE</code>.</li>
+boundary. This is rare, because an SDP fallback resolves nearly all of
+these. It flags matrices that fit only a singular matrix as
+<code>consistent</code> with <code>boundary = TRUE</code>.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -537,13 +536,12 @@ same floating-point guarantee.</p>
 </h2>
 <p>Everything above uses one self-contained numerical engine: a verified
 witness-vector bound and a one-sided Cholesky test (Rump 2006) for the
-rigorous sides, projections onto convex sets (POCS) and, for fault
-localization, a small interior-point solver as the search for both, and
-interval arithmetic for the triple scan. No external solver is required.
-If the suggested package Rcsdp is installed, matrices the engine leaves
-undecided go to a semidefinite program, but its solutions are only
-accepted after the same rigorous checks. See the package README for the
-full method provenance and references.</p>
+rigorous sides, projections onto convex sets (POCS) and a small
+interior-point solver for semidefinite programs as the search for both,
+and interval arithmetic for the triple scan. No external solver is
+needed. The solver only proposes: its solutions are accepted only after
+the same rigorous checks. See the package README for the full method
+provenance and references.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

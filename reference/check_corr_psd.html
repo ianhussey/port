@@ -17,7 +17,7 @@ delta = 0.5 * 10^(-decimals) unless a delta is supplied directly."><meta propert
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -118,16 +118,16 @@ value and mislabel a valid matrix.</p></dd>
 
 
 <dt id="arg-sdp">sdp<a class="anchor" aria-label="anchor" href="#arg-sdp"></a></dt>
-<dd><p>When to call the semidefinite-programming fallback (needs the
-suggested package Rcsdp). <code>"fallback"</code> (default) runs it only when port's
-own tiers leave the result <code>undecided</code> or consistent but uncertified;
-<code>"never"</code> reproduces the solver-free behaviour; <code>"always"</code> also attaches
-the solver's estimate <code>t_hat</code> to results the cheap tiers already decided.
+<dd><p>When to call the semidefinite-programming fallback, which
+finds the largest smallest eigenvalue <code>t*</code> that any matrix in the box can
+have. <code>"fallback"</code> (default) runs it only when the quicker tiers leave the result <code>undecided</code> or consistent but uncertified;
+<code>"never"</code> skips it; <code>"always"</code> also attaches the solver's estimate <code>t_hat</code>
+to results the quicker tiers already decided (takes a few seconds for tables
+of 40 or more variables).
 The solver only proposes: a vector or matrix witness it suggests is
 accepted as <code>inconsistent</code> only if port's own floating-point-safe bound
 certifies it, and a PSD matrix it suggests is accepted as <code>consistent</code>
-only after clipping to the box and Rump verification. Without Rcsdp the
-fallback is skipped and a note says so.</p></dd>
+only after clipping to the box and Rump verification.</p></dd>
 
 
 <dt id="arg-boundary-tol">boundary_tol<a class="anchor" aria-label="anchor" href="#arg-boundary-tol"></a></dt>
