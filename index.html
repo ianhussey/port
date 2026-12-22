@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -188,7 +188,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <h3 id="known-failure-case-false-precision-from-excel">Known failure case: false precision from Excel<a class="anchor" aria-label="anchor" href="#known-failure-case-false-precision-from-excel"></a>
 </h3>
 <p>Declaring too many decimals can make a valid table <code>inconsistent</code>, because the rounding ranges become too narrow. Excel makes this mistake easy, <strong>above all if your own code counts the digits to fill in <code>decimals</code>.</strong></p>
-<p>Excel stores .29 as <code>0.28999999999999998</code>, although the cell shows 0.29. The extra digits appear when the value is read as text, for example with <code>readxl::read_excel(col_types = "text")</code>, or when a column mixes numbers with dashes or stars. Code that counts digits then finds 17 decimals instead of 2. port’s own count, used when <code>decimals</code> is left out for a table given as text, makes the same mistake.</p>
+<p>Excel stores .29 as <code>0.28999999999999998</code>, although the cell shows 0.29. The extra digits appear when the value is read as text, for example with <code>readxl::read_excel(col_types = "text")</code>, or when a column mixes numbers with dashes or stars. Code that counts digits then finds 17 decimals instead of 2. port rounds such values to 15 significant digits, with a warning, before it counts decimals in a table given as text, and stops if <code>decimals</code> is above 15, but your own code may not, and a value such as 9 would pass.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Two subscales and their total: valid, and printed with two decimals</span></span>
 <span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,   <span class="fl">.30</span>, <span class="fl">.81</span>,</span>
@@ -202,13 +202,15 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <span><span class="va">x</span></span>
 <span><span class="co">#&gt; [1] "0.29999999999999999" "0.81000000000000005" "0.81000000000000005"</span></span>
 <span><span class="va">count_decimals</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nchar</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^[^.]*\\.?"</span>, <span class="st">""</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/check_corr_psd.html">check_corr_psd</a></span><span class="op">(</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="fu">count_decimals</span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">verdict</span>   <span class="co"># wrong</span></span>
+<span><span class="fu">count_decimals</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>   <span class="co"># wrong</span></span>
+<span><span class="co">#&gt; [1] 17</span></span>
+<span><span class="fu"><a href="reference/check_corr_psd.html">check_corr_psd</a></span><span class="op">(</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="fl">9</span><span class="op">)</span><span class="op">$</span><span class="va">verdict</span>   <span class="co"># any number above 2 is wrong here</span></span>
 <span><span class="co">#&gt; [1] "inconsistent"</span></span>
 <span></span>
-<span><span class="co"># Drop the false digits before counting</span></span>
+<span><span class="co"># Round the false digits away before counting</span></span>
 <span><span class="fu">count_decimals</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">signif</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="fl">15</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 2</span></span></code></pre></div>
-<p>There may be no warning, as in this example. To avoid the problem:</p>
+<p>There may be no warning. To avoid the problem:</p>
 <ul>
 <li>
 <strong>Take <code>decimals</code> from the article</strong>, not from the file, and pass it explicitly: <code>decimals = 2</code>.</li>
@@ -307,7 +309,7 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># A composite ~ its subscores, nudged just past the rounding boundary:</span></span>
 <span><span class="fu"><a href="reference/localize_psd_fault.html">localize_psd_fault</a></span><span class="op">(</span><span class="va">Cn</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   Verdict: CELL_AMBIGUOUS - Attributable to a single cell, but several cells qualify</span></span>
+<span><span class="co">#&gt;   Verdict: CELL_AMBIGUOUS - If only one value is wrong, it is one of these cells</span></span>
 <span><span class="co">#&gt;   Structural: The matrix sits within rounding of a singular (boundary)</span></span>
 <span><span class="co">#&gt;     correlation matrix. The near-dependency has one variable opposite a cluster</span></span>
 <span><span class="co">#&gt;     of {1, 2, 3, 4}, consistent with a composite built from its subscores.</span></span>

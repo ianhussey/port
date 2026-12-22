@@ -48,19 +48,22 @@ check_corr_psd(haar, decimals = 2)$verdict
 localize_psd_fault(haar, decimals = 2)
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
-#>   Verdict: CELL - Attributable to a single cell 
+#>   Verdict: CELL - If only one value is wrong, it is this cell 
 #>     cell (9,10) Job Satisfaction & Turnover Intentions: reported 0.79, but given the other cells (within rounding) it must lie in [-0.95, 0.00408];
 #>     required edit -0.781, far exceeding the 0.005 rounding tolerance.
+#>   With more errors than that, the cells or variable named here can be
+#>   correct and the wrong ones elsewhere. Compare the whole table with its source.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~37x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.186 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.478; best achievable lambda_min -0.554.
 #>   Excusable only by mis-reporting beyond +-0.191 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
-#>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
-#>   estimation, meta-analytically assembled cells, upstream disattenuation.
+#>   first -- pairwise deletion (per-cell n), combined samples, meta-analytic
+#>   assembly, polychoric or partial correlations, corrections for unreliability
+#>   or range restriction, and zeros entered for non-significant values.
 #>   (The required correction here is ~37x the rounding step, which those
 #>   rarely produce.)
-#>   - Single sole culprit corroborated by the sparse correction and an inconsistent triple. 
+#>   - The only cell that could explain the table alone, corroborated by the sparse correction and an inconsistent triple. 
 #>   - R^2 localizer: variable(s) {9 (Job Satisfaction), 10 (Turnover Intentions)} are over-determined by the others (R^2 > 100%) -- conditional on the other cells being correct.
 ```
 
@@ -113,15 +116,18 @@ mk <- read_table("diagnosing/martin_krumm_2003.csv")
 localize_psd_fault(mk, decimals = 2)
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
-#>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) 
+#>   Verdict: TRIAD - If only one value is wrong, it is one of these three cells (a triangle) 
 #>     cells: (6,7) Success expect 2 & State Anxiety, (6,8) Success expect 2 & Percentage of rebound, (7,8) State Anxiety & Percentage of rebound 
+#>   With more errors than that, the cells or variable named here can be
+#>   correct and the wrong ones elsewhere. Compare the whole table with its source.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~16x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.0804 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.18; best achievable lambda_min -0.212.
 #>   Excusable only by mis-reporting beyond +-0.0854 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
-#>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
-#>   estimation, meta-analytically assembled cells, upstream disattenuation.
+#>   first -- pairwise deletion (per-cell n), combined samples, meta-analytic
+#>   assembly, polychoric or partial correlations, corrections for unreliability
+#>   or range restriction, and zeros entered for non-significant values.
 #>   (The required correction here is ~16x the rounding step, which those
 #>   rarely produce.)
 #>   - Not separable: any one of the three edits would resolve the violation. 
@@ -148,15 +154,18 @@ loc <- localize_psd_fault(hyun, decimals = 2)
 loc
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
-#>   Verdict: JOINT - Attributable to a joint set of cells (no single cell suffices) 
+#>   Verdict: JOINT - No single cell explains it; these cells together could 
 #>     cells: (9,12) Population & Property right protection, (13,15) Law and order & (Control of) corruption, (14,15) Bureaucracy quality & (Control of) corruption 
+#>   With more errors than that, the cells or variable named here can be
+#>   correct and the wrong ones elsewhere. Compare the whole table with its source.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~14x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.0693 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.25; best achievable lambda_min -0.296.
 #>   Excusable only by mis-reporting beyond +-0.0743 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
-#>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
-#>   estimation, meta-analytically assembled cells, upstream disattenuation.
+#>   first -- pairwise deletion (per-cell n), combined samples, meta-analytic
+#>   assembly, polychoric or partial correlations, corrections for unreliability
+#>   or range restriction, and zeros entered for non-significant values.
 #>   (The required correction here is ~14x the rounding step, which those
 #>   rarely produce.)
 #>   - Requires simultaneous correction of >= 2 cells; no single cell suffices.

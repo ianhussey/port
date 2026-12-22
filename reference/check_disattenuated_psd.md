@@ -137,9 +137,26 @@ its size. With loadings from .3 to .9, redundant constructs and n =
 matrix that is itself inconsistent stays so: correlations from one
 complete sample are always PSD.
 
+Allowing for sampling error also hides some real errors. In simulated
+tables of six scales (n from 100 to 500) with one flipped sign, 41 were
+invalid only after the correction. With `n`, 16 of these 41 were
+`within sampling error`.
+
 Without `n`, `inconsistent` says only that the corrected matrix cannot
 be used as it stands (for example in a meta-analytic model). It is then
 not by itself evidence of a reporting error.
+
+## Scales that share items
+
+The correction assumes that the measurement errors of the scales are
+independent. Scales with items in common share their errors, and the
+corrected correlations are then too high. A total score and its
+subscales are one example, a broad scale and a narrow one that use some
+of the same items another. In samples from real questionnaire data with
+such scales, all 120 corrected matrices were `inconsistent`, also with
+`n`. Test only scales without shared items. A warning appears if one
+variable is almost fully predicted by the others, but that misses many
+such tables.
 
 ## Reliabilities on the diagonal
 
@@ -190,6 +207,8 @@ check_disattenuated_psd(R80, reliability = 0.7, decimals = 2,
 #>   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.
 #>     Largest corrected correlation (at reported values): 1.03.
 #>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.03 -- an inconsistent correlation.
+#>     Scales that share items, such as a total and its subscales, also cause
+#>     this: their errors are shared, and the correction does not hold.
 #>     Sampling error can explain this: 47.2% of valid samples of n = 80 look at least this bad.
 #>     Valid only if reliability >= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).
 #>     The reported 0.70 falls 0.01 short of the inconsistency boundary.

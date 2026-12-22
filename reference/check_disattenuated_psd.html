@@ -21,7 +21,7 @@ correlations and the reliabilities is taken into account."><meta property="og:im
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -186,9 +186,24 @@ is then too strong in every sample, whatever its size. With loadings from .3 to
 .9, redundant constructs and n = 1,000, half of valid tables were still
 <code>inconsistent</code>. An observed matrix that is itself inconsistent stays so:
 correlations from one complete sample are always PSD.</p>
+<p>Allowing for sampling error also hides some real errors. In simulated tables of six
+scales (n from 100 to 500) with one flipped sign, 41 were invalid only after the
+correction. With <code>n</code>, 16 of these 41 were <code>within sampling error</code>.</p>
 <p>Without <code>n</code>, <code>inconsistent</code> says only that the corrected matrix cannot be used
 as it stands (for example in a meta-analytic model). It is then not by itself
 evidence of a reporting error.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="scales-that-share-items">Scales that share items<a class="anchor" aria-label="anchor" href="#scales-that-share-items"></a></h2>
+
+
+<p>The correction assumes that the measurement errors of the scales are independent.
+Scales with items in common share their errors, and the corrected correlations are
+then too high. A total score and its subscales are one example, a broad scale and a
+narrow one that use some of the same items another. In samples from real
+questionnaire data with such scales, all 120 corrected matrices were <code>inconsistent</code>,
+also with <code>n</code>. Test only scales without shared items. A warning appears if one
+variable is almost fully predicted by the others, but that misses many such tables.</p>
     </div>
     <div class="section level2">
     <h2 id="reliabilities-on-the-diagonal">Reliabilities on the diagonal<a class="anchor" aria-label="anchor" href="#reliabilities-on-the-diagonal"></a></h2>
@@ -236,6 +251,8 @@ reliability coefficient twenty. <em>Psychometrika, 30</em>(3), 357-370.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Largest corrected correlation (at reported values): 1.03.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.03 -- an inconsistent correlation.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     Scales that share items, such as a total and its subscales, also cause</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     this: their errors are shared, and the correction does not hold.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Sampling error can explain this: 47.2% of valid samples of n = 80 look at least this bad.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Valid only if reliability &gt;= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     The reported 0.70 falls 0.01 short of the inconsistency boundary.</span>

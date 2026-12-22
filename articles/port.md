@@ -205,15 +205,18 @@ so the fault is not separable to a single cell:
 localize_psd_fault(R_bad, decimals = 2)
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
-#>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) 
+#>   Verdict: TRIAD - If only one value is wrong, it is one of these three cells (a triangle) 
 #>     cells: (1,2), (1,3), (2,3) 
+#>   With more errors than that, the cells or variable named here can be
+#>   correct and the wrong ones elsewhere. Compare the whole table with its source.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~79x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.395 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.684; best achievable lambda_min -0.79.
 #>   Excusable only by mis-reporting beyond +-0.4 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
-#>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
-#>   estimation, meta-analytically assembled cells, upstream disattenuation.
+#>   first -- pairwise deletion (per-cell n), combined samples, meta-analytic
+#>   assembly, polychoric or partial correlations, corrections for unreliability
+#>   or range restriction, and zeros entered for non-significant values.
 #>   (The required correction here is ~79x the rounding step, which those
 #>   rarely produce.)
 #>   - Not separable: any one of the three edits would resolve the violation. 
@@ -237,19 +240,22 @@ R_cell <- matrix(c( 1,    0.56,  0.68,  0.05,  0.82,
 localize_psd_fault(R_cell, decimals = 2)
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
-#>   Verdict: CELL - Attributable to a single cell 
+#>   Verdict: CELL - If only one value is wrong, it is this cell 
 #>     cell (1,2): reported 0.56, but given the other cells (within rounding) it must lie in [-0.884, -0.243];
 #>     required edit -0.798, far exceeding the 0.005 rounding tolerance.
+#>   With more errors than that, the cells or variable named here can be
+#>   correct and the wrong ones elsewhere. Compare the whole table with its source.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~42x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.209 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.392; best achievable lambda_min -0.459.
 #>   Excusable only by mis-reporting beyond +-0.214 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
-#>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
-#>   estimation, meta-analytically assembled cells, upstream disattenuation.
+#>   first -- pairwise deletion (per-cell n), combined samples, meta-analytic
+#>   assembly, polychoric or partial correlations, corrections for unreliability
+#>   or range restriction, and zeros entered for non-significant values.
 #>   (The required correction here is ~42x the rounding step, which those
 #>   rarely produce.)
-#>   - Single sole culprit corroborated by the sparse correction and an inconsistent triple. 
+#>   - The only cell that could explain the table alone, corroborated by the sparse correction and an inconsistent triple. 
 #>   - R^2 localizer: variable(s) {1, 2} are over-determined by the others (R^2 > 100%) -- conditional on the other cells being correct.
 ```
 
@@ -457,6 +463,8 @@ check_disattenuated_psd(R_obs, reliability = 0.34, decimals = 2,
 #>   Disattenuated (reliability = 0.34): INCONSISTENT.
 #>     Largest corrected correlation (at reported values): 1.76.
 #>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.76; (1,3) disattenuates to 1.62; (2,3) disattenuates to 1.47 -- an inconsistent correlation.
+#>     Scales that share items, such as a total and its subscales, also cause
+#>     this: their errors are shared, and the correction does not hold.
 #>     Sampling error alone can cause this when constructs correlate highly and n is small; give `n` to check.
 #>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.34 falls 0.26 short of the inconsistency boundary.
@@ -503,6 +511,8 @@ check_disattenuated_psd(R_two, reliability = 0.7, decimals = 2,
 #>   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.
 #>     Largest corrected correlation (at reported values): 1.03.
 #>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.03 -- an inconsistent correlation.
+#>     Scales that share items, such as a total and its subscales, also cause
+#>     this: their errors are shared, and the correction does not hold.
 #>     Sampling error can explain this: 47.2% of valid samples of n = 80 look at least this bad.
 #>     Valid only if reliability >= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).
 #>     The reported 0.70 falls 0.01 short of the inconsistency boundary.

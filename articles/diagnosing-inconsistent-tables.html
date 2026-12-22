@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,19 +117,22 @@ intentions as correlated +.79.</p>
 <span><span class="fu"><a href="../reference/localize_psd_fault.html">localize_psd_fault</a></span><span class="op">(</span><span class="va">haar</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;corr_psd_fault&gt;</span></span>
 <span><span class="co">#&gt;   Inconsistent given rounding (delta = 0.005).</span></span>
-<span><span class="co">#&gt;   Verdict: CELL - Attributable to a single cell </span></span>
+<span><span class="co">#&gt;   Verdict: CELL - If only one value is wrong, it is this cell </span></span>
 <span><span class="co">#&gt;     cell (9,10) Job Satisfaction &amp; Turnover Intentions: reported 0.79, but given the other cells (within rounding) it must lie in [-0.95, 0.00408];</span></span>
 <span><span class="co">#&gt;     required edit -0.781, far exceeding the 0.005 rounding tolerance.</span></span>
+<span><span class="co">#&gt;   With more errors than that, the cells or variable named here can be</span></span>
+<span><span class="co">#&gt;   correct and the wrong ones elsewhere. Compare the whole table with its source.</span></span>
 <span><span class="co">#&gt;   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~37x the rounding step), so it is not explained by rounding of a structural dependency. </span></span>
 <span><span class="co">#&gt;   Severity: largest single edit needed 0.186 (egregious, rounding cannot excuse it; delta = 0.005);</span></span>
 <span><span class="co">#&gt;             total mass (Frobenius) 0.478; best achievable lambda_min -0.554.</span></span>
 <span><span class="co">#&gt;   Excusable only by mis-reporting beyond +-0.191 per entry -- no conventional rounding precision could excuse it.</span></span>
 <span><span class="co">#&gt;   Caution: rule out legitimate generators of non-PSD reported matrices</span></span>
-<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), polychoric/tetrachoric</span></span>
-<span><span class="co">#&gt;   estimation, meta-analytically assembled cells, upstream disattenuation.</span></span>
+<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), combined samples, meta-analytic</span></span>
+<span><span class="co">#&gt;   assembly, polychoric or partial correlations, corrections for unreliability</span></span>
+<span><span class="co">#&gt;   or range restriction, and zeros entered for non-significant values.</span></span>
 <span><span class="co">#&gt;   (The required correction here is ~37x the rounding step, which those</span></span>
 <span><span class="co">#&gt;   rarely produce.)</span></span>
-<span><span class="co">#&gt;   - Single sole culprit corroborated by the sparse correction and an inconsistent triple. </span></span>
+<span><span class="co">#&gt;   - The only cell that could explain the table alone, corroborated by the sparse correction and an inconsistent triple. </span></span>
 <span><span class="co">#&gt;   - R^2 localizer: variable(s) {9 (Job Satisfaction), 10 (Turnover Intentions)} are over-determined by the others (R^2 &gt; 100%) -- conditional on the other cells being correct.</span></span></code></pre></div>
 <p>port attributes the problem to one cell. Given all the other cells
 (within rounding), the job satisfaction × turnover intentions
@@ -172,15 +175,18 @@ cannot all be true.</p>
 <span><span class="fu"><a href="../reference/localize_psd_fault.html">localize_psd_fault</a></span><span class="op">(</span><span class="va">mk</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;corr_psd_fault&gt;</span></span>
 <span><span class="co">#&gt;   Inconsistent given rounding (delta = 0.005).</span></span>
-<span><span class="co">#&gt;   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) </span></span>
+<span><span class="co">#&gt;   Verdict: TRIAD - If only one value is wrong, it is one of these three cells (a triangle) </span></span>
 <span><span class="co">#&gt;     cells: (6,7) Success expect 2 &amp; State Anxiety, (6,8) Success expect 2 &amp; Percentage of rebound, (7,8) State Anxiety &amp; Percentage of rebound </span></span>
+<span><span class="co">#&gt;   With more errors than that, the cells or variable named here can be</span></span>
+<span><span class="co">#&gt;   correct and the wrong ones elsewhere. Compare the whole table with its source.</span></span>
 <span><span class="co">#&gt;   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~16x the rounding step), so it is not explained by rounding of a structural dependency. </span></span>
 <span><span class="co">#&gt;   Severity: largest single edit needed 0.0804 (egregious, rounding cannot excuse it; delta = 0.005);</span></span>
 <span><span class="co">#&gt;             total mass (Frobenius) 0.18; best achievable lambda_min -0.212.</span></span>
 <span><span class="co">#&gt;   Excusable only by mis-reporting beyond +-0.0854 per entry -- no conventional rounding precision could excuse it.</span></span>
 <span><span class="co">#&gt;   Caution: rule out legitimate generators of non-PSD reported matrices</span></span>
-<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), polychoric/tetrachoric</span></span>
-<span><span class="co">#&gt;   estimation, meta-analytically assembled cells, upstream disattenuation.</span></span>
+<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), combined samples, meta-analytic</span></span>
+<span><span class="co">#&gt;   assembly, polychoric or partial correlations, corrections for unreliability</span></span>
+<span><span class="co">#&gt;   or range restriction, and zeros entered for non-significant values.</span></span>
 <span><span class="co">#&gt;   (The required correction here is ~16x the rounding step, which those</span></span>
 <span><span class="co">#&gt;   rarely produce.)</span></span>
 <span><span class="co">#&gt;   - Not separable: any one of the three edits would resolve the violation. </span></span>
@@ -206,15 +212,18 @@ the text says correlations were computed with pairwise deletion.</p>
 <span><span class="va">loc</span></span>
 <span><span class="co">#&gt; &lt;corr_psd_fault&gt;</span></span>
 <span><span class="co">#&gt;   Inconsistent given rounding (delta = 0.005).</span></span>
-<span><span class="co">#&gt;   Verdict: JOINT - Attributable to a joint set of cells (no single cell suffices) </span></span>
+<span><span class="co">#&gt;   Verdict: JOINT - No single cell explains it; these cells together could </span></span>
 <span><span class="co">#&gt;     cells: (9,12) Population &amp; Property right protection, (13,15) Law and order &amp; (Control of) corruption, (14,15) Bureaucracy quality &amp; (Control of) corruption </span></span>
+<span><span class="co">#&gt;   With more errors than that, the cells or variable named here can be</span></span>
+<span><span class="co">#&gt;   correct and the wrong ones elsewhere. Compare the whole table with its source.</span></span>
 <span><span class="co">#&gt;   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~14x the rounding step), so it is not explained by rounding of a structural dependency. </span></span>
 <span><span class="co">#&gt;   Severity: largest single edit needed 0.0693 (egregious, rounding cannot excuse it; delta = 0.005);</span></span>
 <span><span class="co">#&gt;             total mass (Frobenius) 0.25; best achievable lambda_min -0.296.</span></span>
 <span><span class="co">#&gt;   Excusable only by mis-reporting beyond +-0.0743 per entry -- no conventional rounding precision could excuse it.</span></span>
 <span><span class="co">#&gt;   Caution: rule out legitimate generators of non-PSD reported matrices</span></span>
-<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), polychoric/tetrachoric</span></span>
-<span><span class="co">#&gt;   estimation, meta-analytically assembled cells, upstream disattenuation.</span></span>
+<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), combined samples, meta-analytic</span></span>
+<span><span class="co">#&gt;   assembly, polychoric or partial correlations, corrections for unreliability</span></span>
+<span><span class="co">#&gt;   or range restriction, and zeros entered for non-significant values.</span></span>
 <span><span class="co">#&gt;   (The required correction here is ~14x the rounding step, which those</span></span>
 <span><span class="co">#&gt;   rarely produce.)</span></span>
 <span><span class="co">#&gt;   - Requires simultaneous correction of &gt;= 2 cells; no single cell suffices.</span></span></code></pre></div>

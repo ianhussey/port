@@ -17,7 +17,7 @@ only supports a set."><meta property="og:image" content="https://ianhussey.githu
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -164,6 +164,12 @@ per-variable reported-point <code>R^2</code> and its closest approach to the 100
     <h2 id="localization-verdicts">Localization verdicts<a class="anchor" aria-label="anchor" href="#localization-verdicts"></a></h2>
 
 
+<p>Every class assumes the smallest number of errors that explains the table. If
+there are more, the cells named can be correct. In simulated tables of 10
+variables, the verdict <code>cell</code> was always right after one flipped sign. It named a
+correct cell in 13 of 98 tables after two flipped signs, and in 20 of 27 after two
+columns were swapped in part of the table. Compare the whole table with its
+source, not only the cells named.</p>
 <p><code>cell</code> (a single cell, methods converge), <code>cell_tentative</code> (single cell,
 partial corroboration), <code>triad</code> (three cells of one inconsistent triangle; any
 one edit resolves it – not separable), <code>cell_ambiguous</code> (two or more cells,
@@ -195,15 +201,18 @@ labelled search-based.</p>
 <span class="r-in"><span><span class="fu">localize_psd_fault</span><span class="op">(</span><span class="va">R</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;corr_psd_fault&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Inconsistent given rounding (delta = 0.005).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Verdict: TRIAD - If only one value is wrong, it is one of these three cells (a triangle) </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     cells: (1,2), (1,3), (2,3) </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   With more errors than that, the cells or variable named here can be</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   correct and the wrong ones elsewhere. Compare the whole table with its source.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~79x the rounding step), so it is not explained by rounding of a structural dependency. </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Severity: largest single edit needed 0.395 (egregious, rounding cannot excuse it; delta = 0.005);</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>             total mass (Frobenius) 0.684; best achievable lambda_min -0.79.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Excusable only by mis-reporting beyond +-0.4 per entry -- no conventional rounding precision could excuse it.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Caution: rule out legitimate generators of non-PSD reported matrices</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   estimation, meta-analytically assembled cells, upstream disattenuation.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   first -- pairwise deletion (per-cell n), combined samples, meta-analytic</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   assembly, polychoric or partial correlations, corrections for unreliability</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   or range restriction, and zeros entered for non-significant values.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   (The required correction here is ~79x the rounding step, which those</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   rarely produce.)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Not separable: any one of the three edits would resolve the violation. </span>

@@ -15,7 +15,7 @@ function to see the list, or to check a table before testing it."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -104,8 +104,13 @@ in another order than the columns.</p></li>
 <li><p><code>diagonal</code>: the diagonal is not 1. It may hold reliabilities.</p></li>
 <li><p><code>triangles</code>: the two triangles differ.</p></li>
 <li><p><code>decimal_point</code>: whole numbers of 2 or more, such as 35 for .35 or 5 for .05.</p></li>
+<li><p><code>minus_sign</code>: values between 2 and 3, such as 2.12. The text of some PDFs has a 2
+in place of a minus sign (2.12 for -.12).</p></li>
 <li><p><code>reliability_range</code>: a reliability outside (0, 1].</p></li>
 </ul><p>Problems with severity <code>"warning"</code>:</p><ul><li><p><code>range</code>: a correlation beyond 1 or -1. The table is then <code>inconsistent</code>.</p></li>
+<li><p><code>false_digits</code>: for tables given as text only, values with more than 15 digits, as
+Excel stores them (0.28999999999999998 for .29). They are rounded to 15
+significant digits.</p></li>
 <li><p><code>more_decimals</code>: values with more decimals than declared.</p></li>
 <li><p><code>fewer_decimals</code>: too many values end in zero for the declared decimals, or for
 the largest number of decimals in the table if none are declared (binomial test

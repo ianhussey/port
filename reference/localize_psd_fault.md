@@ -111,6 +111,14 @@ reported-point `R^2` and its closest approach to the 100% ceiling.
 
 ## Localization verdicts
 
+Every class assumes the smallest number of errors that explains the
+table. If there are more, the cells named can be correct. In simulated
+tables of 10 variables, the verdict `cell` was always right after one
+flipped sign. It named a correct cell in 13 of 98 tables after two
+flipped signs, and in 20 of 27 after two columns were swapped in part of
+the table. Compare the whole table with its source, not only the cells
+named.
+
 `cell` (a single cell, methods converge), `cell_tentative` (single cell,
 partial corroboration), `triad` (three cells of one inconsistent
 triangle; any one edit resolves it – not separable), `cell_ambiguous`
@@ -141,15 +149,18 @@ R <- matrix(c(1, 0.9, 0.9, 0.9, 1, -0.9, 0.9, -0.9, 1), 3, 3)
 localize_psd_fault(R, decimals = 2)
 #> <corr_psd_fault>
 #>   Inconsistent given rounding (delta = 0.005).
-#>   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) 
+#>   Verdict: TRIAD - If only one value is wrong, it is one of these three cells (a triangle) 
 #>     cells: (1,2), (1,3), (2,3) 
+#>   With more errors than that, the cells or variable named here can be
+#>   correct and the wrong ones elsewhere. Compare the whole table with its source.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~79x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.395 (egregious, rounding cannot excuse it; delta = 0.005);
 #>             total mass (Frobenius) 0.684; best achievable lambda_min -0.79.
 #>   Excusable only by mis-reporting beyond +-0.4 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
-#>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
-#>   estimation, meta-analytically assembled cells, upstream disattenuation.
+#>   first -- pairwise deletion (per-cell n), combined samples, meta-analytic
+#>   assembly, polychoric or partial correlations, corrections for unreliability
+#>   or range restriction, and zeros entered for non-significant values.
 #>   (The required correction here is ~79x the rounding step, which those
 #>   rarely produce.)
 #>   - Not separable: any one of the three edits would resolve the violation. 

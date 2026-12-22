@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.18.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -266,15 +266,18 @@ violation, so the fault is not separable to a single cell:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/localize_psd_fault.html">localize_psd_fault</a></span><span class="op">(</span><span class="va">R_bad</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;corr_psd_fault&gt;</span></span>
 <span><span class="co">#&gt;   Inconsistent given rounding (delta = 0.005).</span></span>
-<span><span class="co">#&gt;   Verdict: TRIAD - Attributable to an inconsistent triangle (three cells) </span></span>
+<span><span class="co">#&gt;   Verdict: TRIAD - If only one value is wrong, it is one of these three cells (a triangle) </span></span>
 <span><span class="co">#&gt;     cells: (1,2), (1,3), (2,3) </span></span>
+<span><span class="co">#&gt;   With more errors than that, the cells or variable named here can be</span></span>
+<span><span class="co">#&gt;   correct and the wrong ones elsewhere. Compare the whole table with its source.</span></span>
 <span><span class="co">#&gt;   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~79x the rounding step), so it is not explained by rounding of a structural dependency. </span></span>
 <span><span class="co">#&gt;   Severity: largest single edit needed 0.395 (egregious, rounding cannot excuse it; delta = 0.005);</span></span>
 <span><span class="co">#&gt;             total mass (Frobenius) 0.684; best achievable lambda_min -0.79.</span></span>
 <span><span class="co">#&gt;   Excusable only by mis-reporting beyond +-0.4 per entry -- no conventional rounding precision could excuse it.</span></span>
 <span><span class="co">#&gt;   Caution: rule out legitimate generators of non-PSD reported matrices</span></span>
-<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), polychoric/tetrachoric</span></span>
-<span><span class="co">#&gt;   estimation, meta-analytically assembled cells, upstream disattenuation.</span></span>
+<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), combined samples, meta-analytic</span></span>
+<span><span class="co">#&gt;   assembly, polychoric or partial correlations, corrections for unreliability</span></span>
+<span><span class="co">#&gt;   or range restriction, and zeros entered for non-significant values.</span></span>
 <span><span class="co">#&gt;   (The required correction here is ~79x the rounding step, which those</span></span>
 <span><span class="co">#&gt;   rarely produce.)</span></span>
 <span><span class="co">#&gt;   - Not separable: any one of the three edits would resolve the violation. </span></span>
@@ -296,19 +299,22 @@ rounding it must move:</p>
 <span><span class="fu"><a href="../reference/localize_psd_fault.html">localize_psd_fault</a></span><span class="op">(</span><span class="va">R_cell</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;corr_psd_fault&gt;</span></span>
 <span><span class="co">#&gt;   Inconsistent given rounding (delta = 0.005).</span></span>
-<span><span class="co">#&gt;   Verdict: CELL - Attributable to a single cell </span></span>
+<span><span class="co">#&gt;   Verdict: CELL - If only one value is wrong, it is this cell </span></span>
 <span><span class="co">#&gt;     cell (1,2): reported 0.56, but given the other cells (within rounding) it must lie in [-0.884, -0.243];</span></span>
 <span><span class="co">#&gt;     required edit -0.798, far exceeding the 0.005 rounding tolerance.</span></span>
+<span><span class="co">#&gt;   With more errors than that, the cells or variable named here can be</span></span>
+<span><span class="co">#&gt;   correct and the wrong ones elsewhere. Compare the whole table with its source.</span></span>
 <span><span class="co">#&gt;   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~42x the rounding step), so it is not explained by rounding of a structural dependency. </span></span>
 <span><span class="co">#&gt;   Severity: largest single edit needed 0.209 (egregious, rounding cannot excuse it; delta = 0.005);</span></span>
 <span><span class="co">#&gt;             total mass (Frobenius) 0.392; best achievable lambda_min -0.459.</span></span>
 <span><span class="co">#&gt;   Excusable only by mis-reporting beyond +-0.214 per entry -- no conventional rounding precision could excuse it.</span></span>
 <span><span class="co">#&gt;   Caution: rule out legitimate generators of non-PSD reported matrices</span></span>
-<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), polychoric/tetrachoric</span></span>
-<span><span class="co">#&gt;   estimation, meta-analytically assembled cells, upstream disattenuation.</span></span>
+<span><span class="co">#&gt;   first -- pairwise deletion (per-cell n), combined samples, meta-analytic</span></span>
+<span><span class="co">#&gt;   assembly, polychoric or partial correlations, corrections for unreliability</span></span>
+<span><span class="co">#&gt;   or range restriction, and zeros entered for non-significant values.</span></span>
 <span><span class="co">#&gt;   (The required correction here is ~42x the rounding step, which those</span></span>
 <span><span class="co">#&gt;   rarely produce.)</span></span>
-<span><span class="co">#&gt;   - Single sole culprit corroborated by the sparse correction and an inconsistent triple. </span></span>
+<span><span class="co">#&gt;   - The only cell that could explain the table alone, corroborated by the sparse correction and an inconsistent triple. </span></span>
 <span><span class="co">#&gt;   - R^2 localizer: variable(s) {1, 2} are over-determined by the others (R^2 &gt; 100%) -- conditional on the other cells being correct.</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -485,6 +491,8 @@ past 1:</p>
 <span><span class="co">#&gt;   Disattenuated (reliability = 0.34): INCONSISTENT.</span></span>
 <span><span class="co">#&gt;     Largest corrected correlation (at reported values): 1.76.</span></span>
 <span><span class="co">#&gt;     A corrected correlation exceeds 1: (1,2) disattenuates to 1.76; (1,3) disattenuates to 1.62; (2,3) disattenuates to 1.47 -- an inconsistent correlation.</span></span>
+<span><span class="co">#&gt;     Scales that share items, such as a total and its subscales, also cause</span></span>
+<span><span class="co">#&gt;     this: their errors are shared, and the correction does not hold.</span></span>
 <span><span class="co">#&gt;     Sampling error alone can cause this when constructs correlate highly and n is small; give `n` to check.</span></span>
 <span><span class="co">#&gt;     Valid only if reliability &gt;= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if &gt;= 0.667.</span></span>
 <span><span class="co">#&gt;     The reported 0.34 falls 0.26 short of the inconsistency boundary.</span></span>
@@ -524,6 +532,8 @@ matrix:</p>
 <span><span class="co">#&gt;   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.</span></span>
 <span><span class="co">#&gt;     Largest corrected correlation (at reported values): 1.03.</span></span>
 <span><span class="co">#&gt;     A corrected correlation exceeds 1: (1,2) disattenuates to 1.03 -- an inconsistent correlation.</span></span>
+<span><span class="co">#&gt;     Scales that share items, such as a total and its subscales, also cause</span></span>
+<span><span class="co">#&gt;     this: their errors are shared, and the correction does not hold.</span></span>
 <span><span class="co">#&gt;     Sampling error can explain this: 47.2% of valid samples of n = 80 look at least this bad.</span></span>
 <span><span class="co">#&gt;     Valid only if reliability &gt;= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).</span></span>
 <span><span class="co">#&gt;     The reported 0.70 falls 0.01 short of the inconsistency boundary.</span></span>
