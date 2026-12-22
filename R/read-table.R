@@ -5,7 +5,8 @@
 
 # Returns a list with
 #   R         the table as a numeric matrix, with its names
-#   text      the values as typed (a character matrix), or NULL for numbers
+#   text      the values as typed (a character matrix), or NULL for numbers. Its
+#             attribute "false_digits" marks the values .drop_false_digits() changed
 #   vars      variable names for the output, or NULL
 #   decimals  the number of decimals typed, for text: one number, or a matrix if
 #             the cells differ; otherwise NULL
@@ -37,7 +38,7 @@
   text <- NULL
   if (is.character(R)) {
     R <- .names_column(R)
-    text <- .clean_text(R)
+    text <- .drop_false_digits(.clean_text(R))
     num <- suppressWarnings(as.numeric(text))
     bad <- !is.na(text) & is.na(num)
     if (any(bad)) {
@@ -111,6 +112,20 @@
   x <- trimws(sub("[ *]+$", "", x))
   x[x %in% c("", "-", "--", "NA")] <- NA
   matrix(x, nrow(R), ncol(R))
+}
+
+# Spreadsheets store .29 as 0.28999999999999998, and that is what they pass on as
+# text. A double holds 15 decimal digits reliably, so digits beyond the 15th are
+# not part of what was typed, and counting them would give 17 decimals for .29.
+.drop_false_digits <- function(text) {
+  digits <- gsub("[^0-9]", "", sub("e.*$", "", text, ignore.case = TRUE))
+  long <- !is.na(text) & nchar(sub("^0+", "", digits)) > 15L
+  num <- suppressWarnings(as.numeric(text[long]))
+  long[long] <- !is.na(num)
+  text[long] <- vapply(num[!is.na(num)], format, character(1),
+    digits = 15L, scientific = FALSE, decimal.mark = ".")
+  attr(text, "false_digits") <- if (any(long)) long
+  text
 }
 
 # Decimals per cell. If a value is typed in both triangles with a different number

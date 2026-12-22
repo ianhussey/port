@@ -1,3 +1,12 @@
+# port 0.18.0
+
+* Tables given as text: digits that Excel adds to stored values (0.28999999999999998 for .29) are dropped before the decimals are counted, with a warning. port counted 17 decimals before, and called some valid tables `inconsistent`.
+* Breaking: `decimals` and `reliability_decimals` above 15 stop with an error. No article prints that many. Such numbers come from code that counts the digits of stored values. `reliability_decimals = Inf` still means exact.
+* Values between 2 and 3, such as 2.12, now stop with an error in all functions that test a table. The text of some PDFs has a 2 in place of a minus sign (2.12 for -.12), and `check_corr_psd()` answered `inconsistent`.
+* `localize_psd_fault()` says that the cell or variable it names is the wrong one only if there is no further error. With several errors it can name a correct cell: after two flipped signs, the verdict `cell` did so in 13 of 98 simulated tables. The verdicts themselves have not changed. The printed caution now lists the same harmless causes as `check_corr_psd()`.
+* `check_disattenuated_psd()` names scales that share items as a possible cause of every matrix that is invalid only after the correction. The help page explains this, and says how many real errors the allowance for sampling error can hide.
+* The README describes false precision from Excel as a known failure case.
+
 # port 0.17.0
 
 * `check_disattenuated_psd()`, `disattenuate()` and `check_corr_input()` can take the reliabilities from the diagonal of the table, where many articles print them: `reliability = "diagonal"`. Variables with a 1 or an empty cell there, such as age, are not corrected. Some tables print the square root of the average variance extracted on the diagonal instead. port cannot tell the two apart, so check the note under the table.

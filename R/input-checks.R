@@ -65,7 +65,12 @@
   if (!is.numeric(D) || anyNA(D)) {
     D <- NULL
   }
+  false_digits <- NULL
   if (!is.null(text)) {
+    long <- attr(text, "false_digits")
+    if (!is.null(long)) {
+      false_digits <- (long | t(long))[cells]
+    }
     text[low] <- t(text)[low]
     text <- text[cells]
   }
@@ -77,6 +82,7 @@
   }
   out <- c(out, list(
     .range_problem(r, cells),
+    .false_digits_problem(false_digits, cells),
     .precision_problem(r, D %||% rep(shown, length(r)), cells, !is.null(D)),
     .typed_decimals_problem(text, r, cells),
     .zeros_problem(r, D %||% rep(shown, length(r)), cells),
@@ -185,9 +191,16 @@
       .decimal_point_message(r, whole)
     )
   }
-  if (any(big & !whole)) {
+  minus <- .minus_as_2(r)
+  if (any(minus)) {
     out <- rbind(out, .problem(
-      "range", "warning", .fmt_cells(cells[big & !whole, , drop = FALSE]),
+      "minus_sign", "error", .fmt_cells(cells[minus, , drop = FALSE]),
+      .minus_sign_message(r, minus)
+    ))
+  }
+  if (any(big & !whole & !minus)) {
+    out <- rbind(out, .problem(
+      "range", "warning", .fmt_cells(cells[big & !whole & !minus, , drop = FALSE]),
       "Correlations lie between -1 and 1."
     ))
   }
@@ -212,15 +225,55 @@
   )
 }
 
-# Stop for whole numbers of 2 or more. Called wherever a table is validated:
-# "inconsistent" would present a typing error as a finding.
-.stop_decimal_point <- function(R) {
+# The minus sign of some PDFs is copied as a 2, so that -.12 becomes 2.12.
+.minus_as_2 <- function(r) {
+  !is.na(r) & r > 2 & r < 3 & !.fits_decimals(r, 0)
+}
+
+.minus_sign_message <- function(r, minus) {
+  first <- r[minus][1L]
+  sprintf(
+    paste0(
+      "%d of %d correlations lie between 2 and 3, such as %s. Text copied from some ",
+      "PDFs has a 2 in place of a minus sign, so this may be %s. Check the article ",
+      "and correct the values."
+    ),
+    sum(minus), sum(!is.na(r)), format(first), format(-(first - 2))
+  )
+}
+
+# More digits than a double holds reliably, dropped by .drop_false_digits().
+.false_digits_problem <- function(false_digits, cells) {
+  if (is.null(false_digits) || !any(false_digits)) {
+    return(NULL)
+  }
+  .problem(
+    "false_digits", "warning", .fmt_cells(cells[false_digits, , drop = FALSE]),
+    paste0(
+      "Values with more than 15 digits, as Excel stores them (0.28999999999999998 ",
+      "for .29). The extra digits were dropped. Excel also drops zeros at the end, so ",
+      "set `decimals` to the number printed in the article."
+    )
+  )
+}
+
+# Stop for whole numbers of 2 or more and for a minus sign read as a 2. Called
+# wherever a table is validated: "inconsistent" would present a typing error as a
+# finding.
+.stop_misread_values <- function(R) {
   r <- R[upper.tri(R)]
   whole <- !is.na(r) & abs(r) >= 2 & .fits_decimals(r, 0)
   if (any(whole)) {
     cells <- .name_cells(which(upper.tri(R), arr.ind = TRUE), .table_vars(R))
     cells <- cells[whole, , drop = FALSE]
     stop(.decimal_point_message(r, whole), " Cells: ", .fmt_cells(cells), ".",
+      call. = FALSE)
+  }
+  minus <- .minus_as_2(r)
+  if (any(minus)) {
+    cells <- .name_cells(which(upper.tri(R), arr.ind = TRUE), .table_vars(R))
+    cells <- cells[minus, , drop = FALSE]
+    stop(.minus_sign_message(r, minus), " Cells: ", .fmt_cells(cells), ".",
       call. = FALSE)
   }
   invisible()
@@ -521,10 +574,14 @@
 #' * `diagonal`: the diagonal is not 1. It may hold reliabilities.
 #' * `triangles`: the two triangles differ.
 #' * `decimal_point`: whole numbers of 2 or more, such as 35 for .35 or 5 for .05.
+#' * `minus_sign`: values between 2 and 3, such as 2.12. The text of some PDFs has a 2
+#'   in place of a minus sign (2.12 for -.12).
 #' * `reliability_range`: a reliability outside (0, 1].
 #'
 #' Problems with severity `"warning"`:
 #' * `range`: a correlation beyond 1 or -1. The table is then `inconsistent`.
+#' * `false_digits`: for tables given as text only, values with more than 15 digits, as
+#'   Excel stores them (0.28999999999999998 for .29). The extra digits are dropped.
 #' * `more_decimals`: values with more decimals than declared.
 #' * `fewer_decimals`: too many values end in zero for the declared decimals, or for
 #'   the largest number of decimals in the table if none are declared (binomial test

@@ -85,7 +85,7 @@
       call. = FALSE
     )
   }
-  .stop_decimal_point(R)
+  .stop_misread_values(R)
   R <- (R + t(R)) / 2
   diag(R) <- 1 # pin diagonal to exactly 1 after averaging
   dimnames(R) <- NULL
@@ -119,6 +119,28 @@
   invisible()
 }
 
+# Numbers in R hold 15 to 17 digits, so no table can have been read with more
+# than 15 decimals. A larger number comes from counting the digits of a value as
+# it is stored, 0.28999999999999998 for .29.
+.stop_false_decimals <- function(x, arg) {
+  if (is.numeric(x) && any(is.finite(x) & x > 15)) {
+    stop(
+      sprintf("`%s` is %s, which no article prints. ", arg,
+        format(max(x[is.finite(x)]))),
+      "Excel stores .29 as 0.28999999999999998, so counting the digits of stored ",
+      "values gives far too many. Use the number of decimals printed in the ",
+      "article.",
+      if (arg == "decimals") {
+        " For exact values, use `delta = 0` in the functions that have it."
+      } else {
+        " For exact values, use `Inf`."
+      },
+      call. = FALSE
+    )
+  }
+  invisible()
+}
+
 # Precision arguments of check_disattenuated_psd(). Reliabilities known exactly
 # have `reliability_decimals = Inf`; without reliabilities it is not needed.
 .validate_reliability_precision <- function(decimals, reliability,
@@ -135,6 +157,7 @@
       call. = FALSE
     )
   }
+  .stop_false_decimals(reliability_decimals, "reliability_decimals")
   ok <- is.numeric(reliability_decimals) &&
     length(reliability_decimals) %in% c(1L, p) &&
     !anyNA(reliability_decimals) &&
@@ -175,6 +198,7 @@
       all(x == round(x))
   }
   if (is.null(delta)) {
+    .stop_false_decimals(decimals, "decimals")
     if (is.matrix(decimals)) {
       if (
         !all(dim(decimals) == p) ||

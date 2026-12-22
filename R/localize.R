@@ -80,6 +80,13 @@
 #' per-variable reported-point `R^2` and its closest approach to the 100% ceiling.
 #'
 #' @section Localization verdicts:
+#' Every class assumes the smallest number of errors that explains the table. If
+#' there are more, the cells named can be correct. In simulated tables of 10
+#' variables, the verdict `cell` was always right after one flipped sign. It named a
+#' correct cell in 13 of 98 tables after two flipped signs, and in 20 of 27 after two
+#' columns were swapped in part of the table. Compare the whole table with its
+#' source, not only the cells named.
+#'
 #' `cell` (a single cell, methods converge), `cell_tentative` (single cell,
 #' partial corroboration), `triad` (three cells of one inconsistent triangle; any
 #' one edit resolves it -- not separable), `cell_ambiguous` (two or more cells,
@@ -313,7 +320,7 @@ localize_psd_fault <- function(
           delta = delta,
           p = p,
           verify = verify,
-          notes = "Single sole culprit corroborated by the sparse correction and an inconsistent triple.",
+          notes = "The only cell that could explain the table alone, corroborated by the sparse correction and an inconsistent triple.",
           base_check = chk
         ))
       }
@@ -336,7 +343,7 @@ localize_psd_fault <- function(
         verify = verify,
         notes = c(
           sprintf(
-            "Single sole culprit; corroborated by: %s.",
+            "The only cell that could explain the table alone; corroborated by: %s.",
             if (length(agreed)) paste(agreed, collapse = ", ") else "none"
           ),
           sprintf(

@@ -122,7 +122,7 @@ test_that("severity is always reported and flags egregious violations", {
 test_that("print.corr_psd_fault narrates the inference", {
   expect_output(
     print(localize_psd_fault(cell_R, decimals = 2)),
-    "Attributable to a single cell"
+    "If only one value is wrong, it is this cell"
   )
   expect_output(
     print(localize_psd_fault(triad_R, decimals = 2)),
@@ -161,7 +161,7 @@ test_that("several sole-culprit cells yield 'cell_ambiguous', not 'diffuse'", {
   edits <- vapply(sole, function(x) x$required_edit, numeric(1))
   edits <- edits[match(paste(cells[, 1], cells[, 2]), keys)]
   expect_false(is.unsorted(abs(edits)))
-  expect_output(print(lf), "several cells qualify")
+  expect_output(print(lf), "it is one of these cells")
 })
 
 test_that("a two-cell fault is found in a table of eight variables", {
