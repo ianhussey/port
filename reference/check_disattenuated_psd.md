@@ -5,9 +5,11 @@ reliabilities, decide whether the reliability-disattenuated construct
 matrix is `inconsistent` (no PSD matrix fits, or a corrected correlation
 exceeds 1), `consistent but implausible` (valid, but a corrected
 correlation exceeds `max_plausible_r`), `consistent`, or `undecided`.
-The inconsistency side is rigorous and box-aware (it reuses the
-package's witness / Rump machinery); rounding of both the correlations
-and the reliabilities is taken into account.
+With a sample size `n`, an invalid matrix that sampling error can
+explain is `within sampling error`. The inconsistency side is rigorous
+and box-aware (it reuses the package's witness / Rump machinery);
+rounding of both the correlations and the reliabilities is taken into
+account.
 
 ## Usage
 
@@ -18,7 +20,10 @@ check_disattenuated_psd(
   decimals = 2,
   reliability_decimals = 2,
   max_plausible_r = 1,
-  plausible_floor = NULL
+  plausible_floor = NULL,
+  n = NULL,
+  items = NULL,
+  sampling_level = 0.01
 )
 ```
 
@@ -61,9 +66,28 @@ check_disattenuated_psd(
   only for the narrative when `reliability = NULL` (a reachability note,
   never a filter; no default).
 
+- n:
+
+  Sample size, to allow for sampling error (see that section). `NULL`
+  (default) allows for rounding only. If the correlations have different
+  sample sizes, use the smallest.
+
+- items:
+
+  Number of items per scale: one number, or one per variable. More items
+  make alpha more precise. `NULL` (default) assumes two, which allows
+  for the most sampling error.
+
+- sampling_level:
+
+  Smallest p-value at which sampling error still counts as an
+  explanation (default .01).
+
 ## Value
 
-An S3 `corr_disattenuation_check` object; see the print method.
+An S3 `corr_disattenuation_check` object; see the print method. With `n`
+and an invalid corrected matrix, `sampling` holds the p-value and the
+settings of the sampling-error check.
 
 ## Details
 
@@ -74,16 +98,40 @@ were not reported.
 
 ## Sampling error
 
-The verdict allows for rounding, not for sampling error. Corrected
-correlations vary more between samples than observed ones, and can go
-past 1, or stop fitting together, although nothing is wrong with the
-data or the reporting. This happens when constructs are close to
-redundant and samples are small: with five scales of four items, a true
-construct correlation of .9 and n = 200, 40% of valid simulated tables
-were `inconsistent` (2% at .8, none at .6, and none at .9 with n =
-1,000). `inconsistent` therefore says that the corrected matrix cannot
-be used as it stands (for example in a meta-analytic model). It is not
-by itself evidence of a reporting error.
+Corrected correlations vary more between samples than observed ones.
+They can go past 1, or stop fitting together, although nothing is wrong
+with the data or the reporting. This happens when constructs are close
+to redundant and samples are small: with five scales of four items, a
+true construct correlation of .9 and n = 200, 40% of valid simulated
+tables were `inconsistent`.
+
+Give the sample size `n` to allow for this. If the corrected matrix is
+invalid, the function then simulates 1,999 samples of that size from the
+nearest valid population and counts how often the corrected matrix is at
+least as far from valid as the reported one. If that share, the p-value,
+is above `sampling_level`, the verdict is `within sampling error`
+instead of `inconsistent`. In simulations, at most about 2% of valid
+tables were still `inconsistent` at the default level of .01, also when
+all constructs were identical.
+
+The simulation assumes normal data, reliabilities that are coefficient
+alpha from the same sample, and items that measure their construct
+equally well. Alpha underestimates reliability when item loadings differ
+a lot, so the correction is then too strong in every sample, whatever
+its size. With loadings from .3 to .9, redundant constructs and n =
+1,000, half of valid tables were still `inconsistent`. An observed
+matrix that is itself inconsistent stays so: correlations from one
+complete sample are always PSD.
+
+Without `n`, `inconsistent` says only that the corrected matrix cannot
+be used as it stands (for example in a meta-analytic model). It is then
+not by itself evidence of a reporting error.
+
+## References
+
+Feldt, L. S. (1965). The approximate sampling distribution of
+Kuder-Richardson reliability coefficient twenty. *Psychometrika, 30*(3),
+357-370.
 
 ## See also
 
@@ -104,6 +152,18 @@ check_disattenuated_psd(R, reliability = 0.6, decimals = 2, max_plausible_r = 0.
 #>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.60 falls 0.00 short of the inconsistency boundary.
 #>     (lambda_min(observed) = 0.392; max|r| = 0.600.)
+# corrected correlations that are too high, but not for a sample of 80:
+R80 <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
+check_disattenuated_psd(R80, reliability = 0.7, n = 80, items = 4)
+#> <corr_disattenuation_check>  mode: common 
+#>   Observed matrix: consistent given rounding.
+#>   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.
+#>     Largest corrected correlation (at reported values): 1.03.
+#>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.03 -- an inconsistent correlation.
+#>     Sampling error can explain this: 47.2% of valid samples of n = 80 look at least this bad.
+#>     Valid only if reliability >= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).
+#>     The reported 0.70 falls 0.01 short of the inconsistency boundary.
+#>     (lambda_min(observed) = 0.280; max|r| = 0.720.)
 # reliabilities not reported -> critical thresholds:
 check_disattenuated_psd(R, reliability = NULL, decimals = 2, max_plausible_r = 0.9)
 #> <corr_disattenuation_check>  mode: critical 

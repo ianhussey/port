@@ -53,7 +53,7 @@ localize_psd_fault(haar, decimals = 2)
 #>     required edit -0.781, far exceeding the 0.005 rounding tolerance.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~37x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.186 (egregious, rounding cannot excuse it; delta = 0.005);
-#>             total mass (Frobenius) 0.478; best achievable lambda_min -0.555.
+#>             total mass (Frobenius) 0.478; best achievable lambda_min -0.554.
 #>   Excusable only by mis-reporting beyond +-0.191 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
 #>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
@@ -152,7 +152,7 @@ loc
 #>     cells: (9,12), (13,15), (14,15) 
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~14x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.0693 (egregious, rounding cannot excuse it; delta = 0.005);
-#>             total mass (Frobenius) 0.25; best achievable lambda_min -0.297.
+#>             total mass (Frobenius) 0.25; best achievable lambda_min -0.296.
 #>   Excusable only by mis-reporting beyond +-0.0743 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
 #>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric

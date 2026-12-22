@@ -369,14 +369,14 @@ parts. Pointed at a genuinely missing (`NA`) entry, it imputes the
 interval that entry must have occupied.
 
 **Same engine, no solver.** The localizer reuses the base package’s
-primitives throughout: POCS as a *search* (finding feasible points,
-bisecting for intervals and severities) and the witness bound + Rump
-verification as the *certificates*. Inconsistency sub-claims (an empty
-per-cell interval; “removal still inconsistent”; an inconsistent triple;
-an over-determined variable) are sound; feasibility sub-claims exhibit a
-Rump-verified witnessing matrix. Pass `verify = FALSE` to skip the
-certification and run search-based only. No CVXR or other optimizer is
-required.
+primitives throughout: a small built-in interior-point solver and POCS
+as the *search* (finding feasible points, intervals and severities) and
+the witness bound + Rump verification as the *certificates*.
+Inconsistency sub-claims (an empty per-cell interval; “removal still
+inconsistent”; an inconsistent triple; an over-determined variable) are
+sound; feasibility sub-claims exhibit a Rump-verified witnessing matrix.
+Pass `verify = FALSE` to skip the certification and run search-based
+only. No CVXR or other optimizer is required.
 
 **Scope.** This is a *forensic, post-hoc, rounding-aware* tool: it
 interrogates only the cells actually present in a given reported matrix.
@@ -407,10 +407,11 @@ the rigorous box witness): the certified statement “the disattenuation
 is inconsistent for any common reliability below X *even allowing for
 rounding*”, which is the number quoted in the print and used for the
 headroom. The inconsistency side reuses the same witness/Rump engine, so
-it carries the same floating-point guarantee. It allows for rounding,
-not for sampling error: when constructs correlate highly and samples are
-small, a sound study can fail this check. See the vignette for worked
-examples.
+it carries the same floating-point guarantee. By default it allows for
+rounding only: when constructs correlate highly and samples are small, a
+sound study can fail this check. Pass the sample size `n` to test
+whether sampling error alone could explain it; the verdict is then
+`within sampling error`. See the vignette for worked examples.
 
 ## API
 
@@ -427,7 +428,7 @@ examples.
 | `implied_interval(R, cells, ...)` | interval a cell could occupy; imputes a missing (`NA`) entry → tibble |
 | `localize_psd_fault_batch(mats, ...)` | localize over a list of matrices → tibble |
 | `disattenuate(R, reliability)` | Spearman reliability disattenuation `D_ij = R_ij/sqrt(rho_i·rho_j)` |
-| `check_disattenuated_psd(R, reliability, ..., max_plausible_r)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware; or the critical reliability when unreported |
+| `check_disattenuated_psd(R, reliability, ..., max_plausible_r, n)` | is the disattenuated matrix inconsistent / consistent but implausible / consistent, rounding-aware, and with `n` also allowing for sampling error; or the critical reliability when unreported |
 | `gen_clustered(p, n = NULL, seed = NULL, details = FALSE, mean_r = NULL, ...)` | simulate a realistic correlation matrix (calibrated clustered-constructs model), optionally with a given mean correlation; `details = TRUE` returns loadings, Φ, membership, table-level draws, population matrix, n and seed |
 | `gen_clustered_high_loadings(p, ...)`, `gen_clustered_composite(p, ...)` | near-boundary stress-test variants |
 | `gen_onion(p, eta = 1)` | LKJ correlation matrix by the onion method |

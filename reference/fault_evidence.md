@@ -45,22 +45,22 @@ fault_evidence(localize_psd_fault(R, decimals = 2))
 #> [1] -1
 #> 
 #> $sole_culprit_cells[[1]]$hi
-#> [1] -0.6020505
+#> [1] -0.6020501
 #> 
 #> $sole_culprit_cells[[1]]$required_edit
-#> [1] -1.497051
+#> [1] -1.49705
 #> 
 #> $sole_culprit_cells[[1]]$implied
-#> [1] -0.6020505
+#> [1] -0.6020501
 #> 
 #> $sole_culprit_cells[[1]]$reported
 #> [1] 0.9
 #> 
 #> $sole_culprit_cells[[1]]$witness_matrix
-#>            [,1]       [,2]   [,3]
-#> [1,]  1.0000000 -0.6282323  0.895
-#> [2,] -0.6282323  1.0000000 -0.895
-#> [3,]  0.8950000 -0.8950000  1.000
+#>            [,1]       [,2]       [,3]
+#> [1,]  1.0000000 -0.8783828  0.8998958
+#> [2,] -0.8783828  1.0000000 -0.8998958
+#> [3,]  0.8998958 -0.8998958  1.0000000
 #> 
 #> $sole_culprit_cells[[1]]$certified
 #> [1] TRUE
@@ -85,22 +85,22 @@ fault_evidence(localize_psd_fault(R, decimals = 2))
 #> [1] -1
 #> 
 #> $sole_culprit_cells[[2]]$hi
-#> [1] -0.6020505
+#> [1] -0.6020501
 #> 
 #> $sole_culprit_cells[[2]]$required_edit
-#> [1] -1.497051
+#> [1] -1.49705
 #> 
 #> $sole_culprit_cells[[2]]$implied
-#> [1] -0.6020505
+#> [1] -0.6020501
 #> 
 #> $sole_culprit_cells[[2]]$reported
 #> [1] 0.9
 #> 
 #> $sole_culprit_cells[[2]]$witness_matrix
-#>            [,1]   [,2]       [,3]
-#> [1,]  1.0000000  0.895 -0.6282323
-#> [2,]  0.8950000  1.000 -0.8950000
-#> [3,] -0.6282323 -0.895  1.0000000
+#>            [,1]       [,2]       [,3]
+#> [1,]  1.0000000  0.8998958 -0.8783828
+#> [2,]  0.8998958  1.0000000 -0.8998958
+#> [3,] -0.8783828 -0.8998958  1.0000000
 #> 
 #> $sole_culprit_cells[[2]]$certified
 #> [1] TRUE
@@ -122,25 +122,25 @@ fault_evidence(localize_psd_fault(R, decimals = 2))
 #> [1] TRUE
 #> 
 #> $sole_culprit_cells[[3]]$lo
-#> [1] 0.6020505
+#> [1] 0.6020501
 #> 
 #> $sole_culprit_cells[[3]]$hi
 #> [1] 1
 #> 
 #> $sole_culprit_cells[[3]]$required_edit
-#> [1] 1.497051
+#> [1] 1.49705
 #> 
 #> $sole_culprit_cells[[3]]$implied
-#> [1] 0.6020505
+#> [1] 0.6020501
 #> 
 #> $sole_culprit_cells[[3]]$reported
 #> [1] -0.9
 #> 
 #> $sole_culprit_cells[[3]]$witness_matrix
-#>       [,1]      [,2]      [,3]
-#> [1,] 1.000 0.8950000 0.8950000
-#> [2,] 0.895 1.0000000 0.6282323
-#> [3,] 0.895 0.6282323 1.0000000
+#>           [,1]      [,2]      [,3]
+#> [1,] 1.0000000 0.8998958 0.8998958
+#> [2,] 0.8998958 1.0000000 0.8783828
+#> [3,] 0.8998958 0.8783828 1.0000000
 #> 
 #> $sole_culprit_cells[[3]]$certified
 #> [1] TRUE
@@ -174,10 +174,10 @@ fault_evidence(localize_psd_fault(R, decimals = 2))
 #> $sparse_support
 #> $sparse_support$cells
 #>      row col
-#> [1,]   2   3
+#> [1,]   1   2
 #> 
 #> $sparse_support$magnitudes
-#> [1] 1.497051
+#> [1] 1.49705
 #> 
 #> $sparse_support$cardinality
 #> [1] 1

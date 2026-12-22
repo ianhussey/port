@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,16 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.0" id="port-0110">port 0.11.0<a class="anchor" aria-label="anchor" href="#port-0110"></a></h2>
+<ul><li>
+<code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> can now allow for sampling error. Give it the sample size <code>n</code> (and, if known, the number of <code>items</code> per scale). If the corrected matrix is invalid, it simulates samples of that size from the nearest valid population. The new verdict <code>within sampling error</code> means that at least 1% of them (<code>sampling_level</code>) look as bad as the reported table. Without <code>n</code>, results are as before.</li>
+<li>
+<code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> and <code><a href="../reference/implied_interval.html">implied_interval()</a></code> are much faster: under a second instead of 10 to 77 seconds for 22 test tables of 10 and 20 variables, with the same verdicts. They now use a small interior-point solver written in R, without new dependencies. Its answers are accepted only after the same rigorous checks as before.</li>
+<li>
+<code>best_lambda_min</code> in the localizer’s severity is now accurate. The old search stopped early and gave slightly too negative values, by up to .003 in those tables.</li>
+<li>The critical reliability in <code><a href="../reference/check_disattenuated_psd.html">check_disattenuated_psd()</a></code> uses the same solver and is slightly sharper.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.0" id="port-0100">port 0.10.0<a class="anchor" aria-label="anchor" href="#port-0100"></a></h2>
 <p>Fixes for valid tables that were flagged, and the parts of <a href="https://github.com/ianhussey/port/pull/1" class="external-link">PR 1</a> by Lukas Jung that were not in port yet.</p>

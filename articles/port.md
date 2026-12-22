@@ -231,7 +231,7 @@ localize_psd_fault(R_cell, decimals = 2)
 #>     required edit -0.798, far exceeding the 0.005 rounding tolerance.
 #>   Structural: Substantive: no correlation matrix lies within rounding of the reported values (smallest correction is ~42x the rounding step), so it is not explained by rounding of a structural dependency. 
 #>   Severity: largest single edit needed 0.209 (egregious, rounding cannot excuse it; delta = 0.005);
-#>             total mass (Frobenius) 0.392; best achievable lambda_min -0.46.
+#>             total mass (Frobenius) 0.392; best achievable lambda_min -0.459.
 #>   Excusable only by mis-reporting beyond +-0.214 per entry -- no conventional rounding precision could excuse it.
 #>   Caution: rule out legitimate generators of non-PSD reported matrices
 #>   first -- pairwise deletion (per-cell n), polychoric/tetrachoric
@@ -438,7 +438,7 @@ check_disattenuated_psd(R_obs, reliability = 0.34, decimals = 2, max_plausible_r
 #>   Disattenuated (reliability = 0.34): INCONSISTENT.
 #>     Largest corrected correlation (at reported values): 1.76.
 #>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.76; (1,3) disattenuates to 1.62; (2,3) disattenuates to 1.47 -- an inconsistent correlation.
-#>     Sampling error alone can cause this when constructs correlate highly and n is small; see ?check_disattenuated_psd.
+#>     Sampling error alone can cause this when constructs correlate highly and n is small; give `n` to check.
 #>     Valid only if reliability >= 0.601 (rounding-aware; boundary at exact reported values: 0.608) (it loses positive semidefiniteness below that); valid AND plausible only if >= 0.667.
 #>     The reported 0.34 falls 0.26 short of the inconsistency boundary.
 #>     (lambda_min(observed) = 0.392; max|r| = 0.600.)
@@ -466,6 +466,27 @@ check_disattenuated_psd(R_obs, reliability = 0.62, decimals = 2, max_plausible_r
 The inconsistency can also bind on positive semidefiniteness rather than
 on any single correlation exceeding 1, the subtler failure only this
 tool catches.
+
+These verdicts allow for rounding, not for sampling error. Corrected
+correlations vary a lot between small samples, so a sound study of
+closely related constructs can end up past 1. Give the sample size `n`,
+and if possible the number of `items` per scale, to check whether
+sampling error alone could explain an invalid matrix:
+
+``` r
+
+R_two <- matrix(c(1, 0.72, 0.72, 1), 2, 2)
+check_disattenuated_psd(R_two, reliability = 0.7, n = 80, items = 4)
+#> <corr_disattenuation_check>  mode: common 
+#>   Observed matrix: consistent given rounding.
+#>   Disattenuated (reliability = 0.70): WITHIN SAMPLING ERROR.
+#>     Largest corrected correlation (at reported values): 1.03.
+#>     A corrected correlation exceeds 1: (1,2) disattenuates to 1.03 -- an inconsistent correlation.
+#>     Sampling error can explain this: 47.2% of valid samples of n = 80 look at least this bad.
+#>     Valid only if reliability >= 0.715 (rounding-aware; boundary at exact reported values: 0.720) (it loses positive semidefiniteness below that).
+#>     The reported 0.70 falls 0.01 short of the inconsistency boundary.
+#>     (lambda_min(observed) = 0.280; max|r| = 0.720.)
+```
 
 When reliabilities are not reported, pass `reliability = NULL` to get
 the critical reliability: how reliable the measures would have had to be
@@ -496,9 +517,10 @@ so it carries the same floating-point guarantee.
 
 Everything above uses one self-contained numerical engine: a verified
 witness-vector bound and a one-sided Cholesky test (Rump 2006) for the
-rigorous sides, projections onto convex sets (POCS) as the search for
-both, and interval arithmetic for the triple scan. No external solver is
-required. If the suggested package Rcsdp is installed, matrices the
-engine leaves undecided go to a semidefinite program, but its solutions
-are only accepted after the same rigorous checks. See the package README
-for the full method provenance and references.
+rigorous sides, projections onto convex sets (POCS) and, for fault
+localization, a small interior-point solver as the search for both, and
+interval arithmetic for the triple scan. No external solver is required.
+If the suggested package Rcsdp is installed, matrices the engine leaves
+undecided go to a semidefinite program, but its solutions are only
+accepted after the same rigorous checks. See the package README for the
+full method provenance and references.
