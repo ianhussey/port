@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -328,8 +328,8 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <td>screen a list of matrices → tibble</td>
 </tr>
 <tr>
-<td><code>localize_psd_fault(x, verify = TRUE, sparse_k = 3, ...)</code></td>
-<td>localize the fault in an inconsistent matrix; returns a <code>corr_psd_fault</code>
+<td><code>localize_psd_fault(x, verify = TRUE, sparse_k = 3, rounding = "nearest", ...)</code></td>
+<td>localize the fault in an inconsistent matrix, under any of the rounding rules; returns a <code>corr_psd_fault</code>
 </td>
 </tr>
 <tr>

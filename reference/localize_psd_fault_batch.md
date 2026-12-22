@@ -15,6 +15,7 @@ localize_psd_fault_batch(
   delta = NULL,
   verify = TRUE,
   sparse_k = 3L,
+  rounding = c("nearest", "truncate", "floor", "ceiling"),
   on_error = c("row", "stop"),
   quiet = FALSE
 )
@@ -26,7 +27,7 @@ localize_psd_fault_batch(
 
   A (optionally named) list of correlation matrices.
 
-- decimals, delta, verify, sparse_k:
+- decimals, delta, verify, sparse_k, rounding:
 
   Passed to
   [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md).

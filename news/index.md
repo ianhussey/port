@@ -1,5 +1,31 @@
 # Changelog
 
+## port 0.14.0
+
+- [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md),
+  [`localize_psd_fault_batch()`](https://ianhussey.github.io/port/reference/localize_psd_fault_batch.md),
+  [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md)
+  and
+  [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  have a new `rounding` argument, for tables whose values were truncated
+  or always rounded down or up. Before, only
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md),
+  its batch version and
+  [`check_witness()`](https://ianhussey.github.io/port/reference/check_witness.md)
+  had it, and
+  [`localize_psd_fault()`](https://ianhussey.github.io/port/reference/localize_psd_fault.md)
+  refused such results.
+- The Shiny app now uses the chosen rounding rule everywhere. It reached
+  only the main verdict: localization, cell intervals and triples always
+  assumed rounding to the nearest. Some tables that are impossible only
+  under truncation were therefore called inconsistent, while the
+  localizer found nothing wrong.
+- When a table is inconsistent under the chosen rule but not under
+  ordinary rounding, the localizer’s printout says so.
+- [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
+  also returns `box_lo` and `box_hi`, the range of values that round to
+  the reported one.
+
 ## port 0.13.0
 
 - Breaking change: the functions that test a table no longer assume two

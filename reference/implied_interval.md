@@ -15,7 +15,8 @@ implied_interval(
   decimals = NULL,
   delta = NULL,
   hold = c("box", "points"),
-  verify = TRUE
+  verify = TRUE,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 )
 ```
 
@@ -53,11 +54,17 @@ implied_interval(
 
   Passed to the box oracle when `hold = "box"`.
 
+- rounding:
+
+  The rule that produced the reported values, as in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tibble.html) with
-columns `i`, `j`, `reported`, `lo`, `hi`, `required_edit` (signed
-distance from the rounding box to `[lo, hi]`; `NA` for missing cells),
+columns `i`, `j`, `reported`, `lo`, `hi`, `box_lo` and `box_hi` (the
+values that round to the reported one), `required_edit` (signed distance
+from that range to `[lo, hi]`; these three are `NA` for missing cells),
 `hold`, and `status`: `"feasible"`; `"empty"` when no value of the cell
 makes the matrix PSD given the other cells (for example because they are
 inconsistent among themselves); or `"undecided"` when the search settled
@@ -77,8 +84,8 @@ R <- matrix(c(1, 0.5, 0.5, 0.82,
               0.82, 0.82, 0.82, 1), 4, 4)
 R[1, 4] <- R[4, 1] <- NA           # pretend this correlation was unreported
 implied_interval(R, decimals = 2)
-#> # A tibble: 1 × 8
-#>       i     j reported    lo    hi required_edit hold  status  
-#>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr> <chr>   
-#> 1     1     4       NA 0.255 0.825            NA box   feasible
+#> # A tibble: 1 × 10
+#>       i     j reported    lo    hi box_lo box_hi required_edit hold  status  
+#>   <int> <int>    <dbl> <dbl> <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>   
+#> 1     1     4       NA 0.255 0.825     NA     NA            NA box   feasible
 ```

@@ -73,10 +73,10 @@ are inconsistent on their own:
 ``` r
 
 implied_interval(haar, cells = cbind(9, 10), decimals = 2)
-#> # A tibble: 1 × 8
-#>       i     j reported     lo      hi required_edit hold  status  
-#>   <int> <int>    <dbl>  <dbl>   <dbl>         <dbl> <chr> <chr>   
-#> 1     9    10     0.79 -0.950 0.00408        -0.781 box   feasible
+#> # A tibble: 1 × 10
+#>       i     j reported     lo      hi box_lo box_hi required_edit hold  status  
+#>   <int> <int>    <dbl>  <dbl>   <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>   
+#> 1     9    10     0.79 -0.950 0.00408  0.785  0.795        -0.781 box   feasible
 inconsistent_triples(haar, decimals = 2)
 #> # A tibble: 4 × 4
 #>       i     j     k box_max_det

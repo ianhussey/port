@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,15 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.14.0" id="port-0140">port 0.14.0<a class="anchor" aria-label="anchor" href="#port-0140"></a></h2>
+<ul><li>
+<code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code>, <code><a href="../reference/localize_psd_fault_batch.html">localize_psd_fault_batch()</a></code>, <code><a href="../reference/inconsistent_triples.html">inconsistent_triples()</a></code> and <code><a href="../reference/implied_interval.html">implied_interval()</a></code> have a new <code>rounding</code> argument, for tables whose values were truncated or always rounded down or up. Before, only <code><a href="../reference/check_corr_psd.html">check_corr_psd()</a></code>, its batch version and <code><a href="../reference/check_witness.html">check_witness()</a></code> had it, and <code><a href="../reference/localize_psd_fault.html">localize_psd_fault()</a></code> refused such results.</li>
+<li>The Shiny app now uses the chosen rounding rule everywhere. It reached only the main verdict: localization, cell intervals and triples always assumed rounding to the nearest. Some tables that are impossible only under truncation were therefore called inconsistent, while the localizer found nothing wrong.</li>
+<li>When a table is inconsistent under the chosen rule but not under ordinary rounding, the localizer’s printout says so.</li>
+<li>
+<code><a href="../reference/implied_interval.html">implied_interval()</a></code> also returns <code>box_lo</code> and <code>box_hi</code>, the range of values that round to the reported one.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.0" id="port-0130">port 0.13.0<a class="anchor" aria-label="anchor" href="#port-0130"></a></h2>
 <ul><li>Breaking change: the functions that test a table no longer assume two decimals. State how many decimal places the correlations were printed with, for example <code>check_corr_psd(R, decimals = 2)</code>. R drops trailing zeros (.50 becomes 0.5), so port cannot tell, and a table printed to one decimal but tested at two is often flagged although it is valid. A call without <code>decimals</code> stops with an error that explains this. As before, <code>delta</code> can be given instead where a function has it.

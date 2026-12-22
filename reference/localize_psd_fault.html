@@ -17,7 +17,7 @@ only supports a set."><meta property="og:image" content="https://ianhussey.githu
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,8 @@ only supports a set.</p>
 <span>  decimals <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  delta <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  verify <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  sparse_k <span class="op">=</span> <span class="fl">3L</span></span>
+<span>  sparse_k <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  rounding <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nearest"</span>, <span class="st">"truncate"</span>, <span class="st">"floor"</span>, <span class="st">"ceiling"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -94,16 +95,25 @@ witness + Rump machinery rather than trusting the search.</p></dd>
 <dt id="arg-sparse-k">sparse_k<a class="anchor" aria-label="anchor" href="#arg-sparse-k"></a></dt>
 <dd><p>Maximum cardinality for the sparse-support / joint search.</p></dd>
 
+
+<dt id="arg-rounding">rounding<a class="anchor" aria-label="anchor" href="#arg-rounding"></a></dt>
+<dd><p>The rule that produced the reported values, as in
+<code><a href="check_corr_psd.html">check_corr_psd()</a></code>. Used when <code>x</code> is a matrix; a <code>corr_psd_check</code> object
+already has it.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An S3 <code>corr_psd_fault</code> object; see the print method and <code><a href="fault_evidence.html">fault_evidence()</a></code>.</p>
+    <p>An S3 <code>corr_psd_fault</code> object, in which <code>delta</code> is half the rounding
+step; see the print method and <code><a href="fault_evidence.html">fault_evidence()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>All feasibility computations respect the rounding BOX, never point values:
 <code>X_ii = 1</code>; for cells not being interrogated, <code>X_ij</code> in
-<code>[R_ij - delta, R_ij + delta]</code> intersected with <code>[-1, 1]</code>; <code>X</code> symmetric.</p>
+<code>[R_ij - delta, R_ij + delta]</code> intersected with <code>[-1, 1]</code>; <code>X</code> symmetric. For
+truncated or always rounded down or up values the range runs to one side instead, as
+in <code><a href="check_corr_psd.html">check_corr_psd()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="evidence-all-box-aware-">Evidence (all box-aware)<a class="anchor" aria-label="anchor" href="#evidence-all-box-aware-"></a></h2>

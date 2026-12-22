@@ -11,7 +11,12 @@ exposed on its own.
 ## Usage
 
 ``` r
-inconsistent_triples(R, decimals = NULL, delta = NULL)
+inconsistent_triples(
+  R,
+  decimals = NULL,
+  delta = NULL,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
+)
 ```
 
 ## Arguments
@@ -27,6 +32,11 @@ inconsistent_triples(R, decimals = NULL, delta = NULL)
   Rounding precision, as in
   [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
   One of them is required.
+
+- rounding:
+
+  The rule that produced the reported values, as in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
 
 ## Value
 

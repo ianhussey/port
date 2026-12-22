@@ -17,7 +17,8 @@ localize_psd_fault(
   decimals = NULL,
   delta = NULL,
   verify = TRUE,
-  sparse_k = 3L
+  sparse_k = 3L,
+  rounding = c("nearest", "truncate", "floor", "ceiling")
 )
 ```
 
@@ -43,9 +44,16 @@ localize_psd_fault(
 
   Maximum cardinality for the sparse-support / joint search.
 
+- rounding:
+
+  The rule that produced the reported values, as in
+  [`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
+  Used when `x` is a matrix; a `corr_psd_check` object already has it.
+
 ## Value
 
-An S3 `corr_psd_fault` object; see the print method and
+An S3 `corr_psd_fault` object, in which `delta` is half the rounding
+step; see the print method and
 [`fault_evidence()`](https://ianhussey.github.io/port/reference/fault_evidence.md).
 
 ## Details
@@ -53,7 +61,9 @@ An S3 `corr_psd_fault` object; see the print method and
 All feasibility computations respect the rounding BOX, never point
 values: `X_ii = 1`; for cells not being interrogated, `X_ij` in
 `[R_ij - delta, R_ij + delta]` intersected with `[-1, 1]`; `X`
-symmetric.
+symmetric. For truncated or always rounded down or up values the range
+runs to one side instead, as in
+[`check_corr_psd()`](https://ianhussey.github.io/port/reference/check_corr_psd.md).
 
 ## Evidence (all box-aware)
 

@@ -367,10 +367,10 @@ interval that entry must have occupied, a forensic “impute and check”:
 R_miss <- round(rbind(cbind(Sig, r), c(r, 1)), 2)
 R_miss[1, 4] <- R_miss[4, 1] <- NA        # pretend this correlation was unreported
 implied_interval(R_miss, decimals = 2)
-#> # A tibble: 1 × 8
-#>       i     j reported    lo    hi required_edit hold  status  
-#>   <int> <int>    <dbl> <dbl> <dbl>         <dbl> <chr> <chr>   
-#> 1     1     4       NA 0.255 0.825            NA box   feasible
+#> # A tibble: 1 × 10
+#>       i     j reported    lo    hi box_lo box_hi required_edit hold  status  
+#>   <int> <int>    <dbl> <dbl> <dbl>  <dbl>  <dbl>         <dbl> <chr> <chr>   
+#> 1     1     4       NA 0.255 0.825     NA     NA            NA box   feasible
 ```
 
 ## Rounding rules, mixed precision, and missing cells
