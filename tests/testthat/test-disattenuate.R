@@ -203,7 +203,9 @@ test_that("reliabilities are treated jointly, not cell by cell", {
   for (i in seq_len(n_reps(40, cran = 8L))) {
     p <- sample(4:8, 1)
     R <- round(gen_clustered(p), 2)
-    rel <- round(runif(p, 0.55, 0.95), 2)
+    # Reliabilities around the point where the corrected matrix stops being PSD.
+    lam <- min(eigen(R, TRUE, only.values = TRUE)$values)
+    rel <- pmin(pmax(round(1 - lam * runif(p, 0.9, 1.4), 2), 0.05), 1)
     fwd <- check_disattenuated_psd(R, rel, decimals = 2)$forward
     if (fwd$range_inconsistent) {
       next
