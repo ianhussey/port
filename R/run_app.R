@@ -4,8 +4,9 @@
 #' correlation matrix as a `.csv` or Excel file, and the app reads it with
 #' [parse_corr_table()], tests it with [check_corr_psd()], and shows where an
 #' inconsistency comes from with [localize_psd_fault()], [implied_interval()]
-#' and [inconsistent_triples()]. An online version is at
-#' \url{https://errors.shinyapps.io/port/}.
+#' and [inconsistent_triples()]. The same app is on the
+#' [website](https://ianhussey.github.io/port/app/), where it runs in your browser
+#' and does not need R.
 #'
 #' The app needs packages that port only suggests: 'shiny' and 'bslib', plus
 #' 'readxl' to read Excel files and 'writexl' to download the results.
