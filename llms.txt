@@ -513,6 +513,17 @@ sample size `n` to test whether sampling error alone could explain it;
 the verdict is then `within sampling error`. See the vignette for worked
 examples.
 
+## Shiny app
+
+A point-and-click app reads a correlation matrix from a `.csv` or Excel
+file, tests it, and shows where an inconsistency comes from. Use it
+online at <https://errors.shinyapps.io/port/>, or run it on your own
+computer with
+[`run_app()`](https://ianhussey.github.io/port/reference/run_app.md). It
+needs a few suggested packages (e.g. ‘shiny’);
+[`run_app()`](https://ianhussey.github.io/port/reference/run_app.md)
+tells you which are missing.
+
 ## API
 
 | function | purpose |
@@ -745,6 +756,9 @@ detection power.
 - [`port`](https://ianhussey.github.io/port/reference/port-package.md)
   [`port-package`](https://ianhussey.github.io/port/reference/port-package.md)
   : port: Certify Whether a Rounded Correlation Matrix Can Be PSD
+- [`run_app()`](https://ianhussey.github.io/port/reference/run_app.md)
+  [`list_apps()`](https://ianhussey.github.io/port/reference/run_app.md)
+  : Run the port Shiny app
 
 # Articles
 

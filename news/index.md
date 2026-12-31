@@ -1,5 +1,19 @@
 # Changelog
 
+## port 0.20.0
+
+- The Shiny app now ships with the package:
+  [`run_app()`](https://ianhussey.github.io/port/reference/run_app.md)
+  opens it, and
+  [`list_apps()`](https://ianhussey.github.io/port/reference/run_app.md)
+  lists the apps available. ‘shiny’, ‘bslib’, ‘readxl’ and ‘writexl’ are
+  suggested packages, and
+  [`run_app()`](https://ianhussey.github.io/port/reference/run_app.md)
+  gives the install command if any are missing. The app’s source moved
+  from `app/shiny_app/` to `inst/apps/port/`, the same layout as in
+  recalc, strait and truffle. The online version is unchanged at
+  <https://errors.shinyapps.io/port/>.
+
 ## port 0.19.1
 
 - New tutorial on the website, “Checking a printed table, step by step”:

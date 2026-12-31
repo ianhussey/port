@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.19.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
 <ul><li>For each pull request that is a meaningful addition, raise the version in <code>DESCRIPTION</code> and add an entry to <code>NEWS.md</code>.</li>
 <li>Breaking changes are fine. Do not add deprecation warnings or aliases for old names.</li>
 <li>US spelling (<code>Language: en-US</code>).</li>
-<li>Files outside the built package (<code>simulations/</code>, <code>application/</code>, <code>app/</code>, <code>manuscript/</code>, <code>dev/</code>) are listed in <code>.Rbuildignore</code>. They call the package, so check them when an argument, default or verdict changes.</li>
+<li>Files outside the built package (<code>simulations/</code>, <code>application/</code>, <code>manuscript/</code>, <code>dev/</code>) are listed in <code>.Rbuildignore</code>. They and the Shiny app (<code>inst/apps/port/</code>) call the package, so check them when an argument, default or verdict changes.</li>
 <li>While working, run the test files that cover your change, for example <code>testthat::test_local(filter = "boundaries")</code>. Run them all before opening a pull request.</li>
 </ul></div>
 </div>

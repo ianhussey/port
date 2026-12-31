@@ -39,9 +39,9 @@ After fixing a bug:
   for old names.
 - US spelling (`Language: en-US`).
 - Files outside the built package (`simulations/`, `application/`,
-  `app/`, `manuscript/`, `dev/`) are listed in `.Rbuildignore`. They
-  call the package, so check them when an argument, default or verdict
-  changes.
+  `manuscript/`, `dev/`) are listed in `.Rbuildignore`. They and the
+  Shiny app (`inst/apps/port/`) call the package, so check them when an
+  argument, default or verdict changes.
 - While working, run the test files that cover your change, for example
   `testthat::test_local(filter = "boundaries")`. Run them all before
   opening a pull request.

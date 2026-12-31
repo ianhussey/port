@@ -95,3 +95,6 @@ detection power.
 - [`port`](https://ianhussey.github.io/port/reference/port-package.md)
   [`port-package`](https://ianhussey.github.io/port/reference/port-package.md)
   : port: Certify Whether a Rounded Correlation Matrix Can Be PSD
+- [`run_app()`](https://ianhussey.github.io/port/reference/run_app.md)
+  [`list_apps()`](https://ianhussey.github.io/port/reference/run_app.md)
+  : Run the port Shiny app
