@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -15,7 +15,8 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/port.html">Get started</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="https://ianhussey.github.io/port/app/">Open the app</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/port.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -43,6 +44,10 @@
       <small>Source: <a href="https://github.com/ianhussey/port/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.21.0" id="port-0210">port 0.21.0<a class="anchor" aria-label="anchor" href="#port-0210"></a></h2>
+<ul><li>The Shiny app is now on the website, at <a href="https://ianhussey.github.io/port/app/" class="uri">https://ianhussey.github.io/port/app/</a>. It runs entirely in the browser, without a server, so data never leave the user’s computer. The website workflow builds and publishes it.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.20.0" id="port-0200">port 0.20.0<a class="anchor" aria-label="anchor" href="#port-0200"></a></h2>
 <ul><li>The Shiny app now ships with the package: <code><a href="../reference/run_app.html">run_app()</a></code> opens it, and <code><a href="../reference/run_app.html">list_apps()</a></code> lists the apps available. ‘shiny’, ‘bslib’, ‘readxl’ and ‘writexl’ are suggested packages, and <code><a href="../reference/run_app.html">run_app()</a></code> gives the install command if any are missing. The app’s source moved from <code>app/shiny_app/</code> to <code>inst/apps/port/</code>, the same layout as in recalc, strait and truffle. The online version is unchanged at <a href="https://errors.shinyapps.io/port/" class="external-link uri">https://errors.shinyapps.io/port/</a>.</li>

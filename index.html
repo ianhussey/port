@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">port</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.21.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="https://ianhussey.github.io/port/app/">Open the app</a></li>
 <li class="nav-item"><a class="nav-link" href="articles/port.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
@@ -356,7 +357,8 @@ X_ij ∈ [R_ij − δ, R_ij + δ] ∩ [−1, 1]     (i ≠ j)</code></pre>
 <div class="section level2">
 <h2 id="shiny-app">Shiny app<a class="anchor" aria-label="anchor" href="#shiny-app"></a>
 </h2>
-<p>A point-and-click app reads a correlation matrix from a <code>.csv</code> or Excel file, tests it, and shows where an inconsistency comes from. Use it online at <a href="https://errors.shinyapps.io/port/" class="external-link uri">https://errors.shinyapps.io/port/</a>, or run it on your own computer with <code><a href="reference/run_app.html">run_app()</a></code>. It needs a few suggested packages (e.g. ‘shiny’); <code><a href="reference/run_app.html">run_app()</a></code> tells you which are missing.</p>
+<p>A point-and-click app reads a correlation matrix from a <code>.csv</code> or Excel file, tests it, and shows where an inconsistency comes from. <strong><a href="https://ianhussey.github.io/port/app/">Open the app</a></strong>: it runs entirely in your browser, so your data never leaves your computer. The first start downloads R and the packages, so it can take a minute.</p>
+<p>You can also run it from R with <code><a href="reference/run_app.html">run_app()</a></code>. This needs a few suggested packages (e.g. ‘shiny’); <code><a href="reference/run_app.html">run_app()</a></code> tells you which are missing.</p>
 </div>
 <div class="section level2">
 <h2 id="api">API<a class="anchor" aria-label="anchor" href="#api"></a>

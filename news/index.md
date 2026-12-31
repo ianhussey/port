@@ -1,5 +1,12 @@
 # Changelog
 
+## port 0.21.0
+
+- The Shiny app is now on the website, at
+  <https://ianhussey.github.io/port/app/>. It runs entirely in the
+  browser, without a server, so data never leave the user’s computer.
+  The website workflow builds and publishes it.
+
 ## port 0.20.0
 
 - The Shiny app now ships with the package:

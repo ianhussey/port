@@ -516,11 +516,14 @@ examples.
 ## Shiny app
 
 A point-and-click app reads a correlation matrix from a `.csv` or Excel
-file, tests it, and shows where an inconsistency comes from. Use it
-online at <https://errors.shinyapps.io/port/>, or run it on your own
-computer with
-[`run_app()`](https://ianhussey.github.io/port/reference/run_app.md). It
-needs a few suggested packages (e.g. ‘shiny’);
+file, tests it, and shows where an inconsistency comes from. **[Open the
+app](https://ianhussey.github.io/port/app/)**: it runs entirely in your
+browser, so your data never leaves your computer. The first start
+downloads R and the packages, so it can take a minute.
+
+You can also run it from R with
+[`run_app()`](https://ianhussey.github.io/port/reference/run_app.md).
+This needs a few suggested packages (e.g. ‘shiny’);
 [`run_app()`](https://ianhussey.github.io/port/reference/run_app.md)
 tells you which are missing.
 

@@ -10,7 +10,8 @@ and shows where an inconsistency comes from with
 [`implied_interval()`](https://ianhussey.github.io/port/reference/implied_interval.md)
 and
 [`inconsistent_triples()`](https://ianhussey.github.io/port/reference/inconsistent_triples.md).
-An online version is at <https://errors.shinyapps.io/port/>.
+The same app is on the [website](https://ianhussey.github.io/port/app/),
+where it runs in your browser and does not need R.
 
 ## Usage
 
