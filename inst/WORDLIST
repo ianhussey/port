@@ -6,6 +6,7 @@ AVE
 behaviour
 Bosco
 Browne
+bslib
 CB
 CFI
 clusterGeneration
@@ -56,6 +57,7 @@ PSDness
 Psychometrika
 reachability
 README
+readxl
 reliabilities
 RMSEA
 roundoff
@@ -82,3 +84,4 @@ unreversed
 unsymmetrized
 Waller's
 WB
+writexl
