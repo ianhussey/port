@@ -22,5 +22,5 @@ After fixing a bug:
 - For each pull request that is a meaningful addition, raise the version in `DESCRIPTION` and add an entry to `NEWS.md`.
 - Breaking changes are fine. Do not add deprecation warnings or aliases for old names.
 - US spelling (`Language: en-US`).
-- Files outside the built package (`simulations/`, `application/`, `app/`, `manuscript/`, `dev/`) are listed in `.Rbuildignore`. They call the package, so check them when an argument, default or verdict changes.
+- Files outside the built package (`simulations/`, `application/`, `manuscript/`, `dev/`) are listed in `.Rbuildignore`. They and the Shiny app (`inst/apps/port/`) call the package, so check them when an argument, default or verdict changes.
 - While working, run the test files that cover your change, for example `testthat::test_local(filter = "boundaries")`. Run them all before opening a pull request.

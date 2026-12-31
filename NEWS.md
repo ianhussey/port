@@ -1,3 +1,7 @@
+# port 0.20.0
+
+* The Shiny app now ships with the package: `run_app()` opens it, and `list_apps()` lists the apps available. 'shiny', 'bslib', 'readxl' and 'writexl' are suggested packages, and `run_app()` gives the install command if any are missing. The app's source moved from `app/shiny_app/` to `inst/apps/port/`, the same layout as in recalc, strait and truffle. The online version is unchanged at <https://errors.shinyapps.io/port/>.
+
 # port 0.19.1
 
 * New tutorial on the website, "Checking a printed table, step by step": reading a table with `parse_corr_table()`, looking for typing errors with `check_corr_input()`, and testing the table and its significance symbols with `check_corr_psd()` and `check_corr_stars()`. Get started, the README and the help pages link to it.

@@ -65,6 +65,7 @@ reference:
 - title: Package
   contents:
   - port-package
+  - run_app
 
 news:
   cran_dates: false
