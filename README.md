@@ -2,6 +2,7 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/ianhussey/port/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ianhussey/port/actions/workflows/R-CMD-check.yaml)
+[![Test coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ianhussey/port/badges/coverage.json)](https://github.com/ianhussey/port/actions/workflows/test-coverage.yaml)
 
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
