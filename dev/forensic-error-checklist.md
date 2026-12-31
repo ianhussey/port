@@ -1,5 +1,7 @@
 # Error checklist for forensic packages
 
+> **Superseded.** Use the [new version of this checklist](https://github.com/lhdjung/design-guide/blob/main/forensic-error-checklist.md) ([plain text](https://raw.githubusercontent.com/lhdjung/design-guide/main/forensic-error-checklist.md)) in the design-guide repository, and add new kinds of error there. The text below is no longer updated.
+
 Where errors usually come from in software that tests whether published statistics are possible (GRIM-type tests, p-value recalculation, correlation tables and so on). It is written for any such package. Lines marked **port**, [**recalc**](https://github.com/ianhussey/recalc), [**scrutiny**](https://github.com/lhdjung/scrutiny) or [**strait**](https://github.com/ianhussey/strait) are bugs that these packages actually had, with the issue number or the version that fixed them.
 
 For every approximation, tolerance, default and fallback, ask first: **if this is slightly wrong, does it push toward flagging a sound study or toward missing an error?** Errors should fall on the side of not flagging, and the output should say when that happens.

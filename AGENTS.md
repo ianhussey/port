@@ -4,12 +4,12 @@
 
 ## Before a bug review, or a change to any calculation
 
-Read [`dev/forensic-error-checklist.md`](dev/forensic-error-checklist.md) and go through its sections one by one. In a review, report for each section what you checked and what you found, including "nothing found". Reproduce a suspected bug with a small example before reporting it.
+Read the [error checklist for forensic packages](https://github.com/lhdjung/design-guide/blob/main/forensic-error-checklist.md) ([plain text](https://raw.githubusercontent.com/lhdjung/design-guide/main/forensic-error-checklist.md)) and go through its sections one by one. It is shared by several packages and kept in the design-guide repository, so do not copy it here. If you cannot open it, say so. In a review, report for each section what you checked and what you found, including "nothing found". Reproduce a suspected bug with a small example before reporting it.
 
 After fixing a bug:
 
 1. Add a regression test that fails without the fix.
-2. If the bug is of a kind the checklist does not cover, add it there. If the kind is covered, add nothing.
+2. If the bug is of a kind the checklist does not cover, propose adding it there, in design-guide. If the kind is covered, add nothing.
 
 ## Rules that are easy to break
 
