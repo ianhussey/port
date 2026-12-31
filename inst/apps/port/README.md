@@ -40,16 +40,18 @@ is a worked example (it is inconsistent at 2 decimal places).
 ## Running it
 
 ```r
-shiny::runApp("app/shiny_app")
+port::run_app()
 ```
 
-Requires `shiny`, `bslib`, `port`, plus `readxl` (Excel upload) and `writexl`
+Or use it online at <https://errors.shinyapps.io/port/>. Requires `shiny`, `bslib`, `port`, plus `readxl` (Excel upload) and `writexl`
 (results download).
 
 ## Deploying
 
+From the root of the repository:
+
 ```r
-rsconnect::deployApp("app/shiny_app")
+rsconnect::deployApp("inst/apps/port")
 ```
 
 `port` must be installable on the server (from CRAN, or via

@@ -1,6 +1,6 @@
 Package: port
 Title: Positive-Semi-Definiteness of Rounded Correlation Tables
-Version: 0.19.1
+Version: 0.20.0
 Authors@R:
     person("Ian", "Hussey", email = "ian.hussey@unibe.ch", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-8906-7559"))
@@ -43,13 +43,17 @@ Imports:
     utils,
     tibble
 Suggests:
+    bslib,
     clusterGeneration,
     fungible,
     knitr,
     parallel,
+    readxl,
     rmarkdown,
+    shiny,
     spelling,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    writexl
 VignetteBuilder: knitr
 Config/Needs/website: ggplot2
 Language: en-US

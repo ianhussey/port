@@ -15,7 +15,7 @@
 ^build\.R$
 ^application$
 ^LICENSE\.md$
-^app$
+^inst/apps/.*/rsconnect$
 ^simulations$
 ^TODO\.md$
 ^manuscript$
