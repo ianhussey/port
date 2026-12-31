@@ -10,8 +10,12 @@ home:
 
 navbar:
   structure:
-    left: [intro, reference, articles, news]
+    left: [app, intro, reference, articles, news]
     right: [search, github]
+  components:
+    app:
+      text: Open the app
+      href: https://ianhussey.github.io/port/app/
 
 articles:
 - title: Testing correlation matrices

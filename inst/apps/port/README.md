@@ -43,11 +43,15 @@ is a worked example (it is inconsistent at 2 decimal places).
 port::run_app()
 ```
 
-Or use it online at <https://errors.shinyapps.io/port/>. Requires `shiny`, `bslib`, `port`, plus `readxl` (Excel upload) and `writexl`
+Or use it online at <https://ianhussey.github.io/port/app/>, where it runs in the browser. Requires `shiny`, `bslib`, `port`, plus `readxl` (Excel upload) and `writexl`
 (results download).
 
 ## Deploying
 
+The pkgdown workflow builds the app with shinylive (`.github/build-app.R`) and publishes
+it at <https://ianhussey.github.io/port/app/> after every push to main. It runs in the browser, without a server.
+
+There is also a version on a server, at <https://errors.shinyapps.io/port/>. It is deployed by hand.
 From the root of the repository:
 
 ```r

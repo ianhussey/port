@@ -1,3 +1,7 @@
+# port 0.21.0
+
+* The Shiny app is now on the website, at <https://ianhussey.github.io/port/app/>. It runs entirely in the browser, without a server, so data never leave the user's computer. The website workflow builds and publishes it.
+
 # port 0.20.0
 
 * The Shiny app now ships with the package: `run_app()` opens it, and `list_apps()` lists the apps available. 'shiny', 'bslib', 'readxl' and 'writexl' are suggested packages, and `run_app()` gives the install command if any are missing. The app's source moved from `app/shiny_app/` to `inst/apps/port/`, the same layout as in recalc, strait and truffle. The online version is unchanged at <https://errors.shinyapps.io/port/>.

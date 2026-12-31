@@ -271,7 +271,9 @@ Correlations corrected for measurement (un)reliability, `D_ij = R_ij / sqrt(rho_
 
 ## Shiny app
 
-A point-and-click app reads a correlation matrix from a `.csv` or Excel file, tests it, and shows where an inconsistency comes from. Use it online at <https://errors.shinyapps.io/port/>, or run it on your own computer with `run_app()`. It needs a few suggested packages (e.g. 'shiny'); `run_app()` tells you which are missing.
+A point-and-click app reads a correlation matrix from a `.csv` or Excel file, tests it, and shows where an inconsistency comes from. **[Open the app](https://ianhussey.github.io/port/app/)**: it runs entirely in your browser, so your data never leaves your computer. The first start downloads R and the packages, so it can take a minute.
+
+You can also run it from R with `run_app()`. This needs a few suggested packages (e.g. 'shiny'); `run_app()` tells you which are missing.
 
 ## API
 

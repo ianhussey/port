@@ -25,8 +25,9 @@ Opens the point-and-click app that ships with port. Upload a reported
 correlation matrix as a \code{.csv} or Excel file, and the app reads it with
 \code{\link[=parse_corr_table]{parse_corr_table()}}, tests it with \code{\link[=check_corr_psd]{check_corr_psd()}}, and shows where an
 inconsistency comes from with \code{\link[=localize_psd_fault]{localize_psd_fault()}}, \code{\link[=implied_interval]{implied_interval()}}
-and \code{\link[=inconsistent_triples]{inconsistent_triples()}}. An online version is at
-\url{https://errors.shinyapps.io/port/}.
+and \code{\link[=inconsistent_triples]{inconsistent_triples()}}. The same app is on the
+\href{https://ianhussey.github.io/port/app/}{website}, where it runs in your browser
+and does not need R.
 }
 \details{
 The app needs packages that port only suggests: 'shiny' and 'bslib', plus

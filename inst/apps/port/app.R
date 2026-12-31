@@ -22,6 +22,20 @@ port_citation <- paste0(
   "doi:10.5281/zenodo.21434236"
 )
 
+# As in shiny, but also works if the app runs in the browser. There, Chrome cancels
+# downloads of links with the attribute `download`, because it does not ask the service
+# worker that has the file. Browsers save the file without it too.
+downloadButton <- function(...) {
+  button <- shiny::downloadButton(...)
+  button$attribs$download <- NULL
+  button
+}
+downloadLink <- function(...) {
+  link <- shiny::downloadLink(...)
+  link$attribs$download <- NULL
+  link
+}
+
 # ---- input handling ---------------------------------------------------------
 
 # Read an uploaded csv/xlsx into a data frame, without mangling column names. Values
