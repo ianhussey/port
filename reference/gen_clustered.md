@@ -325,5 +325,5 @@ sd(d$R_pop[upper.tri(d$R_pop)])
 R_high <- gen_clustered_high_loadings(8)
 R_comp <- gen_clustered_composite(8)
 min(eigen(R_comp, only.values = TRUE)$values)
-#> [1] 2.775536e-17
+#> [1] 2.002772e-16
 ```
